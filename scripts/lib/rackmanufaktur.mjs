@@ -16,6 +16,7 @@ export const MAPS = {
     ['n', 'name'], ['s', 'shortName'], ['mk', 'manufacturer'], ['art', 'partNumber'], ['type', 'connectorType'],
     ['price', 'price.eur'], ['src', 'price.source'], ['q', 'price.note'], ['chk', 'status.unchecked', 'flag'], ['fp', 'cutout'],
     ['sides', 'connector'],   // Bauform + Vorder-/Rückseite: { form, front, rear }
+    ['b3d', 'body3d'],        // Körpermaße für das vereinfachte 3D-Modell (front, body, rear, panel, mount)
   ],
   sbxPlate: [
     ['n', 'name'], ['s', 'shortName'], ['g', 'group'], ['art', 'partNumber'], ['price', 'price.eur'], ['kg', 'weightKg'],
