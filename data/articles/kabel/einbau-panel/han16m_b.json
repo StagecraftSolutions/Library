@@ -11,7 +11,7 @@
   "connector": {
     "form": "panel",
     "front": {"face": "han_e16", "gender": "m"},
-    "rear": {"term": "crimp"}
+    "rear": {"term": "screw"}
   },
   "mount": {
     "fits": ["cutout"]
@@ -31,7 +31,7 @@
     "mount": "f",
     "front": {"height": 28.9, "flange": 5.3},
     "src": "https://b2b.harting.com/files/livebooks/EN/PRD0200000100037/downloads/59.pdf (Harting-Katalog Han 31·59, Zeichnung + Panel cut out 09 30 016 0302) · https://b2b.harting.com/files/livebooks/en/PRD0200000100021/downloads/6.pdf (Harting-Katalog Han 03·6, Han E 16 Schraubanschluss 09 33 016 2601) · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09300160302_EN.pdf · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09330162601_EN.pdf",
-    "note": "Gehäuse 09 30 016 0302 = Han 16B-HBM mit 4 Zapfen und Thermoplast-Klappdeckel (kein Bügel am Gehäuse, Verriegelung über Bügel der Tülle). z=0 = Flanschauflage. Überstand 28,9 mm über Blendenvorderseite inkl. Flansch 5,3 mm (Harting-Katalog). Die Kontur des Gehäuseteils über dem Flansch ist nicht bemaßt, daher sind front.w/h weggelassen. 28,9 mm = Gehäuse ohne Deckel; Zeichnung zeigt den Deckel aufgeklappt (Scharnier 27 mm über die Flanschkante, Schwenkbereich 72,5 mm), Höhe mit geschlossenem Deckel ist nicht bemaßt. body weggelassen: Der Einsatz Han E 16 mit Schraubanschluss (Katalog Han 03·6) ist nur für sich bemaßt: Anschlussseite 18,6 mm ab Einsatzflansch, Einsatzflansch 1,2 mm, Gesamthöhe 32,4 bzw. 34,6 mm (M/F-Zuordnung der beiden Ansichten nicht beschriftet), Anschlussblock 77,5 mm lang (84,5 mm über Befestigungsschrauben), 27 bzw. 34 mm breit. Weder die Gehäuse- noch die Einsatzzeichnung gibt die Lage der Einsatzauflage im Anbaugehäuse relativ zur Blende an, deshalb ist die Tiefe hinter der Blende nicht belegbar. ACHTUNG: 09 33 016 2601 ist laut Harting-Datenblatt ein Einsatz mit SCHRAUBANSCHLUSS (0,75–2,5 mm²), kein Crimpeinsatz (im Datensatz steht rear.term = crimp); die Crimpvariante wäre 09 33 016 2602.",
+    "note": "Gehäuse 09 30 016 0302 = Han 16B-HBM mit 4 Zapfen und Thermoplast-Klappdeckel (kein Bügel am Gehäuse, Verriegelung über Bügel der Tülle). z=0 = Flanschauflage. Überstand 28,9 mm über Blendenvorderseite inkl. Flansch 5,3 mm (Harting-Katalog). Die Kontur des Gehäuseteils über dem Flansch ist nicht bemaßt, daher sind front.w/h weggelassen. 28,9 mm = Gehäuse ohne Deckel; Zeichnung zeigt den Deckel aufgeklappt (Scharnier 27 mm über die Flanschkante, Schwenkbereich 72,5 mm), Höhe mit geschlossenem Deckel ist nicht bemaßt. body weggelassen: Der Einsatz Han E 16 mit Schraubanschluss (Katalog Han 03·6) ist nur für sich bemaßt: Anschlussseite 18,6 mm ab Einsatzflansch, Einsatzflansch 1,2 mm, Gesamthöhe 32,4 bzw. 34,6 mm (M/F-Zuordnung der beiden Ansichten nicht beschriftet), Anschlussblock 77,5 mm lang (84,5 mm über Befestigungsschrauben), 27 bzw. 34 mm breit. Weder die Gehäuse- noch die Einsatzzeichnung gibt die Lage der Einsatzauflage im Anbaugehäuse relativ zur Blende an, deshalb ist die Tiefe hinter der Blende nicht belegbar. 09 33 016 2601 hat laut Harting-Datenblatt Schraubanschluss (0,75–2,5 mm²); die Crimpvariante wäre 09 33 016 2602.",
     "chk": 1
   },
   "weightKg": null,

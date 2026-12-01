@@ -3,18 +3,27 @@
   "id": "pc_out",
   "name": "powerCON TRUE1 Out (Loch aufbohren)",
   "shortName": "TRUE1 OUT",
-  "category": "kabel/einbau-d",
+  "category": "kabel/einbau-panel",
   "kind": "connector",
   "manufacturer": "Seetronic",
   "partNumber": "Seetronic SAC3FPX-LY TR1",
   "connectorType": "true1_out",
   "connector": {
-    "form": "d",
+    "form": "panel",
     "front": {"face": "powercon_true1", "gender": "f"},
     "rear": {"term": "solder"}
   },
   "mount": {
-    "fits": ["d-hole"]
+    "fits": ["cutout"]
+  },
+  "cutout": {
+    "w": 35.5,
+    "h": 35.5,
+    "cut": [
+      {"t": "c", "d": 29},
+      {"t": "h", "x": -12.2, "y": -12.2, "d": 3.5},
+      {"t": "h", "x": 12.2, "y": 12.2, "d": 3.5}
+    ]
   },
   "body3d": {
     "mount": "f",

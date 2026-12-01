@@ -11,7 +11,7 @@
   "connector": {
     "form": "panel",
     "front": {"face": "han_e6", "gender": "f"},
-    "rear": {"term": "crimp"}
+    "rear": {"term": "screw"}
   },
   "mount": {
     "fits": ["cutout"]
@@ -31,7 +31,7 @@
     "mount": "f",
     "front": {"height": 28.9, "flange": 5.3},
     "src": "https://b2b.harting.com/files/livebooks/EN/PRD0200000100037/downloads/32.pdf (Harting-Katalog Han 31·32, Zeichnung + Panel cut out 09 30 006 0301) · https://b2b.harting.com/files/livebooks/en/PRD0200000100021/downloads/4.pdf (Harting-Katalog Han 03·4, Han E 6 Schraubanschluss 09 33 006 2701) · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09300060301_EN.pdf · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09330062701_EN.pdf",
-    "note": "Gehäuse 09 30 006 0301 = Han 6B-HBM-SL (Han-Easy Lock, Einzelbügel). z=0 = Flanschauflage. Überstand 28,9 mm über Blendenvorderseite inkl. Flansch 5,3 mm (Harting-Katalog). Die Kontur des Gehäuseteils über dem Flansch ist nicht bemaßt, daher sind front.w/h weggelassen. Bügel geschlossen: Bügelgriff steht in der Seitenansicht 22,3 mm über die Flanschkante (43-mm-Seite) hinaus und überragt die 28,9 mm nicht. body weggelassen: Der Einsatz Han E 6 mit Schraubanschluss (Katalog Han 03·4) ist nur für sich bemaßt: Anschlussseite 17,4 mm ab Einsatzflansch, Einsatzflansch 1,2 mm, Gesamthöhe 34,6 bzw. 32,4 mm (M/F-Zuordnung der beiden Ansichten nicht beschriftet), Anschlussblock 44 mm lang (51 mm über Befestigungsschrauben), 27 bzw. 34 mm breit. Weder die Gehäuse- noch die Einsatzzeichnung gibt die Lage der Einsatzauflage im Anbaugehäuse relativ zur Blende an, deshalb ist die Tiefe hinter der Blende nicht belegbar. ACHTUNG: 09 33 006 2701 ist laut Harting-Datenblatt ein Einsatz mit SCHRAUBANSCHLUSS (0,75–2,5 mm²), kein Crimpeinsatz (im Datensatz steht rear.term = crimp); die Crimpvariante wäre 09 33 006 2702.",
+    "note": "Gehäuse 09 30 006 0301 = Han 6B-HBM-SL (Han-Easy Lock, Einzelbügel). z=0 = Flanschauflage. Überstand 28,9 mm über Blendenvorderseite inkl. Flansch 5,3 mm (Harting-Katalog). Die Kontur des Gehäuseteils über dem Flansch ist nicht bemaßt, daher sind front.w/h weggelassen. Bügel geschlossen: Bügelgriff steht in der Seitenansicht 22,3 mm über die Flanschkante (43-mm-Seite) hinaus und überragt die 28,9 mm nicht. body weggelassen: Der Einsatz Han E 6 mit Schraubanschluss (Katalog Han 03·4) ist nur für sich bemaßt: Anschlussseite 17,4 mm ab Einsatzflansch, Einsatzflansch 1,2 mm, Gesamthöhe 34,6 bzw. 32,4 mm (M/F-Zuordnung der beiden Ansichten nicht beschriftet), Anschlussblock 44 mm lang (51 mm über Befestigungsschrauben), 27 bzw. 34 mm breit. Weder die Gehäuse- noch die Einsatzzeichnung gibt die Lage der Einsatzauflage im Anbaugehäuse relativ zur Blende an, deshalb ist die Tiefe hinter der Blende nicht belegbar. 09 33 006 2701 hat laut Harting-Datenblatt Schraubanschluss (0,75–2,5 mm²); die Crimpvariante wäre 09 33 006 2702.",
     "chk": 1
   },
   "weightKg": null,

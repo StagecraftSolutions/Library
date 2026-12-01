@@ -6,7 +6,7 @@
   "category": "kabel/einbau-d",
   "kind": "connector",
   "manufacturer": "Amphenol",
-  "partNumber": "Amphenol AC5MMDZ",
+  "partNumber": "Amphenol AC5MDZ",
   "connectorType": "dmx5m",
   "connector": {
     "form": "d",
@@ -15,6 +15,14 @@
   },
   "mount": {
     "fits": ["d-hole"]
+  },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5.5, "flange": 2.8},
+    "body": {"depth": 26.6},
+    "src": "Amphenol Australia, Entertainment Interconnect Catalogue, AC Series Metal D Type Flange, S. 24 (AC5MDZ) – gelesen als Wiedergabe https://static.datasheets.com/doc/16378801-amphenol-ac3fdz-ds.pdf (PDF-S. 3 und 5)",
+    "note": "Frontring 2,7, Vorderkante bis Flanschrückseite 5,5, gesamt bis Ende Lötkelch 32,1; Flansch = 5,5 − 2,7. Durchmesser nicht bemaßt.",
+    "chk": 1
   },
   "weightKg": null,
   "price": {
