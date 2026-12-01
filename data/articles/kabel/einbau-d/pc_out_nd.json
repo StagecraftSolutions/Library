@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 12.5, "flange": 12.5, "w": 29, "h": 31},
+    "body": {"depth": 31.1},
+    "src": "https://www.neutrik.com/media/20761/download/Drawing%20NAC3FPX-D-TRUE1%20%28PDF%29.pdf?v=1 (Zeichnung 20007072: 43,55 ± 1 gesamt, 12,45 ± 0,8 Überstand ab Auflage, Front 29 × 31)",
+    "note": "Nur von vorn einbaubar. Das Frontgehäuse ist zugleich der Flansch (29 × 31), davor steht nichts weiter vor: height = flange = 12,45 (gerundet 12,5) ab Auflagefläche (Dichtung) = Blendenvorderseite. Tiefe 43,55 − 12,45 = 31,1. Der Körperquerschnitt ist nicht bemaßt. Die angelenkte Schutzkappe hängt unterhalb des Flansches und ist nicht berücksichtigt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

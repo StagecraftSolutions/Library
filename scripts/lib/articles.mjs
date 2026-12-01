@@ -17,7 +17,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 // Jede Artikeldatei wird in dieser Reihenfolge geschrieben, damit Diffs in Git ruhig bleiben.
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
-    'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'weightKg', 'price', 'io', 'specs',
+    'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
     'media', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
@@ -34,6 +34,9 @@ const ORDER = {
   variant: ['units', 'depth', 'partNumber', 'price', 'weightKg', 'dimensions', 'usableDepth'],
   inventory: ['qty', 'location', 'note'],
   cutout: ['w', 'h', 'cut'],
+  body3d: ['mount', 'front', 'body', 'rear', 'panel', 'src', 'note', 'chk'],
+  body3dPart: ['height', 'flange', 'depth', 'd', 'w', 'h'],
+  body3dPanel: ['min', 'max'],
   connector: ['form', 'front', 'rear'],
   side: ['face', 'gender', 'term', 'note'],
   rackmanufaktur: ['key', 'order', 'extra', 'shelf'],
@@ -66,6 +69,11 @@ export function canon(a) {
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
   if (x.cutout) x.cutout = ordered(x.cutout, ORDER.cutout);
+  if (x.body3d) {
+    x.body3d = ordered(x.body3d, ORDER.body3d);
+    for (const k of ['front', 'body', 'rear']) if (x.body3d[k]) x.body3d[k] = ordered(x.body3d[k], ORDER.body3dPart);
+    if (x.body3d.panel) x.body3d.panel = ordered(x.body3d.panel, ORDER.body3dPanel);
+  }
   if (x.cable) {
     x.cable = ordered(x.cable, ORDER.cable);
     for (const s of ['a', 'b']) if (x.cable[s]) x.cable[s] = ordered(x.cable[s], ORDER.side);
@@ -356,6 +364,38 @@ export function validate({ categories, kinds = {}, mountSystems = {}, ioTypes, c
         else { num(q.d, `${p}.d`, { min: 0.1 }); if (q.d === undefined) e(`${p}.d (Durchmesser) fehlt`); }
         num(q.x, `${p}.x`, { min: -1000 }); num(q.y, `${p}.y`, { min: -1000 });
       });
+    }
+    if (a.body3d !== undefined) {
+      const b = a.body3d, f = a.connector?.form;
+      if (a.kind !== 'connector' || !['d', 'panel'].includes(f)) e('body3d nur bei Einbausteckern (connector.form d oder panel)');
+      if (!b || typeof b !== 'object') e('body3d muss ein Objekt sein');
+      else {
+        for (const k of Object.keys(b)) if (!ORDER.body3d.includes(k)) e(`body3d.${k} ist unbekannt`);
+        if (b.mount !== undefined && !['f', 'r'].includes(b.mount)) e('body3d.mount muss f (Flansch vor der Blende) oder r (von hinten montiert) sein');
+        if (!b.front && !b.body && !b.rear) e('body3d braucht mindestens front, body oder rear');
+        const need = { front: 'height', body: 'depth', rear: 'depth' };
+        for (const [k, len] of Object.entries(need)) {
+          const x = b[k], p = `body3d.${k}`;
+          if (x === undefined) continue;
+          if (!x || typeof x !== 'object') { e(`${p} muss ein Objekt sein`); continue; }
+          for (const q of Object.keys(x)) if (!ORDER.body3dPart.includes(q) || (q === 'flange' && k !== 'front') || ((q === 'height' || q === 'depth') && q !== len)) e(`${p}.${q} ist hier nicht vorgesehen`);
+          if (x[len] === undefined) e(`${p}.${len} fehlt (mm ab Blendenvorderseite)`);
+          num(x[len], `${p}.${len}`, { min: 0.1 }); num(x.flange, `${p}.flange`, { min: 0.1 });
+          num(x.d, `${p}.d`, { min: 0.1 }); num(x.w, `${p}.w`, { min: 0.1 }); num(x.h, `${p}.h`, { min: 0.1 });
+          if (x.d !== undefined && (x.w !== undefined || x.h !== undefined)) e(`${p}: Kontur entweder rund (d) oder eckig (w + h)`);
+          if ((x.w === undefined) !== (x.h === undefined)) e(`${p}: w und h nur zusammen angeben`);
+          if (k === 'front' && x.flange !== undefined && x.height !== undefined && x.flange > x.height) e(`${p}.flange ist größer als der Überstand height`);
+        }
+        if (b.rear && !a.connector?.rear?.face) e('body3d.rear nur bei Steckern mit Rückseitenbuchse (connector.rear.face)');
+        if (b.front && b.body && b.rear && b.rear.depth > b.body.depth) e('body3d.rear.depth liegt hinter dem Ende des Körpers (body.depth)');
+        if (b.panel !== undefined) {
+          for (const k of Object.keys(b.panel)) if (!ORDER.body3dPanel.includes(k)) e(`body3d.panel.${k} ist unbekannt`);
+          num(b.panel.min, 'body3d.panel.min', { min: 0.1 }); num(b.panel.max, 'body3d.panel.max', { min: 0.1 });
+          if (b.panel.min !== undefined && b.panel.max !== undefined && b.panel.min > b.panel.max) e('body3d.panel: min ist größer als max');
+        }
+        str(b.src, 'body3d.src', true); str(b.note, 'body3d.note');
+        if (b.chk !== undefined && b.chk !== 1) e('body3d.chk: nur 1 (ungeprüft) eintragen, sonst weglassen');
+      }
     }
     if (a.connector !== undefined) {
       const c = a.connector;

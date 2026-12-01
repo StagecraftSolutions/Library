@@ -27,6 +27,13 @@
       {"t": "h", "x": 41.5, "y": 16, "d": 4.4}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 28.9, "flange": 5.3},
+    "src": "https://b2b.harting.com/files/livebooks/EN/PRD0200000100037/downloads/39.pdf (Harting-Katalog Han 31·39, Zeichnung + Panel cut out 09 30 010 0301) · https://b2b.harting.com/files/livebooks/en/PRD0200000100021/downloads/5.pdf (Harting-Katalog Han 03·5, Han E 10 Schraubanschluss 09 33 010 2601) · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09300100301_EN.pdf · https://b2b.harting.com/files/download/PRD/PDF_DS/PDF_DS_09330102601_EN.pdf",
+    "note": "Gehäuse 09 30 010 0301 = Han 10B-HBM-DL (Doppelbügel). z=0 = Flanschauflage. Überstand 28,9 mm über Blendenvorderseite inkl. Flansch 5,3 mm (Harting-Katalog). Die Kontur des Gehäuseteils über dem Flansch ist nicht bemaßt, daher sind front.w/h weggelassen. Bügel geschlossen: Breite über Bügel 57 mm (quer zum 43-mm-Flansch), ein Bügelgriff steht 12,3 mm über das Flanschende (Längsrichtung) hinaus. body weggelassen: Der Einsatz Han E 10 mit Schraubanschluss (Katalog Han 03·5) ist nur für sich bemaßt: Anschlussseite 17,4 mm ab Einsatzflansch, Einsatzflansch 1,2 mm, Gesamthöhe 32,4 bzw. 34,6 mm (M/F-Zuordnung der beiden Ansichten nicht beschriftet), Anschlussblock 57 mm lang (64 mm über Befestigungsschrauben), 27 bzw. 34 mm breit. Weder die Gehäuse- noch die Einsatzzeichnung gibt die Lage der Einsatzauflage im Anbaugehäuse relativ zur Blende an, deshalb ist die Tiefe hinter der Blende nicht belegbar. ACHTUNG: 09 33 010 2601 ist laut Harting-Datenblatt ein Einsatz mit SCHRAUBANSCHLUSS (0,75–2,5 mm²), kein Crimpeinsatz (im Datensatz steht rear.term = crimp); die Crimpvariante wäre 09 33 010 2602.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

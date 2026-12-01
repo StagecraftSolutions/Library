@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5.8},
+    "body": {"depth": 31.8},
+    "rear": {"depth": 24.7},
+    "src": "https://www.neutrik.com/media/8190/download/Strichzeichnung%20NO2-4FDW-A.pdf (Zeichnung ST-NO2-4FDW-A, Seitenansichten mit Frontplatte) · https://www.neutrik.com/en/product/no2-4fdw-a.pdf S. 2 (Front mounting)",
+    "note": "Zeichnung zeigt Frontplatte an der Flanschrückseite ('Frontplatte auf dieser Seite montieren'). 5,75 = Blendenvorderseite bis Frontfläche → 5,8; 4,75 = Maß von einer Stufe ca. 1 mm vor der Blende bis Front (Bezug nicht eindeutig, nicht verwendet). 30,4 = Front bis Gehäuseende hinten → Gehäuse 30,4 − 5,75 = 24,65 ≈ 24,7; Lötkontakte stehen 7,1 weiter über → body.depth = 24,65 + 7,1 = 31,75 ≈ 31,8. rear.depth = Gehäuseende (LC-Duplex-Durchführung öffnet dort; Steckfläche nicht separat bemaßt). Flanschdicke und Querschnitte nicht bemaßt. Min. Einbauabstand: 30,1/30,5 × 35,1 mit SCDP-FX*, 37 × 42 mit SCDP-*. Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

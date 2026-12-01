@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 10.2, "flange": 4.5, "d": 28.6},
+    "body": {"depth": 33.1},
+    "src": "Seetronic Product Data Sheet SAC3FPX-LY(05), S. 5 'Product Drawing': https://flipbook.pagepreserve.com/seetronic-sac3fpx-ly-05-data-sheet-1 (verlinkt auf https://seetronic.com/product/sac3fpx-ly05/)",
+    "note": "Zeichnung: 43,30 = Vorderkante bis Ende Faston-Kontakt, 33,10 = Flanschrückseite bis Ende Kontakt, Flansch 4,50, Frontteil Ø 28,60. Montage von vorn laut Datenblatt, also front.height = 43,3 − 33,1 = 10,2 und body.depth = 33,1. Körper-Ø hinter der Blende nicht bemaßt, Blechdicke nicht angegeben. 'TR1' ist eine Händlerbezeichnung (Thomann). Seetronic-Datenblatt gilt für SAC3FPX-LY(05).",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 4.5,

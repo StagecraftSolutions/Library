@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7, "flange": 4.5, "d": 23.5},
+    "body": {"depth": 30.3, "d": 23.5},
+    "src": "Seetronic Product Data Sheet SAC3MPB, S. 5 'Product Drawing': https://flipbook.pagepreserve.com/seetronic-sac3mpb-data-sheet (verlinkt auf https://seetronic.com/product/sac3mpb/)",
+    "note": "Eigenes Datenblatt SAC3MPB mit denselben Maßen wie SAC3MPA: 37,3 gesamt, 30,30 ab Flanschrückseite, Flansch 4,50, Frontring Ø 23,50, Körper Ø 23,45 (gerundet 23,5). Montage von vorn, also front.height = 7,0 und body.depth = 30,3. Blechdicke nicht angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

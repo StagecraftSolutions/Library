@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7, "flange": 4.5, "d": 23.5},
+    "body": {"depth": 32.7, "d": 23.3},
+    "src": "Seetronic Product Data Sheet SAC3MPX(06), S. 5 'Product Drawing': https://flipbook.pagepreserve.com/seetronic-sac3mpx-06-data-sheet-1 (verlinkt auf https://seetronic.com/product/sac3mpx06/)",
+    "note": "Zeichnung: 39,65 = Vorderkante bis Ende Faston-Kontakt, 32,70 = Flanschrückseite bis Ende Kontakt, Flansch 4,50, Frontring Ø 23,50, größter Körper-Ø hinten 23,30. Montage laut Datenblatt von vorn ('install on the front of the panel'), also front.height = 39,65 − 32,70 = 6,95 ≈ 7,0 und body.depth = 32,7. Keine Blechdicke nötig, Blechdicke nicht angegeben. Achtung: 'TR1' ist eine Händlerbezeichnung (Thomann: 'SAC3MPX05 TR1'). Seetronic führt aktuell nur SAC3MPX(06), und das Datenblatt gilt für Revision (06), nicht ausdrücklich für (05).",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 2.9,

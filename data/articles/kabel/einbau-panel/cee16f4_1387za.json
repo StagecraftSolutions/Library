@@ -27,6 +27,14 @@
       {"t": "h", "x": 26, "y": 26, "d": 5.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 54, "flange": 8},
+    "body": {"depth": 32},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/1387ZA_de.pdf · Abmessungen, Zeichnung 1 MB 259, Spalte 16 A / 4 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschrückseite = Blendenvorderseite. front.height = c, body.depth = k, flange = g (8; Dichtung g1 = 2). front.h = h 77 = Gesamthöhe inkl. Deckelscharnier (steht h1 = 7 mm über Flansch-Oberkante). Breite des Vorbaus und Körperquerschnitt nicht bemaßt. · front: Kontur nur teilweise bemaßt (Höhe 77 mm), nicht übernommen",
+    "chk": 1
+  },
   "weightKg": 0.147,
   "price": {
     "eur": null,

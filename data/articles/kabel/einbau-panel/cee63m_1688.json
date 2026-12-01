@@ -27,6 +27,14 @@
       {"t": "h", "x": 45, "y": 45, "d": 5.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 86, "flange": 12},
+    "body": {"depth": 28},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/1688_de.pdf · Abmessungen, Zeichnung 2 MB 155, Spalte 63 A / 5 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschauflage = Blendenvorderseite. front.height = c, body.depth = k, flange = g (12) inkl. Dichtung g.1 = 2. Kontur des Vorbaus und Körperquerschnitt in dieser Zeichnung nicht bemaßt (anders als 2 MB 166 kein Øs).",
+    "chk": 1
+  },
   "weightKg": 0.538,
   "price": {
     "eur": 291.82,

@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7, "flange": 4.5, "d": 23.6},
+    "body": {"depth": 27.5},
+    "src": "https://www.neutrik.com/media/8966/download/20001253.pdf?v=2 (Zeichnung 20001253 NAC3MPB-1-WOT, Seitenansicht: Flansch 4,5, Kragen 2,5 / Ø23,6, 24,2, Flachstecker 7,8)",
+    "note": "Front-Montage. Front 4,5 + 2,5 = 7,0, der Kragen ist Ø23,6. Tiefe: 24,2 − 4,5 + 7,8 = 27,5 ab Blendenvorderseite. Der Körperquerschnitt ist nicht eigens bemaßt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

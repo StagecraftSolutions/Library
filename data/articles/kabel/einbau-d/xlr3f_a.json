@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5.5, "flange": 2.5},
+    "body": {"depth": 27.6},
+    "src": "Amphenol Australia, Entertainment Interconnect Catalogue, AC Series Chassis Connectors – Metal D Type Flange, Katalogseite 23 (Zeichnung AC3FDZ, Solder Contacts) und S. 33 (Panel Cutout AC*FDZ), Wiedergabe als PDF: https://static.datasheets.com/doc/16378801-amphenol-ac3fdz-ds.pdf (PDF-S. 2 und 7) · Hersteller: www.amphenolaudio.com (Direktabruf 403)",
+    "note": "Zeichnung: 5,5 = Vorderkante Gehäusering bis Flanschrückseite, 33,1 = Vorderkante bis Ende Lötkelch, Flansch 2,5 (aus PCB-Ansicht derselben Zeile). Bei Montage von vorn liegt die Flanschrückseite auf der Blendenvorderseite, also front.height = 5,5 und body.depth = 33,1 − 5,5 = 27,6. Keine Blechdicke nötig. Der PUSH-Entriegelungshebel steht 6,5 vor der Flanschvorderseite, also 9,0 vor der Blende (dünner Hebel, nicht als Kontur angegeben). Durchmesser von Frontring und Körper sind nicht bemaßt, deshalb weggelassen. Blechdicke im Katalog nicht angegeben. Laut Katalog geht D-Gehäuse auch von hinten mit gleichem Ausschnitt; gemessen für Montage von vorn.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

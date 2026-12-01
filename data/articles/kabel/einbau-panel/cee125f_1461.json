@@ -27,6 +27,14 @@
       {"t": "h", "x": 52, "y": 52, "d": 6.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 119, "flange": 18},
+    "body": {"depth": 43},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/20201119/1461_de.pdf · Abmessungen, Zeichnung 1 MB 212/258, Spalte 125 A / 5 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschauflage (Rückseite Flanschdichtung) = Blendenvorderseite. front.height = c (bis Deckelvorderkante, Deckel geschlossen), body.depth = k. flange = g (18) inkl. Dichtung g.1 = 2 mm. front.h = h (Gesamthöhe Deckel inkl. Scharnier). Maß i = 126 ist in der Frontansicht als Gesamtbreite bemaßt, aber zeichnerisch nicht eindeutig zuzuordnen, daher keine Breite eingetragen. Körperquerschnitt hinter der Blende nicht bemaßt (muss durch Ausschnitt Ø95 passen). · front: Kontur nur teilweise bemaßt (Höhe 129 mm), nicht übernommen",
+    "chk": 1
+  },
   "weightKg": 1.256,
   "price": {
     "eur": null,

@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 10.3, "flange": 4.6},
+    "body": {"depth": 33},
+    "src": "Seetronic Product Data Sheet SAC3FPX20, S. 5 'Product Drawing': https://flipbook.pagepreserve.com/seetronic-sac3fpx20-data-sheet (verlinkt auf https://seetronic.com/product/sac3fpx20/)",
+    "note": "Zeichnung: 43,25 = Vorderkante bis Ende Faston-Kontakt, 10,30 = Vorderkante bis Flanschrückseite, Flansch 4,60. Montage von vorn laut Datenblatt, also front.height = 10,3 und body.depth = 43,25 − 10,30 = 32,95 ≈ 33,0. Durchmesser von Frontteil und Körper sind nicht bemaßt, Blechdicke nicht angegeben. Datenblatt nennt das Teil 'IP65 Waterproof Power Socket', passend zum Stecker SAC3MX; die Gummikappe CNAC-FPX20 ist nicht enthalten.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 4.5,

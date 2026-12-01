@@ -27,6 +27,14 @@
       {"t": "h", "x": 52, "y": 52, "d": 6.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 112, "flange": 18, "d": 132},
+    "body": {"depth": 28},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/1983_de.pdf · Abmessungen, Zeichnung 2 MB 166, Spalte 125 A / 5 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschauflage = Blendenvorderseite. front.height = c, body.depth = k. flange = g (18) inkl. Dichtung g.1 = 2 mm. front.d = Øs 132 (Kragen vor dem Flansch, größer als Flansch 130). Körperquerschnitt hinter der Blende nicht bemaßt (Ausschnitt Ø95).",
+    "chk": 1
+  },
   "weightKg": 1.13,
   "price": {
     "eur": null,

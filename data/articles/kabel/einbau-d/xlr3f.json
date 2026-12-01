@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 4.7, "flange": 2},
+    "body": {"depth": 21.7},
+    "src": "https://www.neutrik.com/media/8392/download/nc3fd-l-1-3.pdf?v=1 (Zeichnung NC3FDL-1, Seitenansicht: Flansch 2,00, Frontkragen 2,70, Körper 16,30 ab Flanschrückseite) · https://www.neutrik.com/media/10098/download/01%20NEUTRIK%20Section%20XLR%20Connectors%20PG%20EN%20202202-V23_opt.pdf?v=7 (S. 21, NC3FD-L-1: 21,7 Lötfahne bis Flanschrückseite)",
+    "note": "Laut Katalog von vorn und hinten montierbar, gemessen für Flansch vor der Blende (Flanschrückseite = Blendenvorderseite, daher keine Blechdicke nötig). Vor dem Flansch steht ein runder Kragen 2,7 mm vor; sein Durchmesser ist nicht bemaßt, daher kein d. Der PUSH-Entriegelungshebel steht weitere 3,00 mm vor den Kragen vor (Gesamtüberstand 7,7 mm), nur oben. Der Körperquerschnitt hinter der Blende ist nicht bemaßt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 4.9,

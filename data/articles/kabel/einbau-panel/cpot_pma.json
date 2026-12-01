@@ -25,6 +25,14 @@
       {"t": "h", "x": 22.05, "y": 0, "d": 3.2}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 22.4, "w": 54, "h": 21.8},
+    "body": {"depth": 22.1, "w": 35.5, "h": 17.5},
+    "src": "https://www.neutrik.com/media/15645/download/CP-PMA_Drawing_01.PDF?v=2 (Zeichnung CP-PMA, Order-Code 1027373: 54 × 21,80 Frontgehäuse, 22,40 Überstand, 44,45 gesamt, Körper 35,50 × 17,50, Ausschnitt 37 × 18, 2× M3 auf 44,10)",
+    "note": "Das Frontgehäuse (54 × 21,8) ist zugleich der Flansch und steht 22,40 vor der Auflage vor; eine Flanschdicke ist nicht separat angegeben. Tiefe 44,45 − 22,40 = 22,05 ≈ 22,1 bis zum Ende des Schraubanschlusses. Körper hinter der Blende 35,5 × 17,5 (größter bemaßter Querschnitt). Keine Angabe zur Blechdicke.",
+    "chk": 1
+  },
   "weightKg": 0.05,
   "price": {
     "eur": null,

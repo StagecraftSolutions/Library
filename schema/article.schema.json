@@ -504,6 +504,146 @@
         }
       }
     },
+    "body3d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src"
+      ],
+      "description": "Nur Einbaustecker (connector.form d oder panel): Körpermaße für ein vereinfachtes 3D-Modell, mm auf 0,1, Bezugsebene = Vorderseite der Blende. Flansch und Ausschnitt stehen in cutout bzw. D-Norm. Nur aus Herstellerzeichnungen, nicht schätzen – fehlt ein Maß, Teilfeld weglassen.",
+      "properties": {
+        "mount": {
+          "enum": [
+            "f",
+            "r"
+          ],
+          "description": "Einbau, für den gemessen wurde: f = Flansch vor der Blende, r = von hinten montiert"
+        },
+        "front": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Überstand vor der Blendenvorderseite inkl. Flansch (mm)"
+            },
+            "flange": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Flanschdicke"
+            },
+            "d": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur rund: Durchmesser"
+            },
+            "w": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Breite"
+            },
+            "h": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Höhe"
+            }
+          },
+          "description": "Teil vor der Blende; Kontur = was über den Flansch hinaus nach vorn steht (sonst der Flansch)"
+        },
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "depth"
+          ],
+          "properties": {
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Tiefe ab Blendenvorderseite (mm)"
+            },
+            "d": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur rund: Durchmesser"
+            },
+            "w": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Breite"
+            },
+            "h": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Höhe"
+            }
+          },
+          "description": "Körper hinter der Blende bis Ende Lötkelch/Klemme/Rückseitenstecker; Kontur = größter Querschnitt"
+        },
+        "rear": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "depth"
+          ],
+          "properties": {
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Tiefe ab Blendenvorderseite (mm)"
+            },
+            "d": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur rund: Durchmesser"
+            },
+            "w": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Breite"
+            },
+            "h": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Kontur eckig: Höhe"
+            }
+          },
+          "description": "Nur mit connector.rear.face: Steckfläche der Rückseitenbuchse und ihre Kontur"
+        },
+        "panel": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Zulässige Blechdicke laut Datenblatt",
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "src": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Quelle: URL + Seite/Abbildung der Herstellerzeichnung"
+        },
+        "note": {
+          "type": "string",
+          "description": "Umrechnung oder Annahme (z. B. Bezug Flanschauflage, angenommene Blechdicke)"
+        },
+        "chk": {
+          "const": 1,
+          "description": "Werte erfasst, aber noch nicht von einem Menschen geprüft"
+        }
+      }
+    },
     "weightKg": {
       "type": [
         "number",

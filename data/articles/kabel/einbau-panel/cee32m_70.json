@@ -27,6 +27,14 @@
       {"t": "h", "x": 28, "y": 28, "d": 4.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 51},
+    "body": {"depth": 21},
+    "src": "https://www.pcelectric.at/de_DE/products/cee-anbaugeratestecker-gerade-16-32a → 625-6_DE.PDF (PCE Datenblatt Art.-Nr. 625-6, Maße a–h) · AnbaugeraetesteckerIP4470x70gerade.PDF (Maßskizze, Teilenummer 613-*…625-*, Spalte 32 A / 5)",
+    "note": "f = 51 (Flanschrückseite bis Vorderkante Steckerkragen) = front.height; e = 21 (Flanschrückseite bis Ende Klemmen) = body.depth. Flanschdicke, Kontur vor dem Flansch und Körperquerschnitt nicht bemaßt.",
+    "chk": 1
+  },
   "weightKg": 0.165,
   "price": {
     "eur": null,

@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 3},
+    "body": {"depth": 29.5},
+    "rear": {"depth": 29.5},
+    "src": "https://www.neutrik.com/media/10045/download/ne8fdx-p6-2.pdf?v=1 (Zeichnung ST-NE8FDX-P6, Seitenansicht: 29,5 ab Flanschrückseite, 3 Überstand vor der Flanschrückseite; Frontansicht 25,6 × 31)",
+    "note": "Die Zeichnung trägt die Bezeichnung NE8FDX-P6 und ist auf der Produktseite NE8FDX-P6-B verlinkt; sie gilt für die Serie, -B ist die schwarze Ausführung. Flansch vor der Blende: 3 = gesamter Überstand inkl. Flansch und Verriegelung, Flanschdicke nicht einzeln bemaßt. 29,5 ab Flanschrückseite = Blendenvorderseite bis zur Rückseite (Steckfläche der RJ45-Rückbuchse). Körper- und Rückbuchsenquerschnitt sind nicht bemaßt; eine Blechdicke ist auf der Produktseite nicht angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

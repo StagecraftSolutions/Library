@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7, "flange": 4.5, "d": 23.5},
+    "body": {"depth": 30.3, "d": 23.5},
+    "src": "Seetronic Product Data Sheet SAC3MPA, S. 5 'Product Drawing': https://flipbook.pagepreserve.com/seetronic-sac3mpa-data-sheet (verlinkt auf https://seetronic.com/product/sac3mpa/)",
+    "note": "Zeichnung: 37,3 = Vorderkante bis Ende Faston-Kontakt, 30,30 = Flanschrückseite bis Ende Kontakt, Flansch 4,50, Frontring Ø 23,50, Körper Ø 23,45 (gerundet 23,5). Montage von vorn laut Datenblatt, also front.height = 37,3 − 30,3 = 7,0 und body.depth = 30,3. Blechdicke nicht angegeben. Faston 4,5 × 0,5.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

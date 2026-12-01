@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7, "flange": 4.5},
+    "body": {"depth": 26.1},
+    "src": "https://www.neutrik.com/media/8496/download/nl4mp-3.pdf?v=1 (Zeichnung ST-NL4MP, Seitenansicht: Flansch 4,5, Kragen 2,5, 21,2 Rückseite bis Flanschrückseite, 2 und 6,9 Flachstecker, 28,2 gesamt ohne Flachstecker)",
+    "note": "Flansch vor der Blende, daher keine Blechdicke nötig. Front 4,5 + 2,5 = 7,0. Tiefe: 21,2 bis zur hinteren Platte, die Flachsteckerspitzen liegen 6,9 hinter der Körperrückseite, die 2,0 hinter der Platte liegt, also 4,9 dahinter: 21,2 + 4,9 = 26,1. Kragen-Ø und Körperquerschnitt sind nicht bemaßt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

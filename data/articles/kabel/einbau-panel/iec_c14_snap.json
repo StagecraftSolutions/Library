@@ -23,6 +23,15 @@
       {"t": "r", "w": 28.8, "h": 19.4}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 3, "flange": 3, "w": 34.6, "h": 23},
+    "body": {"depth": 28.9, "w": 26, "h": 19.3},
+    "panel": {"min": 0.8, "max": 2},
+    "src": "https://www.schurter.com/en/datasheet/1061 · Dimensions [mm], Maßbild Steck-/Lötanschlüsse (https://www.schurter.com/_ImagePool_/Technik/IM0007845.jpg)",
+    "note": "Vor dem Flansch steht nichts weiter vor, Frontkontur = Flansch 34,6×23 (3 mm dick). body.depth = Maß E ab Flanschrückseite für Flachstecker 6,3×0,8 mm (28,9); bei Flachstecker 4,8×0,8: 27,9, Lötanschluss kurz 23,7 / lang 27,1; Gehäuse allein 18,2. Körper 26 breit × 19,3 hoch. Blechdicke 0,8–1,5 mm mit Ausschnitt 28,8×19,4, 1,6–2,0 mm mit 29,6×19,4.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

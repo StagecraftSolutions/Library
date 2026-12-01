@@ -27,6 +27,14 @@
       {"t": "h", "x": 38.5, "y": 42.5, "d": 6}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 80, "flange": 12},
+    "body": {"depth": 55},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/1252A_de.pdf · Abmessungen, Zeichnung 1 MB 211, Spalte 63 A / 5 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschauflage = Blendenvorderseite. front.height = c, body.depth = k, flange = g (12) inkl. Dichtung g.1 = 2. front.h = h 113 = Gesamthöhe inkl. Deckelscharnier. Breite des Vorbaus und Körperquerschnitt nicht bemaßt. · front: Kontur nur teilweise bemaßt (Höhe 113 mm), nicht übernommen",
+    "chk": 1
+  },
   "weightKg": 0.623,
   "price": {
     "eur": 157,

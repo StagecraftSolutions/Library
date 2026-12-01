@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5, "flange": 2},
+    "body": {"depth": 39.5},
+    "rear": {"depth": 39.5},
+    "src": "https://www.neutrik.com/media/10008/download/nausb3-1.pdf (Zeichnung ST-NAUSB3, Seitenansichten)",
+    "note": "Zeichnung NAUSB3 (vom NAUSB3-B-Produktblatt verlinkt). Flanschdicke 2 + Überstand vor Flansch 3 = 5. Gesamtlänge 44,5 ±0,3 (Front bis Ende Rückseiten-USB-Gehäuse) → 44,5 − 5 = 39,5. Steckfläche der Rückbuchse am hinteren Ende angenommen (nicht separat bemaßt). 29 ±0,2 = Flanschrückseite bis Ende der Befestigungsschraube. Querschnitte nicht bemaßt. Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

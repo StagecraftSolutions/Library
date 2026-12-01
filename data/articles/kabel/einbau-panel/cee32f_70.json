@@ -27,6 +27,14 @@
       {"t": "h", "x": 28, "y": 28, "d": 4.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 67},
+    "body": {"depth": 23},
+    "src": "https://www.pcelectric.at/de_DE/products/cee-anbausteckdosen-gerade-16-32a → 325-6_DE.PDF (PCE Datenblatt Art.-Nr. 325-6, Maße a–j) · ABDgerade70x70IP44.PDF (Maßskizze 'Anbausteckdose gerade IP44 70x70', Teilenummer 313-*…325-*, Spalte 32 A / 5)",
+    "note": "f = 67 (Flanschrückseite bis Deckelvorderseite, Deckel geschlossen) = front.height; e = 23 (Flanschrückseite bis Ende Klemmen) = body.depth. Flanschdicke, Kontur des Vorbaus und Körperquerschnitt nicht bemaßt; i = 108 ist die Höhe mit geöffnetem Deckel, daher nicht als Kontur übernommen.",
+    "chk": 1
+  },
   "weightKg": 0.206,
   "price": {
     "eur": 11,

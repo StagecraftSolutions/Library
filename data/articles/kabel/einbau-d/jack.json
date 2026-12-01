@@ -16,6 +16,14 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 8, "d": 23.6},
+    "body": {"depth": 29},
+    "src": "https://www.neutrik.com/media/8556/download/nj3fp6c-1.pdf (Zeichnung ST-NJ3FP6C, Seitenansicht) · https://www.neutrik.com/en/product/nj3fp6c-bag.pdf S. 2 (Mounting direction: Front mounting)",
+    "note": "Zeichnung NJ3FP6C (vom NJ3FP6C-BAG-Produktblatt verlinkt; BAG = schwarze Ausführung). 29 = Flanschrückseite (= Blendenvorderseite) bis Ende Lötfahne; Gesamtlänge 37 bis Vorderkante inkl. Entriegelungstaste → front.height = 37 − 29 = 8 (Flansch + Frontring). Frontring Ø23,6 vor dem Flansch; Taste Ø6 (Frontansicht). Flanschdicke und Gehäusequerschnitt hinter der Blende nicht bemaßt. ACHTUNG Eingabe: rear.term = 'pcb', Datenblatt sagt 'Solder terminals'/'Wiring: Solder contacts' (Lötfahnen, Zeichnung zeigt Lötösen). Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

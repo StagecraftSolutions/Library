@@ -27,6 +27,14 @@
       {"t": "h", "x": 21.25, "y": 21.25, "d": 5.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 50.7, "flange": 12.7, "d": 42.6},
+    "body": {"depth": 55.2, "d": 43.7},
+    "src": "https://www.boser-tech.com/pdf-49/A2499001150.pdf (ITT-Katalog 'Interconnect Solutions Cannon, VEAM, BIW', Kapitel VEAM Powerlock, Seite M-7 'PowerLock Panel Source': Maßzeichnung und Panel Cutout; Originalkatalog von ITT Cannon (www.ittcannon.com), hier nur vom Händler gehostet)",
+    "note": "Die Zeichnung gilt für alle NPS Panel Source (alle Phasen/Farben, T4 400 A und T6 660 A; Beispielteilenummer NPS-N-BL-T4) und ist hier ausdrücklich so übertragen. Standardmontage mit Flansch vor der Blende: Der Katalog nennt die Befestigung über 4 Flanschbohrungen, die Rückmontage nur als Option M6R ('may obscure the product label'), daher mount = f. front: Flansch 57 SQ, 12,70 dick, plus Steckteil 38,00 lang mit Ø42,6, also height = 12,70 + 38,00 = 50,7. body: ab Flanschrückseite 24,60 Isolierkörper (größter Ø43,7 am Bund, dahinter Ø37,40) plus 30,64 Gewindebolzen M12x1,75 mit Mutter und Federring bis Bolzenende, also depth = 24,60 + 30,64 = 55,24 ≈ 55,2 (bestätigt durch Gesamtmaß 67,94 = 12,70 + 24,60 + 30,64). Ø43,7 passt durch den Ø44-Ausschnitt. Blechdicke im Katalog nicht angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

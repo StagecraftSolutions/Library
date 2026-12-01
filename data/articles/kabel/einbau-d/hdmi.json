@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5, "flange": 2},
+    "body": {"depth": 35.7},
+    "rear": {"depth": 35.7},
+    "src": "https://www.neutrik.com/media/15618/download/Drawing%20NAHDMI-W-B.pdf (Zeichnung NAHDMI-W, Dok. 20003491 Rev. B, Seitenansichten)",
+    "note": "5 = Flanschrückseite bis Front, 2 = Flanschdicke. Gesamtlänge 40,65 (Front bis Ende Rückseiten-HDMI-Buchse) → 40,65 − 5 = 35,65 ≈ 35,7; Rastfeder endet bei 40,2 (also davor). Rückseiten-Buchse sitzt am hinteren Ende, Steckfläche dort angenommen (nicht separat bemaßt). Weiteres Maß: 20 ±0,1 von Front bis Ende des konischen Gehäuses. Gehäuse-Ø und Kontur der Rückbuchse nicht bemaßt. Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 14.5,

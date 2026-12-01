@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 5, "flange": 2},
+    "body": {"depth": 35.6},
+    "rear": {"depth": 35.6},
+    "src": "https://www.neutrik.com/media/8974/download/nausb-w-2.pdf (Zeichnung ST-NAUSB-W, Seitenansicht)",
+    "note": "Zeichnung gilt für die Serie NAUSB-W (vom NAUSB-W-B-Produktblatt verlinkt). 5 = Flanschrückseite bis Front, 2 = Flanschdicke. Gesamtlänge 40,55 (Front bis Ende Rückseiten-USB-B-Gehäuse/Rastfeder) → 40,55 − 5 = 35,55 ≈ 35,6. Steckfläche der Rückbuchse am hinteren Ende angenommen (nicht separat bemaßt). 20 ±0,1 = Front bis Ende des runden Gehäuses. Querschnitte nicht bemaßt. Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 6.9,

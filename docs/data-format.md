@@ -69,6 +69,7 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `io.front`, `io.rear` | `null` = noch nicht erfasst. Anschlüsse: `type` aus `data/meta/io-types.json`, `count`, `label` (Englisch, wie auf dem Gerät, ohne `;`). Optional `dir` (`in`, `out`, `io`) und `ports` – siehe „Verkabelung“ |
 | `cable` | nur Elementtyp `cable`: `kind` `patch` (konfektioniert, Enden `a`/`b` mit `face` + `gender`, lieferbare `lengths` in m) oder `bulk` (Meterware); `spec` = Aufbau |
 | `cutout` | nur Steckverbinder mit eigenem Einbauausschnitt: Flansch `w` × `h` und `cut` = Liste aus `c` (runder Ausschnitt, `d`), `h` (Bohrung, `d`), `r` (Rechteck, `w`/`h`), jeweils mit Versatz `x`/`y` zur Mitte (y nach unten). Ohne `cutout` gilt die D-Norm (Ø 24 + 2 × M3). Daraus entstehen Vorschau und DXF. |
+| `body3d` | nur Einbaustecker (`connector.form` `d` oder `panel`): Körpermaße für ein vereinfachtes 3D-Modell – siehe [Steckverbinder: Körper für 3D](#steckverbinder-körper-für-3d) |
 | `variants` | Ausführungen mit eigener Artikelnummer (z. B. Case-Höhen): `units`, `depth`, `partNumber`, `price`, `weightKg`, `dimensions`, `usableDepth` |
 | `status.unchecked` | Werte geschätzt/ungeprüft (in Rackmanufaktur `chk: 1`) |
 | `status.placeholder` | aus Herstellerliste, Maße/Anschlüsse offen (in Rackmanufaktur `ph: 1`) |
@@ -129,6 +130,39 @@ erhält dieselben Daten über `api/v1/rackmanufaktur/catalog.json`.
 Durchführung (z. B. etherCON NE8FDP): `"rear": { "face": "rj45", "gender": "f" }`. Rackmanufaktur nutzt die
 Rückseite für die Verkabelung im Rack (Blendenstecker ↔ Blendenstecker/Gerät). Neues Steckgesicht oder neue
 Anschlussart in `data/meta/connector-faces.json` bzw. `data/meta/terminations.json` ergänzen.
+
+## Steckverbinder: Körper für 3D
+
+`body3d` beschreibt den Steckerkörper so weit, dass sich ein vereinfachtes 3D-Modell bauen lässt (Zylinder bzw.
+Quader). Maße in mm, auf 0,1 gerundet, **Bezugsebene ist die Vorderseite der Blende**. Flansch und Ausschnitt
+stehen schon in `cutout` (bzw. D-Norm) und werden hier nicht wiederholt.
+
+```json
+"body3d": {
+  "mount": "f",
+  "front": { "height": 3.5, "flange": 2, "d": 22 },
+  "body":  { "depth": 31.2, "d": 20.6 },
+  "rear":  { "depth": 24, "d": 9.6 },
+  "panel": { "min": 1, "max": 3 },
+  "src": "https://www.neutrik.com/… · Datenblatt S. 2",
+  "note": "Zeichnung ab Flanschauflage",
+  "chk": 1
+}
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `mount` | Einbau, für den gemessen wurde: `f` Flansch vor der Blende (Montage von vorn), `r` von hinten montiert |
+| `front` | was vor der Blende übersteht: `height` gesamter Überstand inkl. Flansch, `flange` Flanschdicke, Kontur des Teils, das über den Flansch hinaus vorsteht (`d` rund oder `w` × `h`); steht nichts vor, ist es der Flansch |
+| `body` | Körper hinter der Blende: `depth` bis Ende Lötkelch/Klemme/Rückseitenstecker, Kontur = größter Querschnitt |
+| `rear` | nur bei Durchführungen (`connector.rear.face`): `depth` = Steckfläche der Rückseitenbuchse, Kontur der Buchse |
+| `panel` | zulässige Blechdicke `min`–`max`, wenn im Datenblatt angegeben |
+| `src` | Pflicht: Herstellerzeichnung bzw. Datenblatt, URL + Seite/Abbildung |
+| `note` | Umrechnungen und Annahmen (z. B. Maß ab Flanschauflage, angenommene Blechdicke) |
+| `chk` | `1` = erfasst, noch nicht von einem Menschen geprüft |
+
+Nur Maße aus Herstellerzeichnungen und Datenblättern, keine CAD-Dateien übernehmen, nichts schätzen. Fehlt ein
+Maß, das Teilfeld weglassen; fehlt die Zeichnung ganz, `body3d` weglassen.
 
 ## Verkabelung: Geräteanschlüsse und Kabel
 

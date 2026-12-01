@@ -27,6 +27,14 @@
       {"t": "h", "x": 14.6, "y": 14.6, "d": 3.2}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 7.3, "flange": 4.5},
+    "body": {"depth": 29},
+    "src": "https://www.neutrik.com/media/16115/download/st-nlt8mpxx.PDF?v=1 (Zeichnung ST-NLT8MPXX, Seitenansicht: 7,25 Front bis Flanschrückseite, Flansch 4,45, 24 und 36,2 gesamt)",
+    "note": "Flansch vor der Blende. 7,25 Überstand (gerundet 7,3), Flansch 4,45 (gerundet 4,5). Tiefe 36,2 − 7,25 = 28,95 ≈ 29,0 bis zum Ende der Faston-Flachstecker. Kragen-Ø und Körperquerschnitt sind nicht bemaßt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

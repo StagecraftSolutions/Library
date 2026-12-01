@@ -27,6 +27,14 @@
       {"t": "h", "x": 30, "y": 30, "d": 5.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 64, "flange": 8},
+    "body": {"depth": 28},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/1797_de.pdf · Abmessungen, Zeichnung 1 MB 464, Spalte 32 A / 5 p",
+    "note": "Bezug = Trennlinie k|c an der Flanschrückseite = Blendenvorderseite. front.height = c, body.depth = k, flange = g (8; Dichtung g.1 = 2). front.h = h 95 inkl. Scharnier (h1 = 12 über Flansch). Breite des Vorbaus und Körperquerschnitt nicht bemaßt. Achtung: 1797 ist laut Datenblatt TwinCONTACT, schraubenlose Federklemmen (Eingabe sagt term screw), IP44. · front: Kontur nur teilweise bemaßt (Höhe 95 mm), nicht übernommen",
+    "chk": 1
+  },
   "weightKg": 0.213,
   "price": {
     "eur": null,

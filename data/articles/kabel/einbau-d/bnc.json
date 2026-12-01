@@ -16,6 +16,15 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 4.7},
+    "body": {"depth": 29.3},
+    "rear": {"depth": 29.3},
+    "src": "https://www.neutrik.com/media/13349/download/nbb75dfib-3.pdf (Zeichnung ST-NBB75DFI, Blatt 1, Seitenansicht) · https://www.neutrik.com/en/product/nbb75dfib.pdf S. 3 (Mounting direction: Front mounting)",
+    "note": "Zeichnung gilt für NBB75DFI (vom NBB75DFIB-Produktblatt verlinkt; B = schwarze Ausführung). 4,7 = Flanschrückseite (= Blendenvorderseite) bis Gehäusefront. Gesamtlänge 34 (Rückseiten-BNC-Ende bis Front) → body/rear depth = 34 − 4,7 = 29,3; Rückseiten-Buchse ist das hintere Ende, Steckfläche dort. Die 34-Maßlinie endet minimal vor der 4,7-Linie am vorstehenden BNC-Kragen, Überstand nicht bemaßt → 29,3 ist eher Obergrenze. Flanschdicke, Gehäuse-Ø, BNC-Ø nicht bemaßt. Keine Blechdicke angegeben.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

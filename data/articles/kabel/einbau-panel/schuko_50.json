@@ -27,6 +27,14 @@
       {"t": "h", "x": 19, "y": 19, "d": 3.5}
     ]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 23, "flange": 6.5},
+    "body": {"depth": 21},
+    "src": "https://www.mennekes.de/fileadmin/products_media/downloads/produktinfo/11081_de.pdf · Abmessungen, Zeichnung 1 MB 410",
+    "note": "Bezugslinie der Maße 21/23/6,5/14 = Flanschrückseite = Blendenvorderseite. front.height = 23 (bis Klappdeckel geschlossen), flange = 6,5, body.depth = 21. Gesamthöhe inkl. Deckelscharnier 61 (Flansch 50, Scharnier steht oben über; Scharnierbreite 24, Scharnierachse 31 über Mitte). Kontur des Vorbaus vor dem Flansch und Körperquerschnitt nicht bemaßt.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": null,

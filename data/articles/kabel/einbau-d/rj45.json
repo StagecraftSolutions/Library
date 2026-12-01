@@ -16,6 +16,16 @@
   "mount": {
     "fits": ["d-hole"]
   },
+  "body3d": {
+    "mount": "f",
+    "front": {"height": 4.5},
+    "body": {"depth": 36.1, "w": 25.5, "h": 27.6},
+    "rear": {"depth": 36.1, "w": 15.9, "h": 13.2},
+    "panel": {"max": 4},
+    "src": "https://www.neutrik.com/media/8668/download/ne8fdp-3.pdf?v=1 (Zeichnung ST-NE8FDP, obere Seitenansicht 'Flansch vorne, Chassis an Frontplatten-Rückseite': 34,55 / 18,05 / 4,5; Rückansicht 25,5 × 27,64, RJ45 15,9 × 13,2) · https://www.neutrik.com/en/product/ne8fdp (Panel thickness max. 4 mm)",
+    "note": "Variante 'Flansch vorne'. 4,5 = Überstand ab Blendenvorderseite bis Front (inkl. Flansch); die Flanschdicke ist nicht einzeln bemaßt, der PUSH-Hebel steht etwas weiter vor (nicht bemaßt). 34,55 ist ab Blechrückseite bis zur Steckfläche der RJ45-Rückbuchse bemaßt; + Blech 1,5 mm angenommen (Datenblatt nennt nur max. 4 mm) = 36,05 ≈ 36,1. Die RJ45-Rückbuchse sitzt unterhalb der Achse (Oberkante etwa auf der Achse, Versatz nicht exakt bemaßt). Alternativ ist auch 'Flansch und Chassis an Blechrückseite' gezeichnet: 36,3 ab Blechrückseite.",
+    "chk": 1
+  },
   "weightKg": null,
   "price": {
     "eur": 9.1,
