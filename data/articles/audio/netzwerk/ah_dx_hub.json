@@ -1,0 +1,66 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dx_hub",
+  "name": "Allen & Heath DX Hub (4× DX)",
+  "category": "audio/netzwerk",
+  "kind": "device",
+  "area": "Audio",
+  "group": "Audio · Netzwerk · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/content/uploads/2023/05/DX-GX-System-Guide-ISS_5.pdf",
+  "rack": {
+    "mount": "free",
+    "width": 171,
+    "height": 42.4,
+    "depth": 195.4
+  },
+  "mount": {
+    "fits": ["tray19","desk"]
+  },
+  "weightKg": 1.2,
+  "io": {
+    "front": [
+      {
+        "type": "ethercon",
+        "count": 5,
+        "label": "gigaACE, DX 1–4",
+        "dir": "io",
+        "ports": [
+          {"label": "gigaACE In", "dir": "io"},
+          {"label": "DX 1", "dir": "io"},
+          {"label": "DX 2", "dir": "io"},
+          {"label": "DX 3", "dir": "io"},
+          {"label": "DX 4", "dir": "io"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "psu": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Verteiler von gigaACE auf vier DX-Ports. Maße nach Händlerangabe; Rückseite vereinfacht (ungeprüft). Quelle: A&H DX & GX System Guide, S. 7.",
+  "rackmanufaktur": {
+    "key": "dev:ah_dx_hub",
+    "order": 247
+  }
+}

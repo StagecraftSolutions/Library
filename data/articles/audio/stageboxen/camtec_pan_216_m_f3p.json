@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "camtec_pan_216_m_f3p",
+  "name": "Camtec PAN 216-M-f3p Verteiler (16× XLR f, 2× 25-pol)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Splitter · Camtec",
+  "manufacturer": "Camtec",
+  "partNumber": "152.040",
+  "url": "https://www.camtec-online.de/detail/index/sArticle/354/sCategory/11",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 70
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": null,
+  "io": {
+    "front": [
+      {
+        "type": "lka25",
+        "count": 2,
+        "label": "Syntax multipin 25-pin male",
+        "dir": "out",
+        "ports": [
+          {"label": "Multipin A (CH 1-8)", "gender": "m", "dir": "out"},
+          {"label": "Multipin B (CH 9-16)", "gender": "m", "dir": "out"}
+        ]
+      },
+      {
+        "type": "xlrf",
+        "count": 16,
+        "label": "XLR In",
+        "dir": "in",
+        "ports": [
+          {"label": "In 1", "dir": "in"},
+          {"label": "In 2", "dir": "in"},
+          {"label": "In 3", "dir": "in"},
+          {"label": "In 4", "dir": "in"},
+          {"label": "In 5", "dir": "in"},
+          {"label": "In 6", "dir": "in"},
+          {"label": "In 7", "dir": "in"},
+          {"label": "In 8", "dir": "in"},
+          {"label": "In 9", "dir": "in"},
+          {"label": "In 10", "dir": "in"},
+          {"label": "In 11", "dir": "in"},
+          {"label": "In 12", "dir": "in"},
+          {"label": "In 13", "dir": "in"},
+          {"label": "In 14", "dir": "in"},
+          {"label": "In 15", "dir": "in"},
+          {"label": "In 16", "dir": "in"}
+        ]
+      }
+    ],
+    "rear": []
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": {
+      "url": "https://www.camtec-online.de/media/image/0e/ae/9c/152-040-PAN-216-M-f3_1_1280x1280.jpg"
+    },
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Signalverteiler: 16× XLR f auf zwei 25-polige Multipins. 19″, 2 HE, 70 mm tief, 2 mm Stahlblech. Quelle: camtec-online.de, Ansicht nach Produktfoto (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:camtec_pan_216_m_f3p",
+    "order": 252
+  }
+}

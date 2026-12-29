@@ -1,0 +1,103 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dt168",
+  "name": "Allen & Heath DT168 Dante-Stagebox (16/8, mit 19″-Kit)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/everything-i-o/dt168/",
+  "rack": {
+    "mount": "rack",
+    "units": 4,
+    "depth": 190
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 4.6,
+  "io": {
+    "front": [
+      {
+        "type": "xlrf",
+        "count": 16,
+        "label": "Mic/Line In",
+        "dir": "in",
+        "ports": [
+          {"label": "Mic/Line In 1", "dir": "in"},
+          {"label": "Mic/Line In 2", "dir": "in"},
+          {"label": "Mic/Line In 3", "dir": "in"},
+          {"label": "Mic/Line In 4", "dir": "in"},
+          {"label": "Mic/Line In 5", "dir": "in"},
+          {"label": "Mic/Line In 6", "dir": "in"},
+          {"label": "Mic/Line In 7", "dir": "in"},
+          {"label": "Mic/Line In 8", "dir": "in"},
+          {"label": "Mic/Line In 9", "dir": "in"},
+          {"label": "Mic/Line In 10", "dir": "in"},
+          {"label": "Mic/Line In 11", "dir": "in"},
+          {"label": "Mic/Line In 12", "dir": "in"},
+          {"label": "Mic/Line In 13", "dir": "in"},
+          {"label": "Mic/Line In 14", "dir": "in"},
+          {"label": "Mic/Line In 15", "dir": "in"},
+          {"label": "Mic/Line In 16", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 8,
+        "label": "Line Out",
+        "dir": "out",
+        "ports": [
+          {"label": "Line Out 1", "dir": "out"},
+          {"label": "Line Out 2", "dir": "out"},
+          {"label": "Line Out 3", "dir": "out"},
+          {"label": "Line Out 4", "dir": "out"},
+          {"label": "Line Out 5", "dir": "out"},
+          {"label": "Line Out 6", "dir": "out"},
+          {"label": "Line Out 7", "dir": "out"},
+          {"label": "Line Out 8", "dir": "out"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "ethercon",
+        "count": 2,
+        "label": "Dante Primary/Secondary",
+        "dir": "io",
+        "ports": [
+          {"label": "Dante Primary", "dir": "io"},
+          {"label": "Dante Secondary", "dir": "io"}
+        ]
+      },
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Dante-Version. Quelle: A&H DT168 Getting Started Guide AP11788. 410 × 185 × 190 mm, im 19″-Rack mit Rack-Kit AB1608-RK19 (4 HE, nicht enthalten). Netz und Netzwerk sitzen am Gerät in der Seitenwand; hier stehen sie auf der Rückansicht. Ansicht nach der Herstellerzeichnung (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_dt168",
+    "order": 243
+  }
+}

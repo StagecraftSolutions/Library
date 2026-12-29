@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dx32_beispiel",
+  "name": "Allen & Heath DX32 (Beispiel: AIN, DOUT, AOUT, DIN)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/everything-i-o/dx32/",
+  "rack": {
+    "mount": "rack",
+    "units": 4,
+    "depth": 289
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 10.5,
+  "io": {
+    "front": [
+      {
+        "type": "xlrf",
+        "count": 8,
+        "label": "Slot A: Mic/Line In",
+        "dir": "in",
+        "ports": [
+          {"label": "A In 1", "dir": "in"},
+          {"label": "A In 2", "dir": "in"},
+          {"label": "A In 3", "dir": "in"},
+          {"label": "A In 4", "dir": "in"},
+          {"label": "A In 5", "dir": "in"},
+          {"label": "A In 6", "dir": "in"},
+          {"label": "A In 7", "dir": "in"},
+          {"label": "A In 8", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 4,
+        "label": "Slot B: AES3 Out",
+        "dir": "out",
+        "ports": [
+          {"label": "B AES 1+2", "dir": "out"},
+          {"label": "B AES 3+4", "dir": "out"},
+          {"label": "B AES 5+6", "dir": "out"},
+          {"label": "B AES 7+8", "dir": "out"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 8,
+        "label": "Slot C: Line Out",
+        "dir": "out",
+        "ports": [
+          {"label": "C Out 1", "dir": "out"},
+          {"label": "C Out 2", "dir": "out"},
+          {"label": "C Out 3", "dir": "out"},
+          {"label": "C Out 4", "dir": "out"},
+          {"label": "C Out 5", "dir": "out"},
+          {"label": "C Out 6", "dir": "out"},
+          {"label": "C Out 7", "dir": "out"},
+          {"label": "C Out 8", "dir": "out"}
+        ]
+      },
+      {
+        "type": "xlrf",
+        "count": 4,
+        "label": "Slot D: AES3 In",
+        "dir": "in",
+        "ports": [
+          {"label": "D AES 1+2", "dir": "in"},
+          {"label": "D AES 3+4", "dir": "in"},
+          {"label": "D AES 5+6", "dir": "in"},
+          {"label": "D AES 7+8", "dir": "in"}
+        ]
+      },
+      {
+        "type": "ethercon",
+        "count": 2,
+        "label": "DX A/B",
+        "dir": "io",
+        "ports": [
+          {"label": "DX A", "dir": "io"},
+          {"label": "DX B", "dir": "io"}
+        ]
+      },
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In (PSU 1, PSU 2 optional)",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ],
+    "rear": [
+      {"type": "fan", "count": 1, "label": "Fan"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Beispielbestückung wie in der Maßzeichnung: Slot A M-AIN, B M-DOUT, C M-AOUT, D M-DIN. Die Karten sind Zubehör und nicht im Gewicht. 4 HE, 481,6 × 177 × 289 mm (311 mm mit Füßen auf der Rückseite). Quelle: A&H DX32 Getting Started Guide AP10242. Ansicht nach der Herstellerzeichnung (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_dx32_beispiel",
+    "order": 238
+  }
+}

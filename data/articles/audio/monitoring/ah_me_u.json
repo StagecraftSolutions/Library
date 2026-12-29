@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_me_u",
+  "name": "Allen & Heath ME-U Monitor-Hub (10 Port PoE)",
+  "category": "audio/monitoring",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Monitoring · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/content/uploads/2023/06/ME-U-Datasheet-WEB.pdf",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 253
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 4.6,
+  "io": {
+    "front": [
+      {
+        "type": "ethercon",
+        "count": 10,
+        "label": "ME Out 1–10 (PoE)",
+        "dir": "out",
+        "ports": [
+          {"label": "ME Out 1", "dir": "out"},
+          {"label": "ME Out 2", "dir": "out"},
+          {"label": "ME Out 3", "dir": "out"},
+          {"label": "ME Out 4", "dir": "out"},
+          {"label": "ME Out 5", "dir": "out"},
+          {"label": "ME Out 6", "dir": "out"},
+          {"label": "ME Out 7", "dir": "out"},
+          {"label": "ME Out 8", "dir": "out"},
+          {"label": "ME Out 9", "dir": "out"},
+          {"label": "ME Out 10", "dir": "out"}
+        ]
+      },
+      {"type": "rj45", "count": 1, "label": "Network", "dir": "io", "ports": [{"label": "Network", "dir": "io"}]},
+      {
+        "type": "ethercon",
+        "count": 1,
+        "label": "Input Port (M-ED)",
+        "dir": "in",
+        "ports": [
+          {"label": "Input Port", "dir": "in"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": 250,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "ME-Personal-Monitoring, 2 HE, 483 × 92 × 253 mm. Quelle: A&H ME-U Datenblatt (Front nach Produktfoto, Rückseite vereinfacht, ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_me_u",
+    "order": 241
+  }
+}

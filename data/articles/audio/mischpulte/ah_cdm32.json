@@ -1,0 +1,151 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_cdm32",
+  "name": "Allen & Heath dLive CDM32 MixRack (32 In / 16 Out)",
+  "category": "audio/mischpulte",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Mischpult · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/dlive-series/cdm32/",
+  "rack": {
+    "mount": "rack",
+    "units": 5,
+    "depth": 309
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 10,
+  "io": {
+    "front": [
+      {
+        "type": "xlrf",
+        "count": 32,
+        "label": "Mic/Line In",
+        "dir": "in",
+        "ports": [
+          {"label": "Mic/Line In 1", "dir": "in"},
+          {"label": "Mic/Line In 2", "dir": "in"},
+          {"label": "Mic/Line In 3", "dir": "in"},
+          {"label": "Mic/Line In 4", "dir": "in"},
+          {"label": "Mic/Line In 5", "dir": "in"},
+          {"label": "Mic/Line In 6", "dir": "in"},
+          {"label": "Mic/Line In 7", "dir": "in"},
+          {"label": "Mic/Line In 8", "dir": "in"},
+          {"label": "Mic/Line In 9", "dir": "in"},
+          {"label": "Mic/Line In 10", "dir": "in"},
+          {"label": "Mic/Line In 11", "dir": "in"},
+          {"label": "Mic/Line In 12", "dir": "in"},
+          {"label": "Mic/Line In 13", "dir": "in"},
+          {"label": "Mic/Line In 14", "dir": "in"},
+          {"label": "Mic/Line In 15", "dir": "in"},
+          {"label": "Mic/Line In 16", "dir": "in"},
+          {"label": "Mic/Line In 17", "dir": "in"},
+          {"label": "Mic/Line In 18", "dir": "in"},
+          {"label": "Mic/Line In 19", "dir": "in"},
+          {"label": "Mic/Line In 20", "dir": "in"},
+          {"label": "Mic/Line In 21", "dir": "in"},
+          {"label": "Mic/Line In 22", "dir": "in"},
+          {"label": "Mic/Line In 23", "dir": "in"},
+          {"label": "Mic/Line In 24", "dir": "in"},
+          {"label": "Mic/Line In 25", "dir": "in"},
+          {"label": "Mic/Line In 26", "dir": "in"},
+          {"label": "Mic/Line In 27", "dir": "in"},
+          {"label": "Mic/Line In 28", "dir": "in"},
+          {"label": "Mic/Line In 29", "dir": "in"},
+          {"label": "Mic/Line In 30", "dir": "in"},
+          {"label": "Mic/Line In 31", "dir": "in"},
+          {"label": "Mic/Line In 32", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 16,
+        "label": "Line Out",
+        "dir": "out",
+        "ports": [
+          {"label": "Line Out 1", "dir": "out"},
+          {"label": "Line Out 2", "dir": "out"},
+          {"label": "Line Out 3", "dir": "out"},
+          {"label": "Line Out 4", "dir": "out"},
+          {"label": "Line Out 5", "dir": "out"},
+          {"label": "Line Out 6", "dir": "out"},
+          {"label": "Line Out 7", "dir": "out"},
+          {"label": "Line Out 8", "dir": "out"},
+          {"label": "Line Out 9", "dir": "out"},
+          {"label": "Line Out 10", "dir": "out"},
+          {"label": "Line Out 11", "dir": "out"},
+          {"label": "Line Out 12", "dir": "out"},
+          {"label": "Line Out 13", "dir": "out"},
+          {"label": "Line Out 14", "dir": "out"},
+          {"label": "Line Out 15", "dir": "out"},
+          {"label": "Line Out 16", "dir": "out"}
+        ]
+      },
+      {
+        "type": "jack",
+        "count": 1,
+        "label": "Headphones",
+        "dir": "out",
+        "ports": [
+          {"label": "Headphones", "dir": "out"}
+        ]
+      },
+      {"type": "knob", "count": 1, "label": "Headphone level"},
+      {
+        "type": "rj45",
+        "count": 2,
+        "label": "Network",
+        "dir": "io",
+        "ports": [
+          {"label": "Network 1", "dir": "io"},
+          {"label": "Network 2", "dir": "io"}
+        ]
+      },
+      {
+        "type": "ethercon",
+        "count": 4,
+        "label": "gigaACE, DX 1, DX 3, ME",
+        "dir": "io",
+        "ports": [
+          {"label": "gigaACE", "dir": "io"},
+          {"label": "DX 1", "dir": "io"},
+          {"label": "DX 3", "dir": "io"},
+          {"label": "ME", "dir": "io"}
+        ]
+      },
+      {"type": "bnc", "count": 1, "label": "Word Clock", "dir": "io", "ports": [{"label": "Word Clock", "dir": "io"}]},
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ],
+    "rear": [
+      {"type": "fan", "count": 1, "label": "Fan"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Im Rack zeigt die Anschlussseite nach vorn (bei Allen & Heath „Rear Panel“); die Lüfterseite ist hier die Rückseite. Die Rackohren sind umsetzbar. C-Class-MixRack, 5 HE, 481,6 × 221 × 309 mm, ein I/O-Port (Karte nicht enthalten). Quellen: A&H MixRack Getting Started Guide AP10643 und Datenblatt CDM. Ansicht nach der Herstellerzeichnung (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_cdm32",
+    "order": 230
+  }
+}

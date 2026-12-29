@@ -1,0 +1,83 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dx012",
+  "name": "Allen & Heath DX012 Output Expander (12 Out)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/everything-i-o/dx012/",
+  "rack": {
+    "mount": "rack",
+    "units": 1,
+    "depth": 215
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 2.95,
+  "io": {
+    "front": [
+      {
+        "type": "xlr",
+        "count": 12,
+        "label": "Line Out (9–12 und 5–8 auch AES3)",
+        "dir": "out",
+        "ports": [
+          {"label": "Out 1", "dir": "out"},
+          {"label": "Out 2", "dir": "out"},
+          {"label": "Out 3", "dir": "out"},
+          {"label": "Out 4", "dir": "out"},
+          {"label": "Out 5", "dir": "out"},
+          {"label": "Out 6", "dir": "out"},
+          {"label": "Out 7", "dir": "out"},
+          {"label": "Out 8", "dir": "out"},
+          {"label": "Out 9", "dir": "out"},
+          {"label": "Out 10", "dir": "out"},
+          {"label": "Out 11", "dir": "out"},
+          {"label": "Out 12", "dir": "out"}
+        ]
+      },
+      {
+        "type": "ethercon",
+        "count": 2,
+        "label": "DX A/B",
+        "dir": "io",
+        "ports": [
+          {"label": "DX A", "dir": "io"},
+          {"label": "DX B", "dir": "io"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "1 HE, 482,6 × 48,2 × 214,7 mm. Rackohren umsetzbar. Quelle: A&H DX012 Datenblatt. Ansicht nach der Herstellerzeichnung (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_dx012",
+    "order": 240
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "camtec_pan_208_mfue_fm3p",
+  "name": "Camtec PAN 208 MFÜ-fm3p Splitter (8 Kanal, 25-pol Multipin)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Splitter · Camtec",
+  "manufacturer": "Camtec",
+  "partNumber": "152.015",
+  "url": "https://www.camtec-online.de/audio/multicoresysteme/pan208mfuefm3p-pan-208-mfue-fm3p?c=11",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 70
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": null,
+  "io": {
+    "front": [
+      {
+        "type": "lka25",
+        "count": 1,
+        "label": "Syntax multipin 25-pin female",
+        "dir": "in",
+        "ports": [
+          {"label": "Multipin In (25-pin female)", "gender": "f", "dir": "in"}
+        ]
+      },
+      {
+        "type": "lka25",
+        "count": 1,
+        "label": "Syntax multipin 25-pin male",
+        "dir": "out",
+        "ports": [
+          {"label": "Multipin Link (25-pin male)", "gender": "m", "dir": "out"}
+        ]
+      },
+      {
+        "type": "xlrf",
+        "count": 8,
+        "label": "XLR In",
+        "dir": "in",
+        "ports": [
+          {"label": "In 1", "dir": "in"},
+          {"label": "In 2", "dir": "in"},
+          {"label": "In 3", "dir": "in"},
+          {"label": "In 4", "dir": "in"},
+          {"label": "In 5", "dir": "in"},
+          {"label": "In 6", "dir": "in"},
+          {"label": "In 7", "dir": "in"},
+          {"label": "In 8", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 8,
+        "label": "XLR Out",
+        "dir": "out",
+        "ports": [
+          {"label": "Out 1", "dir": "out"},
+          {"label": "Out 2", "dir": "out"},
+          {"label": "Out 3", "dir": "out"},
+          {"label": "Out 4", "dir": "out"},
+          {"label": "Out 5", "dir": "out"},
+          {"label": "Out 6", "dir": "out"},
+          {"label": "Out 7", "dir": "out"},
+          {"label": "Out 8", "dir": "out"}
+        ]
+      }
+    ],
+    "rear": []
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": {
+      "url": "https://www.camtec-online.de/media/image/2d/70/e8/PAN-108-MF-fm3p_1_1280x1280.jpg"
+    },
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Signalverteiler: Multipin auf 8× XLR f, 8× XLR m und paralleler Multipin-Ausgang. 19″, 2 HE, 70 mm tief, 2 mm Stahlblech. Quelle: camtec-online.de, Ansicht nach Produktfoto (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:camtec_pan_208_mfue_fm3p",
+    "order": 250
+  }
+}

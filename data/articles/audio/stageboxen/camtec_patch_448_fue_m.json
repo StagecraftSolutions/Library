@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "camtec_patch_448_fue_m",
+  "name": "Camtec PATCH 448 FÜ-m (4× 37-pol auf 48× XLR m)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Splitter · Camtec",
+  "manufacturer": "Camtec",
+  "partNumber": "154.026.00150",
+  "url": "https://www.camtec-online.de/audio/multicoresysteme/patch448fuem.1-5-patch-448-fue-m?c=11",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 70
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": null,
+  "io": {
+    "front": [
+      {
+        "type": "lk37",
+        "count": 4,
+        "label": "Syntax multipin 37-pin female",
+        "dir": "in",
+        "ports": [
+          {"label": "Multipin 1 (CH 1-12)", "gender": "f", "dir": "in"},
+          {"label": "Multipin 2 (CH 13-24)", "gender": "f", "dir": "in"},
+          {"label": "Multipin 3 (CH 25-36)", "gender": "f", "dir": "in"},
+          {"label": "Multipin 4 (CH 37-48)", "gender": "f", "dir": "in"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "xlr",
+        "count": 48,
+        "label": "XLR male cable tails",
+        "dir": "out",
+        "ports": [
+          {"label": "Tail 1", "dir": "out"},
+          {"label": "Tail 2", "dir": "out"},
+          {"label": "Tail 3", "dir": "out"},
+          {"label": "Tail 4", "dir": "out"},
+          {"label": "Tail 5", "dir": "out"},
+          {"label": "Tail 6", "dir": "out"},
+          {"label": "Tail 7", "dir": "out"},
+          {"label": "Tail 8", "dir": "out"},
+          {"label": "Tail 9", "dir": "out"},
+          {"label": "Tail 10", "dir": "out"},
+          {"label": "Tail 11", "dir": "out"},
+          {"label": "Tail 12", "dir": "out"},
+          {"label": "Tail 13", "dir": "out"},
+          {"label": "Tail 14", "dir": "out"},
+          {"label": "Tail 15", "dir": "out"},
+          {"label": "Tail 16", "dir": "out"},
+          {"label": "Tail 17", "dir": "out"},
+          {"label": "Tail 18", "dir": "out"},
+          {"label": "Tail 19", "dir": "out"},
+          {"label": "Tail 20", "dir": "out"},
+          {"label": "Tail 21", "dir": "out"},
+          {"label": "Tail 22", "dir": "out"},
+          {"label": "Tail 23", "dir": "out"},
+          {"label": "Tail 24", "dir": "out"},
+          {"label": "Tail 25", "dir": "out"},
+          {"label": "Tail 26", "dir": "out"},
+          {"label": "Tail 27", "dir": "out"},
+          {"label": "Tail 28", "dir": "out"},
+          {"label": "Tail 29", "dir": "out"},
+          {"label": "Tail 30", "dir": "out"},
+          {"label": "Tail 31", "dir": "out"},
+          {"label": "Tail 32", "dir": "out"},
+          {"label": "Tail 33", "dir": "out"},
+          {"label": "Tail 34", "dir": "out"},
+          {"label": "Tail 35", "dir": "out"},
+          {"label": "Tail 36", "dir": "out"},
+          {"label": "Tail 37", "dir": "out"},
+          {"label": "Tail 38", "dir": "out"},
+          {"label": "Tail 39", "dir": "out"},
+          {"label": "Tail 40", "dir": "out"},
+          {"label": "Tail 41", "dir": "out"},
+          {"label": "Tail 42", "dir": "out"},
+          {"label": "Tail 43", "dir": "out"},
+          {"label": "Tail 44", "dir": "out"},
+          {"label": "Tail 45", "dir": "out"},
+          {"label": "Tail 46", "dir": "out"},
+          {"label": "Tail 47", "dir": "out"},
+          {"label": "Tail 48", "dir": "out"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": {
+      "url": "https://www.camtec-online.de/media/image/de/d0/be/PATCH-448-F_1280x1280.jpg"
+    },
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Signalverteiler: 4 Multipins auf 48 Anschlussleitungen mit XLR-Steckern (Kabelauslass hinten). Farbschilder je nach Bestellung. 19″, 2 HE, 70 mm tief, 2 mm Stahlblech. Quelle: camtec-online.de, Ansicht nach Produktfoto (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:camtec_patch_448_fue_m",
+    "order": 254
+  }
+}

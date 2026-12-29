@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_c1500",
+  "name": "Allen & Heath dLive C1500 Surface (mit Rack-Kit)",
+  "category": "audio/mischpulte",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Mischpult · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/dlive-series/c1500/",
+  "rack": {
+    "mount": "rack",
+    "units": 7,
+    "depth": 665
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 18,
+  "io": {
+    "front": [
+      {"type": "lcd", "count": 1, "label": "12″ touchscreen"},
+      {"type": "knob", "count": 8, "label": "Encoders"},
+      {"type": "btn", "count": 1, "label": "Faders and keys"}
+    ],
+    "rear": [
+      {
+        "type": "xlrf",
+        "count": 7,
+        "label": "Mic/Line In, AES3 In",
+        "dir": "in",
+        "ports": [
+          {"label": "Mic/Line In 1", "dir": "in"},
+          {"label": "Mic/Line In 2", "dir": "in"},
+          {"label": "Mic/Line In 3", "dir": "in"},
+          {"label": "Mic/Line In 4", "dir": "in"},
+          {"label": "Mic/Line In 5", "dir": "in"},
+          {"label": "Mic/Line In 6", "dir": "in"},
+          {"label": "AES3 In 9/10", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 7,
+        "label": "Line Out, AES3 Out",
+        "dir": "out",
+        "ports": [
+          {"label": "Line Out 1", "dir": "out"},
+          {"label": "Line Out 2", "dir": "out"},
+          {"label": "Line Out 3", "dir": "out"},
+          {"label": "Line Out 4", "dir": "out"},
+          {"label": "Line Out 5", "dir": "out"},
+          {"label": "Line Out 6", "dir": "out"},
+          {"label": "AES3 Out 9/10", "dir": "out"}
+        ]
+      },
+      {
+        "type": "ethercon",
+        "count": 2,
+        "label": "DX 5, gigaACE",
+        "dir": "io",
+        "ports": [
+          {"label": "DX 5", "dir": "io"},
+          {"label": "gigaACE", "dir": "io"}
+        ]
+      },
+      {
+        "type": "rj45",
+        "count": 2,
+        "label": "Network",
+        "dir": "io",
+        "ports": [
+          {"label": "Network 1", "dir": "io"},
+          {"label": "Network 2", "dir": "io"}
+        ]
+      },
+      {"type": "bnc", "count": 1, "label": "Word Clock", "dir": "io", "ports": [{"label": "Word Clock", "dir": "io"}]},
+      {
+        "type": "db9",
+        "count": 1,
+        "label": "DVI monitor",
+        "dir": "out",
+        "ports": [
+          {"label": "DVI monitor", "dir": "out"}
+        ]
+      },
+      {
+        "type": "jack",
+        "count": 1,
+        "label": "Headphones",
+        "dir": "out",
+        "ports": [
+          {"label": "Headphones", "dir": "out"}
+        ]
+      },
+      {
+        "type": "iec",
+        "count": 1,
+        "label": "Power In",
+        "dir": "in",
+        "ports": [
+          {"label": "Power In", "face": "iec_c14", "gender": "m", "dir": "in"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Bedienoberfläche, liegt im Rack mit Kit DLC15-RK19 (nicht enthalten). 7 HE ist eine Händlerangabe, Tiefe und Höhe aus der Herstellerzeichnung (480,6 × 321 × 665 mm). Die Front ist nur schematisch (Draufsicht in die Rackebene gelegt). Quelle: A&H C Surface Getting Started Guide AP10826 (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_c1500",
+    "order": 244
+  }
+}

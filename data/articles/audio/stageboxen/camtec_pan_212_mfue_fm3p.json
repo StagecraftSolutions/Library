@@ -1,0 +1,104 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "camtec_pan_212_mfue_fm3p",
+  "name": "Camtec PAN 212 MFÜ-fm3p Splitter (12 Kanal, 37-pol Multipin)",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Splitter · Camtec",
+  "manufacturer": "Camtec",
+  "partNumber": "154.015",
+  "url": "https://www.camtec-online.de/audio/multicoresysteme/pan212mfuefm3p-pan-212-mfue-fm3p?c=11",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 70
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": null,
+  "io": {
+    "front": [
+      {
+        "type": "lk37",
+        "count": 1,
+        "label": "Syntax multipin 37-pin female",
+        "dir": "in",
+        "ports": [
+          {"label": "Multipin In (37-pin female)", "gender": "f", "dir": "in"}
+        ]
+      },
+      {
+        "type": "lk37",
+        "count": 1,
+        "label": "Syntax multipin 37-pin male",
+        "dir": "out",
+        "ports": [
+          {"label": "Multipin Link (37-pin male)", "gender": "m", "dir": "out"}
+        ]
+      },
+      {
+        "type": "xlrf",
+        "count": 12,
+        "label": "XLR In",
+        "dir": "in",
+        "ports": [
+          {"label": "In 1", "dir": "in"},
+          {"label": "In 2", "dir": "in"},
+          {"label": "In 3", "dir": "in"},
+          {"label": "In 4", "dir": "in"},
+          {"label": "In 5", "dir": "in"},
+          {"label": "In 6", "dir": "in"},
+          {"label": "In 7", "dir": "in"},
+          {"label": "In 8", "dir": "in"},
+          {"label": "In 9", "dir": "in"},
+          {"label": "In 10", "dir": "in"},
+          {"label": "In 11", "dir": "in"},
+          {"label": "In 12", "dir": "in"}
+        ]
+      },
+      {
+        "type": "xlr",
+        "count": 12,
+        "label": "XLR Out",
+        "dir": "out",
+        "ports": [
+          {"label": "Out 1", "dir": "out"},
+          {"label": "Out 2", "dir": "out"},
+          {"label": "Out 3", "dir": "out"},
+          {"label": "Out 4", "dir": "out"},
+          {"label": "Out 5", "dir": "out"},
+          {"label": "Out 6", "dir": "out"},
+          {"label": "Out 7", "dir": "out"},
+          {"label": "Out 8", "dir": "out"},
+          {"label": "Out 9", "dir": "out"},
+          {"label": "Out 10", "dir": "out"},
+          {"label": "Out 11", "dir": "out"},
+          {"label": "Out 12", "dir": "out"}
+        ]
+      }
+    ],
+    "rear": []
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": {
+      "url": "https://www.camtec-online.de/media/image/f4/7a/e5/PAN-212-MF-fm3p_1_1280x1280.jpg"
+    },
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Signalverteiler: Multipin auf 12× XLR f, 12× XLR m und paralleler Multipin-Ausgang. 19″, 2 HE, 70 mm tief, 2 mm Stahlblech. Quelle: camtec-online.de, Ansicht nach Produktfoto (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:camtec_pan_212_mfue_fm3p",
+    "order": 251
+  }
+}

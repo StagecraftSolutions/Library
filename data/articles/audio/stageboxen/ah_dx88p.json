@@ -1,0 +1,87 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dx88p",
+  "name": "Allen & Heath DX88-P Expander (8/8, Phoenix)",
+  "category": "audio/stageboxen",
+  "kind": "device",
+  "area": "Audio",
+  "group": "Audio · Stagebox · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/everything-i-o/dx88-p/",
+  "rack": {
+    "mount": "half",
+    "fraction": 0.5,
+    "width": 216.5,
+    "height": 42.8,
+    "depth": 195.4
+  },
+  "mount": {
+    "fits": ["tray19","desk"]
+  },
+  "weightKg": 1.51,
+  "io": {
+    "front": [],
+    "rear": [
+      {
+        "type": "euroblock",
+        "count": 8,
+        "label": "Mic/Line In (Phoenix)",
+        "dir": "in",
+        "ports": [
+          {"label": "Mic/Line In 1", "dir": "in"},
+          {"label": "Mic/Line In 2", "dir": "in"},
+          {"label": "Mic/Line In 3", "dir": "in"},
+          {"label": "Mic/Line In 4", "dir": "in"},
+          {"label": "Mic/Line In 5", "dir": "in"},
+          {"label": "Mic/Line In 6", "dir": "in"},
+          {"label": "Mic/Line In 7", "dir": "in"},
+          {"label": "Mic/Line In 8", "dir": "in"}
+        ]
+      },
+      {
+        "type": "euroblock",
+        "count": 8,
+        "label": "Line Out (Phoenix)",
+        "dir": "out",
+        "ports": [
+          {"label": "Line Out 1", "dir": "out"},
+          {"label": "Line Out 2", "dir": "out"},
+          {"label": "Line Out 3", "dir": "out"},
+          {"label": "Line Out 4", "dir": "out"},
+          {"label": "Line Out 5", "dir": "out"},
+          {"label": "Line Out 6", "dir": "out"},
+          {"label": "Line Out 7", "dir": "out"},
+          {"label": "Line Out 8", "dir": "out"}
+        ]
+      },
+      {"type": "dc", "count": 1, "label": "DC 12 V", "dir": "in", "ports": [{"label": "DC In 12 V", "dir": "in"}]},
+      {
+        "type": "rj45",
+        "count": 2,
+        "label": "DX A/B",
+        "dir": "io",
+        "ports": [
+          {"label": "DX A", "dir": "io"},
+          {"label": "DX B", "dir": "io"}
+        ]
+      }
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "psu": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Festinstallations-Expander halber Breite, mit Kit DX88-P-RK19 auch 19″. Externes 12-V-Netzteil. Quelle: A&H DX88-P User Guide AP13293. Ansicht nach der Herstellerzeichnung (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_dx88p",
+    "order": 245
+  }
+}

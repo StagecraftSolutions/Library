@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ah_dt22",
+  "name": "Allen & Heath DT22 Dante-Interface (2×2)",
+  "category": "audio/netzwerk",
+  "kind": "device",
+  "area": "Audio",
+  "group": "Audio · Netzwerk · Allen & Heath",
+  "manufacturer": "Allen & Heath",
+  "url": "https://www.allen-heath.com/hardware/everything-i-o/dt22/",
+  "rack": {
+    "mount": "free",
+    "width": 130,
+    "height": 42,
+    "depth": 100
+  },
+  "mount": {
+    "fits": ["tray19","desk"]
+  },
+  "weightKg": 0.5,
+  "io": {
+    "front": [
+      {
+        "type": "euroblock",
+        "count": 2,
+        "label": "Mic/Line In (Phoenix)",
+        "dir": "in",
+        "ports": [
+          {"label": "In 1", "dir": "in"},
+          {"label": "In 2", "dir": "in"}
+        ]
+      },
+      {
+        "type": "euroblock",
+        "count": 2,
+        "label": "Line Out (Phoenix)",
+        "dir": "out",
+        "ports": [
+          {"label": "Out 1", "dir": "out"},
+          {"label": "Out 2", "dir": "out"}
+        ]
+      }
+    ],
+    "rear": [
+      {
+        "type": "rj45",
+        "count": 1,
+        "label": "Dante (PoE)",
+        "dir": "io",
+        "ports": [
+          {"label": "Dante (PoE)", "dir": "io"}
+        ]
+      },
+      {"type": "dc", "count": 1, "label": "DC 12 V", "dir": "in", "ports": [{"label": "DC In 12 V", "dir": "in"}]}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "psu": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Versorgung über PoE oder 12 V. Rackmontage mit Kit DT-RK19. Quelle: A&H DT22 Datenblatt (ungeprüft).",
+  "rackmanufaktur": {
+    "key": "dev:ah_dt22",
+    "order": 246
+  }
+}
