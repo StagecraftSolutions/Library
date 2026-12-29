@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 086847b) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 5a0f72e) – nicht von Hand ändern.
 // Zeichnet maßstäbliche Front- und Rückansichten (Koordinaten in mm) als SVG.
 window.RackView = (() => {
 const HE = 44.45, W19 = 482.6, EAR = 16, CW = 18;
@@ -120,11 +120,12 @@ function glyphAt(t, x, cy, s) {   // ein Anschluss, x = linke Kante
   }
 }
 
-function exEls(L, X, Y) {
-  const f = v => v.toFixed(2); let g = '';
+function exEls(L, X, Y, real) {
+  const f = v => v.toFixed(2); const u = real ? `rg${++RG}-` : ''; let g = real ? realDefs(u) : '';
   L.forEach(e => {
     const x = X + e.x, y = Y + e.y, g0 = g.length;
-    switch (e.t) {
+    const rg = real ? realGlyph(e, x, y, u) : null;
+    if (rg != null) g += rg; else switch (e.t) {
       case 'btn': g += `<rect x="${f(x - e.w / 2)}" y="${f(y - e.h / 2)}" width="${e.w}" height="${e.h}" rx="1.2" class="${e.c || 'exbtn-dk'}"/>` + (e.v ? `<text x="${f(x)}" y="${f(y)}" class="exbtnt${(e.c || 'exbtn-dk') === 'exbtn-dk' ? ' exbtnt-l' : ''}" style="font-size:${Math.min(3.2, e.w / 3.2, e.w * 1.75 / Math.max(1, e.v.length)).toFixed(2)}px">${esc(e.v)}</text>` : ''); break;
       case 'malogo': g += `<rect x="${f(x)}" y="${f(y)}" width="${e.w}" height="${e.h}" class="exma"/><text x="${f(x + e.w * .27)}" y="${f(y + e.h * .58)}" class="exmat" style="font-size:${f(e.h * .8)}px">M</text><text x="${f(x + e.w * .75)}" y="${f(y + e.h * .58)}" class="exmat" style="font-size:${f(e.h * .8)}px">A</text><line x1="${f(x + e.w / 2)}" y1="${f(y)}" x2="${f(x + e.w / 2)}" y2="${f(y + e.h)}" class="exmal"/>`; break;
       case 'madisp': { let s2 = `<rect x="${f(x)}" y="${f(y)}" width="${e.w}" height="${e.h}" rx=".8" class="ex-screen"/><rect x="${f(x + 1.5)}" y="${f(y + 1.5)}" width="${f(e.w - 3)}" height="3" class="exmabar"/><rect x="${f(x + 3)}" y="${f(y + 7)}" width="${f(e.w * .3)}" height="1.6" class="pg-lcdl"/><rect x="${f(x + e.w * .55)}" y="${f(y + 7)}" width="${f(e.w * .25)}" height="1.6" class="exmagreen"/>`;
@@ -275,14 +276,14 @@ function render(view, side, { units = 1, silver = false } = {}) {
   let w, h, body;
   if (view.w) {   // Gerät mit eigener Größe (halbe Breite, Blackmagic-Teilbreite, Kleingerät)
     w = view.w; h = view.h;
-    body = `<rect x="0" y="0" width="${w}" height="${h}" rx="1.2" class="${cls}"/>` + exEls(L, 0, 0);
+    body = `<rect x="0" y="0" width="${w}" height="${h}" rx="1.2" class="${cls}"/>` + exEls(L, 0, 0, view.real);
   } else if (side === 'f') {   // Frontplatte 482,6 mm mit Rackohren
     w = W19; h = Math.max(.5, units) * HE;
-    body = panelBase(0, 0, W19, h, cls) + exEls(L, 0, 0);
+    body = panelBase(0, 0, W19, h, cls) + exEls(L, 0, 0, view.real);
   } else {   // Gehäuse von hinten, Breite hw, mittig
     const hw = view.hw || W19, X = (W19 - hw) / 2;
     w = W19; h = Math.max(.5, units) * HE;
-    body = `<rect x="${r2(X)}" y="0" width="${hw}" height="${r2(h)}" rx="1" class="${cls}"/>` + exEls(L, X, 0);
+    body = `<rect x="${r2(X)}" y="0" width="${hw}" height="${r2(h)}" rx="1" class="${cls}"/>` + exEls(L, X, 0, view.real);
   }
   return `<svg class="rv" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 ${r2(w + 2)} ${r2(h + 2)}" role="img">${body}</svg>`;
 }

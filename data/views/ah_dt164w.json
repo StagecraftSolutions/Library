@@ -2,6 +2,7 @@
   "hw": 210,
   "w": 210,
   "h": 210,
+  "real": 1,
   "f": [
     {"t": "txt", "x": 10, "y": 9, "v": "ALLEN&HEATH", "s": 6, "a": "start"},
     {"t": "txt", "x": 178, "y": 9, "v": "DT164-W", "s": 6},
@@ -87,7 +88,16 @@
     {"t": "ledc", "x": 200, "y": 189, "r": 1.6, "c": "exled-off"}
   ],
   "r": [
-    {"t": "rect", "x": 10, "y": 10, "w": 190, "h": 60, "c": "ex-cover"},
+    {"t": "plate", "x": 1, "y": 1, "w": 208, "h": 208},
+    {"t": "screw", "x": 6, "y": 6, "r": 1.8},
+    {"t": "screw", "x": 6, "y": 204, "r": 1.8},
+    {"t": "screw", "x": 204, "y": 6, "r": 1.8},
+    {"t": "screw", "x": 204, "y": 204, "r": 1.8},
+    {"t": "plate", "x": 10, "y": 10, "w": 190, "h": 60},
+    {"t": "screw", "x": 13, "y": 13, "r": 1.5},
+    {"t": "screw", "x": 13, "y": 67, "r": 1.5},
+    {"t": "screw", "x": 197, "y": 13, "r": 1.5},
+    {"t": "screw", "x": 197, "y": 67, "r": 1.5},
     {"t": "txt", "x": 105, "y": 20, "v": "Anschlüsse der Stirnwand:", "s": 4.5},
     {"t": "ethercon", "x": 30, "y": 45, "s": 13, "l": "Dante Primary (top panel)"},
     {"t": "ethercon", "x": 62, "y": 45, "s": 13, "l": "Dante Secondary (top panel)"},

@@ -53,14 +53,14 @@ function render(view, side, { units = 1, silver = false } = {}) {
   let w, h, body;
   if (view.w) {   // Gerät mit eigener Größe (halbe Breite, Blackmagic-Teilbreite, Kleingerät)
     w = view.w; h = view.h;
-    body = \`<rect x="0" y="0" width="\${w}" height="\${h}" rx="1.2" class="\${cls}"/>\` + exEls(L, 0, 0);
+    body = \`<rect x="0" y="0" width="\${w}" height="\${h}" rx="1.2" class="\${cls}"/>\` + exEls(L, 0, 0, view.real);
   } else if (side === 'f') {   // Frontplatte 482,6 mm mit Rackohren
     w = W19; h = Math.max(.5, units) * HE;
-    body = panelBase(0, 0, W19, h, cls) + exEls(L, 0, 0);
+    body = panelBase(0, 0, W19, h, cls) + exEls(L, 0, 0, view.real);
   } else {   // Gehäuse von hinten, Breite hw, mittig
     const hw = view.hw || W19, X = (W19 - hw) / 2;
     w = W19; h = Math.max(.5, units) * HE;
-    body = \`<rect x="\${r2(X)}" y="0" width="\${hw}" height="\${r2(h)}" rx="1" class="\${cls}"/>\` + exEls(L, X, 0);
+    body = \`<rect x="\${r2(X)}" y="0" width="\${hw}" height="\${r2(h)}" rx="1" class="\${cls}"/>\` + exEls(L, X, 0, view.real);
   }
   return \`<svg class="rv" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 \${r2(w + 2)} \${r2(h + 2)}" role="img">\${body}</svg>\`;
 }

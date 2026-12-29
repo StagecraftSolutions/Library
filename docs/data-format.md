@@ -220,5 +220,17 @@ als Liste von Zeichenelementen, Koordinaten in **mm**, Ursprung oben links – d
 }
 ```
 
+**Fotorealistisch und 3D** (`"real": 1`): Die Rackmanufaktur zeichnet die Elemente dann plastisch und erzeugt
+aus derselben Beschreibung die 3D-Teile (Stecker, Regler, Griffe, Lüfter). Die Ansicht ist damit die
+Quelle des 3D-Modells: Wer ein Element verschiebt oder ergänzt, ändert beides. Zusätzliche Elemente dafür:
+
+| `t` | Felder | Bedeutung |
+|---|---|---|
+| `plate` | `w`, `h` | Blech bzw. Modulplatte |
+| `screw` | `r` | Schraube |
+| `bar` | `w`, `h`, `d` | Griffbügel, `d` = Abstand zur Fläche |
+| `mp` | `s`, `pins`, `g` (`m`/`f`) | runder Multipin mit Vierkantflansch |
+| `cgland` | `s` | Kabelverschraubung mit Kabel |
+
 Keine Herstellerbilder: Ansichten werden aus Elementen nachgebaut. Positionen aus Zeichnungen oder Fotos
 messen, nicht raten – eine fehlende Position ist besser als eine geschätzte.

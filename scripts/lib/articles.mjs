@@ -173,9 +173,9 @@ export function loadAll() {
 export function formatView(v) {
   const el = e => '    ' + JSON.stringify(e).replace(/,"/g, ', "').replace(/":/g, '": ');
   const parts = [];
-  for (const k of ['hw', 'w', 'h']) if (v[k] !== undefined) parts.push(`  ${JSON.stringify(k)}: ${JSON.stringify(v[k])}`);
+  for (const k of ['hw', 'w', 'h', 'real']) if (v[k] !== undefined) parts.push(`  ${JSON.stringify(k)}: ${JSON.stringify(v[k])}`);
   for (const k of ['f', 'r']) if (v[k]) parts.push(`  ${JSON.stringify(k)}: [\n${v[k].map(el).join(',\n')}\n  ]`);
-  for (const k of Object.keys(v)) if (!['hw', 'w', 'h', 'f', 'r'].includes(k)) parts.push(`  ${JSON.stringify(k)}: ${JSON.stringify(v[k])}`);
+  for (const k of Object.keys(v)) if (!['hw', 'w', 'h', 'real', 'f', 'r'].includes(k)) parts.push(`  ${JSON.stringify(k)}: ${JSON.stringify(v[k])}`);
   return '{\n' + parts.join(',\n') + '\n}\n';
 }
 
@@ -449,7 +449,8 @@ export function validate({ categories, kinds = {}, mountSystems = {}, ioTypes, c
   for (const { file, id, data: v } of views) {
     const e = msg => errs.push(`${file}: ${msg}`);
     if (!ids.has(id)) e(`kein Artikel mit id "${id}" (Dateiname = Artikel-id)`);
-    for (const k of Object.keys(v)) if (!['hw', 'w', 'h', 'f', 'r'].includes(k)) e(`unbekanntes Feld "${k}"`);
+    for (const k of Object.keys(v)) if (!['hw', 'w', 'h', 'real', 'f', 'r'].includes(k)) e(`unbekanntes Feld "${k}"`);
+    if (v.real !== undefined && v.real !== 1) e('real darf nur 1 sein');
     for (const k of ['hw', 'w', 'h']) if (v[k] !== undefined && !(typeof v[k] === 'number' && v[k] > 0)) e(`${k} muss eine positive Zahl in mm sein`);
     if ((v.w === undefined) !== (v.h === undefined)) e('w und h nur zusammen angeben');
     if (!v.f && !v.r) e('weder f (vorn) noch r (hinten) vorhanden');
