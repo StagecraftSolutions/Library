@@ -151,6 +151,7 @@ export function loadAll() {
   const ioTypes = readJSON(join(DATA, 'meta', 'io-types.json'));
   const connectorTypes = readJSON(join(DATA, 'meta', 'connector-types.json'));
   const connectorFaces = readJSON(join(DATA, 'meta', 'connector-faces.json'));
+  const models3d = readJSON(join(DATA, 'meta', 'models3d.json'));
   const terminations = readJSON(join(DATA, 'meta', 'terminations.json'));
   const ioFaces = readJSON(join(DATA, 'meta', 'io-faces.json'));
   const articles = [], errors = [];
@@ -166,7 +167,7 @@ export function loadAll() {
     try { views.push({ file: rel, id: basename(name, '.json'), data: readJSON(join(VIEWS, name)) }); }
     catch (e) { errors.push(`${rel}: kein gültiges JSON (${e.message})`); }
   }
-  return { taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors };
+  return { models3d, taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors };
 }
 
 // Ansicht: ein Zeichenelement pro Zeile, damit Diffs lesbar bleiben
@@ -189,8 +190,18 @@ const DIRS = ['in', 'out', 'io'];
 const CABLE_KINDS = ['patch', 'bulk'];
 
 // Stammdaten der Anschlussseiten: Steckgesichter, Anschlussarten, Zuordnung io-Typ → Steckgesicht
-export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {} }) {
+export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {}, models3d = {} }) {
   const errs = [], fams = new Set(Object.entries(connectorFaces).map(([k, f]) => f.fam || k));
+  const mats = models3d.materials || {};
+  for (const [n, m] of Object.entries(models3d.models || {})) {
+    if (!(m.ref > 0)) errs.push(`models3d.json: ${n}.ref fehlt`);
+    (m.parts || []).forEach((q, i) => {
+      const p = `models3d.json: ${n}.parts[${i}]`;
+      if (!['cyl', 'box', 'ring', 'torus', 'contacts'].includes(q.k)) errs.push(`${p}.k "${q.k}" unbekannt`);
+      for (const name of q.k === 'contacts' ? (q.d || []).map(d => d[3]) : [q.mat]) if (!mats[name]) errs.push(`${p}: Material "${name}" fehlt`);
+    });
+  }
+  for (const [n, c] of Object.entries(models3d.connectors || {})) if (!models3d.models?.[c.model]) errs.push(`models3d.json: connectors.${n}.model "${c.model}" fehlt`);
   for (const [k, f] of Object.entries(connectorFaces)) {
     if (typeof f.n !== 'string') errs.push(`connector-faces.json: ${k}.n fehlt`);
     if (f.any !== undefined && f.any !== true) errs.push(`connector-faces.json: ${k}.any nur true oder weglassen`);
@@ -207,8 +218,8 @@ export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {} }
   return errs;
 }
 
-export function validate({ categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], errors = [] }) {
-  const errs = [...errors, ...validateMeta({ ioTypes, connectorFaces, ioFaces })];
+export function validate({ models3d, categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], errors = [] }) {
+  const errs = [...errors, ...validateMeta({ ioTypes, connectorFaces, ioFaces, models3d })];
   const catIds = new Set(categories.filter(c => c.leaf).map(c => c.path));
   const ioSet = new Set(Object.keys(ioTypes));
   const ids = new Map(), rmKeys = new Map();

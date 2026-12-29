@@ -137,7 +137,7 @@ const cell = v => {
 writeFileSync(join(OUT, 'articles.csv'), '﻿' + [cols.map(c => c[0]).join(';'), ...articles.map(a => cols.map(c => cell(c[1](a))).join(';'))].join('\n') + '\n');
 
 // Rackmanufaktur-Formate (Schritt 2: Rackmanufaktur liest diese Dateien statt seiner eigenen data/*.json)
-const rm = exportRM(articles, { taxonomy: db.taxonomy, mountSystems: db.mountSystems, kinds: db.kinds, connectorTypes: db.connectorTypes, connectorFaces: db.connectorFaces, terminations: db.terminations, ioFaces: db.ioFaces, sysboxxMeta: readJSON(join(DATA, 'meta', 'sysboxx.json')), views: db.views, rmDrawers: readJSON(join(DATA, 'meta', 'rackmanufaktur-drawers.json')) });
+const rm = exportRM(articles, { taxonomy: db.taxonomy, mountSystems: db.mountSystems, kinds: db.kinds, connectorTypes: db.connectorTypes, connectorFaces: db.connectorFaces, models3d: db.models3d, terminations: db.terminations, ioFaces: db.ioFaces, sysboxxMeta: readJSON(join(DATA, 'meta', 'sysboxx.json')), views: db.views, rmDrawers: readJSON(join(DATA, 'meta', 'rackmanufaktur-drawers.json')) });
 for (const [name, obj] of Object.entries(rm)) put(`rackmanufaktur/${name}.json`, obj);
 
 put('index.json', {

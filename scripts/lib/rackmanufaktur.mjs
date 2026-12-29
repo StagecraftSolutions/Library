@@ -71,7 +71,7 @@ const keyOf = (a, prefix) => a.rackmanufaktur.key.slice(prefix.length);
 // Schlüssel einer Ansicht in Rackmanufaktur: Geräte unter ihrem Schlüssel, Teile (MA-Frontblenden) mit "_"
 export const viewKey = rmKey => rmKey?.startsWith('dev:') ? rmKey.slice(4) : rmKey?.startsWith('art:') ? '_' + rmKey.slice(4) : null;
 
-export function exportRM(articles, { taxonomy = null, mountSystems = null, kinds = null, connectorTypes, sysboxxMeta, views = [], rmDrawers = {}, connectorFaces = {}, terminations = {}, ioFaces = {} }) {
+export function exportRM(articles, { taxonomy = null, mountSystems = null, kinds = null, connectorTypes, sysboxxMeta, views = [], rmDrawers = {}, connectorFaces = {}, terminations = {}, ioFaces = {}, models3d = null }) {
   const devices = {};
   for (const a of withPrefix(articles, 'dev:')) {
     const o = toRM('device', a);
@@ -148,7 +148,7 @@ export function exportRM(articles, { taxonomy = null, mountSystems = null, kinds
     if (a.cable) cables[a.id] = { ...buy, ...a.cable };
     if (a.connector?.form === 'cable') plugs[a.id] = { ...buy, front: a.connector.front, rear: a.connector.rear };
   }
-  const wiring = { faces: connectorFaces, terminations, ioFaces, cables, plugs };
+  const wiring = { faces: connectorFaces, terminations, ioFaces, cables, plugs, ...(models3d && { models3d }) };
 
   // Katalog für die Auswahl im Konfigurator: Kategoriebaum, Einbausysteme und je Rackmanufaktur-Schlüssel
   // Kategorie, Elementtyp und Einbau (fits = passt in, provides = nimmt auf). Ohne taxonomy (alter Stand) entfällt er.
