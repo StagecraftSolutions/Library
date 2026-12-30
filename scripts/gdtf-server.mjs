@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Library lokal mit GDTF-Share-Daten: liefert public/ aus und holt Geräteliste und .gdtf-Dateien mit dem eigenen Konto.
 //
-//   node scripts/build.mjs && node scripts/gdtf-server.mjs      →  http://localhost:8754/?src=gdtf
+//   node scripts/build.mjs && node scripts/gdtf-server.mjs      →  http://localhost:8754/?cat=licht/scheinwerfer
 //
 // Nur für den eigenen Rechner: lauscht ausschließlich auf 127.0.0.1. Zugangsdaten und Zwischenspeicher liegen außerhalb
 // des Repositorys. Regeln und Hintergründe: docs/gdtf-share.md
@@ -146,4 +146,4 @@ createServer(async (req, res) => {
     if (!(e instanceof Fail)) console.error('Unerwarteter Fehler:', e.code || e.name);
     if (res.headersSent) res.destroy(); else json(res, e.status || 500, { error: e instanceof Fail ? e.message : 'Unerwarteter Fehler im lokalen Dienst.', code: e instanceof Fail ? e.code : 'internal' });
   }
-}).listen(PORT, '127.0.0.1', () => console.log(`Library mit GDTF-Share: http://localhost:${PORT}/?src=gdtf`));
+}).listen(PORT, '127.0.0.1', () => console.log(`Library mit GDTF-Share: http://localhost:${PORT}/?cat=licht/scheinwerfer`));

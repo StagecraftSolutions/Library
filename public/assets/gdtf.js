@@ -1,6 +1,7 @@
 // GDTF-Share in der Library: liest .gdtf-Dateien (ZIP mit description.xml und 3D-Modellen) im Browser und zeigt sie an.
 // Aktiv nur mit dem lokalen Dienst scripts/gdtf-server.mjs; ohne ihn bleibt die Katalogseite unverändert.
-// Nutzt $, esc, nf, S, DB, go, syncURL aus index.html und Model3D für die 3D-Ansicht. Siehe docs/gdtf-share.md
+// Die Geräte stehen als Artikel mit dem Feld gdtf im Katalog unter Licht › Scheinwerfer.
+// Nutzt $, esc, nf, S, DB, haystack, apply, detail, renderHome, syncURL aus index.html und Model3D für die 3D-Ansicht. Siehe docs/gdtf-share.md
 window.GDTF = (() => {
   'use strict';
 
@@ -151,7 +152,8 @@ window.GDTF = (() => {
   }
 
   // ---------- Lokaler Dienst ----------
-  let on = false, account = false, list = null, fetchedAt = '', shown = 100, hits = [], byKey = new Map(), cur = null;
+  const CAT = 'licht/scheinwerfer';
+  let on = false, account = false, list = null, fetchedAt = '', msg = '', byKey = new Map(), cur = null;
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '');
   async function call(path, body) {
     const r = await fetch('gdtf/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store' });
@@ -164,10 +166,28 @@ window.GDTF = (() => {
     const j = await (await call('list' + (refresh ? '?refresh=1' : ''))).json(), latest = new Map();
     // je Gerät (uuid) nur die neueste Revision
     for (const f of j.list) { if (!Number.isInteger(+f.rid)) continue; const k = f.uuid || f.rid, o = latest.get(k); if (!o || f.lastModified > o.lastModified) latest.set(k, f); }
-    list = [...latest.values()].sort((a, b) => String(a.manufacturer).localeCompare(b.manufacturer, 'de') || String(a.fixture).localeCompare(b.fixture, 'de', { numeric: true }));
+    list = [...latest.values()]; fetchedAt = j.fetchedAt; account = true; msg = '';
+    catalog();
+  }
+  // Geräte als Artikel in den Katalog legen (nur im Browser, nicht in den Library-Daten)
+  let base = null;
+  function catalog() {
+    const own = DB.articles.filter(a => !a.gdtf), names = new Map(own.filter(a => a.manufacturer).map(a => [norm(a.manufacturer), a.manufacturer]));
     byKey = new Map();
-    for (const f of list) { f._h = `${f.manufacturer} ${f.fixture}`.toLowerCase(); const k = norm(f.manufacturer) + '|' + norm(f.fixture); if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(f); }
-    fetchedAt = j.fetchedAt; account = true;
+    const add = (list || []).map(f => {
+      const n = (f.modes || []).map(m => +m.dmxfootprint).filter(Boolean), lo = Math.min(...n), hi = Math.max(...n), mk = norm(f.manufacturer);
+      if (!names.has(mk)) names.set(mk, String(f.manufacturer || '').trim());   // gleiche Schreibweise wie in der Library
+      const a = { id: `gdtf-${+f.rid}`, name: String(f.fixture || 'ohne Namen'), manufacturer: names.get(mk), category: CAT, categoryNames: DB.cat[CAT].names, kind: 'light',
+        specs: n.length ? { dmxChannels: lo === hi ? String(lo) : `${lo}–${hi}` } : {}, status: { gdtf: true }, gdtf: f };
+      a._h = haystack(a) + ' gdtf';
+      const k = mk + '|' + norm(f.fixture); if (!byKey.has(k)) byKey.set(k, []); byKey.get(k).push(f);
+      return a;
+    });
+    DB.articles = own.concat(add);
+    const nodes = [...DB.categories, ...DB.taxonomy.flatMap(t => [t, ...(t.children || [])])].filter(c => c.path === CAT || c.path === 'licht');
+    base ??= new Map(nodes.map(c => [c, c.count || 0]));
+    for (const [c, n] of base) c.count = n + add.length;
+    renderHome();
   }
 
   // ---------- Anzeige ----------
@@ -175,43 +195,34 @@ window.GDTF = (() => {
   const day = t => t ? new Date(t * 1000).toLocaleDateString('de-DE') : '';
   const CREDIT = '<b>Powered by GDTF</b> · Daten aus <a href="https://gdtf-share.com/" target="_blank" rel="noopener noreferrer">GDTF-Share</a>, unverändert. Rechte bei den jeweiligen Urhebern, nicht Teil der Library-Daten.';
 
+  const listed = () => !!$('#rows [data-id^="gdtf-"]');
+  const tags = a => `<span class="tag" title="Daten aus GDTF-Share">GDTF</span> ${origin(a.gdtf)}`;
+  // Leiste über der Liste: Konto, Stand und Herkunftshinweis
   function update() {
     if (!on) return;
-    const active = S.src === 'gdtf', words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-    hits = list ? list.filter(f => words.every(w => f._h.includes(w))) : [];
-    $('#browse').classList.toggle('gdtf', active);
-    const sw = $('#srcsw'); sw.hidden = false;
-    sw.innerHTML = [['', 'Library', nf(DB.articles.length)], ['gdtf', 'GDTF-Share', list ? nf(hits.length) : '']].map(([k, t, n]) => `<button type="button" class="chip" data-src="${k}" aria-pressed="${(k === 'gdtf') === active}">${t}${n ? ` <span>${n}</span>` : ''}</button>`).join('');
-    if (active) panel();
-  }
-  function panel(msg = '') {
-    const box = $('#gdtf');
-    if (!account) {
-      box.innerHTML = `<div class="crumbs"><h2>GDTF-Share verbinden</h2></div>
-        <p class="lead">Trage hier dein Konto von gdtf-share.com ein. Es wird nur auf diesem Rechner gespeichert, in einer Datei, die nur dein Benutzer lesen kann, und nur an GDTF-Share geschickt.</p>
+    const box = $('#gdtf'), light = S.cat === CAT || S.cat === 'licht';
+    const state = !account ? 'login' : list ? 'ready' : msg ? 'error' : 'loading';
+    box.hidden = !(light || (!S.cat && listed()));
+    if (state === 'login') {
+      if (box.dataset.state !== 'login') box.innerHTML = `<p><b>Scheinwerfer aus GDTF-Share anzeigen</b></p><p class="sub">Trage dein Konto von gdtf-share.com ein. Es wird nur auf diesem Rechner gespeichert, in einer Datei, die nur dein Benutzer lesen kann, und nur an GDTF-Share geschickt.</p>
         <form id="gdtfLogin" class="gform"><label>Benutzername<input name="user" autocomplete="username" required></label><label>Passwort<input name="password" type="password" autocomplete="current-password" required></label>
         <button class="btn primary" type="submit">Verbinden</button><p class="sub" role="alert">${esc(msg)}</p></form>`;
-      return;
+    } else {
+      const btn = (k, t) => `<button class="btn" type="button" data-gdtf="${k}">${t}</button>`;
+      box.innerHTML = state === 'loading' ? '<p role="status">Geräte aus GDTF-Share werden geladen …</p>'
+        : `<div class="gbar"><span>${list ? `${nf(list.length)} Geräte aus GDTF-Share · Stand ${new Date(fetchedAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}` : ''}${msg ? ` <span role="alert">${esc(msg)}</span>` : ''}</span>${btn('refresh', list ? 'Aktualisieren' : 'Erneut versuchen')}${btn('logout', 'Konto entfernen')}</div>${list ? `<p class="sub">${CREDIT}</p>` : ''}`;
     }
-    if (!list) { box.innerHTML = `<p class="vload" role="status">${msg ? esc(msg) : 'Geräteliste wird geladen …'}</p>${msg ? '<button class="btn" type="button" data-gdtf="refresh">Erneut versuchen</button>' : ''}`; return; }
-    const part = hits.slice(0, shown);
-    box.innerHTML = `<div class="crumbs"><h2>${S.q ? `GDTF-Share: „${esc(S.q)}“` : 'GDTF-Share'}</h2></div>
-      <div class="resbar"><div aria-live="polite">${nf(hits.length)} von ${nf(list.length)} Geräten · Stand ${new Date(fetchedAt).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}${msg ? ` · ${esc(msg)}` : ''}</div>
-      <div class="dl"><button class="btn" type="button" data-gdtf="refresh">Aktualisieren</button><button class="btn" type="button" data-gdtf="logout">Konto entfernen</button></div></div>
-      <div class="gscroll"><table><thead><tr><th scope="col">Gerät</th><th scope="col">Hersteller</th><th scope="col">Herkunft</th><th scope="col" class="num">DMX-Kanäle</th><th scope="col" class="num">Geändert</th></tr></thead><tbody>
-      ${part.map(f => { const n = (f.modes || []).map(m => m.dmxfootprint).filter(Boolean), a = Math.min(...n), b = Math.max(...n); return `<tr tabindex="0" data-rid="${+f.rid}"><td><div class="nm">${esc(f.fixture)}</div><div class="sub">${esc(f.revision || '')}</div></td><td>${esc(f.manufacturer)}</td><td>${origin(f)}</td><td class="num">${n.length ? (a === b ? a : `${a}–${b}`) : ''}</td><td class="num">${day(f.lastModified)}</td></tr>`; }).join('')}
-      </tbody></table></div>${hits.length ? '' : '<div class="empty">Keine Geräte gefunden.</div>'}
-      ${hits.length > shown ? '<div class="more"><button class="btn" type="button" data-gdtf="more">Weitere anzeigen</button></div>' : ''}<p class="sub">${CREDIT}</p>`;
+    box.dataset.state = state;
   }
 
-  async function open(rid, push = true) {
-    const f = list?.find(x => +x.rid === +rid); if (!f) return;
-    cur = { rid: +rid }; const me = cur;
+  async function open(a, push = true) {
+    const f = a.gdtf, rid = +f.rid;
+    cur = {}; const me = cur;
     window.Device3D.dispose(); m3d = null;
-    $('#dlg-body').innerHTML = `<div class="dh"><div><p class="eyebrow">GDTF-Share · ${esc(f.manufacturer)}</p><h2 id="dlg-title">${esc(f.fixture)}</h2><div>${origin(f)}</div></div>
+    $('#dlg-body').innerHTML = `<div class="dh"><div><p class="eyebrow">${esc(DB.cat[CAT].names.join(' › '))} · ${esc(a.manufacturer)}</p><h2 id="dlg-title">${esc(a.name)}</h2><div>${tags(a)}</div></div>
       <button class="close" type="button" aria-label="Schließen" data-close>×</button></div><div class="db" id="gdtfBody"><p class="vload" role="status">GDTF-Datei wird geladen …</p></div>`;
     if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
-    S.id = ''; S.gdtf = String(+rid); if (push) syncURL();
+    S.id = a.id; if (push) syncURL();
     const alive = () => cur === me && !!document.getElementById('gdtfBody');
     try {
       const g = await parse(await (await call(`file/${+rid}.gdtf`)).arrayBuffer()); if (!alive()) return;
@@ -265,33 +276,31 @@ window.GDTF = (() => {
   }
 
   async function refresh(force) {
-    try { await loadList(force); update(); } catch (e) { update(); if (S.src === 'gdtf') panel(e.message); }
+    try { await loadList(force); apply(true); } catch (e) { msg = e.message; if (!account && list) { list = null; catalog(); apply(true); } else update(); }
   }
   async function init() {
     if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;   // auf dem Server gibt es den Dienst nicht
     try { const r = await fetch('gdtf/status', { cache: 'no-store' }), j = r.ok && await r.json(); if (j?.service !== 'gdtf-share') return; account = j.account; on = true; } catch { return; }
-    const nav = document.createElement('a'); nav.href = '?src=gdtf'; nav.textContent = 'GDTF-Share'; document.querySelector('.top nav a').after(nav);
     update();
-    if (account) await refresh();
-    if (S.gdtf) open(S.gdtf, false);
-    else if (S.id && articleSection(DB.articles.find(a => a.id === S.id) || {})) detail(S.id, false);   // Direktlink: Abschnitt nachtragen
+    if (!account) return;
+    await refresh();
+    const a = S.id && !dlg.open && DB.articles.find(x => x.id === S.id);
+    if (a?.gdtf || (S.id && !cur && articleSection(DB.articles.find(x => x.id === S.id) || {}))) detail(S.id, false);   // Direktlink
   }
   document.addEventListener('click', async e => {
-    const src = e.target.closest('[data-src]'); if (src) { S.src = src.dataset.src; shown = 100; update(); syncURL(); return; }
-    const r = e.target.closest('[data-rid]'); if (r) { open(r.dataset.rid); return; }
+    const r = e.target.closest('[data-rid]'); if (r) { detail('gdtf-' + r.dataset.rid); return; }
     const b = e.target.closest('[data-gdtf]'); if (!b) return;
-    if (b.dataset.gdtf === 'more') { shown += 100; panel(); }
-    if (b.dataset.gdtf === 'refresh') { b.disabled = true; refresh(true); }
-    if (b.dataset.gdtf === 'logout') { try { await call('logout', {}); account = false; list = null; update(); } catch (x) { panel(x.message); } }
+    b.disabled = true;
+    if (b.dataset.gdtf === 'refresh') refresh(true);
+    if (b.dataset.gdtf === 'logout') { try { await call('logout', {}); account = false; list = null; msg = ''; catalog(); apply(); } catch (x) { msg = x.message; update(); } }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-rid]')) { e.preventDefault(); open(e.target.dataset.rid); } });
   document.addEventListener('change', e => { if (e.target.id === 'gdtfMode') { dmx(+e.target.value); view(+e.target.value); } });
   document.addEventListener('submit', async e => {
     if (e.target.id !== 'gdtfLogin') return;
     e.preventDefault();
     const d = new FormData(e.target), b = e.target.querySelector('button'); b.disabled = true;
-    try { await call('login', { user: d.get('user'), password: d.get('password') }); account = true; panel(); await refresh(); }
+    try { await call('login', { user: d.get('user'), password: d.get('password') }); account = true; msg = ''; update(); await refresh(); }
     catch (x) { b.disabled = false; e.target.querySelector('[role=alert]').textContent = x.message; }
   });
-  return { init, update, articleSection, close() { cur = null; S.gdtf = ''; }, resetPage() { shown = 100; } };
+  return { init, update, open, tags, articleSection, close() { cur = null; } };
 })();

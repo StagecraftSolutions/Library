@@ -1,6 +1,6 @@
 # GDTF-Share-Daten in der Library (Testzweig)
 
-Zeigt Geräte aus [GDTF-Share](https://gdtf-share.com/) neben den Library-Artikeln: Suche, 3D-Ansicht, technische Daten,
+Zeigt Geräte aus [GDTF-Share](https://gdtf-share.com/) im Katalog unter Licht › Scheinwerfer: Suche, Filter, 3D-Ansicht, technische Daten,
 DMX-Belegung und Herkunft. Läuft **nur lokal** mit dem eigenen GDTF-Share-Konto.
 
 ## Starten
@@ -9,7 +9,7 @@ DMX-Belegung und Herkunft. Läuft **nur lokal** mit dem eigenen GDTF-Share-Konto
 node scripts/build.mjs && node scripts/gdtf-server.mjs
 ```
 
-Dann <http://localhost:8754/?src=gdtf> öffnen und das Konto eintragen. Benötigt nur Node.js ≥ 20. Anderer Port: `PORT=…`.
+Dann <http://localhost:8754/?cat=licht/scheinwerfer> öffnen und das Konto eintragen. Benötigt nur Node.js ≥ 20. Anderer Port: `PORT=…`.
 
 ## Regeln
 
@@ -30,6 +30,12 @@ Dann <http://localhost:8754/?src=gdtf> öffnen und das Konto eintragen. Benötig
 
 Zugangsdaten: `~/.config/stagecraft/gdtf-share.json`, unverschlüsselt, nur für den eigenen Benutzer lesbar (0600).
 Zwischenspeicher: `~/.cache/stagecraft/gdtf-share/`. „Konto entfernen“ löscht beides.
+
+## Einordnung im Katalog
+
+Die Geräte liegen nur im Browser als Artikel im Katalog, nicht in `data/articles/`, nicht in der API und nicht im JSON-/CSV-Export.
+Die Liste von GDTF-Share nennt keine Geräteart. Deshalb stehen alle unter Scheinwerfer, auch Nebelmaschinen, Laser und Ähnliches.
+Je Gerät erscheint nur die neueste Revision. Herstellernamen übernehmen die Schreibweise der Library.
 
 ## 3D-Ansicht
 

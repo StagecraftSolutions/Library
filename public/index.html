@@ -479,14 +479,11 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .src span{overflow-wrap:anywhere}
 @media (max-width:640px){.m3d,.m3d.big{height:280px}.c3d{height:340px}.src li{grid-template-columns:1fr}.m3dbar .seg button{padding:6px 8px;letter-spacing:.02em}}
 /* ---------- GDTF-Share (nur mit lokalem Dienst, assets/gdtf.js) ---------- */
-#srcsw{display:flex;gap:6px;margin-bottom:14px}
-#gdtf{display:none}
-.browse.gdtf .layout{grid-template-columns:minmax(0,1fr)}
-.browse.gdtf :is(#side,#libres,#sort){display:none}
-.browse.gdtf #gdtf{display:block}
-#gdtf thead th{position:static}
-.gscroll{overflow-x:auto}
-.gform{display:grid;gap:12px;max-width:360px;margin-top:18px}
+#gdtf{margin-top:14px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+#gdtf p{margin:0}
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.gbar>span{flex:1 1 260px}
+.gform{display:grid;gap:12px;max-width:360px;margin-top:12px}
 .gform label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .gform input{height:42px;background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:0 10px;color:var(--text)}
 .gform .btn{justify-self:start}
@@ -578,12 +575,10 @@ dd.open{color:var(--faint)!important;font-style:italic}
         <div id="facets"></div>
       </details>
       <div>
-        <div id="srcsw" role="group" aria-label="Datenquelle" hidden></div>
-        <div id="gdtf"></div>
-        <div id="libres">
         <div class="crumbs" id="crumbs"></div>
         <div class="subtiles" id="subtiles"></div>
         <div class="pills" id="pills"></div>
+        <div id="gdtf" hidden></div>
         <div class="resbar">
           <div id="count" aria-live="polite"></div>
           <div class="dl">
@@ -610,7 +605,6 @@ dd.open{color:var(--faint)!important;font-style:italic}
         <div class="cards" id="cards"></div>
         <div class="empty" id="empty" hidden>Keine Artikel gefunden. <button class="linkbtn" type="button" data-reset>Filter zurücksetzen</button></div>
         <div class="more"><button class="btn" id="more" type="button" hidden>Weitere anzeigen</button></div>
-        </div>
       </div>
     </div>
   </div>
@@ -673,7 +667,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <script src="assets/model3d.js?v=4"></script>
 <script src="assets/device3d.js?v=2"></script>
 <script src="assets/caseview.js?v=1"></script>
-<script src="assets/gdtf.js?v=2"></script>
+<script src="assets/gdtf.js?v=3"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -726,9 +720,9 @@ const sysName = k => DB.systems[k]?.n || k;
 const kindName = k => DB.kinds[k]?.n || k;
 const catName = p => DB.cat[p]?.name || p;
 const catPath = p => DB.cat[p]?.names?.join(' › ') || p;
-const mountShort = a => a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
+const mountShort = a => a.gdtf ? a.specs.dmxChannels && `DMX: ${a.specs.dmxChannels} Kanäle` : a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
   : (a.mount?.fits || []).map(sysName).join(' · ');
-const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (a.model3d && a.model3d !== 'box' ? '<span class="tag" title="3D-Ansicht vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
+const statusTags = a => a.gdtf ? window.GDTF.tags(a) : (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (a.model3d && a.model3d !== 'box' ? '<span class="tag" title="3D-Ansicht vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
   + ((a.status?.unchecked ? '<span class="tag warn">ungeprüft</span>' : '') || (a.status?.placeholder ? '' : '<span class="tag ok">geprüft</span>'))
   + (a.open?.length ? ` <span class="tag open" title="${esc(a.open.map(openName).join(', '))}">${a.open.length} offen</span>` : '');
 
@@ -801,7 +795,7 @@ function apply(keepShown = false) {
     const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b), 'de', { numeric: true });
     return c * S.dir || x.name.localeCompare(y.name, 'de');
   });
-  if (!keepShown) { shown = PAGE; window.GDTF.resetPage(); }
+  if (!keepShown) shown = PAGE;
   render();
   window.GDTF.update();
   syncURL();
@@ -853,7 +847,7 @@ function pickSug(i) {
 }
 // Wechsel in die Katalogansicht mit neuen Filtern
 function go(o = {}) {
-  Object.assign(S, F0, { src: '' }, o, { browse: true });
+  Object.assign(S, F0, o, { browse: true });
   if (o.sort) S.sort = o.sort; else if (S.sort === 'rel' && !S.q) S.sort = 'name';
   if (o.mnt && !o.nav) S.nav = 'mount';
   if (o.cat && !o.nav) S.nav = 'cat';
@@ -1075,6 +1069,7 @@ function specsSection(a) {
 
 function detail(id, push = true) {
   const a = DB.articles.find(x => x.id === id); if (!a) return;
+  if (a.gdtf) { window.GDTF.open(a, push); return; }
   const kv = [
     ['Kategorie', catPath(a.category)], ['Elementtyp', kindName(a.kind)], ['Bereich', a.area], ['Gruppe', a.group], ['Hersteller', a.manufacturer], ['Artikel-Nr.', a.partNumber],
     ['Bauform', a.rack && MOUNT[a.rack.mount]], ['Höhe', a.rack?.units != null && fmtHE(a.rack.units)],
@@ -1216,9 +1211,8 @@ function syncURL() {
   if (S.browse && S.nav !== 'cat') p.set('nav', S.nav);
   for (const k of FILTERS) if (S[k]) p.set(k, S[k]);
   if (S.browse && (S.sort !== 'name' || S.dir < 0)) p.set('sort', (S.dir < 0 ? '-' : '') + S.sort);
-  if (S.src) p.set('src', S.src);
   if (S.id) p.set('id', S.id);
-  if (S.gdtf) p.set('gdtf', S.gdtf);
+
   const url = location.pathname + (p.toString() ? '?' + p : '') + location.hash;
   if (url !== location.pathname + location.search + location.hash) history.replaceState(null, '', url);
 }
@@ -1227,8 +1221,8 @@ function readURL() {
   for (const k of FILTERS) S[k] = p.get(k) || '';
   S.nav = ['cat', 'mount', 'mk', 'kind'].includes(p.get('nav')) ? p.get('nav') : S.mnt ? 'mount' : 'cat';
   const s = p.get('sort'); S.dir = s?.startsWith('-') ? -1 : 1; S.sort = s ? s.replace('-', '') : S.q ? 'rel' : 'name';
-  S.src = p.get('src') === 'gdtf' ? 'gdtf' : ''; S.gdtf = /^\d+$/.test(p.get('gdtf') || '') ? p.get('gdtf') : '';
-  S.browse = !!S.src || p.has('browse') || FILTERS.some(k => S[k]) || p.has('nav');
+  if (p.get('src') === 'gdtf') S.cat = 'licht/scheinwerfer';   // Adresse der ersten Fassung
+  S.browse = p.has('browse') || FILTERS.some(k => S[k]) || p.has('nav');
   S.id = p.get('id') || '';
 }
 function resetFilters() { Object.assign(S, F0); if (S.sort === 'rel') S.sort = 'name'; $('#q').value = ''; apply(); }
@@ -1279,7 +1273,7 @@ $('#sort').addEventListener('change', e => { S.sort = e.target.value; S.dir = 1;
 
 document.addEventListener('click', e => {
   const x = e.target;
-  const home = x.closest('[data-home]'); if (home) { e.preventDefault(); Object.assign(S, F0, { browse: false, src: '' }); showView(); syncURL(); $('#hq').value = ''; $('#hq').focus(); return; }
+  const home = x.closest('[data-home]'); if (home) { e.preventDefault(); Object.assign(S, F0, { browse: false }); showView(); syncURL(); $('#hq').value = ''; $('#hq').focus(); return; }
   const qk = x.closest('[data-q]'); if (qk) { go({ q: qk.dataset.q, sort: 'rel' }); return; }
   const gm = x.closest('[data-mnt]'); if (gm && !x.closest('#tree')) { go({ mnt: gm.dataset.mnt }); return; }
   const gc = x.closest('[data-cat]'); if (gc && !x.closest('#tree')) { e.preventDefault(); if (S.browse) { S.cat = gc.dataset.cat; apply(); } else go({ cat: gc.dataset.cat }); return; }
