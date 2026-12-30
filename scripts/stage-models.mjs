@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder) aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder), Mikrofonstative und Gelenkarme aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -38,6 +38,17 @@ class Mesh {
       }
     }
   }
+  // Rundstab zwischen zwei Punkten
+  rod(m, A, B, r, n = 14) {
+    const d = B.map((v, i) => v - A[i]), l = Math.hypot(...d), a = d.map(v => v / l), h = Math.abs(a[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+    const x = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], u0 = x(a, h), ul = Math.hypot(...u0), u = u0.map(v => v / ul), w = x(a, u);
+    const at = (P, i) => P.map((v, k) => v + r * (Math.cos(i / n * 2 * Math.PI) * u[k] + Math.sin(i / n * 2 * Math.PI) * w[k]));
+    for (let i = 0; i < n; i++) { this.quad(m, at(A, i), at(A, i + 1), at(B, i + 1), at(B, i)); this.tri(m, A, at(A, i + 1), at(A, i)); this.tri(m, B, at(B, i), at(B, i + 1)); }
+  }
+  ball(m, [cx, cy, cz], r, n = 18) {
+    const P = (i, j) => { const f = i / (n / 2) * Math.PI, g = j / n * 2 * Math.PI; return [cx + r * Math.sin(f) * Math.cos(g), cy - r * Math.cos(f), cz + r * Math.sin(f) * Math.sin(g)]; };
+    for (let i = 0; i < n / 2; i++) for (let j = 0; j < n; j++) this.quad(m, P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1));
+  }
   // Rechteckrohr stehend (y), Außenmaß s, Wand w
   sq(m, x, z, y0, y1, s, w) {
     const h = s / 2;
@@ -54,8 +65,9 @@ class Mesh {
       bufs.push(Buffer.from(f.buffer)); views.push({ buffer: 0, byteOffset: off, byteLength: f.byteLength, target: 34962 });
       acc.push({ bufferView: views.length - 1, componentType: 5126, count: f.length / 3, type: 'VEC3', min: lo, max: hi }); off += f.byteLength;
     }
-    const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: ids.length < 2 ? [{ mesh: 0, name }]
-      : [{ name, children: ids.map((_, k) => k + 1) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }) }))],
+    const kids = id => { const c = ids.flatMap((x, k) => motion?.find(j => j.id === x)?.parent === id ? [k + 1] : []); return c.length ? { children: c } : {}; };
+    const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: ids.length < 2 ? [{ mesh: 0, name }]   // bewegliche Teile hängen als Kinder an ihrem Elternteil
+      : [{ name, children: ids.flatMap((id, k) => motion?.find(j => j.id === id)?.parent ? [] : [k + 1]) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...kids(id), ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }) }))],
       meshes: ids.map((id, k) => ({ name: ids.length < 2 ? name : id, primitives: prims[k] })),
       materials: mats.map(m => ({ name: m, doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...COLOR[m], 1], metallicFactor: 0, roughnessFactor: .7 } })),
       accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
@@ -162,12 +174,48 @@ function connector(a) {
   return M;
 }
 
+// ---------- Stative und Arme mit Gelenken (Formen nach Abbildung, nicht belegte Maße angenommen) ----------
+const gooseneck = a => {
+  const M = new Mesh(), L = a.dimensions.h, R = a.dimensions.w / 2, [f] = a.motion, y0 = f.origin[1], y1 = y0 + f.length, n = Math.round(f.length / 9), h = f.length / n, seg = 12;
+  M.cyl('steel', 'y', [0, 0], 0, 10, 4.7, { n: 16 }); M.cyl('black', 'y', [0, 0], 10, y0, R, { n: 24 });   // Außengewinde 3/8″
+  M.part(f.id);
+  const ring = (y, r, i) => [r * Math.sin(i / seg * 2 * Math.PI), y, r * Math.cos(i / seg * 2 * Math.PI)];
+  for (let k = 0; k < n; k++) for (const [a0, a1, r0, r1] of [[0, .5, R - 1, R], [.5, 1, R, R - 1]]) for (let i = 0; i < seg; i++) M.quad('black', ring(y0 + (k + a0) * h, r0, i), ring(y0 + (k + a0) * h, r0, i + 1), ring(y0 + (k + a1) * h, r1, i + 1), ring(y0 + (k + a1) * h, r1, i));
+  M.cyl('black', 'y', [0, 0], y1, L, R, { ri: 4.8, n: 24 });
+  return M;
+};
+const ARTICLE = {
+  km_210_9: () => {
+    const M = new Mesh();
+    M.cyl('black', 'y', [0, 0], 48, 118, 27, { r2: 17 });
+    for (let k = 0; k < 3; k++) { const w = k * 2 * Math.PI / 3 + Math.PI / 6, P = (r, y) => [r * Math.cos(w), y, r * Math.sin(w)]; M.rod('black', P(20, 72), P(300, 17), 8); M.rod('black', P(272, 22.5), P(318, 13.5), 13); }
+    M.cyl('black', 'y', [0, 0], 100, 820, 10.5, { ri: 9 }); M.cyl('black', 'y', [0, 0], 730, 822, 14.5);
+    M.part('hoehe'); M.cyl('black', 'y', [0, 0], 105, 872, 8);
+    M.part('drehung'); M.cyl('black', 'y', [0, 0], 862, 884, 12); M.box('black', -9, 880, -17, 9, 912, -11); M.box('black', -9, 880, 11, 9, 912, 17); M.box('black', -9, 878, -17, 9, 884, 17);
+    M.part('neigung'); M.cyl('black', 'z', [0, 900], -11, 11, 15); M.rod('steel', [0, 900, 17], [0, 900, 30], 5); M.rod('black', [0, 905, 34], [0, 862, 40], 5);
+    M.rod('black', [-230, 900, 0], [240, 900, 0], 7.5); M.rod('black', [-235, 900, 0], [-160, 900, 0], 12); M.rod('black', [215, 900, 0], [245, 900, 0], 11); M.rod('black', [230, 900, 8], [230, 900, 26], 5);
+    M.part('ausleger'); M.rod('black', [-120, 900, 0], [420, 900, 0], 5.5); M.rod('black', [408, 900, 0], [424, 900, 0], 9); M.rod('steel', [424, 900, 0], [435, 900, 0], 4.7);
+    return M;
+  },
+  manfrotto_244n: () => {
+    const M = new Mesh(), stud = (y0, y1) => { M.cyl('steel', 'y', [0, 0], y0, y1, 7.9, { n: 24 }); };
+    stud(0, 28); M.cyl('steel', 'y', [0, 0], 10, 15, 6.8); M.ball('steel', [0, 38, 0], 12);
+    M.part('kugel_unten'); M.cyl('black', 'y', [0, 0], 40, 72, 17, { r2: 14 }); M.cyl('black', 'y', [0, 0], 72, 240, 13); M.cyl('black', 'z', [0, 265], -17, -1, 27);
+    M.box('black', -12, 235, -16, 12, 262, -1);
+    M.part('ellenbogen'); M.cyl('black', 'z', [0, 265], 1, 17, 27); M.box('black', -12, 268, 1, 12, 295, 16); M.cyl('black', 'y', [0, 0], 290, 458, 13); M.cyl('black', 'y', [0, 0], 458, 490, 14, { r2: 17 });
+    M.cyl('steel', 'z', [0, 265], 17, 26, 9); M.cyl('black', 'z', [0, 265], 26, 44, 24, { n: 10 });
+    M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
+    return M;
+  },
+  km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
+};
+
 const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector };
 const check = process.argv.includes('--check'), errs = [];
 let n = 0, bytes = 0;
 for (const { data: a } of loadAll().articles) {
-  if (!BUILD[a.kind]) continue;
-  const M = a.kind === 'stage_leg' && a.specs.profileSize ? leg(a) : a.kind === 'stage_leg' ? null : BUILD[a.kind](a);
+  if (!BUILD[a.kind] && !ARTICLE[a.id]) continue;
+  const M = ARTICLE[a.id] ? ARTICLE[a.id](a) : a.kind === 'stage_leg' && a.specs.profileSize ? leg(a) : a.kind === 'stage_leg' ? null : BUILD[a.kind](a);
   if (!M) { errs.push(`${a.id}: keine Form in scripts/stage-models.mjs`); continue; }
   if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }
   const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen

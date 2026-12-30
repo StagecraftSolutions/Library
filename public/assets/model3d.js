@@ -100,7 +100,11 @@
 
   // ---------- WebGL ----------
   const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 mvp;uniform mat4 rot;varying vec3 vn;varying vec3 vc;
-    void main(){vn=(rot*vec4(n,0.)).xyz;vc=c;gl_Position=mvp*vec4(p,1.);}`;
+    uniform vec3 fo,fa,fb;uniform vec2 fl;   // Schwanenhals: Fuß, Achse, Biegerichtung, [Länge, Winkel]
+    void main(){vec3 P=p,N=n;
+    if(fl.x>0.&&fl.y>.001){vec3 q=p-fo,c3=cross(fa,fb);float s=dot(q,fa),t=clamp(s,0.,fl.x),k=fl.y/fl.x,f=k*t,S=sin(f),C=cos(f);
+    vec3 T=fa*C+fb*S,B=fb*C-fa*S;P=fo+fa*(S/k)+fb*((1.-C)/k)+T*(s-t)+B*dot(q,fb)+c3*dot(q,c3);N=T*dot(n,fa)+B*dot(n,fb)+c3*dot(n,c3);}
+    vn=(rot*vec4(N,0.)).xyz;vc=c;gl_Position=mvp*vec4(P,1.);}`;
   const FS = `precision mediump float;varying vec3 vn;varying vec3 vc;uniform vec2 lum;
     void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;
     float d=.38*lum.x+lum.y*(.55*max(dot(n,normalize(vec3(.35,.6,.75))),0.)+.22*max(dot(n,normalize(vec3(-.6,-.2,.5))),0.));
@@ -136,6 +140,28 @@
     return { P, N, C, count: tri * 3, min, max, ranges };
   }
 
+  // ---------- Gelenke (Feld motion, siehe docs/bewegung.md) ----------
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const RAD = Math.PI / 180;
+  const turn = ([x, y, z], [a, b, c], deg) => {   // Drehung um die Achse durch einen Punkt
+    const s = Math.sin(deg * RAD), k = Math.cos(deg * RAD), t = 1 - k;
+    return mul(mul(trans(x, y, z), [t * a * a + k, t * a * b + s * c, t * a * c - s * b, 0, t * a * b - s * c, t * b * b + k, t * b * c + s * a, 0, t * a * c + s * b, t * b * c - s * a, t * c * c + k, 0, 0, 0, 0, 1]), trans(-x, -y, -z));
+  };
+  // Richtung 0° für Kugelgelenk und Schwanenhals: senkrecht zur Achse, möglichst nach rechts (x)
+  const side = a => { const h = Math.abs(a[0]) < .9 ? [1, 0, 0] : [0, 1, 0], d = h[0] * a[0] + h[1] * a[1] + h[2] * a[2], v = h.map((x, i) => x - d * a[i]), l = Math.hypot(...v); return v.map(x => x / l); };
+  function jointMatrix(j, v) {
+    if (j.type === 'slide') return trans(...j.axis.map(x => x * v));
+    if (j.type === 'hinge') return turn(j.origin, j.axis, v);
+    if (j.type === 'ball') return mul(turn(j.origin, j.axis, v[1]), turn(j.origin, cross(j.axis, side(j.axis)), v[0]));
+    return I();
+  }
+  const bendOf = (j, v) => ({ o: j.origin, a: j.axis, b: apply(turn([0, 0, 0], j.axis, v[1]), ...side(j.axis)), l: j.length, w: v[0] * RAD });
+  // Lage des Endes eines gebogenen Schwanenhalses, für alles, was daran hängt
+  function bendMatrix({ o, a, b, l, w }) {
+    const k = w / l, end = w < 1e-4 ? a.map(x => x * l) : a.map((x, i) => x * Math.sin(w) / k + b[i] * (1 - Math.cos(w)) / k), top = o.map((x, i) => x + a[i] * l);
+    return mul(trans(...end.map((x, i) => x - a[i] * l)), turn(top, cross(a, b), w / RAD));
+  }
+
   async function mount(el, { url, format, up, motion = [] } = {}) {
     const fmt = format || formatOf(url);
     if (!VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
@@ -158,25 +184,28 @@
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
     }
-    const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum');
+    const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum'), uF = ['fo', 'fa', 'fb', 'fl'].map(n => gl.getUniformLocation(prog, n));
     gl.enable(gl.DEPTH_TEST);
 
     // Gelenke (motion im Artikel): Lage eines Teils = Gelenk seines Elternteils mal eigenes Gelenk, alles in mm
     const pose = {}, joints = Object.fromEntries(motion.map(j => [j.id, j]));
-    const place = id => {
+    const place = (id, own) => {
       const j = joints[id]; if (!j) return I();
-      const v = pose[id] || 0, [x, y, z] = j.origin, [a, b, c] = j.axis; let m = I();
-      if (j.type === 'slide') m = trans(a * v, b * v, c * v);
-      else if (j.type === 'hinge') {
-        const w = v * Math.PI / 180, s = Math.sin(w), k = Math.cos(w), t = 1 - k;
-        m = mul(mul(trans(x, y, z), [t * a * a + k, t * a * b + s * c, t * a * c - s * b, 0, t * a * b - s * c, t * b * b + k, t * b * c + s * a, 0, t * a * c + s * b, t * b * c - s * a, t * c * c + k, 0, 0, 0, 0, 1]), trans(-x, -y, -z));
-      }
+      const two = j.type === 'ball' || j.type === 'flex', v = pose[id] ?? (two ? [0, 0] : 0);
+      const m = j.type !== 'flex' ? jointMatrix(j, v) : own ? I() : bendMatrix(bendOf(j, v));   // der Hals selbst wird im Shader gebogen
       return j.parent ? mul(place(j.parent), m) : m;
     };
     let center, half, radius;
     const measure = () => {   // Hüllquader in der aktuellen Stellung
       const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-      for (const q of g.ranges) { q.m = place(q.node); for (let i = 0; i < 8; i++) apply(q.m, ...[0, 1, 2].map(k => i >> k & 1 ? q.max[k] : q.min[k])).forEach((v, k) => { lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); }); }
+      for (const q of g.ranges) { 
+        q.m = place(q.node, true); const j = joints[q.node]; q.bend = j?.type === 'flex' ? bendOf(j, pose[j.id] ?? [0, 0]) : null;
+        const add = p => apply(q.m, ...p).forEach((v, k) => { lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); });
+        if (q.bend) for (let n = 0; n <= 12; n++) {   // Stützpunkte entlang des Halses, 15 mm Rand
+          const p = apply(bendMatrix({ ...q.bend, l: q.bend.l * (n || .01) / 12, w: q.bend.w * n / 12 }), ...q.bend.o.map((x, k) => x + q.bend.a[k] * q.bend.l * (n || .01) / 12));
+          add(p.map(x => x - 15)); add(p.map(x => x + 15));
+        } else for (let i = 0; i < 8; i++) add([0, 1, 2].map(k => i >> k & 1 ? q.max[k] : q.min[k]));
+      }
       center = lo.map((v, k) => (v + hi[k]) / 2); half = lo.map((v, k) => (hi[k] - v) / 2); radius = Math.hypot(...half) || 1;
     };
     measure();
@@ -208,6 +237,8 @@
       gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
       for (const q of g.ranges) {
         gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, q.m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
+        if (q.bend) { gl.uniform3fv(uF[0], q.bend.o); gl.uniform3fv(uF[1], q.bend.a); gl.uniform3fv(uF[2], q.bend.b); }
+        gl.uniform2f(uF[3], q.bend ? q.bend.l : 0, q.bend ? q.bend.w : 0);
         gl.drawArrays(gl.TRIANGLES, q.first, q.count);
       }
     };

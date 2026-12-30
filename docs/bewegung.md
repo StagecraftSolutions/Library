@@ -40,12 +40,28 @@ damit das Modell auch ohne die Library verständlich bleibt. Der Artikel ist die
 
 Mehrere Gelenke hängen über `parent` aneinander. Stellung eines Teils = Stellung des Elternteils × eigenes Gelenk.
 
-- **Mikrofonstativ:** `slide` Höhe → `hinge` Neigung des Galgens → `slide` Länge des Galgens.
+- **Mikrofonstativ:** `slide` Höhe → `hinge` Drehung → `hinge` Neigung des Schwenkarms → `slide` Länge des Schwenkarms.
 - **Magic Arm:** `ball` unten → `hinge` Mitte → `ball` oben. Bei `ball` ist `axis` die Mittelachse und `max` der größte Winkel dazu.
 - **Schwanenhals:** ein `flex`; `axis` zeigt am Fuß in Richtung des Halses.
 
+### Stellung von `ball` und `flex`
+
+Beide haben zwei Werte: `[Winkel, Richtung]` in Grad.
+
+- **Richtung 0°** zeigt senkrecht zu `axis` nach rechts (+x). Liegt `axis` selbst fast auf x (Anteil ab 0,9), gilt +y.
+  Positive Richtung dreht nach der Rechte-Hand-Regel um `axis`.
+- **`ball`:** Der Teil kippt um den Winkel aus `axis` in die Richtung. Rechnung: erst kippen um `axis` × Richtung 0°,
+  dann um `axis` drehen. Der Teil dreht sich dabei mit.
+- **`flex`:** Der Hals biegt sich ab `origin` über `length` zu einem gleichmäßigen Kreisbogen, der Winkel ist die
+  Neigung am Ende. Radius = `length` / Winkel (Bogenmaß), er darf `minRadius` nicht unterschreiten. Was hinter `length`
+  kommt, geht gerade weiter. Der Hals verdreht sich nicht in sich.
+
 ## Stand
 
-`slide` und `hinge` bekommen in der Library einen Regler. `ball` und `flex` werden geprüft und gespeichert, aber noch nicht
-bewegt. Gefüllt sind die Schubladen und die Teleskopfüße von Nivtec und Bütec; dort sind Rohrlängen und Überlappung
-angenommen, der Weg folgt aus den angegebenen Bühnenhöhen.
+Alle vier Arten haben in der Library Regler, `ball` und `flex` je einen für Winkel und Richtung. Die Library biegt einen
+Schwanenhals bis höchstens 180° in einem Bogen, S-Formen gehen noch nicht.
+
+Gefüllt sind die Schubladen, die Teleskopfüße von Nivtec und Bütec (Rohrlängen und Überlappung angenommen, der Weg folgt
+aus den angegebenen Bühnenhöhen), das Mikrofonstativ K&M 210/9, der Manfrotto Magic Arm 244N und drei Schwanenhälse von
+K&M. Bei den letzten fünf stammen Höhen und Längen vom Hersteller; Winkelgrenzen, Biegeradius und die Lage der Gelenke
+sind angenommen und in `note` vermerkt.
