@@ -51,6 +51,7 @@
   "han16m": {"face": "han_e16", "gender": "m"},
   "han16f": {"face": "han_e16", "gender": "f"},
   "lka25": {"face": "lk25"},
+  "sc32": {"none": true, "note": "L-Acoustics-Multipin, noch ohne Steckgesicht"},
   "lk37": {"face": "lk37"},
   "lcd": {"none": true, "note": "Anzeige"},
   "btn": {"none": true, "note": "Bedienelement"},

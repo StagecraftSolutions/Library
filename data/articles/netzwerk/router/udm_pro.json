@@ -27,7 +27,8 @@
       {"type": "sfp", "count": 2, "label": "10G SFP+"}
     ],
     "rear": [
-      {"type": "iec", "count": 1, "label": "Power"}
+      {"type": "iec", "count": 1, "label": "Power"},
+      {"type": "dc", "count": 1, "label": "RPS"}
     ]
   },
   "specs": {
@@ -44,7 +45,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:udm_pro",
     "order": 89

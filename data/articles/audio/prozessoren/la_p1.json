@@ -20,11 +20,15 @@
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
+      {"type": "xlrf", "count": 4, "label": "Mic In"},
+      {"type": "usba", "count": 2, "label": "USB"},
       {"type": "jack", "count": 1, "label": "Headphones"}
     ],
     "rear": [
-      {"type": "xlr", "count": 12, "label": "4× Line, 4× AES, 4× Mic/Line"},
+      {"type": "xlrf", "count": 6, "label": "4× Line In, 2× AES/EBU In"},
+      {"type": "xlr", "count": 6, "label": "4× Line Out, 2× AES/EBU Out"},
       {"type": "ethercon", "count": 2, "label": "Milan-AVB"},
+      {"type": "db9", "count": 1, "label": "GPIO"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
   },
@@ -42,7 +46,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:la_p1",
     "order": 193

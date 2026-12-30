@@ -23,10 +23,10 @@ danach `node scripts/sync-renderer.mjs`).
 
 Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255 Rackmanufaktur-Geräten sind:
 
-- **131 fertig** (Stand 30.12.2026): die 26 dLive-/camtec-Geräte und 105 ältere Ansichten, die per Skript auf
+- **143 fertig** (Stand 30.12.2026): die 26 dLive-/camtec-Geräte, 12 aus dem ersten täglichen Lauf und 105 ältere Ansichten, die per Skript auf
   `"real": 1` umgestellt wurden (mit Blech, Schrauben und Körpern für RJ45, powerCON, speakON, Combo, CEE, Schuko,
   HDMI, USB und weitere). Vier silberne Geräte bekamen kein dunkles Blech.
-- **124 offen**: Geräte ohne Ansicht. Eine tägliche Aufgabe zeichnet je 12 davon, zuerst die aus dem eigenen Bestand.
+- **112 offen**: Geräte ohne Ansicht. Eine tägliche Aufgabe zeichnet je 12 davon, zuerst die aus dem eigenen Bestand.
 
 Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten haben einen 3D-Körper. Nur das leere Loch (`open`) bleibt ohne.
 

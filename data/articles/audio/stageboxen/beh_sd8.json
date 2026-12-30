@@ -10,8 +10,8 @@
   "url": "https://www.behringer.com/en/products/0606-ACP",
   "rack": {
     "mount": "rack",
-    "units": 1,
-    "depth": 250
+    "units": 2,
+    "depth": 149
   },
   "mount": {
     "fits": ["rail19"]
@@ -20,11 +20,12 @@
   "io": {
     "front": [
       {"type": "xlrf", "count": 8, "label": "Mic In (Midas)"},
-      {"type": "xlr", "count": 8, "label": "Out"}
+      {"type": "xlr", "count": 8, "label": "Out"},
+      {"type": "rj45", "count": 2, "label": "Ultranet"},
+      {"type": "usb", "count": 1, "label": "USB"}
     ],
     "rear": [
       {"type": "ethercon", "count": 2, "label": "AES50"},
-      {"type": "rj45", "count": 2, "label": "Ultranet"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
   },
@@ -42,7 +43,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft; HE prüfen",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft. AES50 und Netz sitzen am Gerät an den Seiten, hier auf der Rückseite dargestellt",
   "rackmanufaktur": {
     "key": "dev:beh_sd8",
     "order": 127

@@ -22,9 +22,9 @@
       {"type": "lcd", "count": 1, "label": "Display"}
     ],
     "rear": [
-      {"type": "euroblock", "count": 20, "label": "Analog/AES In, 16 Outputs"},
-      {"type": "rj45", "count": 2, "label": "Milan-AVB/AES67"},
-      {"type": "iec", "count": 1, "label": "Power"}
+      {"type": "euroblock", "count": 20, "label": "4× Control/AES, 16 Outputs"},
+      {"type": "ethercon", "count": 2, "label": "Milan-AVB/AES67"},
+      {"type": "powercon", "count": 1, "label": "Power"}
     ]
   },
   "specs": {
@@ -41,7 +41,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:la_la7_16i",
     "order": 190

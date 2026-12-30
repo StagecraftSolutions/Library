@@ -11,7 +11,7 @@
   "rack": {
     "mount": "rack",
     "units": 3,
-    "depth": 250
+    "depth": 210
   },
   "mount": {
     "fits": ["rail19"]
@@ -20,14 +20,15 @@
   "io": {
     "front": [
       {"type": "xlrf", "count": 32, "label": "Mic In (Midas)"},
-      {"type": "btn", "count": 1, "label": "Mute All"},
-      {"type": "din", "count": 2, "label": "MIDI In/Out"}
+      {"type": "xlr", "count": 16, "label": "Line Out"},
+      {"type": "btn", "count": 1, "label": "Mute All"}
     ],
     "rear": [
-      {"type": "xlr", "count": 18, "label": "16× Line Out, 2× AES/EBU"},
+      {"type": "xlr", "count": 2, "label": "AES/EBU Out"},
       {"type": "ethercon", "count": 2, "label": "AES50"},
       {"type": "rj45", "count": 1, "label": "Ultranet"},
       {"type": "opt", "count": 2, "label": "ADAT"},
+      {"type": "din", "count": 2, "label": "MIDI In/Out"},
       {"type": "usb", "count": 1, "label": "USB"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
@@ -46,7 +47,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft; HE prüfen",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:beh_s32",
     "order": 124

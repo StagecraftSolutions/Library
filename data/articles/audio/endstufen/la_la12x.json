@@ -23,10 +23,11 @@
       {"type": "knob", "count": 1, "label": "Encoder"}
     ],
     "rear": [
-      {"type": "xlr", "count": 8, "label": "4× Analog In, 4× AES/EBU"},
+      {"type": "xlrf", "count": 4, "label": "4× Analog / AES/EBU In"},
+      {"type": "xlr", "count": 4, "label": "4× Link"},
       {"type": "ethercon", "count": 2, "label": "Milan-AVB"},
-      {"type": "nl4", "count": 4, "label": "Outputs"},
-      {"type": "nl8", "count": 1, "label": "Output"},
+      {"type": "nl4", "count": 2, "label": "Outputs"},
+      {"type": "nl8", "count": 1, "label": "CA-COM Output"},
       {"type": "powercon", "count": 1, "label": "Power 32 A"}
     ]
   },
@@ -44,7 +45,7 @@
     "unchecked": true,
     "placeholder": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (30.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:la_la12x",
     "order": 188
