@@ -7,23 +7,22 @@
   "kind": "accessory",
   "manufacturer": "Sennheiser",
   "partNumber": "EW-DX SKM-S + MMD 835",
-  "description": "EW-DX-Handsender mit programmierbarem Schalter und MMD-835-Kapsel, 268 × 50 mm.",
+  "description": "EW-DX-Handsender mit Stummschalter, 268 × 50 mm mit MMD-835-Kapsel.",
   "url": "https://docs.cloud.sennheiser.com/en-us/ew-d/ew-d/specifications-ew-dx-skm.html",
   "weightKg": 0.304,
   "price": {
     "eur": null,
     "source": "check",
-    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
   },
   "media": {
     "image": null
   },
   "rackmanufaktur": {
     "key": "handheld:hh_sennheiser_ewdx_skms",
-    "order": 6,
+    "order": 7,
     "extra": {
       "handheld": {
-        "len": 268,
         "family": "ewdx",
         "brand": "SENNHEISER",
         "profile": [
@@ -43,17 +42,17 @@
             "rubber"
           ],
           [
-            26,
+            24,
             34,
             "rubber"
           ],
           [
-            27,
+            25,
             35,
             "ring"
           ],
           [
-            30,
+            28,
             36,
             "body"
           ],
@@ -69,57 +68,42 @@
           ],
           [
             200,
-            39,
-            "ring"
-          ],
-          [
-            203,
             40,
             "body"
-          ],
-          [
-            216,
-            41,
-            "body"
-          ],
-          [
-            218,
-            44,
-            "ring"
-          ],
-          [
-            222,
-            44,
-            "ring"
           ]
         ],
-        "head": {
-          "d": 50,
-          "grille": "black",
-          "band": 236,
-          "from": 222
-        },
-        "logo": {
-          "at": 206,
-          "h": 6
-        },
-        "model": "SKM-S",
-        "series": "EW-DX",
-        "display": {
-          "from": 150,
-          "to": 172,
-          "w": 17,
-          "lines": [
-            "CH 2",
-            "607.400",
-            "EW-DX"
-          ],
-          "oled": true
-        },
-        "button": [
-          182,
-          194
-        ]
+        "joint": 200,
+        "capsule": "cap_sennheiser_mmd835",
+        "panel": {
+          "model": "SKM-S",
+          "plate": {
+            "y": [
+              138,
+              180
+            ],
+            "w": 22
+          },
+          "display": {
+            "y": 161,
+            "w": 17,
+            "h": 24,
+            "lines": [
+              "CH 1",
+              "606.200",
+              "EW-DX"
+            ],
+            "oled": true
+          },
+          "series": {
+            "text": "EW-DX",
+            "y": 66
+          },
+          "rocker": {
+            "y": 188,
+            "w": 10,
+            "h": 8
+          }
+        }
       }
     }
   }

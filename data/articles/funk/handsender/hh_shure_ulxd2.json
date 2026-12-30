@@ -7,13 +7,13 @@
   "kind": "accessory",
   "manufacturer": "Shure",
   "partNumber": "ULXD2/SM58",
-  "description": "ULX-D-Digitalhandsender mit SM58-Kapsel, 256 × 51 mm.",
-  "url": "https://www.shure.com/",
+  "description": "ULX-D-Digitalhandsender, 256 × 51 mm mit SM58-Kapsel.",
+  "url": "https://pubs.shure.com/view/guide/ULXD/en-US.pdf",
   "weightKg": null,
   "price": {
     "eur": null,
     "source": "check",
-    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
   },
   "media": {
     "image": null
@@ -23,7 +23,6 @@
     "order": 3,
     "extra": {
       "handheld": {
-        "len": 256,
         "family": "shure",
         "brand": "SHURE",
         "profile": [
@@ -43,96 +42,83 @@
             "cap"
           ],
           [
-            28,
+            29,
             25,
             "cap"
           ],
           [
-            30,
-            25,
-            "cap"
-          ],
-          [
-            30.5,
-            32.5,
+            31,
+            32,
             "body"
           ],
           [
-            33,
+            34,
             34,
             "body"
           ],
           [
-            119,
+            104,
             34.5,
             "body"
           ],
           [
-            120,
+            105,
+            33.2,
+            "ring"
+          ],
+          [
+            106.5,
+            34.5,
+            "body"
+          ],
+          [
+            140,
             33.4,
-            "ring"
-          ],
-          [
-            121,
-            34.5,
             "body"
           ],
           [
-            150,
-            33.6,
-            "body"
-          ],
-          [
-            180,
-            35.5,
-            "body"
-          ],
-          [
-            183,
+            176,
             37,
             "body"
-          ],
-          [
-            207,
-            37,
-            "body"
-          ],
-          [
-            209,
-            38.5,
-            "ring"
-          ],
-          [
-            214,
-            38.5,
-            "ring"
           ]
         ],
-        "head": {
-          "d": 50,
-          "grille": "silver",
-          "band": 232,
-          "from": 214
-        },
-        "logo": {
-          "at": 198,
-          "h": 7
-        },
-        "model": "ULXD2",
-        "series": "ULX-D",
-        "display": {
-          "from": 142,
-          "to": 154,
-          "w": 21,
-          "lines": [
-            "G51  478.350",
-            "ULXD2"
-          ]
-        },
-        "button": [
-          126,
-          135
-        ]
+        "joint": 176,
+        "capsule": "cap_shure_sm58",
+        "panel": {
+          "model": "ULXD2",
+          "plate": {
+            "y": [
+              114,
+              162
+            ],
+            "w": 23
+          },
+          "display": {
+            "y": 148,
+            "w": 19,
+            "h": 11,
+            "lines": [
+              "1:01  G51",
+              "478.350",
+              "ShureULXD"
+            ],
+            "oled": false
+          },
+          "ir": {
+            "y": 138,
+            "w": 19,
+            "h": 3.5
+          },
+          "rocker": {
+            "y": 124,
+            "w": 16,
+            "h": 9
+          },
+          "series": {
+            "text": "ULX-D",
+            "y": 62
+          }
+        }
       }
     }
   }

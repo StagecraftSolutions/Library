@@ -1,0 +1,85 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cap_sennheiser_mmd835",
+  "name": "Sennheiser MMD 835 Kapsel",
+  "shortName": "MMD 835",
+  "category": "funk/kapseln",
+  "kind": "accessory",
+  "manufacturer": "Sennheiser",
+  "partNumber": "MMD 835-1",
+  "description": "Dynamische Nierenkapsel.",
+  "url": "https://www.sennheiser.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "capsule:cap_sennheiser_mmd835",
+    "order": 3,
+    "extra": {
+      "capsule": {
+        "family": "ewdx",
+        "collar": [
+          [
+            0,
+            40
+          ],
+          [
+            2,
+            41
+          ],
+          [
+            16,
+            41
+          ],
+          [
+            18,
+            44
+          ]
+        ],
+        "grille": [
+          [
+            18,
+            43
+          ],
+          [
+            22,
+            48
+          ],
+          [
+            30,
+            50
+          ],
+          [
+            44,
+            49.5
+          ],
+          [
+            54,
+            45
+          ],
+          [
+            62,
+            34
+          ],
+          [
+            67,
+            18
+          ],
+          [
+            68,
+            0
+          ]
+        ],
+        "color": "black",
+        "ring": 34,
+        "logo": 9
+      }
+    }
+  }
+}

@@ -28,6 +28,8 @@
       { "id": "empfaenger", "name": "Funkempfänger", "description": "Empfänger für Funkmikrofone." },
       { "id": "inear", "name": "In-Ear-Sender", "description": "Sender für In-Ear-Monitoring." },
       { "id": "handsender", "name": "Handsender", "description": "Funkmikrofon-Handsender, mit 3D-Modell für Schubladen-Inlays." },
+      { "id": "taschensender", "name": "Taschensender", "description": "Funk-Taschensender (Beltpacks), mit 3D-Modell für Schubladen-Inlays." },
+      { "id": "kapseln", "name": "Mikrofonkapseln", "description": "Wechselkapseln für Funkmikrofon-Handsender." },
       { "id": "antennen", "name": "Antennen & RF-Zubehör", "description": "Antennenverteiler, Combiner, Spectrum Manager." }
     ] },
   { "id": "video", "name": "Video", "icon": "video", "description": "Bildmischer, Kreuzschienen, Konverter, Recorder, Streaming, Monitoring, LED-Steuerung und Bildschirme.",

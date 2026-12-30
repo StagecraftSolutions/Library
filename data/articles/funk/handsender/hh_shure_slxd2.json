@@ -1,0 +1,124 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_slxd2",
+  "name": "Shure SLXD2 Handsender",
+  "shortName": "SLXD2 SLX-D",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "SLXD2/SM58",
+  "description": "SLX-D-Digitalhandsender, Griff 176 × 37 mm ohne Kapsel, 147 g.",
+  "url": "https://pubs.shure.com/view/guide/SLXD/en-US.pdf",
+  "weightKg": 0.147,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_slxd2",
+    "order": 5,
+    "extra": {
+      "handheld": {
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            21,
+            "cap"
+          ],
+          [
+            3,
+            25,
+            "cap"
+          ],
+          [
+            25,
+            26,
+            "cap"
+          ],
+          [
+            28,
+            35,
+            "body"
+          ],
+          [
+            31,
+            36.6,
+            "body"
+          ],
+          [
+            99,
+            37,
+            "body"
+          ],
+          [
+            100,
+            35.6,
+            "ring"
+          ],
+          [
+            101.5,
+            37,
+            "body"
+          ],
+          [
+            176,
+            37.2,
+            "body"
+          ]
+        ],
+        "joint": 176,
+        "capsule": "cap_shure_sm58",
+        "panel": {
+          "model": "SLXD2",
+          "plate": {
+            "y": [
+              104,
+              171
+            ],
+            "w": 23
+          },
+          "display": {
+            "y": 152,
+            "w": 17,
+            "h": 14,
+            "lines": [
+              "Shure1",
+              "470.525",
+              "8:15"
+            ],
+            "oled": true
+          },
+          "buttons": {
+            "y": 136,
+            "gap": 13,
+            "labels": [
+              "menu",
+              "enter"
+            ]
+          },
+          "led": {
+            "y": 126.5
+          },
+          "knob": {
+            "y": 115
+          },
+          "series": {
+            "text": "SLX-D",
+            "y": 62
+          }
+        }
+      }
+    }
+  }
+}
