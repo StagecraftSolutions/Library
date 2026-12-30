@@ -243,6 +243,8 @@ Welche Körper in 3D auf den Frontplatten stehen, steht in dieser Datei, nicht i
 - `materials`: Name → `[Farbe, Glanz, Spiegelfarbe]`.
 - `connectors.<Stecker oder Stecktyp>`: Modell für Einbaustecker in Steckerfeldern. Ein Eintrag für den einzelnen Stecker geht vor dem Typ;
   weitere Angaben (`s`, `w`, `c`, `g`) gehen an das Modell.
+- Teile mit `"fl": 1` sind der Befestigungsflansch. In Steckerfeldern ersetzt die Rackmanufaktur ihn bei D-Steckern durch den D-Flansch
+  (26 × 31 mm) und lässt ihn beim Einbau von hinten weg.
 - Material `phase` nimmt die Aderfarbe aus `c` (`L1`, `L2`, `L3`, `N`, `PE`). `pins` an `contacts` legt die Polzahl fest.
 - Sicherungsautomaten (`mcb`, `rcd`) berechnet die Rackmanufaktur aus Teilung und Höhe.
 - Griffbügel und Netzschalter folgen aus Breite und Höhe des Elements und werden von der Rackmanufaktur berechnet.
