@@ -102,9 +102,9 @@
   // ---------- WebGL ----------
   const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 mvp;uniform mat4 rot;varying vec3 vn;varying vec3 vc;
     void main(){vn=(rot*vec4(n,0.)).xyz;vc=c;gl_Position=mvp*vec4(p,1.);}`;
-  const FS = `precision mediump float;varying vec3 vn;varying vec3 vc;
+  const FS = `precision mediump float;varying vec3 vn;varying vec3 vc;uniform vec2 lum;
     void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;
-    float d=.38+.55*max(dot(n,normalize(vec3(.35,.6,.75))),0.)+.22*max(dot(n,normalize(vec3(-.6,-.2,.5))),0.);
+    float d=.38*lum.x+lum.y*(.55*max(dot(n,normalize(vec3(.35,.6,.75))),0.)+.22*max(dot(n,normalize(vec3(-.6,-.2,.5))),0.));
     gl_FragColor=vec4(vc*d,1.);}`;
 
   function build(parts, upZ, scale) {
@@ -156,7 +156,7 @@
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
     }
-    const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot');
+    const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum');
     gl.enable(gl.DEPTH_TEST);
 
     const center = [0, 1, 2].map(k => (g.min[k] + g.max[k]) / 2);
@@ -187,6 +187,7 @@
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
       gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv)));
       gl.uniformMatrix4fv(uRot, false, new Float32Array(rot));
+      gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
       gl.drawArrays(gl.TRIANGLES, 0, g.count);
     };
     const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
@@ -203,7 +204,7 @@
     canvas.addEventListener('wheel', e => { e.preventDefault(); st.zoom = Math.max(0.2, Math.min(4, st.zoom * Math.exp(e.deltaY * 0.0015))); redraw(); }, { passive: false });
     canvas.addEventListener('dblclick', () => { base = 0; Object.assign(st, { yaw: VIEWS.iso[0], pitch: VIEWS.iso[1], zoom: 1 }); redraw(); });
     new ResizeObserver(() => { base = 0; redraw(); }).observe(el);
-    redraw();
+    window.Light3D.on(canvas, redraw); redraw();
 
     const dims = [0, 1, 2].map(k => g.max[k] - g.min[k]);   // Breite (x), Höhe (y), Tiefe (z)
     return {

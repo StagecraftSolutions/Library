@@ -2,8 +2,10 @@
 //  – Geräte mit maßstäblicher Ansicht: Gehäuse aus Breite, Höhe und Einbautiefe, Ansichten als Textur, Anschlüsse und
 //    Bedienteile als Körper aus data/meta/models3d.json (derselbe Code wie in der Rackmanufaktur, assets/rack3d.js)
 //  – Einbaustecker: Körpermaße (body3d) und Modell der Vorderseite, eingebaut in ein Stück Blech
+//  – Blenden, Wannen, Schubladen, Inlays, Handsender und Taschensender: Zeichenfunktionen der Rackmanufaktur
+//    (assets/parts3d.js) mit den Maßen aus parts.json
 //  – Geräte ohne Ansicht: nur der Hüllkörper aus den Maßen
-// Nutzung: const v = await Device3D.mount(element, { kind, article, view, models, con, conKey }); v.view('rear'); v.dims
+// Nutzung: const v = await Device3D.mount(element, { kind, article, view, models, con, conKey, parts }); v.view('rear'); v.dims
 (() => {
   'use strict';
   const W19 = 482.6, HE = 44.45, PLATE = 3;
@@ -118,6 +120,46 @@
     return { group: g, dims: null };
   }
 
+  // Einbauteile: article.part3d = { kind, … } (aus scripts/build.mjs), parts = api/v1/rackmanufaktur/parts.json
+  async function buildPart(THREE, p, parts) {
+    await Promise.all([script('parts3d.js'), ...['500', '600', '700', 'italic 700'].map(w => document.fonts.load(`${w} 20px "Barlow Condensed"`).catch(() => {}))]);
+    const P = window.Parts3D(THREE, parts), K = P.kit(), g = new THREE.Group(), h = p.he * P.HE - .8, it = { ...p, devs: [] };
+    if (p.kind === 'shelf') {
+      P.shelf(THREE, K, g, it, h);
+      for (const s of [-1, 1]) K.plate(g, s < 0 ? -P.W19 / 2 : P.W19 / 2 - 17, s < 0 ? 17 - P.W19 / 2 : P.W19 / 2, 0, h, -3, 0, K.mat(0x202226, 22, 0x34383e), P.earHoles(h, s));   // Rackohren
+      return { group: g, dims: [P.W19, h, P.shelfDepth(it)] };
+    }
+    if (p.kind === 'drawer') {
+      P.drawer(THREE, K, g, it, h);
+      const tray = g.children.find(o => o.userData.tray !== undefined || o.userData.travel), set = on => { tray.position.z = on ? tray.userData.travel : 0; };
+      set(true);
+      return { group: g, dims: [P.W19, h, P.drawerDepth(it)], toggle: { label: 'Geöffnet', set } };
+    }
+    if (p.kind === 'inlay') {
+      const I = P.INLAYS[p.id].inlay; P.inlay(THREE, K, g, it, I, 0, 0);
+      const gear = g.children[0].children.slice(1);
+      return { group: g, dims: [I.w, I.h, I.d], toggle: gear.length ? { label: 'Mit Sendern', set: on => gear.forEach(o => { o.visible = on; }) } : null };
+    }
+    if (p.kind === 'handheld') {   // liegt quer, Bedienfeld nach vorn
+      const S = P.HANDHELDS[p.id].handheld, C = P.CAPSULES[p.capsule || S.capsule], c = C.capsule;
+      P.mic(THREE, K, g, S, { ...c, short: C.short }); g.rotation.x = Math.PI / 2;
+      const wide = Math.max(...S.profile.map(q => q[1]), ...c.collar.map(q => q[1]), ...c.grille.map(q => q[1]));
+      return { group: g, dims: [S.joint + c.grille[c.grille.length - 1][0], wide], dimsTitle: 'Länge × größter Durchmesser' };
+    }
+    if (p.kind === 'bodypack') {
+      const S = P.BODYPACKS[p.id].bodypack; P.pack(THREE, K, g, S);
+      g.children[0].rotation.z = 0;   // im Inlay liegt er quer, hier steht er
+      g.traverse(o => {   // und die Antenne steht gerade statt im Antennenkanal des Inlays zu liegen
+        if (o.geometry?.type !== 'TubeGeometry') return;
+        const { path, radius } = o.geometry.parameters, a = path.getPoint(0), b = a.clone().setY(a.y + path.getLength());
+        o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 1, radius, 12);
+      });
+      return { group: g, dims: [S.w, S.h, S.d], dimsTitle: 'Breite × Höhe × Tiefe ohne Antenne' };
+    }
+    // Beschriftungsblende: im Konfigurator kommt das Blech aus der Frontansicht, hier eine glatte Platte
+    P.cover(THREE, K, g, p.kind === 'label' ? { ...it, kind: 'blank' } : it, h); return { group: g, dims: [P.W19, h], dimsTitle: 'Breite × Höhe' };
+  }
+
   const VIEWS = { iso: [.6, 1.1], front: [0, Math.PI / 2], rear: [Math.PI, Math.PI / 2], side: [Math.PI / 2, Math.PI / 2], top: [0, .001], bottom: [0, Math.PI - .001] };
 
   let live = null;   // höchstens eine Ansicht gleichzeitig, sonst gehen dem Browser die WebGL-Kontexte aus
@@ -128,7 +170,7 @@
     r.dispose(); r.forceContextLoss();
   }
 
-  async function mount(el, { article, view, models, con, conKey, alive = () => true }) {
+  async function mount(el, { article, view, models, con, conKey, parts, alive = () => true }) {
     const THREE = await load();
     if (!alive()) return null;
     if (models) window.Rack3D.setModels(slimTabs(models));
@@ -136,13 +178,15 @@
     let r;
     try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { throw Object.assign(new Error('WebGL nicht verfügbar'), { code: 'webgl' }); }
     let built;
-    try { built = conKey ? buildConnector(THREE, conKey, con) : await buildDevice(THREE, article, view, Math.min(4096, r.capabilities.maxTextureSize)); }
+    try { built = conKey ? buildConnector(THREE, conKey, con) : article.part3d && parts ? await buildPart(THREE, article.part3d, parts) : await buildDevice(THREE, article, view, Math.min(4096, r.capabilities.maxTextureSize)); }
     catch (e) { r.dispose(); throw e; }
     if (!alive()) { r.dispose(); return null; }
     r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputEncoding = THREE.sRGBEncoding;
     const scene = new THREE.Scene(); scene.add(built.group);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xa9b3c2, 1.25));
-    for (const [i, p] of [[.7, [.5, 1, .8]], [.4, [-.6, .3, -1]]]) { const l = new THREE.DirectionalLight(0xffffff, i); l.position.set(...p); scene.add(l); }
+    const glow = article?.part3d && parts && article.part3d.kind !== 'inlay' ? 1.5 : 1;   // schwarze Bleche und Sender sonst kaum zu erkennen
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xa9b3c2), dirs = []; scene.add(hemi);
+    for (const [i, p] of [[.7, [.5, 1, .8]], [.4, [-.6, .3, -1]]]) { const l = new THREE.DirectionalLight(0xffffff); l.position.set(...p); scene.add(l); dirs.push([l, i]); }
+    const lights = () => { hemi.intensity = 1.25 * glow * window.Light3D.ambient; for (const [l, i] of dirs) l.intensity = i * glow * window.Light3D.direct; };
     const box = new THREE.Box3().setFromObject(built.group), mid = box.getCenter(new THREE.Vector3()), ext = box.getSize(new THREE.Vector3());
     const rad = ext.length() / 2, cam = new THREE.PerspectiveCamera(30, 1, rad / 100, rad * 30);
     const st = { th: VIEWS.iso[0], ph: VIEWS.iso[1], zoom: 1, tgt: mid.clone() };
@@ -164,7 +208,7 @@
         dist = Math.max(dist, p.dot(Z) + Math.abs(p.dot(X)) / (t * asp), p.dot(Z) + Math.abs(p.dot(Y)) / t);
       }
       cam.position.copy(st.tgt).addScaledVector(dir, dist * 1.08 * st.zoom); cam.updateMatrixWorld();
-      r.render(scene, cam);
+      lights(); r.render(scene, cam);
     };
     const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
     const ptr = new Map(); let pinch = 0;
@@ -185,9 +229,10 @@
     cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0015)); }, { passive: false });
     const go = n => { const v = VIEWS[n]; if (!v) return; Object.assign(st, { th: v[0], ph: v[1], zoom: 1 }); st.tgt.copy(mid); redraw(); };
     cv.addEventListener('dblclick', () => go('iso'));
-    const ro = new ResizeObserver(redraw); ro.observe(el);
+    const ro = new ResizeObserver(redraw); ro.observe(el); window.Light3D.on(cv, redraw);
     live = { r, scene, ro }; draw();
-    return { dims: built.dims, view: go };
+    const T = built.toggle;
+    return { dims: built.dims, dimsTitle: built.dimsTitle, view: go, toggle: T && { label: T.label, set: on => { T.set(on); redraw(); } } };
   }
 
   window.Device3D = { mount, dispose };

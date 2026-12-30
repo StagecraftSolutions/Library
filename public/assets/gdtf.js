@@ -235,8 +235,8 @@ window.GDTF = (() => {
         ['Farb-/Goboräder', kids(kids(t, 'Wheels')[0], 'Wheel').map(w => at(w, 'Name')).join(', ')]].filter(([, v]) => v);
       const from = [['Hochgeladen', f.uploader === 'Manuf.' ? 'vom Hersteller' : 'von einem Nutzer'], ['Konto', f.creator], ['Revision', f.revision], ['Geändert', day(f.lastModified)], ['GDTF-Version', f.version], ['Bewertung', +f.rating ? `${nf(+f.rating, 1)} von 5` : ''], ['Revisions-ID', String(+f.rid)]].filter(([, v]) => v);
       const dl = l => `<dl class="kv">${l.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-      $('#gdtfBody').innerHTML = `<section><h3>3D-Ansicht</h3><div class="m3d big room" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
-          <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${[['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']].map(([k, n], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</span><span class="dims" id="m3d-dims"></span></div>
+      $('#gdtfBody').innerHTML = `<section><h3>3D-Ansicht</h3><div class="m3d big" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
+          <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${[['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']].map(([k, n], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</span>${window.Light3D.control()}<span class="dims" id="m3d-dims"></span></div>
           <p class="m3dnote" id="gdtfNote">Ziehen dreht, Mausrad oder zwei Finger zoomen, Doppelklick setzt zurück.</p></section>
         ${at(t, 'Description') ? `<p class="desc">${esc(at(t, 'Description'))}</p>` : ''}
         ${kv.length ? `<section><h3>Daten</h3>${dl(kv)}</section>` : ''}
