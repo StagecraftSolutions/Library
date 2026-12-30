@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_klammer_kunststoff",
+  "name": "Bütec Podestklammer Kunststoff",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Bütec",
+  "partNumber": "4700-001",
+  "description": "Klammer aus zwei Hälften, die im Nutenkanal zwei Platten zusammenzieht.",
+  "url": "https://www.hawego.de/buetec-podest-verbindungsklammer-kunststoff-bu-4700-001",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-buetec-std"]
+  },
+  "weightKg": 0.3,
+  "specs": {
+    "system": "Bütec",
+    "function": "Platte an Platte",
+    "connects": "zwei Bütec-Platten Standard, Standard Plus oder Master",
+    "requiredWhen": "je angestellter Platte 2 an der Längsseite und 2 an der kurzen Seite",
+    "material": "Kunststoff (PVC)",
+    "torqueNm": null,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.connects","specs.material"],
+      "ref": "hawego, Verbindungsklammer Kunststoff",
+      "url": "https://www.hawego.de/buetec-podest-verbindungsklammer-kunststoff-bu-4700-001"
+    },
+    {
+      "for": ["specs.requiredWhen"],
+      "ref": "Bütec Anleitung Steckbeinpodeste, S. 8",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/anleitung_steckbeinpodeste_de.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_klammer_kunststoff.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

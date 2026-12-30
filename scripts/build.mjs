@@ -75,6 +75,10 @@ const articles = db.articles.map(({ data }) => {
   if (open.length) a.open = open;
   // nur in der API: Einbauausschnitt (eigener oder D-Norm) mit Text und Pfad zur DXF-Datei
   const c = cutoutOf(a);
+  // nur in der API: woraus die Katalogseite die 3D-Ansicht zeigt (eigene Datei, Ansicht, Steckermaße, nur Hüllkörper)
+  const r = a.rack || {}, sized = r.depth && (r.units || (r.width && r.height)), con = a.rackmanufaktur?.key?.startsWith('con:') && ['d', 'panel'].includes(a.connector?.form);
+  const model3d = a.media?.model ? 'file' : v?.real && r.depth ? 'view' : con && a.body3d ? 'connector' : ['device19', 'device'].includes(a.kind) && sized ? 'box' : null;
+  if (model3d) a.model3d = model3d;
   if (c) a.panelCutout = { ...c, text: cutoutText(c), dxf: `dxf/${a.id}.dxf` };
   return a;
 })
@@ -126,7 +130,7 @@ const cols = [
   ['gewicht_kg', a => a.weightKg], ['preis_eur', a => a.price?.eur], ['preisquelle', a => a.price?.source],
   ['stecker_vorn', a => sideTxt(a.connector?.front)], ['stecker_hinten', a => sideTxt(a.connector?.rear)],
   ['varianten', a => a.variants?.length], ['ansicht', a => a.view ? [a.view.front && 'vorn', a.view.rear && 'hinten'].filter(Boolean).join('+') : ''], ['ungeprueft', a => a.status?.unchecked ? 1 : ''], ['platzhalter', a => a.status?.placeholder ? 1 : ''],
-  ['bild', a => a.media?.image ? (a.media.image.url || a.media.image.file) : ''], ['modell3d', a => a.media?.model ? (a.media.model.url || a.media.model.file) : ''], ['offene_felder', a => (a.open || []).length],
+  ['bild', a => a.media?.image ? (a.media.image.url || a.media.image.file) : ''], ['modell3d', a => a.media?.model ? (a.media.model.url || a.media.model.file) : ''], ['ansicht3d', a => a.model3d], ['offene_felder', a => (a.open || []).length],
   ['bestand', a => a.inventory?.qty], ['rackmanufaktur', a => a.rackmanufaktur?.key], ['url', a => a.url],
 ];
 const cell = v => {

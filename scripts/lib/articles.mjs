@@ -18,12 +18,13 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'media', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
   media: ['image', 'front', 'rear', 'model'],
-  mediaRef: ['url', 'file', 'format', 'up', 'note'],
+  mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
+  source: ['for', 'ref', 'url'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -65,6 +66,7 @@ export function canon(a) {
   if (x.mount) { x.mount = ordered(x.mount, ORDER.mount); if (x.mount.provides) x.mount.provides = x.mount.provides.map(p => ordered(p, ORDER.provide)); }
   if (x.media) { x.media = ordered(x.media, ORDER.media); for (const k of ORDER.media) if (x.media[k]) x.media[k] = ordered(x.media[k], ORDER.mediaRef); }
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
+  if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -293,6 +295,17 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (p.t === 'enum' && !p.o.includes(v)) e(`specs.${k} muss eines von ${p.o.join(', ')} sein`);
       }
     }
+    if (a.sources !== undefined) {
+      if (!Array.isArray(a.sources)) e('sources muss eine Liste sein');
+      else a.sources.forEach((q, i) => {
+        for (const k of Object.keys(q)) if (!ORDER.source.includes(k)) e(`sources[${i}].${k} ist unbekannt (for, ref, url)`);
+        if (!Array.isArray(q.for) || !q.for.length || q.for.some(k => typeof k !== 'string')) e(`sources[${i}].for: Liste der belegten Felder, z. B. ["specs.loadKnM2"]`);
+        str(q.ref, `sources[${i}].ref`, true);
+        if (q.url !== undefined && !/^https?:\/\//.test(q.url)) e(`sources[${i}].url muss mit http:// oder https:// beginnen`);
+      });
+    }
+    // Sicherheitsrelevante Werte nur mit Quelle
+    for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
     if (a.media !== undefined) {
       for (const [k, v] of Object.entries(a.media)) {
         if (!ORDER.media.includes(k)) { e(`media.${k} ist unbekannt (image, front, rear, model)`); continue; }
@@ -303,6 +316,7 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (k === 'model') {
           const fmt = v.format ?? modelFormat(v.url || v.file || '');
           if (!MODEL_FORMATS.includes(fmt)) e(`media.model: Format "${fmt || '?'}" unbekannt – Dateiendung oder format angeben (${MODEL_FORMATS.join(', ')})`);
+          if (v.schematic !== undefined && v.schematic !== true) e('media.model.schematic nur true oder weglassen');
           if (v.up !== undefined && !['y', 'z'].includes(v.up)) e('media.model.up muss "y" oder "z" sein');
         }
         if ((v.url === undefined) === (v.file === undefined)) e(`media.${k}: genau eines von url oder file angeben`);

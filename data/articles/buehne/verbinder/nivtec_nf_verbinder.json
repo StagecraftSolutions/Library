@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_nf_verbinder",
+  "name": "Nivtec N-F-Verbinder",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "402 01 0",
+  "description": "Verbindet die Treppe an den Nutseiten mit der Bühne, wo kein Fuß steht.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 0.6,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Platte an Platte",
+    "connects": "Treppe mit Nutseite der Bühne",
+    "requiredWhen": "Treppe an einer Nutseite ohne Fuß",
+    "material": "Stahl verzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.connects","specs.requiredWhen","specs.material"],
+      "ref": "Nivtec Catalogue 2019, S. 22 und 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_nf_verbinder.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

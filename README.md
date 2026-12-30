@@ -1,7 +1,7 @@
 # Library
 
 Artikeldatenbank von Stagecraft Solutions: 19″-Geräte, Geräte halber Breite, Steckverbinder, Blenden,
-Rackwannen, Schubladen, Rack-Cases, SYSBOXX und Zubehör – durchsuchbar im Browser, als JSON/CSV
+Rackwannen, Schubladen, Rack-Cases, SYSBOXX, Bühnenplatten und Zubehör – durchsuchbar im Browser, als JSON/CSV
 herunterladbar und über eine statische API abrufbar. Rackmanufaktur bezieht seine Produktdaten
 ausschließlich von hier.
 
@@ -27,7 +27,8 @@ ausschließlich von hier.
 | `data/meta/rackmanufaktur-drawers.json` | Schubladen-Serien des Konfigurators (welcher Artikel je Höhe, Tiefen, Schloss) |
 | `schema/article.schema.json` | JSON-Schema – Editoren wie VS Code schlagen damit Felder vor und markieren Fehler |
 | `scripts/build.mjs` | prüft alle Artikel und erzeugt `public/api/v1/` |
-| `scripts/sync-renderer.mjs` | übernimmt den Zeichencode der Ansichten und Stecker aus Rackmanufaktur nach `public/assets/rackview.*` |
+| `scripts/sync-renderer.mjs` | übernimmt den Zeichencode der Ansichten und Stecker aus Rackmanufaktur nach `public/assets/rackview.*` und den 3D-Code nach `public/assets/rack3d.js` |
+| `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile aus den Artikeldaten nach `data/media/` (`--check` prüft) |
 | `scripts/lib/cutout.mjs` | Einbauausschnitt der Steckverbinder (D-Norm oder eigener) und DXF-Erzeugung |
 | `public/index.html` | Katalogseite (ohne Build-Schritt, keine externen Quellen) |
 | `public/api/` | erzeugt, nicht in Git |

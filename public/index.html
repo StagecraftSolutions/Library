@@ -347,7 +347,13 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .m3d .vload{position:absolute;inset:0;display:grid;place-items:center;margin:0}
 .m3dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .m3dbar .dims{font:12px var(--mono);color:var(--muted);margin-left:auto}
-@media (max-width:640px){.m3d{height:260px}}
+.m3d.big{height:400px}
+.src{list-style:none;margin:0;padding:0;font-size:13.5px}
+.src li{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 14px;padding:7px 0;border-top:1px solid var(--line)}
+.src li:first-child{border-top:0}
+.src b{font-weight:500;color:var(--muted)}
+.src span{overflow-wrap:anywhere}
+@media (max-width:640px){.m3d,.m3d.big{height:280px}.src li{grid-template-columns:1fr}.m3dbar .seg button{padding:6px 8px;letter-spacing:.02em}}
 </style>
 </head>
 <body>
@@ -521,6 +527,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js"></script>
 <script src="assets/model3d.js"></script>
+<script src="assets/device3d.js"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -545,6 +552,7 @@ const ICON = {
   it: '<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
   strom: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
   rigging: '<path d="M12 3v6M8 21l4-12 4 12M6 21h12"/>',
+  buehne: '<path d="M3 8h18v3H3zM6 11v9M18 11v9M6 18l12-6"/>',
   kabel: '<path d="M6 3v5a3 3 0 0 0 6 0V5M9 3v2M18 21v-5a3 3 0 0 0-6 0v3M15 21v-2M12 8v8"/>',
 };
 const ico = (k, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k] || ICON.rack}</svg>`;
@@ -574,7 +582,7 @@ const catName = p => DB.cat[p]?.name || p;
 const catPath = p => DB.cat[p]?.names?.join(' › ') || p;
 const mountShort = a => a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
   : (a.mount?.fits || []).map(sysName).join(' · ');
-const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (a.media?.model ? '<span class="tag" title="3D-Modell vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
+const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (a.model3d && a.model3d !== 'box' ? '<span class="tag" title="3D-Ansicht vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
   + ((a.status?.unchecked ? '<span class="tag warn">ungeprüft</span>' : '') || (a.status?.placeholder ? '' : '<span class="tag ok">geprüft</span>'))
   + (a.open?.length ? ` <span class="tag open" title="${esc(a.open.map(openName).join(', '))}">${a.open.length} offen</span>` : '');
 
@@ -850,27 +858,52 @@ function viewsSection(a) {
   const hint = a.view ? '<p class="vload">Maßstäblich in mm. Mit der Maus auf einen Anschluss zeigen, um seine Funktion zu sehen.</p>' : '';
   return `<section><h3>Vorder- und Rückansicht${a.view ? ' · Anschlusspositionen' : ''}</h3><div class="views" id="views">${html}${hint}</div></section>`;
 }
+// 3D: eigene Datei (media.model) oder aus den Daten der Library erzeugt (Ansicht, Steckermaße, Außenmaße)
+const M3D_NOTE = {
+  view: 'Erzeugt aus der maßstäblichen Ansicht und der Einbautiefe, wie in der Rackmanufaktur. Die Tiefe der Anschlüsse ist angenähert.',
+  connector: 'Vereinfachter Körper, eingesetzt in ein Stück Blech.',
+  box: 'Nur der Hüllkörper aus den Außenmaßen: Für diesen Artikel ist noch keine Vorder- und Rückansicht gezeichnet.',
+};
 function modelSection(a) {
-  const m = a.media?.model, src = mediaSrc(m); if (!src) return '';
-  const fmt = m.format || window.Model3D.formatOf(src), can = window.Model3D.VIEWABLE.includes(fmt);
-  return `<section><h3>3D-Modell</h3>
-    ${can ? `<div class="m3d" id="m3d"><p class="vload">Modell wird geladen …</p></div>
-    <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${[['iso', '3D'], ['front', 'Vorn'], ['side', 'Seite'], ['top', 'Oben']].map(([k, t], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</span><span class="dims" id="m3d-dims"></span></div>
-    <p class="m3dnote">Ziehen zum Drehen, Mausrad zum Zoomen, Doppelklick setzt zurück.${m.note ? ' ' + esc(m.note) : ''}</p>`
-    : `<p class="sub" style="margin:0">Für ${esc(fmt.toUpperCase())} gibt es hier keine Vorschau.${m.note ? ' ' + esc(m.note) : ''}</p>`}
-    <div class="actions" style="margin-top:10px"><a class="btn" href="${esc(src)}" download>Modell herunterladen (${esc(fmt.toUpperCase())})</a></div></section>`;
+  const kind = a.model3d; if (!kind) return '';
+  const m = a.media?.model, src = mediaSrc(m), file = kind === 'file';
+  const fmt = file && (m.format || window.Model3D.formatOf(src)), can = !file || window.Model3D.VIEWABLE.includes(fmt);
+  const note = [file ? m.note : M3D_NOTE[kind]].filter(Boolean).map(esc).join(' ');
+  const views = [['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']];
+  return `<section><h3>3D-Ansicht${file && m.schematic ? ' <span class="tag warn">schematisch</span>' : ''}</h3>
+    ${can ? `<div class="m3d${file ? '' : ' big'}" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
+    <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${views.map(([k, t], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</span><span class="dims" id="m3d-dims"></span></div>
+    <p class="m3dnote">Ziehen dreht, Mausrad oder zwei Finger zoomen, Doppelklick setzt zurück. ${note}</p>`
+    : `<p class="sub" style="margin:0">Für ${esc(fmt.toUpperCase())} gibt es hier keine Vorschau. ${note}</p>`}
+    ${file ? `<div class="actions" style="margin-top:10px"><a class="btn" href="${esc(src)}" download>Modell herunterladen (${esc(fmt.toUpperCase())})</a></div>` : ''}</section>`;
 }
-let m3d = null;
+let m3d = null, conData, partsData;
+const rmJSON = n => fetch(`api/v1/rackmanufaktur/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+const getView = id => viewCache[id] ??= fetch(`api/v1/views/${encodeURIComponent(id)}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => x.view).catch(e => { delete viewCache[id]; throw e; });
 async function loadModel(a) {
-  const box = document.getElementById('m3d'), m = a.media.model;
+  const box = document.getElementById('m3d'), m = a.media?.model, alive = () => S.id === a.id && document.getElementById('m3d') === box;
   try {
-    m3d = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up });
-    if (S.id !== a.id) return;
+    let v;
+    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up });
+    else {
+      const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
+      const [view, parts, cons] = await Promise.all([a.view && getView(a.id), a.model3d === 'box' ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors'))]);
+      v = await window.Device3D.mount(box, { article: a, view, models: parts, conKey: key, con: key && cons.connectors[key], alive });
+    }
+    if (!v || !alive()) return;
+    m3d = v;
     const d = document.getElementById('m3d-dims');
-    if (d) d.textContent = m3d.dims.map(v => nf(v, v < 100 ? 1 : 0).replace(',0', '')).join(' × ') + ' mm';
+    if (d && v.dims && !m?.schematic) { d.textContent = v.dims.map(x => nf(x, x < 100 || x % 1 ? 1 : 0).replace(',0', '')).join(' × ') + ' mm'; d.title = 'Breite × Höhe × Tiefe'; }
   } catch (e) {
-    if (document.getElementById('m3d') === box) box.innerHTML = `<p class="vload">${e.code === 'webgl' ? 'Dieser Browser kann keine 3D-Vorschau zeigen.' : 'Modell konnte nicht geladen werden.'}</p>`;
+    console.error(e);
+    if (alive()) box.innerHTML = `<p class="vload">${e.code === 'webgl' ? 'Dieser Browser kann keine 3D-Ansicht zeigen.' : '3D-Ansicht konnte nicht geladen werden.'}</p>`;
   }
+}
+// Quellen der technischen Werte (Pflicht bei Traglasten)
+function sourcesSection(a) {
+  if (!a.sources?.length) return '';
+  const nm = k => openName(k);
+  return `<section><h3>Quellen</h3><ul class="src">${a.sources.map(q => `<li><b>${esc((q.for || []).map(nm).join(', '))}</b><span>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.ref)} ↗</a>` : esc(q.ref)}</span></li>`).join('')}</ul></section>`;
 }
 function mountSection(a) {
   const m = a.mount; if (!m || (!m.fits?.length && !m.provides?.length)) return '';
@@ -929,6 +962,7 @@ function detail(id, push = true) {
       ${mountSection(a)}
       <section><h3>Daten</h3><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v === null ? 'open' : ''}">${esc(v === null ? OPENTXT : v)}</dd></div>`).join('')}</dl></section>
       ${specsSection(a)}
+      ${sourcesSection(a)}
       ${io}${variants}
       ${a.open?.length ? `<p class="sub">Offen (${a.open.length}): ${esc(a.open.map(openName).join(', '))} – in der Artikeldatei steht dafür <code>null</code>.</p>` : ''}
       <div class="actions">
@@ -945,17 +979,16 @@ function detail(id, push = true) {
   dlg.scrollTop = 0;
   S.id = id; if (push) syncURL();
   if (a.view) loadView(a);
-  m3d = null; if (document.getElementById('m3d')) loadModel(a);
+  window.Device3D.dispose(); m3d = null; if (document.getElementById('m3d')) loadModel(a);
   if (document.getElementById('conviews')) loadConnector(a);
 }
 
 // Maßstäbliche Front-/Rückansicht (Daten aus data/views/<id>.json, gezeichnet wie in Rackmanufaktur)
 // Steckverbinder: Vorschau wie in Rackmanufaktur (Daten aus rackmanufaktur/connectors.json)
-let conData;
 async function loadConnector(a) {
   const box = () => document.getElementById('conviews'), key = a.rackmanufaktur.key.slice(4);
   try {
-    conData ??= await fetch('api/v1/rackmanufaktur/connectors.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    conData ??= await rmJSON('connectors');
     const c = conData.connectors[key];
     if (S.id !== a.id || !box() || !c) return;
     const front = c.mount === 'f' ? 'Von vorn eingebaut' : 'Vorderseite';
@@ -1001,7 +1034,7 @@ function cutoutSection(a) {
 const viewCache = {};
 async function loadView(a) {
   try {
-    const v = viewCache[a.id] ??= await fetch(`api/v1/views/${encodeURIComponent(a.id)}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => x.view);
+    const v = await getView(a.id);
     if (S.id !== a.id) return;
     const opt = { units: a.rack?.units || 1, silver: a.rackmanufaktur?.extra?.col === 'silver' };
     const size = v.w ? `${nf(v.w, 1).replace(',0', '')} × ${nf(v.h, 1).replace(',0', '')} mm` : `19″ · ${nf(opt.units, 1).replace(',0', '')} HE`;

@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_eco1_200x100",
+  "name": "Bütec Eco 1 Universal 200 × 100 cm",
+  "category": "buehne/podeste",
+  "kind": "stage_deck",
+  "manufacturer": "Bütec",
+  "description": "Rahmen mit Nutenkanal innen und außen; laut Hersteller mit vielen anderen Podestsystemen verbindbar.",
+  "url": "https://www.buetec.com/ch/produkte/buehnenpodeste/steckbeinpodeste/steckbeinpodest-eco.html",
+  "dimensions": {
+    "w": 2000,
+    "h": 90,
+    "d": 1000
+  },
+  "mount": {
+    "fits": ["stage"],
+    "provides": [
+      {"system": "leg-buetec-45-55"},
+      {"system": "leg-buetec-40-60", "optional": true},
+      {"system": "frame-buetec-eco"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "Bütec",
+    "series": "3010 Eco 1",
+    "panel": "Buche-Tischlerplatte oder Siebdruck",
+    "panelThickness": 22,
+    "loadKnM2": 7.5,
+    "loadNote": "750 kg/m² gleichmäßig verteilt, Punktlasten gesondert ermitteln. Anleitung: 750 kg/m² mit Horizontallast 1/10; 500 kg/m² mit 1/20, 1/10 oder 1/6 je nach Norm.",
+    "safetyFactor": 1.7,
+    "legSocket": "Zinkdruckguss-Ecke 45–55 mm (auf Wunsch 40–60 mm)",
+    "legPositions": 4,
+    "legInset": null,
+    "connection": "Nutenkanal innen und außen, Klemmstein Eco",
+    "clampsLong": null,
+    "clampsShort": null,
+    "legRule": null,
+    "braceHeight": 100,
+    "braceRule": "über",
+    "braceNote": "Bis 100 cm ohne Aussteifung, darüber mit Diagonalen und zusätzlich Beinklammern; über 150 cm nach Statik.",
+    "stackHeight": 95,
+    "frameWeightKg": 15
+  },
+  "sources": [
+    {
+      "for": [
+        "dimensions.h",
+        "specs.loadKnM2",
+        "specs.safetyFactor",
+        "specs.panelThickness",
+        "specs.stackHeight",
+        "specs.frameWeightKg"
+      ],
+      "ref": "Bütec Datenblatt Serie 3010 Eco 1, S. 1",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/buetec_eco_1_datenblatt_de.pdf"
+    },
+    {
+      "for": ["specs.loadNote","specs.braceHeight","specs.braceNote"],
+      "ref": "Bütec Anleitung Steckbeinpodeste, S. 4, 5 und 8",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/anleitung_steckbeinpodeste_de.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_eco1_200x100.glb",
+      "note": "Eigenes Modell aus den Datenblattmaßen. Profil und Ecken vereinfacht – kein Herstellermodell."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Bütec nennt zwei Grenzen für den Aufbau ohne Aussteifung: Anleitung 100 cm, Datenblatt 120 cm. Eingetragen ist der vorsichtigere Wert."
+}

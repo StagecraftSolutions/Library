@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_plattenverbinder",
+  "name": "Nivtec Plattenverbinder",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "401 20 0",
+  "description": "Sichert eingehängte Rampen und Sonderplatten mit umlaufender Nut zusätzlich an der Bühne.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 0.2,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Platte an Platte",
+    "connects": "eingehängte Rampen- und Sonderplatten mit der Bühne",
+    "material": "Aluminium",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.connects","specs.material"],
+      "ref": "Nivtec Catalogue 2019, S. 12, 23 und 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_plattenverbinder.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

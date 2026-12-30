@@ -17,5 +17,16 @@
   "desk": { "n": "Lose / Tisch", "d": "Steht frei auf Tisch, Boden oder im Case-Fach.", "parent": [] },
   "stand35": { "n": "Stativflansch 35 mm", "d": "Lautsprecher auf Stativ oder Distanzstange.", "parent": [] },
   "vesa": { "n": "VESA-Halterung", "d": "Bildschirme an Wand-, Tisch- oder Stativhalter.", "parent": [] },
-  "truss": { "n": "Traverse / Klammer", "d": "Scheinwerfer und Lautsprecher mit Haken oder Klammer an der Traverse.", "parent": [] }
+  "truss": { "n": "Traverse / Klammer", "d": "Scheinwerfer und Lautsprecher mit Haken oder Klammer an der Traverse.", "parent": [] },
+  "stage": { "n": "Podestsystem", "d": "Bühnenplatten mit Füßen und Verbindern. Füße und Klammern gehören zum jeweiligen System.", "parent": [] },
+  "leg-nivtec": { "n": "Beinaufnahme Nivtec", "d": "Beinaufnahme mit Doppel-Exzenterhebel für Rundfüße Ø 48,3 mm.", "parent": ["stage"], "host": "Nivtec-Platte" },
+  "leg-buetec-45-55": { "n": "Beinaufnahme Bütec 45–55 mm", "d": "Zinkdruckguss-Ecke mit Handrad für runde oder quadratische Füße von 45 bis 55 mm.", "parent": ["stage"], "host": "Bütec-Platte" },
+  "leg-buetec-40-60": { "n": "Beinaufnahme Bütec 40–60 mm", "d": "Zinkdruckguss-Ecke mit Handrad für runde oder quadratische Füße von 40 bis 60 mm.", "parent": ["stage"], "host": "Bütec-Platte" },
+  "frame-nivtec": { "n": "Rahmen Nivtec", "d": "Plattenrahmen mit Nut und Feder und vier Multifunktionsöffnungen.", "parent": ["stage"], "host": "Nivtec-Platte" },
+  "frame-buetec-std": { "n": "Rahmen Bütec Standard", "d": "Rahmenprofil mit einem Nutenkanal innen (Standard, Standard Plus, Kompakt).", "parent": ["stage"], "host": "Bütec-Platte" },
+  "frame-buetec-eco": { "n": "Rahmen Bütec Eco", "d": "Rahmenprofil mit Nutenkanal innen und außen (Eco 1).", "parent": ["stage"], "host": "Bütec-Platte" },
+  "frame-buetec-flex": { "n": "Rahmen Bütec Flexibel", "d": "Rahmenprofil 80 mm mit Nutenkanal innen und außen (Flexibel).", "parent": ["stage"], "host": "Bütec-Platte" },
+  "tube-48": { "n": "Rundrohr Ø 48,3 mm", "d": "Fuß oder Gerüstrohr Ø 48,3 mm für Kupplungen und Beinverbinder.", "parent": ["stage"], "host": "Nivtec-Fuß oder Rohr" },
+  "tube-sq50": { "n": "Steckbein 50 × 50 mm", "d": "Quadratisches Steckbein für Beinklammern.", "parent": ["stage"], "host": "Bütec-Steckbein" },
+  "tube-sq55": { "n": "Teleskopbein 55/50 mm", "d": "Quadratisches Teleskopbein für Beinklammern.", "parent": ["stage"], "host": "Bütec-Teleskopbein" }
 }

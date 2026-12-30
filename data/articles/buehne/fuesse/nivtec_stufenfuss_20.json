@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_stufenfuss_20",
+  "name": "Nivtec Stufenfuß 20 cm",
+  "category": "buehne/fuesse",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "205 01 0",
+  "description": "Aufsteckfuß für 20 cm Stufenhöhe.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-48"]
+  },
+  "weightKg": 0.6,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Stufe",
+    "connects": "Stufenplatte mit Fuß darunter",
+    "length": 200,
+    "profileSize": 48.3,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.profileSize"],
+      "ref": "Nivtec Catalogue 2019, S. 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_stufenfuss_20.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

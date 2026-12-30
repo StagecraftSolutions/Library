@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_teleskopbein_55_70_120",
+  "name": "Bütec Teleskopbein 55/50 mm, 70–120 cm (4 Stück)",
+  "category": "buehne/fuesse",
+  "kind": "stage_leg",
+  "manufacturer": "Bütec",
+  "partNumber": "4550-070",
+  "description": "Vier quadratische Teleskopbeine für 70 bis 120 cm Bühnenhöhe.",
+  "url": "https://www.hawego.de/buetec-teleskopbeine-55x50-mm-0-70-1-20-m-bu-4550-070",
+  "dimensions": {
+    "w": 55,
+    "h": null,
+    "d": 55
+  },
+  "mount": {
+    "fits": ["leg-buetec-45-55","leg-buetec-40-60"],
+    "provides": [
+      {"system": "tube-sq55"}
+    ]
+  },
+  "weightKg": 2.125,
+  "specs": {
+    "system": "Bütec",
+    "legType": "teleskop",
+    "stageHeightMin": 70,
+    "stageHeightMax": 120,
+    "step": null,
+    "profile": "quadratisch",
+    "profileSize": 55,
+    "profileInner": 50,
+    "wall": null,
+    "legLength": null,
+    "material": "Aluminium",
+    "packQty": 4,
+    "packWeightKg": 8.5,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.packWeightKg",
+        "specs.packQty",
+        "specs.stageHeightMin",
+        "specs.stageHeightMax",
+        "specs.profileSize",
+        "specs.profileInner",
+        "specs.material"
+      ],
+      "ref": "hawego, Bütec Teleskopbeine 55 × 50 mm",
+      "url": "https://www.hawego.de/buetec-teleskopbeine-55x50-mm-0-70-1-20-m-bu-4550-070"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_teleskopbein_55_70_120.glb",
+      "schematic": true,
+      "note": "Eigenes Modell eines Beins, eingefahren (70 cm). Längen angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Gewicht je Bein = Satzgewicht des Händlers geteilt durch vier."
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_podest_150x39",
+  "name": "Nivtec Podest 150 × 39 cm",
+  "shortName": "Nivtec 150×39",
+  "category": "buehne/podeste",
+  "kind": "stage_deck",
+  "manufacturer": "Nivtec",
+  "partNumber": "111 140",
+  "description": "Podestplatte mit Alurahmen und Multiplex-Belag. Nut, Feder und eingebaute Klick-Klack-Verriegelung verbinden die Platten ohne Klammern; vier Beinaufnahmen mit Exzenterhebel. Schmale Platte für die oberste Stufe.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 1500,
+    "h": 90,
+    "d": 390
+  },
+  "mount": {
+    "fits": ["stage"],
+    "provides": [
+      {"system": "leg-nivtec"},
+      {"system": "frame-nivtec"}
+    ]
+  },
+  "weightKg": 14.5,
+  "specs": {
+    "system": "Nivtec",
+    "panel": "Multiplex",
+    "panelThickness": 12,
+    "loadKnM2": 7.5,
+    "loadNote": "System nach DIN EN 13814. Niedriger bei Sonderausführungen (Klappe, 9-mm-Innenbelag, Acryl: 5 kN/m²; Design: 3,5 kN/m²).",
+    "legSocket": "Rundfuß Ø 48,3 mm, Doppel-Exzenterhebel",
+    "legPositions": 4,
+    "legInset": 75,
+    "connection": "2 × Nut, 2 × Feder, Klick-Klack-Verriegelung – keine Klammern nötig",
+    "clampsLong": 0,
+    "clampsShort": 0,
+    "legRule": "4-2-2-1",
+    "braceHeight": 80,
+    "braceRule": "ab",
+    "braceNote": "Diagonalen ab 80 cm, über 140 cm zusätzlich horizontale Riegel. Bis 200 cm mit Alufüßen. Anordnung nach Aufbauanleitung.",
+    "stackHeight": 90
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","dimensions.w","dimensions.d"],
+      "ref": "Nivtec Price List 2026 (Händler HDT), S. 1",
+      "url": "https://nivtec.s2.cdn-upgates.com/p/p6b297c16524f0-nivtec-price-list-2026-en.pdf"
+    },
+    {
+      "for": ["specs.panelThickness"],
+      "ref": "Nivtec Catalogue 2019, S. 8",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    },
+    {
+      "for": ["dimensions.h","specs.stackHeight"],
+      "ref": "Nivtec Catalogue 2012, PDF-S. 26",
+      "url": "https://nivtec.com/wp-content/uploads/2026/07/nivtec-catalouge-2012-double-small.pdf"
+    },
+    {
+      "for": ["specs.loadKnM2"],
+      "ref": "Nivtec Catalogue 2012, PDF-S. 26",
+      "url": "https://nivtec.com/wp-content/uploads/2026/07/nivtec-catalouge-2012-double-small.pdf"
+    },
+    {
+      "for": ["specs.loadNote"],
+      "ref": "Nivtec Catalogue 2012, PDF-S. 16–17",
+      "url": "https://nivtec.com/wp-content/uploads/2026/07/nivtec-catalouge-2012-double-small.pdf"
+    },
+    {
+      "for": ["specs.braceHeight","specs.braceNote","specs.legInset"],
+      "ref": "Nivtec Assembly Instruction 2023, S. 7–10",
+      "url": "https://nivtec.com/wp-content/uploads/2024/03/09.-Assembly-instruction_EN.pdf"
+    },
+    {
+      "for": ["specs.legRule","specs.connection"],
+      "ref": "Nivtec Catalogue 2019, S. 8",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_podest_150x39.glb",
+      "note": "Eigenes Modell aus den Katalogmaßen. Nut-, Feder- und Hebelform vereinfacht – kein Herstellermodell."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Die Aufbauanleitung gilt für das Raster 2 × 1 m. Beinachse 75 mm ab Außenkante ist aus den Geländermaßen der Anleitung (185/85 cm) abgeleitet, nicht direkt angegeben."
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_beinverbinder_110",
+  "name": "Nivtec Beinverbinder 110 mm",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "401 10 0",
+  "description": "Verbindet zwei benachbarte Füße Ø 48,3 mm, z. B. Treppe und Bühne. Breite 110 mm.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-48"]
+  },
+  "weightKg": 0.8,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Bein an Bein",
+    "connects": "zwei Füße Ø 48,3 mm",
+    "legs": 2,
+    "length": 110,
+    "profileSize": 48.3,
+    "material": "Stahl verzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.material"],
+      "ref": "Nivtec Catalogue 2019, S. 22 und 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_beinverbinder_110.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

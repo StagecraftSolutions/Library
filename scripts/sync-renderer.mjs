@@ -4,7 +4,7 @@
 //
 //   node scripts/sync-renderer.mjs [Pfad zu Rackmanufactur]
 //
-// Schreibt public/assets/rackview.js und public/assets/rackview.css (beide im Repository, nicht von Hand ändern).
+// Schreibt public/assets/rackview.js, public/assets/rackview.css und public/assets/rack3d.js (im Repository, nicht von Hand ändern).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -79,6 +79,34 @@ return { render, connector, HE, W19 };
 `;
 writeFileSync(join(ROOT, 'public', 'assets', 'rackview.js'), out);
 
+// ---------- 3D-Teile (Stecker, Regler, Griffe …) aus data/meta/models3d.json, gezeichnet mit three.js ----------
+const js3d = [
+  line('const HE = 44.45'),
+  between('const FINISH = {', 'const rearCut'),
+  line('const D_FP ='),
+  between('const dDrill = c =>', 'const dOK'),
+  line('const fpOf ='),
+  between('function conParts(', '/* 3D-Teile aus den Ansichtselementen'),
+  between('function w3Kit(', '/* Flächen mit 3D-Teilen'),
+].join('\n\n');
+const out3d = `// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur${commit ? ' (Commit ' + commit + ')' : ''} – nicht von Hand ändern.
+// 3D-Körper der Anschlüsse und Bedienteile (Maße in mm, x rechts, y oben, z aus der Fläche heraus). Braucht three.js.
+window.Rack3D = (() => {
+const WIRE = { models3d: null }, W3 = {};
+let CON = {};
+${js3d}
+
+return {
+  EAR, FINISH,
+  setModels: m => { WIRE.models3d = m; },
+  part: (THREE, e) => w3Part(THREE, e),
+  // Einbaustecker: con = Eintrag aus rackmanufaktur/connectors.json → Körper hinter der Blende, Modell der Vorderseite
+  connector(THREE, key, con) { CON = { [key]: con }; return { ...conParts(key), known: !!con.b3d, fp: fpOf(key), front: w3ConModel(THREE, key, con.mount) }; },
+};
+})();
+`;
+writeFileSync(join(ROOT, 'public', 'assets', 'rack3d.js'), out3d);
+
 // ---------- CSS ----------
 const style = html.slice(0, html.indexOf('</style>'));
 const CLS = /\.(pg-|ex|dev-|on-|earslot|pnl\b|port\b|(hole|screw|blankp|flange|face|facedk|pin|pinhole|tr1|tr1lt|pcblue|pcwhite|ocfib|rcaring|gold|cbody|cnum)(?![\w-]))/;
@@ -104,4 +132,4 @@ const css = `/* Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur${commit
 ${rules.join('\n')}
 `;
 writeFileSync(join(ROOT, 'public', 'assets', 'rackview.css'), css);
-console.log(`✓ rackview.js (${(out.length / 1024).toFixed(0)} kB) und rackview.css (${rules.length} Regeln, ${defs.length} Variablen) geschrieben`);
+console.log(`✓ rack3d.js (${(out3d.length / 1024).toFixed(0)} kB), rackview.js (${(out.length / 1024).toFixed(0)} kB) und rackview.css (${rules.length} Regeln, ${defs.length} Variablen) geschrieben`);

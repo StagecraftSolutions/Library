@@ -81,5 +81,12 @@
       { "id": "kabel", "name": "Konfektionierte Kabel", "description": "Fertige Kabel mit Steckern an beiden Enden." },
       { "id": "meterware", "name": "Meterware", "description": "Kabel von der Rolle." },
       { "id": "adapter", "name": "Adapter", "description": "Adapter, Peitschen, Splitter." }
+    ] },
+  { "id": "buehne", "name": "Bühne & Podeste", "icon": "buehne", "description": "Bühnenplatten, Füße, Klammern und Aussteifung für Podeste (Nivtec, Bütec) mit 3D-Modellen.",
+    "children": [
+      { "id": "podeste", "name": "Bühnenplatten", "description": "Podestplatten mit Alurahmen, Traglast und Beinaufnahme." },
+      { "id": "fuesse", "name": "Füße & Beine", "description": "Steckfüße fest, mit Nivellierung und teleskopierbar, je Bühnenhöhe." },
+      { "id": "verbinder", "name": "Klammern & Verbinder", "description": "Podestklammern, Beinklammern, Klemmsteine, Adapter und Kupplungen." },
+      { "id": "aussteifung", "name": "Aussteifung & Unterbau", "description": "Diagonalrohre, Spindeln, Rosetten und Bodenschoner." }
     ] }
 ]

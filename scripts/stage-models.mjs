@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder) aus den Artikeldaten nach data/media/<id>.glb.
+//   node scripts/stage-models.mjs           schreibt alle Modelle
+//   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
+// Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
+// Ursprung: Platte = Mitte, y 0 ist die Oberkante des Belags. Fuß = Achse, y 0 ist die Standfläche. Verbinder = Mitte.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadAll, DATA } from './lib/articles.mjs';
+
+const COLOR = {
+  alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
+  brown: [.27, .19, .14], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
+};
+// ---------- Grundkörper: Dreiecke je Farbe ----------
+class Mesh {
+  constructor() { this.p = {}; }
+  tri(m, ...v) { (this.p[m] ??= []).push(...v[0], ...v[1], ...v[2]); }
+  quad(m, a, b, c, d) { this.tri(m, a, b, c); this.tri(m, a, c, d); }
+  box(m, x0, y0, z0, x1, y1, z1) {
+    const P = (x, y, z) => [x ? x1 : x0, y ? y1 : y0, z ? z1 : z0];
+    this.quad(m, P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)); this.quad(m, P(1, 0, 0), P(0, 0, 0), P(0, 1, 0), P(1, 1, 0));
+    this.quad(m, P(1, 0, 1), P(1, 0, 0), P(1, 1, 0), P(1, 1, 1)); this.quad(m, P(0, 0, 0), P(0, 0, 1), P(0, 1, 1), P(0, 1, 0));
+    this.quad(m, P(0, 1, 1), P(1, 1, 1), P(1, 1, 0), P(0, 1, 0)); this.quad(m, P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1));
+  }
+  // Drehkörper um eine Achse durch c, von a bis b; ri = Innenradius (Rohr), n = Ecken
+  cyl(m, axis, c, a, b, r, { ri = 0, n = 28, r2 = r, turn = 0 } = {}) {
+    const at = (rad, i, t) => { const w = turn + i / n * 2 * Math.PI, u = rad * Math.cos(w), v = rad * Math.sin(w); return axis === 'y' ? [c[0] + v, t, c[1] + u] : axis === 'x' ? [t, c[0] + u, c[1] + v] : [c[0] + u, c[1] + v, t]; };
+    for (let i = 0; i < n; i++) {
+      this.quad(m, at(r, i, a), at(r, i + 1, a), at(r2, i + 1, b), at(r2, i, b));
+      if (ri) {
+        this.quad(m, at(ri, i + 1, a), at(ri, i, a), at(ri, i, b), at(ri, i + 1, b));
+        this.quad(m, at(ri, i, a), at(ri, i + 1, a), at(r, i + 1, a), at(r, i, a)); this.quad(m, at(r2, i, b), at(r2, i + 1, b), at(ri, i + 1, b), at(ri, i, b));
+      } else {
+        const A = axis === 'y' ? [c[0], a, c[1]] : axis === 'x' ? [a, c[0], c[1]] : [c[0], c[1], a], B = axis === 'y' ? [c[0], b, c[1]] : axis === 'x' ? [b, c[0], c[1]] : [c[0], c[1], b];
+        this.tri(m, A, at(r, i + 1, a), at(r, i, a)); this.tri(m, B, at(r2, i, b), at(r2, i + 1, b));
+      }
+    }
+  }
+  // Rechteckrohr stehend (y), Außenmaß s, Wand w
+  sq(m, x, z, y0, y1, s, w) {
+    const h = s / 2;
+    this.box(m, x - h, y0, z - h, x + h, y1, z - h + w); this.box(m, x - h, y0, z + h - w, x + h, y1, z + h);
+    this.box(m, x - h, y0, z - h + w, x - h + w, y1, z + h - w); this.box(m, x + h - w, y0, z - h + w, x + h, y1, z + h - w);
+  }
+  size() { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const v of Object.values(this.p)) for (let i = 0; i < v.length; i++) { a[i % 3] = Math.min(a[i % 3], v[i]); b[i % 3] = Math.max(b[i % 3], v[i]); } return b.map((x, i) => x - a[i]); }
+  glb(name) {
+    const mats = Object.keys(this.p), bufs = [], views = [], acc = []; let off = 0;
+    for (const m of mats) {
+      const f = new Float32Array(this.p[m].map(v => Math.round(v * 100) / 100 / 1000)), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+      f.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
+      bufs.push(Buffer.from(f.buffer)); views.push({ buffer: 0, byteOffset: off, byteLength: f.byteLength, target: 34962 });
+      acc.push({ bufferView: views.length - 1, componentType: 5126, count: f.length / 3, type: 'VEC3', min: lo, max: hi }); off += f.byteLength;
+    }
+    const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name }],
+      meshes: [{ name, primitives: mats.map((m, i) => ({ attributes: { POSITION: i }, material: i })) }],
+      materials: mats.map(m => ({ name: m, doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...COLOR[m], 1], metallicFactor: 0, roughnessFactor: .7 } })),
+      accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
+    let j = Buffer.from(JSON.stringify(doc)); j = Buffer.concat([j, Buffer.alloc((4 - j.length % 4) % 4, 32)]);
+    const bin = Buffer.concat(bufs), h = Buffer.alloc(12), c = (len, t) => { const x = Buffer.alloc(8); x.writeUInt32LE(len, 0); x.writeUInt32LE(t, 4); return x; };
+    h.write('glTF', 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + j.length + bin.length, 8);
+    return Buffer.concat([h, c(j.length, 0x4E4F534A), j, c(bin.length, 0x004E4942), bin]);
+  }
+}
+
+// ---------- Platten ----------
+function deck(a) {
+  const M = new Mesh(), { w, h, d } = a.dimensions, X = w / 2, Z = d / 2, s = a.specs, niv = s.system === 'Nivtec', pt = s.panelThickness, top = niv ? 'brown' : /Siebdruck/.test(s.panel) && !/Buche/.test(s.panel) ? 'film' : 'beech';
+  const lip = niv ? 6 : 5, web = 6, fl = 32, in_ = 14;   // Profil vereinfacht: Steg außen, Flansche nach innen
+  for (const [x0, x1, z0, z1, sx, sz] of [[-X, X, Z - web, Z, 0, -1], [-X, X, -Z, -Z + web, 0, 1], [-X, -X + web, -Z + web, Z - web, 1, 0], [X - web, X, -Z + web, Z - web, -1, 0]]) {
+    M.box('alu', x0, -h, z0, x1, 0, z1);
+    const F = (y0, y1, f) => M.box('alu', sx > 0 ? x1 : sx < 0 ? x0 - f : x0 + web, y0, sz > 0 ? z1 : sz < 0 ? z0 - f : z0, sx > 0 ? x1 + f : sx < 0 ? x0 : x1 - web, y1, sz > 0 ? z1 + f : sz < 0 ? z0 : z1);
+    F(-h, -h + 5, fl); F(-pt - 5, -pt, fl); if (!niv) F(-h + 34, -h + 38, in_);
+  }
+  M.box(top, -X + lip, -pt, -Z + lip, X - lip, 0 - (niv ? .5 : .5), Z - lip);
+  // Nut (vorn/links) und Feder (hinten/rechts) als Farbband in der Außenfläche; bei Eco/Flexibel äußerer Nutenkanal rundum
+  const band = (m, y0, y1, sides) => { const t = .6; if (sides.includes('f')) M.box(m, -X + 30, y0, Z - t, X - 30, y1, Z + .01); if (sides.includes('b')) M.box(m, -X + 30, y0, -Z - .01, X - 30, y1, -Z + t); if (sides.includes('l')) M.box(m, -X - .01, y0, -Z + 30, -X + t, y1, Z - 30); if (sides.includes('r')) M.box(m, X - t, y0, -Z + 30, X + .01, y1, Z - 30); };
+  if (niv) { band('hole', -46, -30, 'fl'); band('aluDark', -46, -30, 'br'); } else if (/Eco|Flexibel/.test(s.series)) band('hole', -h + 30, -h + 44, 'fblr');
+  // Beinaufnahmen
+  const ins = Math.min(s.legInset ?? 60, d / 2 - 45);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * (X - (s.legInset ?? 60)), z = sz * (Z - ins);
+    if (niv) {
+      M.cyl('aluDark', 'y', [x, z], -h + 2, -pt - 5, 33, { ri: 24.6 }); M.box('blue', x - sx * 34 - (sx > 0 ? 62 : 0), -h + 12, z - 7, x - sx * 34 + (sx > 0 ? 0 : 62), -h + 26, z + 7);
+      M.cyl('hole', 'y', [x, z], -.5, -.02, 17);
+    } else {
+      const p = (u, v, y0, y1, b, c, m) => M.box(m, Math.min(sx * (X - u), sx * (X - u - b)), y0, Math.min(sz * (Z - v), sz * (Z - v - c)), Math.max(sx * (X - u), sx * (X - u - b)), y1, Math.max(sz * (Z - v), sz * (Z - v - c)));
+      p(6, 6, -h + 1, -pt - 6, 100, 20, 'zinc'); p(6, 26, -h + 1, -pt - 6, 20, 80, 'zinc'); p(94, 94, -h + 14, -pt - 14, 12, 12, 'zinc');
+      M.cyl('steel', 'x', [-h + 34, z], Math.min(sx * (X - 88), sx * (X - 128)), Math.max(sx * (X - 88), sx * (X - 128)), 5, { n: 12 });
+      M.cyl('blue', 'x', [-h + 34, z], Math.min(sx * (X - 128), sx * (X - 146)), Math.max(sx * (X - 128), sx * (X - 146)), 24, { n: 16 });
+    }
+  }
+  if (niv && w >= 1500) M.box('alu', -20, -h + 8, -Z + 38, 20, -pt - 5, Z - 38);   // Mittelstrebe
+  if (!niv) for (let x = -X + 500; x < X - 100; x += 500) M.box('alu', x - 20, -h + 10, -Z + 38, x + 20, -pt - 5, Z - 38);
+  return M;
+}
+// ---------- Füße ----------
+function leg(a) {
+  const M = new Mesh(), s = a.specs, niv = s.system === 'Nivtec', R = s.profileSize / 2, hs = (s.stageHeight ?? s.stageHeightMin) * 10, len = hs - (niv ? 12 : 25);
+  if (niv) {
+    const spin = s.legType !== 'fest', y0 = spin ? 62 : 14;
+    if (spin) { M.cyl('blue', 'y', [0, 0], 0, 16, 45, { n: 6 }); M.cyl('steel', 'y', [0, 0], 16, y0 + 20, 12, { n: 18 }); M.cyl('steel', 'y', [0, 0], y0 - 22, y0 - 8, 19, { n: 6 }); }
+    else M.box('blue', -30, 0, -30, 30, y0, 30);
+    if (s.legType === 'teleskop') { const mid = Math.max(y0 + 60, len * .38); M.cyl('alu', 'y', [0, 0], y0, mid + 30, s.profileInner / 2, { ri: s.profileInner / 2 - 4 }); M.cyl('blue', 'y', [0, 0], mid, mid + 34, R + 5); M.cyl('alu', 'y', [0, 0], mid + 34, len, R, { ri: R - 4 }); for (let y = y0 + 20; y < mid - 8; y += 50) M.cyl('hole', 'z', [0, y], s.profileInner / 2 - .5, s.profileInner / 2 + .3, 5, { n: 12 }); }
+    else M.cyl('alu', 'y', [0, 0], y0, len, R, { ri: R - s.wall });
+    M.cyl('zinc', 'y', [0, 0], len - 14, len + .5, R + .4, { ri: 13 });
+  } else {
+    const wall = 3; M.box('black', -R, 0, -R, R, 8, R);
+    if (s.legType === 'teleskop') { const mid = Math.max(60, len * .3), r = s.profileInner / 2; M.box('black', -r, 0, -r, r, 8, r); M.sq('alu', 0, 0, 8, mid + 20, s.profileInner, wall); M.sq('alu', 0, 0, mid, len, s.profileSize, 2.4); M.cyl('steel', 'z', [0, mid + 22], R, R + 14, 7, { n: 12 }); M.box('black', -20, mid + 17, R + 14, 20, mid + 27, R + 22); for (let y = 24; y < mid - 8; y += 25) M.cyl('hole', 'z', [0, y], r - .5, r + .3, 4, { n: 10 }); }
+    else M.sq('alu', 0, 0, 8, len, s.profileSize, wall);
+  }
+  return M;
+}
+// ---------- Verbinder (Formen nach Abbildung, Maße angenommen) ----------
+const wing = (M, x, y, z) => { M.box('black', x - 26, y - 4, z, x + 26, y + 4, z + 14); M.cyl('black', 'z', [x, y], z - 6, z + 14, 10, { n: 16 }); };
+function coupler(M, r2, turn) {   // zwei Schellen Rücken an Rücken
+  const R = 24.15, half = (axis, c, r) => { M.cyl('zinc', axis, c, -25, 25, r + 7, { ri: r }); };
+  half('x', [0, -R - 9], R);
+  if (turn) half('x', [0, r2 + 9], r2); else M.cyl('zinc', 'y', [0, r2 + 9], -25, 25, r2 + 7, { ri: r2 });
+  M.cyl('steel', 'z', [0, 0], -9, 9, 17, { n: 20 });
+  for (const z of [-R - 9, r2 + 9]) M.cyl('steel', z < 0 || turn ? 'y' : 'z', z < 0 ? [0, z - 36] : turn ? [0, z + (r2 + 12)] : [38, 0], z < 0 || turn ? -30 : z - 30, z < 0 || turn ? 34 : z + 30, 7, { n: 12 });
+}
+const legClamp = (n, s) => M => {
+  const g = 8, p = s + g, L = s * 2 + g + 70, t = 6;
+  for (const z of n === 4 ? [-(p / 2 + s / 2 + t), p / 2 + s / 2] : [-(s / 2 + t), s / 2]) { M.box('zinc', -L / 2, -22, z, L / 2, 22, z + t); for (const y of [-22, 16]) M.box('zinc', -L / 2, y, z < 0 ? z - 8 : z + t, L / 2, y + 6, z < 0 ? z : z + t + 8); }
+  const Z = n === 4 ? p / 2 + s / 2 + t : s / 2 + t; M.cyl('steel', 'z', [0, 0], -Z - 12, Z + 12, 5, { n: 12 }); M.cyl('steel', 'z', [0, 0], -Z - 16, -Z, 10, { n: 6 }); wing(M, 0, 0, Z + 8);
+  if (n === 4) M.box('zinc', -L / 2, -18, -3, L / 2, 18, 3);
+};
+const plateClamp = (m, t) => M => {
+  M.box(m, -45, -30, -34, 45, -30 + t, 34); M.box(m, -45, -30, -34, 45, 34, -34 + t); M.box(m, -45, -30, 34 - t, 45, 34, 34);
+  M.box(m, -45, 28, -34, 45, 34, -20); M.box(m, -45, 28, 20, 45, 34, 34); M.box('aluDark', -45, -30 + t + 1, -4, 45, -30 + t + 7, 4);
+  M.cyl('steel', 'z', [0, 2], -44, 46, 5, { n: 12 }); M.cyl('steel', 'z', [0, 2], -46, -34, 9, { n: 6 }); wing(M, 0, 2, 44);
+};
+const stone = m => M => { M.box(m, -30, -22, -22, 30, -8, 22); M.box(m, -30, 8, -22, 30, 22, 22); M.box(m, -30, -8, -8, 30, 8, 8); M.cyl('steel', 'y', [0, 0], 22, 30, 9, { n: 6 }); };
+const linkBar = w => M => { for (const x of [-w / 2, w / 2]) { M.cyl('zinc', 'y', [x, 0], -18, 18, 31, { ri: 24.15 }); } M.box('zinc', -w / 2 + 28, -14, -5, w / 2 - 28, 14, 5); for (const x of [-w / 2, w / 2]) M.cyl('steel', 'z', [x, 0], 28, 46, 6, { n: 12 }); };
+const spindle = L => M => { M.box('zinc', -75, 0, -75, 75, 6, 75); M.cyl('steel', 'y', [0, 0], 6, L, 19, { ri: 15 }); for (let y = 30; y < L - 90; y += 12) M.cyl('zinc', 'y', [0, 0], y, y + 5, 20.5, { n: 20 }); M.cyl('zinc', 'y', [0, 0], L * .45, L * .45 + 32, 29); M.box('zinc', -95, L * .45 + 10, -9, 95, L * .45 + 22, 9); };
+const rosette = M => { for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4; M.cyl('zinc', 'y', [Math.sin(w) * 50, Math.cos(w) * 50], -4.5, 4.5, 15, { ri: 8, n: 14 }); } M.cyl('zinc', 'y', [0, 0], -4.5, 4.5, 42, { ri: 25 }); };
+const pad = (w, h) => M => { M.cyl('blue', 'y', [0, 0], 0, h, w, { n: 36 }); M.cyl('blue', 'y', [0, 0], h, h + 9, w, { ri: w - 6, n: 36 }); };
+const SHAPE = {
+  nivtec_plattenverbinder: M => { M.box('alu', -60, -5, -16, 60, 5, 16); for (const x of [-38, 38]) M.cyl('steel', 'y', [x, 0], -34, 12, 9, { n: 18 }); },
+  nivtec_beinverbinder_110: linkBar(110), nivtec_beinverbinder_150: linkBar(150),
+  nivtec_nf_verbinder: M => { M.cyl('zinc', 'y', [-55, 0], -18, 18, 31, { ri: 24.15 }); M.box('zinc', -27, -14, -5, 42, 14, 5); M.box('zinc', 42, -26, -28, 50, 26, 28); M.box('zinc', 50, 18, -28, 66, 26, 28); M.cyl('steel', 'z', [-55, 0], 28, 46, 6, { n: 12 }); },
+  nivtec_adapter_48: M => { M.cyl('alu', 'y', [0, 0], -90, 50, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], 50, 58, 34); M.cyl('steel', 'y', [0, 0], 58, 90, 12, { n: 18 }); },
+  nivtec_auflagebolzen_39: M => { M.cyl('zinc', 'y', [0, 0], -90, 0, 19.5); M.cyl('zinc', 'y', [0, 0], 0, 8, 32); M.cyl('zinc', 'y', [0, 0], 8, 60, 13); },
+  nivtec_stufenfuss_20: M => { M.cyl('alu', 'y', [0, 0], 0, 200, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], 186, 200.5, 24.5, { ri: 13 }); },
+  nivtec_bodenschoner_fuss: pad(40, 4), nivtec_bodenschoner_grundplatte: pad(55, 4), nivtec_bodenschoner_spindel: M => { M.box('blue', -85, 0, -85, 85, 5, 85); for (const s of [-1, 1]) { M.box('blue', -85, 5, s * 82 - 3, 85, 14, s * 82 + 3); M.box('blue', s * 82 - 3, 5, -79, s * 82 + 3, 14, 79); } },
+  layher_spindel_60: spindle(600), layher_spindel_80: spindle(800),
+  layher_anfangsstueck: M => { M.cyl('zinc', 'y', [0, 0], -90, 90, 28, { ri: 24.5 }); rosette(M); }, layher_rosette: M => { rosette(M); M.cyl('zinc', 'y', [0, 0], -26, 26, 31, { ri: 24.5 }); M.cyl('steel', 'x', [0, 38], -26, 26, 6, { n: 12 }); },
+  layher_drehkupplung: M => coupler(M, 24.15, 1), layher_normalkupplung: M => coupler(M, 24.15, 0), altrad_drehkupplung_48_38: M => coupler(M, 19, 1),
+  buetec_klammer_kunststoff: plateClamp('black', 9), buetec_klammer_zink: plateClamp('zinc', 7), buetec_klemmstein_eco: stone('black'), buetec_klemmstein_flexibel: M => { stone('black')(M); M.cyl('steel', 'z', [0, 0], 8, 34, 7, { n: 6 }); },
+};
+function connector(a) {
+  const M = new Mesh(), s = a.specs;
+  if (/^nivtec_rohr_/.test(a.id)) M.cyl('alu', 'x', [0, 0], -s.length / 2, s.length / 2, s.profileSize / 2, { ri: s.profileSize / 2 - s.wall, n: 36 });
+  else if (/^nivtec_adapterleiste/.test(a.id)) { const L = s.length / 2; M.box('alu', -L, -4, -25, L, 0, 25); M.box('alu', -L, 0, -25, L, 30, -21); M.box('alu', -L, -30, 21, L, -4, 25); }
+  else if (/^buetec_beinklammer/.test(a.id)) legClamp(s.legs, s.profileSize)(M);
+  else if (SHAPE[a.id]) SHAPE[a.id](M);
+  else return null;
+  return M;
+}
+
+const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector };
+const check = process.argv.includes('--check'), errs = [];
+let n = 0, bytes = 0;
+for (const { data: a } of loadAll().articles) {
+  if (!BUILD[a.kind]) continue;
+  const M = a.kind === 'stage_leg' && a.specs.profileSize ? leg(a) : a.kind === 'stage_leg' ? null : BUILD[a.kind](a);
+  if (!M) { errs.push(`${a.id}: keine Form in scripts/stage-models.mjs`); continue; }
+  if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }
+  const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen
+  if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > .5) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
+  const buf = M.glb(a.id), file = join(DATA, 'media', `${a.id}.glb`);
+  n++; bytes += buf.length;
+  if (!check) writeFileSync(file, buf); else if (!existsSync(file) || !readFileSync(file).equals(buf)) errs.push(`${a.id}.glb passt nicht zu den Daten – node scripts/stage-models.mjs ausführen`);
+}
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(`${n} Modelle ${check ? 'geprüft' : 'geschrieben'} (${Math.round(bytes / 1024)} kB)`);

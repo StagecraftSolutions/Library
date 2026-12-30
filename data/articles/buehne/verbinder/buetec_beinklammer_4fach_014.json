@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_beinklammer_4fach_014",
+  "name": "Bütec Beinklammer 4-fach, Teleskopbein 55 mm, Rahmen an Bein",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Bütec",
+  "partNumber": "4700-014",
+  "description": "Verschraubt vier benachbarte Teleskopbeine 55 × 55 mm, Ausführung „Rahmen an Bein“.",
+  "url": "https://www.hawego.de/buetec-podest-beinverbindungsklammern-bu-c-4700-006",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-sq55"]
+  },
+  "weightKg": 1.6,
+  "specs": {
+    "system": "Bütec",
+    "function": "Bein an Bein",
+    "connects": "4 × Teleskopbein 55 mm, Rahmen an Bein",
+    "legs": 4,
+    "profileSize": 55,
+    "requiredWhen": "über 100 cm Bühnenhöhe und bei Stufenaufbauten, in etwa 1/3 der Gesamthöhe; vom Händler generell empfohlen",
+    "material": "Zinkdruckguss",
+    "torqueNm": 24,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.legs","specs.profileSize"],
+      "ref": "hawego, Beinverbindungsklammern",
+      "url": "https://www.hawego.de/buetec-podest-beinverbindungsklammern-bu-c-4700-006"
+    },
+    {
+      "for": ["specs.requiredWhen","specs.torqueNm"],
+      "ref": "Bütec Anleitung Steckbeinpodeste, S. 5 und 8",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/anleitung_steckbeinpodeste_de.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_beinklammer_4fach_014.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -160,9 +160,19 @@
 
     const center = [0, 1, 2].map(k => (g.min[k] + g.max[k]) / 2);
     const radius = Math.hypot(...[0, 1, 2].map(k => g.max[k] - g.min[k])) / 2 || 1;
-    const FOV = 0.6, VIEWS = { iso: [-0.6, 0.45], front: [0, 0], side: [-Math.PI / 2, 0], top: [0, Math.PI / 2 - 0.001] };
+    const FOV = 0.6, VIEWS = { iso: [-0.6, 0.45], front: [0, 0], rear: [Math.PI, 0], side: [-Math.PI / 2, 0], top: [0, Math.PI / 2 - 0.001], bottom: [0, -Math.PI / 2 + 0.001] };
     const st = { yaw: VIEWS.iso[0], pitch: VIEWS.iso[1], zoom: 1 };
-    let queued = false;
+    // Abstand, bei dem der Hüllquader in der aktuellen Blickrichtung ganz ins Bild passt (mit Rand)
+    const half = [0, 1, 2].map(k => (g.max[k] - g.min[k]) / 2), tan = Math.tan(FOV / 2);
+    const need = (rot, asp) => {
+      let d = 0;
+      for (let i = 0; i < 8; i++) {
+        const [x, y, z] = apply(rot, i & 1 ? half[0] : -half[0], i & 2 ? half[1] : -half[1], i & 4 ? half[2] : -half[2]);
+        d = Math.max(d, z + Math.abs(x) / (tan * asp), z + Math.abs(y) / tan);
+      }
+      return d * 1.12;
+    };
+    let base = 0, queued = false;
     const draw = () => {
       queued = false;
       const dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight;
@@ -170,10 +180,11 @@
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const asp = canvas.width / Math.max(canvas.height, 1);
-      const fit = radius / Math.sin(FOV / 2) / Math.min(1, asp) * 0.78;   // Kugel um das Modell, etwas enger für flache Teile
-      const dist = fit * st.zoom, rot = mul(rotX(st.pitch), rotY(st.yaw));
+      const rot = mul(rotX(st.pitch), rotY(st.yaw));
+      base = Math.max(base, need(rot, asp));   // beim Drehen nur weiter weg, damit das Bild nicht pumpt
+      const dist = base * st.zoom;
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
-      gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(persp(FOV, asp, dist / 50, dist + radius * 4), mv)));
+      gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv)));
       gl.uniformMatrix4fv(uRot, false, new Float32Array(rot));
       gl.drawArrays(gl.TRIANGLES, 0, g.count);
     };
@@ -189,14 +200,14 @@
     });
     canvas.addEventListener('pointerup', () => { drag = null; });
     canvas.addEventListener('wheel', e => { e.preventDefault(); st.zoom = Math.max(0.2, Math.min(4, st.zoom * Math.exp(e.deltaY * 0.0015))); redraw(); }, { passive: false });
-    canvas.addEventListener('dblclick', () => { Object.assign(st, { yaw: VIEWS.iso[0], pitch: VIEWS.iso[1], zoom: 1 }); redraw(); });
-    new ResizeObserver(redraw).observe(el);
+    canvas.addEventListener('dblclick', () => { base = 0; Object.assign(st, { yaw: VIEWS.iso[0], pitch: VIEWS.iso[1], zoom: 1 }); redraw(); });
+    new ResizeObserver(() => { base = 0; redraw(); }).observe(el);
     redraw();
 
     const dims = [0, 1, 2].map(k => g.max[k] - g.min[k]);   // Breite (x), Höhe (y), Tiefe (z)
     return {
       dims, triangles: g.count / 3,
-      view(name) { const v = VIEWS[name]; if (!v) return; Object.assign(st, { yaw: v[0], pitch: v[1], zoom: 1 }); redraw(); },
+      view(name) { const v = VIEWS[name]; if (!v) return; base = 0; Object.assign(st, { yaw: v[0], pitch: v[1], zoom: 1 }); redraw(); },
     };
   }
 

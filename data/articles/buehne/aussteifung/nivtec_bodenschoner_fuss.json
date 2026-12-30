@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_bodenschoner_fuss",
+  "name": "Nivtec Bodenschoner für Fuß",
+  "category": "buehne/aussteifung",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "200 06 7",
+  "description": "Schützt den Boden unter: Fuß.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": 0.02,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Bodenschutz",
+    "connects": "Fuß mit Boden"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg"],
+      "ref": "Nivtec Catalogue 2019, S. 39",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_bodenschoner_fuss.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

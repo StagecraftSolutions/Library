@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_rohr_1600",
+  "name": "Nivtec Diagonalrohr 1600 mm",
+  "category": "buehne/aussteifung",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "200 31 2",
+  "description": "Aluminiumrohr Ø 48,3 × 4 mm, 1600 mm, für Diagonalen und Riegel.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 1600,
+    "h": 48.3,
+    "d": 48.3
+  },
+  "mount": {
+    "fits": ["tube-48"],
+    "provides": [
+      {"system": "tube-48"}
+    ]
+  },
+  "weightKg": 2.37,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Aussteifung",
+    "connects": "Füße Ø 48,3 mm über Kupplungen",
+    "length": 1600,
+    "profileSize": 48.3,
+    "wall": 4,
+    "requiredWhen": "nach Aufbauanleitung",
+    "material": "EN AW-6005A T6",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","dimensions.w","specs.length","specs.profileSize","specs.wall"],
+      "ref": "Nivtec Catalogue 2019, S. 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    },
+    {
+      "for": ["specs.requiredWhen","specs.material"],
+      "ref": "Nivtec Assembly Instruction 2023, S. 10",
+      "url": "https://nivtec.com/wp-content/uploads/2024/03/09.-Assembly-instruction_EN.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_rohr_1600.glb",
+      "note": "Eigenes Modell aus den Katalogmaßen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_fuss_niv_83_33",
+  "name": "Nivtec Fuß 83,33 cm mit Nivellierung",
+  "category": "buehne/fuesse",
+  "kind": "stage_leg",
+  "manufacturer": "Nivtec",
+  "partNumber": "202 171",
+  "description": "Steckfuß für 83,33 cm Bühnenhöhe mit Spindelfuß zum Ausgleich.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 48.3,
+    "h": null,
+    "d": 48.3
+  },
+  "mount": {
+    "fits": ["leg-nivtec"],
+    "provides": [
+      {"system": "tube-48"}
+    ]
+  },
+  "weightKg": 2.4,
+  "specs": {
+    "system": "Nivtec",
+    "legType": "nivellierbar",
+    "stageHeight": 83.33,
+    "adjust": 3,
+    "profile": "rund",
+    "profileSize": 48.3,
+    "wall": 4,
+    "legLength": null,
+    "material": "Aluminium",
+    "foot": "Spindelfuß",
+    "packQty": 1,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.stageHeight","specs.adjust"],
+      "ref": "Nivtec Price List 2026 (Händler HDT), S. 2",
+      "url": "https://nivtec.s2.cdn-upgates.com/p/p6b297c16524f0-nivtec-price-list-2026-en.pdf"
+    },
+    {
+      "for": ["specs.profileSize","specs.wall","specs.material"],
+      "ref": "Nivtec Catalogue 2019, S. 10 und 39",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_fuss_niv_83_33.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Länge angenommen als Bühnenhöhe minus 12 mm Belag, weil die Fußlänge nicht veröffentlicht ist."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

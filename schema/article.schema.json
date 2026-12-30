@@ -685,6 +685,20 @@
       "type": "object",
       "description": "Eigenschaften je Elementtyp (data/meta/kinds.json, props); null = offen"
     },
+    "sources": {
+      "type": "array",
+      "description": "Quellen der technischen Werte; Pflicht bei Eigenschaften mit safety: true (Traglasten, Aussteifung)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["for", "ref"],
+        "properties": {
+          "for": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "belegte Felder, z. B. specs.loadKnM2" },
+          "ref": { "type": "string", "description": "Dokument und Seite" },
+          "url": { "type": "string", "pattern": "^https?://" }
+        }
+      }
+    },
     "media": {
       "type": "object",
       "additionalProperties": false,
@@ -775,6 +789,10 @@
             "up": {
               "enum": ["y", "z"],
               "description": "Hochachse des Modells; Standard: z bei stl, sonst y"
+            },
+            "schematic": {
+              "const": true,
+              "description": "Form ohne belegte Maße: Die Katalogseite kennzeichnet das Modell und zeigt keine Maße an"
             },
             "note": {
               "type": "string"

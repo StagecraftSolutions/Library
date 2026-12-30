@@ -43,13 +43,15 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `id` | eindeutig, `a–z 0–9 _ -`, gleich dem Dateinamen. **Nicht umbenennen**, sobald andere Systeme darauf verweisen. |
 | `name`, `shortName` | Anzeigename (Deutsch), Kurzname für Beschriftungen |
 | `category` | Unterkategorie aus `data/taxonomy.json` als Pfad, z. B. `audio/endstufen`; die Datei liegt in `data/articles/audio/endstufen/` |
-| `kind` | Elementtyp aus `data/meta/kinds.json`: `device19` 19″-Gerät · `device` Gerät ohne Rackohren (Teilbreite, Kleingerät, Tischgerät) · `case` Rack-Case · `cabinet` Schrank/Rack · `carrier` Rackwanne/Systemrahmen · `panel` Blende/Anschlussfeld/Frontblech · `drawer` · `rail` · `hardware` · `connector` · `cable` · `speaker` · `stand` · `display` · `computer` · `light` · `accessory` · `other`. Bestimmt die sinnvollen Felder und `specs` |
+| `kind` | Elementtyp aus `data/meta/kinds.json`: `device19` 19″-Gerät · `device` Gerät ohne Rackohren (Teilbreite, Kleingerät, Tischgerät) · `case` Rack-Case · `cabinet` Schrank/Rack · `carrier` Rackwanne/Systemrahmen · `panel` Blende/Anschlussfeld/Frontblech · `drawer` · `rail` · `hardware` · `connector` · `cable` · `speaker` · `stand` · `display` · `computer` · `light` · `accessory` · `stage_deck` Bühnenplatte · `stage_leg` Podestfuß · `stage_connector` Podestverbinder · `other`. Bestimmt die sinnvollen Felder und `specs` |
 | `mount.fits` | Einbausysteme (`data/meta/mount-systems.json`), in die der Artikel passt – **mehrere möglich**, z. B. Teranex Mini: `["bmd-urs", "tray19", "desk"]` |
 | `mount.provides` | Einbausysteme, die der Artikel selbst bietet: `{ system, side?, fastener?, optional? }`, z. B. Case: `rail19` vorn/hinten mit `cage` (Käfigmuttern) oder `slide` (Gleitmuttern); Rackwanne: `tray19`; SYSBOXX-Gehäuse: `sysboxx` |
 | `dimensions` | Außenmaße `w`/`h`/`d` in mm für Artikel ohne `rack` (Lautsprecher, Bildschirm, Stativ …) |
 | `specs` | Eigenschaften je Elementtyp, Schlüssel aus `kinds.json` (`props`), z. B. `powerW`, `usableDepth`, `railType`; `null` = offen |
 | `media.image`, `media.front`, `media.rear` | Produktbild, exakte Grafik Vorder-/Rückseite: `null` (Platzhalter) · `{ "url": "https://…" }` (Link auf vorhandenes Bild) · `{ "file": "<id>-front.svg" }` (eigene Datei in `data/media/`, keine Herstellerbilder). Die Katalogseite zeigt Grafik und maßstäbliche Ansicht (`data/views/<id>.json`) einer Seite zusammen, mit Umschalter, wenn beides da ist. Was fehlt, wird ausgeblendet |
 | `media.model` | 3D-Modell, Maße in mm: `{ "file": "<id>.stl" }` oder `{ "url": "https://…" }`, optional `format` (`stl`, `obj`, `glb`, `gltf`, `step`, `3mf` – sonst aus der Dateiendung), `up` (Hochachse `y` oder `z`; Standard `z` bei STL, sonst `y`; glTF in Metern) und `note`. Für STL, OBJ und glTF/GLB zeigt die Katalogseite eine drehbare Vorschau, STEP und 3MF nur als Download. Weglassen, wenn keines vorliegt. Nur eigene oder frei lizenzierte Modelle |
+| `media.model.schematic` | `true`, wenn die Form ohne belegte Maße gebaut ist. Die Seite zeigt dann „schematisch“ und keine Maße |
+| `sources` | Quellen der technischen Werte: `[{ "for": ["specs.loadKnM2"], "ref": "Dokument, Seite", "url": "https://…" }]`. **Pflicht** für Eigenschaften mit `"safety": true` in `kinds.json` (Traglasten, Grenzhöhe der Aussteifung) – ohne Quelle bricht die Prüfung ab |
 | `area` | Einsatzbereich (Geräte): Audio, Video, Licht, Netzwerk, Funk, Strom, Rigging |
 | `group` | Gruppe wie in Rackmanufaktur, z. B. `Audio · Endstufen · d&b` |
 | `manufacturer`, `partNumber`, `url` | Hersteller, Artikel-/Bestellnummer, Hersteller- oder Händlerseite |
@@ -111,11 +113,23 @@ Case / Schrank / Rack ── bietet ──▶ rail19  19″-Rackschiene (Käfigm
                                      ├─ d-hole     D-Loch (Anschlussfeld, Blech)  ◀ D-Steckverbinder
                                      └─ cutout     Eigener Ausschnitt            ◀ Einbaustecker mit Bohrung
 lose: desk (Tisch) · stand35 (Stativflansch) · vesa · truss (Traverse)
+stage Podestsystem ── leg-* Beinaufnahme ◀ Füße · frame-* Plattenrahmen ◀ Klammern · tube-* Fuß/Rohr ◀ Beinklammern, Kupplungen
 ```
 
 Ein Artikel kann in mehrere Systeme passen (`fits` ist eine Liste, die Reihenfolge ist die bevorzugte). Der Katalog
 zeigt die Kette (Case › 19″-Rackschiene › Rackwanne) und bietet die Ansicht „Einbau“ zum Navigieren. Rackmanufaktur
 erhält dieselben Daten über `api/v1/rackmanufaktur/catalog.json`.
+
+## Bühnenteile
+
+Platten, Füße und Verbinder (`data/articles/buehne/`) beschreiben Podestsysteme so, dass ein Konfigurator damit rechnen
+kann. Was er braucht und was noch offen ist: [buehnenkonfigurator.md](buehnenkonfigurator.md).
+
+- Traglasten nur mit Quelle. Gibt es für eine Größe oder ein Teil keine Angabe, steht `null` – nicht vom Nachbarn übernehmen.
+- Nennt ein Hersteller zwei Grenzen, gilt der vorsichtigere Wert; der andere steht in `notes`.
+- Die 3D-Modelle erzeugt `node scripts/stage-models.mjs` aus den Artikeldaten nach `data/media/<id>.glb`. Nach einer
+  Maßänderung neu ausführen; `--check` meldet veraltete Dateien. Bei belegten Maßen vergleicht das Skript Modell und Artikel.
+- Ursprung der Modelle: Platte = Mitte, y 0 ist die Oberkante. Fuß = Achse, y 0 ist die Standfläche. Verbinder = Mitte.
 
 ## Steckverbinder: Vorder- und Rückseite
 

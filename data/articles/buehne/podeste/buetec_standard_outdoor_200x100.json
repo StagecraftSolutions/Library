@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_standard_outdoor_200x100",
+  "name": "Bütec Standard Outdoor 200 × 100 cm",
+  "category": "buehne/podeste",
+  "kind": "stage_deck",
+  "manufacturer": "Bütec",
+  "partNumber": "3000-201",
+  "description": "Podestplatte mit Alurahmen für außen. Vier Beinecken aus Zinkdruckguss, Verbindung über Klammern.",
+  "url": "https://www.hawego.de/buetec-buehnenpodest-outdoor-rechteck-2-00x1-00-m-bu-3000-201",
+  "dimensions": {
+    "w": 2000,
+    "h": 90,
+    "d": 1000
+  },
+  "mount": {
+    "fits": ["stage"],
+    "provides": [
+      {"system": "leg-buetec-45-55"},
+      {"system": "leg-buetec-40-60", "optional": true},
+      {"system": "frame-buetec-std"}
+    ]
+  },
+  "weightKg": 42.3,
+  "specs": {
+    "system": "Bütec",
+    "series": "3000 Standard",
+    "panel": "Siebdruckplatte wasserfest",
+    "panelThickness": 22,
+    "loadKnM2": 7.5,
+    "loadNote": "750 kg/m² gleichmäßig verteilt, Punktlasten gesondert ermitteln. Anleitung: 750 kg/m² mit Horizontallast 1/10; 500 kg/m² mit 1/20, 1/10 oder 1/6 je nach Norm.",
+    "safetyFactor": 1.7,
+    "legSocket": "Zinkdruckguss-Ecke 45–55 mm (auf Wunsch 40–60 mm)",
+    "legPositions": 4,
+    "legInset": null,
+    "connection": "Klammern im Nutenkanal",
+    "clampsLong": 2,
+    "clampsShort": 2,
+    "legRule": null,
+    "braceHeight": 100,
+    "braceRule": "über",
+    "braceNote": "Bis 100 cm ohne Aussteifung, darüber mit Diagonalen und zusätzlich Beinklammern; über 150 cm nach Statik.",
+    "stackHeight": 95,
+    "frameWeightKg": 15
+  },
+  "sources": [
+    {
+      "for": [
+        "dimensions.h",
+        "specs.loadKnM2",
+        "specs.safetyFactor",
+        "specs.panelThickness",
+        "specs.stackHeight",
+        "specs.frameWeightKg"
+      ],
+      "ref": "Bütec Datenblatt Serie 3000 Standard, S. 1",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/buetec_standard_datenblatt_de.pdf"
+    },
+    {
+      "for": ["specs.loadNote","specs.braceHeight","specs.braceNote","specs.clampsLong","specs.clampsShort"],
+      "ref": "Bütec Anleitung Steckbeinpodeste, S. 4, 5 und 8",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/anleitung_steckbeinpodeste_de.pdf"
+    },
+    {
+      "for": ["partNumber","weightKg"],
+      "ref": "hawego, Bütec Bühnenpodest Outdoor (alle Größen auf einer Seite)",
+      "url": "https://www.hawego.de/buetec-buehnenpodest-outdoor-rechteck-2-00x1-00-m-bu-3000-201"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_standard_outdoor_200x100.glb",
+      "note": "Eigenes Modell aus den Datenblattmaßen. Profil und Ecken vereinfacht – kein Herstellermodell."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Bütec nennt zwei Grenzen für den Aufbau ohne Aussteifung: Anleitung 100 cm, Datenblatt 120 cm. Eingetragen ist der vorsichtigere Wert."
+}

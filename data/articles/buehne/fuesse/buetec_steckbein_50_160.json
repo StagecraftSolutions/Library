@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_steckbein_50_160",
+  "name": "Bütec Steckbein 50 × 50 mm, 160 cm (4 Stück)",
+  "category": "buehne/fuesse",
+  "kind": "stage_leg",
+  "manufacturer": "Bütec",
+  "partNumber": "4050-160",
+  "description": "Vier quadratische Steckbeine für 160 cm Bühnenhöhe.",
+  "url": "https://www.hawego.de/buetec-steckbeine-50x50-mm-1-60-m-bu-4050-160",
+  "dimensions": {
+    "w": 50,
+    "h": null,
+    "d": 50
+  },
+  "mount": {
+    "fits": ["leg-buetec-45-55","leg-buetec-40-60"],
+    "provides": [
+      {"system": "tube-sq50"}
+    ]
+  },
+  "weightKg": 1.5,
+  "specs": {
+    "system": "Bütec",
+    "legType": "fest",
+    "stageHeight": 160,
+    "profile": "quadratisch",
+    "profileSize": 50,
+    "wall": null,
+    "legLength": null,
+    "material": "Aluminium",
+    "foot": "PVC-Fuß",
+    "packQty": 4,
+    "packWeightKg": 6,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.packWeightKg",
+        "specs.packQty",
+        "specs.stageHeight",
+        "specs.profileSize",
+        "specs.material",
+        "specs.foot"
+      ],
+      "ref": "hawego, Bütec Steckbeine 50 × 50 mm",
+      "url": "https://www.hawego.de/buetec-steckbeine-50x50-mm-1-60-m-bu-4050-160"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_steckbein_50_160.glb",
+      "schematic": true,
+      "note": "Eigenes Modell eines Beins. Länge angenommen als Bühnenhöhe minus 25 mm (Händlerangabe bei Teleskopbeinen)."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Gewicht je Bein = Satzgewicht des Händlers geteilt durch vier."
+}

@@ -12,3 +12,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/build.mjs
+      - run: node scripts/stage-models.mjs --check

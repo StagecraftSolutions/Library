@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_fuss_tele_80_140",
+  "name": "Nivtec Teleskopfuß 80–140 cm",
+  "category": "buehne/fuesse",
+  "kind": "stage_leg",
+  "manufacturer": "Nivtec",
+  "partNumber": "203 031",
+  "description": "Teleskopfuß für 80 bis 140 cm Bühnenhöhe im 5-cm-Raster, dazu ± 3 cm Spindel.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 48.3,
+    "h": null,
+    "d": 48.3
+  },
+  "mount": {
+    "fits": ["leg-nivtec"],
+    "provides": [
+      {"system": "tube-48"}
+    ]
+  },
+  "weightKg": 5.32,
+  "specs": {
+    "system": "Nivtec",
+    "legType": "teleskop",
+    "stageHeightMin": 80,
+    "stageHeightMax": 140,
+    "adjust": 3,
+    "step": 5,
+    "profile": "rund",
+    "profileSize": 48.3,
+    "profileInner": 38,
+    "wall": 4,
+    "legLength": null,
+    "material": "Aluminium",
+    "foot": "Spindelfuß",
+    "packQty": 1,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.stageHeightMin","specs.stageHeightMax"],
+      "ref": "Nivtec Price List 2026 (Händler HDT), S. 2",
+      "url": "https://nivtec.s2.cdn-upgates.com/p/p6b297c16524f0-nivtec-price-list-2026-en.pdf"
+    },
+    {
+      "for": ["specs.adjust","specs.step"],
+      "ref": "Nivtec Assembly Instruction 2023, S. 3",
+      "url": "https://nivtec.com/wp-content/uploads/2024/03/09.-Assembly-instruction_EN.pdf"
+    },
+    {
+      "for": ["specs.profileSize","specs.wall","specs.profileInner"],
+      "ref": "Nivtec Catalogue 2019, S. 10, 16 und 19",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_fuss_tele_80_140.glb",
+      "schematic": true,
+      "note": "Eigenes Modell, eingefahren (80 cm). Längen von Außen- und Innenrohr angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Innenrohr 38 mm folgt aus der passenden Reduzierkupplung 48,3/38."
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_fuss_66_66",
+  "name": "Nivtec Fuß 66,66 cm",
+  "category": "buehne/fuesse",
+  "kind": "stage_leg",
+  "manufacturer": "Nivtec",
+  "partNumber": "211 161",
+  "description": "Steckfuß mit festem Fußende für 66,66 cm Bühnenhöhe.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 48.3,
+    "h": null,
+    "d": 48.3
+  },
+  "mount": {
+    "fits": ["leg-nivtec"],
+    "provides": [
+      {"system": "tube-48"}
+    ]
+  },
+  "weightKg": 1.55,
+  "specs": {
+    "system": "Nivtec",
+    "legType": "fest",
+    "stageHeight": 66.66,
+    "profile": "rund",
+    "profileSize": 48.3,
+    "wall": 4,
+    "legLength": null,
+    "material": "Aluminium",
+    "foot": "Fußkappe",
+    "packQty": 1,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.stageHeight"],
+      "ref": "Nivtec Price List 2026 (Händler HDT), S. 1–2",
+      "url": "https://nivtec.s2.cdn-upgates.com/p/p6b297c16524f0-nivtec-price-list-2026-en.pdf"
+    },
+    {
+      "for": ["specs.profileSize","specs.wall","specs.material"],
+      "ref": "Nivtec Catalogue 2019, S. 10 und 39",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_fuss_66_66.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Länge angenommen als Bühnenhöhe minus 12 mm Belag, weil die Fußlänge nicht veröffentlicht ist."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

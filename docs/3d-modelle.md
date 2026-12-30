@@ -2,7 +2,8 @@
 
 ## Ansatz
 
-Es gibt je Gerät **eine Beschreibung**, aus der alles erzeugt wird. Es werden keine Fotos und keine 3D-Dateien gespeichert.
+Es gibt je Gerät **eine Beschreibung**, aus der alles erzeugt wird. Für Geräte werden keine Fotos und keine 3D-Dateien
+gespeichert. (Ausnahme: Bühnenteile, siehe [data-format.md](data-format.md#bühnenteile).)
 
 1. `data/views/<id>.json` beschreibt Vorder- und Rückseite als Elemente in mm (Lage und Größe nach Herstellerzeichnung
    oder Foto). Mit `"real": 1` zeichnet die Rackmanufaktur die Elemente plastisch (Metall, Schatten, Schrauben).
@@ -10,6 +11,19 @@ Es gibt je Gerät **eine Beschreibung**, aus der alles erzeugt wird. Es werden k
    Kontaktbild). Die Rackmanufaktur erzeugt daraus die Geometrie und setzt sie an die Stellen aus der Ansicht.
    `connectors` ordnet Einbausteckern in Steckerfeldern dieselben Modelle zu.
 3. Das Gehäuse ist ein Quader aus Breite, Höhe und Einbautiefe; die Ansicht liegt als Textur darauf.
+
+Die Katalogseite zeigt jeden Artikel mit Daten in 3D (Feld `model3d` der API):
+
+| `model3d` | Quelle |
+|---|---|
+| `file` | eigene Datei in `media.model` (`public/assets/model3d.js`) |
+| `view` | Ansicht und Einbautiefe wie oben (`public/assets/device3d.js`) |
+| `connector` | Einbaustecker aus `body3d`, eingesetzt in ein Stück Blech |
+| `box` | nur Hüllkörper aus den Außenmaßen |
+
+`public/assets/rack3d.js` ist der 3D-Code der Rackmanufaktur, übernommen mit `node scripts/sync-renderer.mjs <Pfad zur
+Rackmanufaktur>` – dort ändern, nicht hier. three.js liegt in `public/assets/vendor/` (MIT, gleiche Fassung wie dort) und
+wird erst beim Öffnen einer 3D-Ansicht geladen.
 
 Regeln: Die Ansicht hat Vorrang (Maße dort ändern, nicht in den Modellen). Schriftzüge werden als Text gesetzt, nicht als
 Logo-Grafik. Formen nach perspektivischen Produktfotos; die Tiefen der Körper sind derzeit geschätzt.

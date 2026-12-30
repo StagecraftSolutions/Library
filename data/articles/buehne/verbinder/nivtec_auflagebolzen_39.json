@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_auflagebolzen_39",
+  "name": "Nivtec Auflagebolzen Ø 39 mm",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "401 01 0",
+  "description": "Bolzen Ø 39 mm, der im Fuß Ø 48,3 mm steckt; Auflage für Stufen.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-48"]
+  },
+  "weightKg": 1.2,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Stufe",
+    "connects": "Fuß Ø 48,3 mm mit Stufenplatte",
+    "profileSize": 48.3,
+    "profileSize2": 39,
+    "material": "Stahl verzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg"],
+      "ref": "Nivtec Catalogue 2019, S. 40",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    },
+    {
+      "for": ["specs.profileSize2","specs.material"],
+      "ref": "Nivtec Catalogue 2012, PDF-S. 33",
+      "url": "https://nivtec.com/wp-content/uploads/2026/07/nivtec-catalouge-2012-double-small.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_auflagebolzen_39.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

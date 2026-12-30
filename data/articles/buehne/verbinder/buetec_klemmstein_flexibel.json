@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_klemmstein_flexibel",
+  "name": "Bütec Klemmstein Flexibel",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Bütec",
+  "description": "Klemmstein für den Nutenkanal der Podeste Flexibel.",
+  "url": "https://www.buetec.com/ch/produkte/buehnenpodeste/podestzubehoer/verbindungselemente.html",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-buetec-flex"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "Bütec",
+    "function": "Platte an Platte",
+    "connects": "zwei Bütec-Platten Flexibel",
+    "requiredWhen": null,
+    "material": null,
+    "torqueNm": null,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["specs.connects"],
+      "ref": "Bütec Produktseite Verbindungselemente",
+      "url": "https://www.buetec.com/ch/produkte/buehnenpodeste/podestzubehoer/verbindungselemente.html"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_klemmstein_flexibel.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

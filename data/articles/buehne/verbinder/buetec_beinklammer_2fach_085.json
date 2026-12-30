@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buetec_beinklammer_2fach_085",
+  "name": "Bütec Beinklammer 2-fach, 60 × 60 mm",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Bütec",
+  "partNumber": "4700-085",
+  "description": "Verbindet zwei Beine 60 × 60 mm.",
+  "url": "https://www.hawego.de/marken/buetec/",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "Bütec",
+    "function": "Bein an Bein",
+    "connects": "2 × Bein 60 mm",
+    "legs": 2,
+    "profileSize": 60,
+    "requiredWhen": "über 100 cm Bühnenhöhe und bei Stufenaufbauten, in etwa 1/3 der Gesamthöhe; vom Händler generell empfohlen",
+    "material": null,
+    "torqueNm": 24,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.legs","specs.profileSize"],
+      "ref": "hawego, Bütec-Übersicht",
+      "url": "https://www.hawego.de/marken/buetec/"
+    },
+    {
+      "for": ["specs.requiredWhen","specs.torqueNm"],
+      "ref": "Bütec Anleitung Steckbeinpodeste, S. 5 und 8",
+      "url": "https://www.buetec.com/fileadmin/user_upload/service/downloads/anleitung_steckbeinpodeste_de.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buetec_beinklammer_2fach_085.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}
