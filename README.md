@@ -30,6 +30,7 @@ ausschließlich von hier.
 | `scripts/sync-renderer.mjs` | übernimmt den Zeichencode der Ansichten und Stecker aus Rackmanufaktur nach `public/assets/rackview.*` und den 3D-Code nach `public/assets/rack3d.js` |
 | `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile aus den Artikeldaten nach `data/media/` (`--check` prüft) |
 | `scripts/lib/cutout.mjs` | Einbauausschnitt der Steckverbinder (D-Norm oder eigener) und DXF-Erzeugung |
+| `scripts/look.mjs`, `look.json` | prüft das einheitliche Aussehen, siehe unten |
 | `public/index.html` | Katalogseite (ohne Build-Schritt, keine externen Quellen) |
 | `public/api/` | erzeugt, nicht in Git |
 
@@ -46,6 +47,13 @@ python3 -m http.server 8752 -d public
 ```
 
 Dann <http://localhost:8752/> öffnen. Benötigt nur Node.js ≥ 20, keine Pakete.
+
+## Aussehen
+
+Farben und Schriften kommen aus StageCraft (`apps/web/src/tokens.css`) und stehen als Block `LOOK` in `public/index.html`
+und `public/assets/legal.css`. Der Block wird dort erzeugt (`node scripts/look.mjs sync ../Library`) und hier nicht von Hand
+geändert, ebenso `scripts/look.mjs`. `node scripts/look.mjs` meldet neue eigene Farben, Schriften, Schriftgrößen und Ecken;
+der Bestand steht in `look.json`. Begründete Ausnahme: Kommentar `look-ok: Grund` in derselben Zeile.
 
 ## Daten ändern
 
