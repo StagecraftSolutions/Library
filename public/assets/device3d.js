@@ -61,13 +61,31 @@
     return { w, h, depth, rack: !own && r.mount === 'rack', body: own || r.mount !== 'rack' ? w : Math.min(v?.hw || W19 - 2 * 16, W19 - 2 * 16) };
   }
 
+  // PUSH-Lasche so groß wie in der gezeichneten Ansicht: Im gemeinsamen Modell ist sie größer und verdeckt die Kanalnummern.
+  // Beschriftung dicht darüber rückt noch etwas hoch, weil die Lasche vorsteht.
+  const TAB = { xlrf: 11, xlr5f: 11, ethercon: 12, combo: 12.5 }, SLIM = .7;   // Bezugsgröße des Modells
+  const tabTop = {};
+  const slimTabs = M => ({ ...M, models: Object.fromEntries(Object.entries(M.models).map(([k, m]) => {
+    const tab = TAB[k] && m.parts.find(q => q.k === 'round' && q.mat === 'metal'); if (!tab) return [k, m];
+    const low = tab.at[1] - tab.size[1] / 2, y = v => low + (v - low) * SLIM; tabTop[k] = low + tab.size[1] * SLIM;   // Unterkante bleibt
+    return [k, { ...m, parts: m.parts.map(q => q === tab ? { ...q, size: q.size.map(v => v * SLIM), r: q.r * SLIM, at: [q.at[0], y(q.at[1])] }
+      : q.at && Math.abs(q.at[0]) < 1 && q.z[0] >= tab.z[0] && Math.abs(q.at[1] - tab.at[1]) < tab.size[1] / 2 ? { ...q, at: [q.at[0], y(q.at[1])], ...Object.fromEntries(['s', 'r'].filter(x => q[x] != null).map(x => [x, Array.isArray(q[x]) ? q[x].map(v => v * SLIM) : q[x] * SLIM])) } : q) }];
+  })) });
+  const clearTabs = L => L?.map(t => {
+    if (t.t !== 'txt') return t;
+    const h = t.s || 2.6, line = c => c.y - tabTop[c.t] * (c.s || TAB[c.t]) / TAB[c.t] - h * .5 - 1.1;
+    const c = L.find(e => tabTop[e.t] && !e.rot && Math.abs(t.x - e.x) < 5 && t.y < e.y - 6 && t.y > line(e));
+    return c ? { ...t, y: line(c) } : t;
+  });
+
   async function buildDevice(THREE, a, v, maxTex) {
     const S = sizeOf(a, v); if (!S) throw new Error('Maße fehlen');
     const g = new THREE.Group(), silver = a.rackmanufaktur?.extra?.col === 'silver';
     const plate = (v?.f || []).find(e => e.t === 'plate'), fin = window.Rack3D.FINISH[plate?.c];
     const color = fin ? fin.body : silver ? 0xb9bfc7 : 0x2b2e33, side = new THREE.MeshLambertMaterial({ color: lin(THREE, color) });
     const units = a.rack?.units || 1, opt = { units, silver }, H = S.rack ? units * HE : S.h;
-    const face = async (s, rect) => { const svg = v && window.RackView.render(v, s, opt); return svg ? new THREE.MeshLambertMaterial({ map: await texture(THREE, svg, rect, maxTex) }) : side; };
+    const flat = v?.real ? { ...v, f: clearTabs(v.f), r: clearTabs(v.r) } : v;
+    const face = async (s, rect) => { const svg = v && window.RackView.render(flat, s, opt); return svg ? new THREE.MeshLambertMaterial({ map: await texture(THREE, svg, rect, maxTex) }) : side; };
     const z0 = S.rack ? -PLATE : 0, x0 = (W19 - S.body) / 2;   // Frontfläche liegt bei z = 0
     const front = await face('f', [0, 0, S.w, H]), rear = await face('r', S.rack ? [x0, 0, S.body, H] : [0, 0, S.w, H]);
     if (S.rack) solid(THREE, g, [side, side, side, side, front, side], S.w, S.h, PLATE, 0, 0, -PLATE / 2);
@@ -113,7 +131,7 @@
   async function mount(el, { article, view, models, con, conKey, alive = () => true }) {
     const THREE = await load();
     if (!alive()) return null;
-    if (models) window.Rack3D.setModels(models);
+    if (models) window.Rack3D.setModels(slimTabs(models));
     dispose();
     let r;
     try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { throw Object.assign(new Error('WebGL nicht verfügbar'), { code: 'webgl' }); }
