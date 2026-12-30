@@ -17,6 +17,7 @@ ausschließlich von hier.
 | `data/meta/mount-systems.json` | Einbausysteme: was passt worin (Case › 19″-Schiene › Rackwanne/Systemrahmen › Gerät) |
 | `data/media/` | eigene Bilder, Grafiken und 3D-Modelle (`media.*.file`) |
 | `data/views/<id>.json` | maßstäbliche Front-/Rückansicht eines Artikels (Zeichenelemente in mm) |
+| `data/meta/models3d.json` | 3D-Körper der Stecker und Bedienteile, Ansatz und Plan: [docs/3d-modelle.md](docs/3d-modelle.md) |
 | `data/meta/io-types.json` | Anschlusstypen für `io` (`xlr`, `bnc`, `powercon` …) |
 | `data/meta/connector-types.json` | Steckertypen der Steckverbinder |
 | `data/meta/connector-faces.json` | Steckgesichter für Vorder-/Rückseite der Steckverbinder (`xlr3`, `rj45`, `lc_duplex` …) |
