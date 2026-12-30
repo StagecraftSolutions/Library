@@ -19,6 +19,22 @@ Bei einem neuen Gerät: Ansicht mit `"real": 1` anlegen, Rackohren und Module al
 Fehlt ein Stecker, ein Modell in `models3d.json` ergänzen (und für die 2D-Darstellung `realGlyph` in der Rackmanufaktur,
 danach `node scripts/sync-renderer.mjs`).
 
+### Einbau der Stecker
+
+An Geräten sind Stecker und Buchsen **von hinten eingebaut** (Marcel, 30.12.2026). Das ist der Normalfall für jede
+Ansicht mit `"real": 1`: kein aufliegender Flansch, nur Ausschnitt und zwei Schrauben, in 3D fast bündig. Wo der
+Flansch vorn aufliegt (Steckerfelder und Blenden, z. B. camtec), bekommt das Element `"fm": true`.
+
+### Bausteine für die Ansichten
+
+- `plate` mit `"c"`: `anth` (dunkelgrau metallic), `slate` (blaugrau), `silver`; ohne `c` schwarz. 3D-Gehäuse in derselben Farbe.
+- `slot` Langloch im Rackwinkel, `bar` mit `"c": "chrome"` verchromter Griff.
+- `mesh` Wabenblech (`w`, `h`, Lochabstand `p`) statt vieler einzelner Punkte.
+- `phx` Schraubklemmleiste (`w`, `h`, Pole `n`), `mp` mit `"pins": 8` für 8-polige Lautsprecher-Multipins.
+- `txt` mit `"f": "s"` für schräge Modell-Schriftzüge.
+- `brand` (`v`: `square`, `triangle`, `u`; Höhe `s`) ist ein neutraler Platzhalter am Ort des Markenzeichens. Echte Logos
+  kommen nicht ins Repository.
+
 ## Umbauplan für die vorhandenen Geräte
 
 Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255 Rackmanufaktur-Geräten sind:
@@ -37,7 +53,9 @@ Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten h
 2. Je Gerät Front und Rückseite nach Datenblatt, Handbuch oder Produktfotos zeichnen (`"real": 1`, `mm`, keine
    Herstellerbilder ins Repository). Lässt sich nichts Belastbares finden, das Gerät unten mit Grund eintragen,
    statt zu raten.
-3. `node scripts/build.mjs --format && node scripts/build.mjs --check`, die neuen Ansichten per Screenshot prüfen.
+3. `node scripts/build.mjs --format && node scripts/build.mjs --check`, die neuen Ansichten per Screenshot **neben der
+   Vorlage** prüfen und in einer zweiten Runde nacharbeiten: Blechfarbe, Langlöcher, Griffe, Lochbleche, Beschriftungen,
+   Displayinhalt, Status-LEDs, Steckerform und Einbau von hinten.
 4. Stand unten fortschreiben, auf `main` bringen (Rackmanufaktur zuerst, falls sie sich ändert).
 5. Ist nichts mehr offen, die tägliche Aufgabe abschalten.
 

@@ -226,9 +226,14 @@ Quelle des 3D-Modells: Wer ein Element verschiebt oder ergänzt, ändert beides.
 
 | `t` | Felder | Bedeutung |
 |---|---|---|
-| `plate` | `w`, `h` | Blech bzw. Modulplatte |
+| `plate` | `w`, `h`, `c` | Blech bzw. Modulplatte; `c` = `anth`, `slate`, `silver` (auch Gehäusefarbe in 3D) |
 | `screw` | `r` | Schraube |
-| `bar` | `w`, `h`, `d` | Griffbügel, `d` = Abstand zur Fläche |
+| `bar` | `w`, `h`, `d`, `c` | Griffbügel, `d` = Abstand zur Fläche, `c: "chrome"` verchromt |
+| `slot` | `w`, `h` | Langloch im Rackwinkel (`x`/`y` = Mitte) |
+| `mesh` | `w`, `h`, `p` | Wabenblech, `p` = Lochabstand (`x`/`y` = linke obere Ecke) |
+| `phx` | `w`, `h`, `n` | Schraubklemmleiste mit `n` Polen |
+| `brand` | `v`, `s` | neutraler Platzhalter für ein Markenzeichen (`square`, `triangle`, `u`) |
+| Stecker | `fm` | Einbau von vorn mit aufliegendem Flansch (sonst von hinten) |
 | `mp` | `s`, `pins`, `g` (`m`/`f`) | runder Multipin mit Vierkantflansch |
 | `cgland` | `s` | Kabelverschraubung mit Kabel |
 

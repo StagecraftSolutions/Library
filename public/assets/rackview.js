@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 1b57925) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 84972b0) – nicht von Hand ändern.
 // Zeichnet maßstäbliche Front- und Rückansichten (Koordinaten in mm) als SVG.
 window.RackView = (() => {
 const HE = 44.45, W19 = 482.6, EAR = 16, CW = 18;
@@ -120,7 +120,7 @@ function glyphAt(t, x, cy, s) {   // ein Anschluss, x = linke Kante
   }
 }
 
-let RG = 0;
+let RG = 0, NO_BAR = false;   // NO_BAR: Texturen der 3D-Ansicht, dort sind die Griffe Körper
 const rgLin = (id, stops, dir = 'x2="0" y2="1"') => `<linearGradient id="${id}" x1="0" y1="0" ${dir}>${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
 const rgRad = (id, stops, c = 'cx=".4" cy=".35" r=".75"') => `<radialGradient id="${id}" ${c}>${stops.map(([o, col]) => `<stop offset="${o}" stop-color="${col}"/>`).join('')}</radialGradient>`;
 function realDefs(u) {
@@ -138,31 +138,85 @@ const rc = (x, y, r, fill, extra = '') => `<circle cx="${RN(x)}" cy="${RN(y)}" r
 const rr_ = (x, y, w, h, fill, rx = .6, extra = '') => `<rect x="${RN(x)}" y="${RN(y)}" width="${RN(w)}" height="${RN(h)}" rx="${rx}" fill="${fill}" ${extra}/>`;
 const rScrew = (x, y, r, u) => rc(x + .25, y + .35, r, '#000', 'opacity=".55"') + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .5, '#08090a') + rc(x - r * .12, y - r * .12, r * .16, '#4a4e54');
 function mpContacts(pins) {   // Kontaktbild in Ringen (25: 1+8+16, 37: 1+6+12+18)
-  const rings = pins >= 37 ? [[0, 1], [.3, 6], [.6, 12], [.9, 18]] : [[0, 1], [.42, 8], [.85, 16]];
+  const rings = pins <= 8 ? [[0, 1], [.62, 7]] : pins >= 37 ? [[0, 1], [.3, 6], [.6, 12], [.9, 18]] : [[0, 1], [.42, 8], [.85, 16]];
   return rings.flatMap(([rf, n]) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return [rf * Math.cos(a), rf * Math.sin(a)]; }));
 }
+const FINISH = {   // Blechfarbe einer Ansicht (plate.c): Verlauf oben/Mitte/unten, Gehäusefarbe in 3D
+  anth: { g: ['#4b4d52', '#3d3f44', '#313337'], body: 0x3a3c40 }, slate: { g: ['#3d4451', '#323945', '#282e38'], body: 0x303641 },
+  silver: { g: ['#dadee2', '#c7ccd1', '#b2b8be'], body: 0xc3c8cd }, black: { g: ['#2c2e31', '#222427', '#17181a'], body: 0x24262a } };
+const rearCut = (e, x, y, r, fl) => e.fm ? fl : rc(x, y + .25, r * 1.07, '#8a9096', 'opacity=".32"') + rc(x, y, r * 1.04, '#08090a');   // Ausschnitt im Blech
 function realGlyph(e, x, y, u) {
   const P = (ang, d) => [x + Math.cos(ang * Math.PI / 180) * d, y + Math.sin(ang * Math.PI / 180) * d];
   switch (e.t) {
     case 'logo': case 'txt': {   // Schriftzug dLive und ALLEN&HEATH: weiß mit Rot, wie auf den Geräten
       const v = String(e.v), RED = '#e4002b', W = '#f2f3f4', s = e.s || 3, a = e.t === 'logo' ? 'start' : e.a || 'middle';
+      if (e.f === 's') return `<text x="${RN(x)}" y="${RN(y)}" text-anchor="${a}" dominant-baseline="central" fill="${W}" font-style="italic" font-weight="300" letter-spacing="${RN(s * .12)}" style="font-family:var(--f-display);font-size:${s}px">${esc(v)}</text>`;   // Modell-Schriftzug
       const open = `<text x="${RN(x)}" y="${RN(y)}" font-weight="800" font-size="${s}" text-anchor="${a}" style="font-size:${s}px"`;
       if (/^dLive/.test(v)) { const m = v.slice(5).trim();
         return `${open} font-style="italic"><tspan fill="${RED}" font-size="${RN(s * 1.12)}" style="font-size:${RN(s * 1.12)}px">d</tspan><tspan fill="${W}" letter-spacing="${RN(s * .04)}">LIVE</tspan>${m ? `<tspan fill="${RED}" font-weight="600" font-size="${RN(s * .8)}" style="font-size:${RN(s * .8)}px" dx="${RN(s * .2)}">${esc(m)}</tspan>` : ''}</text>`; }
       if (v.startsWith('ALLEN&HEATH')) return `${open} fill="${W}">ALLEN<tspan fill="${RED}">&amp;</tspan>${esc(v.slice(6))}</text>`;
       return null;
     }
-    case 'plate': return rr_(x, y, e.w, e.h, `url(#${u}plate)`, .8) + rr_(x, y, e.w, .35, '#6a6f76', 0, 'opacity=".55"') + rr_(x, y + e.h - .45, e.w, .45, '#000', 0, 'opacity=".7"') + rr_(x, y, .35, e.h, '#000', 0, 'opacity=".6"') + rr_(x + e.w - .35, y, .35, e.h, '#5a5f66', 0, 'opacity=".4"');
+    case 'plate': { const F = FINISH[e.c]; let fill = `url(#${u}plate)`, pre = '';
+      if (F) { const id = `${u}f${e.c}${RN(x)}`.replace('.', '_'); pre = '<defs>' + rgLin(id, [[0, F.g[0]], [.45, F.g[1]], [1, F.g[2]]]) + '</defs>'; fill = `url(#${id})`; }
+      return pre + rr_(x, y, e.w, e.h, fill, .8) + rr_(x, y, e.w, .35, e.c === 'silver' ? '#f4f6f8' : '#6a6f76', 0, 'opacity=".55"') + rr_(x, y + e.h - .45, e.w, .45, '#000', 0, `opacity="${e.c === 'silver' ? .3 : .7}"`) + rr_(x, y, .35, e.h, '#000', 0, `opacity="${e.c === 'silver' ? .25 : .6}"`) + rr_(x + e.w - .35, y, .35, e.h, '#5a5f66', 0, 'opacity=".4"'); }
+    case 'slot': return rr_(x - e.w / 2 - .4, y - e.h / 2 - .4, e.w + .8, e.h + .8, '#8b9198', e.h / 2 + .4, 'opacity=".55"') + rr_(x - e.w / 2, y - e.h / 2, e.w, e.h, '#08090a', e.h / 2);   // Langloch im Rackwinkel, x/y = Mitte
+    case 'mesh': {   // Wabenblech, x/y = linke obere Ecke, p = Lochabstand
+      const p = e.p || 4.4, q = p * .866, r = p * .36, id = `${u}m${RN(x)}_${RN(y)}`.replace(/\./g, 'p'), dot = (cx, cy) => rc(cx, cy + .3, r, '#5b6067', 'opacity=".55"') + rc(cx, cy, r, '#040405');
+      return `<defs><pattern id="${id}" x="${RN(x)}" y="${RN(y)}" width="${RN(p)}" height="${RN(2 * q)}" patternUnits="userSpaceOnUse">${dot(p / 4, q / 2)}${dot(p * .75, q * 1.5)}</pattern></defs>` + rr_(x, y, e.w, e.h, '#1a1b1e', 1.2) + rr_(x, y, e.w, e.h, `url(#${id})`, 1.2) + rr_(x, y, e.w, e.h, 'none', 1.2, 'stroke="#000" stroke-width=".8" opacity=".8"'); }
+    case 'brand': {   // Platzhalter am Ort des Markenzeichens (keine Hersteller-Logos im Repository), x/y = Mitte, s = Höhe
+      const s = e.s || 10, h = s / 2;
+      if (e.v === 'square') return rr_(x - h, y - h, s, s, '#b39a68', .4) + rr_(x - h * .62, y - h * .62, s * .62, s * .62, '#17181a', .3);
+      if (e.v === 'triangle') return `<path d="M${RN(x)} ${RN(y - h)} L ${RN(x + h * 1.15)} ${RN(y + h)} H ${RN(x - h * 1.15)} Z" fill="none" stroke="#e6e8ea" stroke-width="${RN(s * .08)}" stroke-linejoin="round"/>`;
+      return `<text x="${RN(x)}" y="${RN(y)}" text-anchor="middle" dominant-baseline="central" fill="#2a2e33" font-weight="700" style="font-family:var(--f-display);font-size:${RN(s)}px">U</text>`; }
+    case 'phx': {   // Schraubklemmleiste (Phoenix), x/y = Mitte, w/h Außenmaß, n Pole, hochkant wenn h > w
+      const v = e.h > e.w, n = e.n || 4, L = (v ? e.h : e.w) - 2, T = v ? e.w : e.h;
+      let g = rr_(x - e.w / 2 + .5, y - e.h / 2 + .8, e.w, e.h, '#000', .7, 'opacity=".5"') + rr_(x - e.w / 2, y - e.h / 2, e.w, e.h, '#1f8f52', .7) + rr_(x - e.w / 2, y - e.h / 2, e.w, .6, '#57c286', 0) + rr_(x - e.w / 2, y + e.h / 2 - .8, e.w, .8, '#0d4f2b', 0);
+      for (let k = 0; k < n; k++) { const t = -L / 2 + (k + .5) * L / n, cx = x + (v ? 0 : t), cy = y + (v ? t : 0), a = Math.min(L / n * .62, T * .46);
+        g += rr_(cx - a / 2 - (v ? T * .17 : 0), cy - a / 2 - (v ? 0 : T * .17), a, a, '#0a2e19', .3) + rc(cx + (v ? T * .24 : 0), cy + (v ? 0 : T * .24), Math.min(a * .42, T * .14), `url(#${u}metal)`); }
+      return g; }
+    case 'combo': { const r = (e.s || 12) * .875;
+      let g = rearCut(e, x, y, r, rr_(x - r - 1.6 + .4, y - r - 2.4, 2 * r + 3.2, 2 * r + 5, '#000', 1.6, 'opacity=".4"') + rr_(x - r - 1.6, y - r - 3, 2 * r + 3.2, 2 * r + 5.4, `url(#${u}plate)`, 1.6, 'stroke="#44484e" stroke-width=".25"'))
+        + rScrew(x - r + .4, y + r + .2, 1.15, u) + rScrew(x + r - .4, y - r - .8, 1.15, u) + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .85, `url(#${u}lip)`) + rc(x, y, r * .74, `url(#${u}insert)`);
+      [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .5); g += rc(a0, b0, r * .12, '#000', 'stroke="#4b4f55" stroke-width=".3"'); });
+      return g + rc(x, y, r * .34, `url(#${u}shell)`) + rc(x, y, r * .24, '#030304') + rr_(x - r * .28, y - r - 1.4, r * .56, r * .34, `url(#${u}metal)`, .4); }
+    case 'nl4': case 'nl8': { const R = (e.s || 12) * .95, f = R + 1.2;
+      let g = rearCut(e, x, y, R, rr_(x - f + .5, y - f + .8, 2 * f, 2 * f, '#000', 2.4, 'opacity=".4"') + rr_(x - f, y - f, 2 * f, 2 * f, `url(#${u}plate)`, 2.4, 'stroke="#44484e" stroke-width=".25"'))
+        + rScrew(x - f + 2, y + f - 2, 1.3, u) + rScrew(x + f - 2, y - f + 2, 1.3, u) + rc(x, y, R, `url(#${u}shell)`) + rc(x, y, R * .86, `url(#${u}lip)`) + rc(x, y, R * .74, `url(#${u}cav)`) + rc(x, y, R * .36, `url(#${u}shell)`) + rc(x, y, R * .2, '#050506');
+      for (let k = 0; k < 4; k++) { const a = k * 90 + (e.t === 'nl8' ? 0 : 45), [a0, b0] = P(a, R * .55); g += `<rect x="${RN(a0 - R * .15)}" y="${RN(b0 - R * .055)}" width="${RN(R * .3)}" height="${RN(R * .11)}" rx=".3" fill="#000" transform="rotate(${a + 90} ${RN(a0)} ${RN(b0)})"/>`; }
+      return g + rr_(x - R * .2, y - R - .4, R * .4, R * .28, `url(#${u}metal)`, .4); }
+    case 'powercon': { const R = (e.s || 12) * .95, f = R + 1, blue = !/\bout\b|thru|ausgang|link/i.test(e.l || ''), col = /true1/i.test(e.l || '') ? '#2b2e33' : blue ? '#1d5fc0' : '#c3c7cc';
+      let g = rearCut(e, x, y, R, rr_(x - f + .5, y - f + .8, 2 * f, 2 * f, '#000', 2.4, 'opacity=".4"') + rr_(x - f, y - f, 2 * f, 2 * f, `url(#${u}plate)`, 2.4, 'stroke="#44484e" stroke-width=".25"'))
+        + rScrew(x - f + 2, y + f - 2, 1.3, u) + rScrew(x + f - 2, y - f + 2, 1.3, u) + rc(x, y, R, col) + rc(x, y, R, `url(#${u}shell)`, 'opacity=".22"') + rc(x, y, R * .72, '#000', 'opacity=".45"') + rc(x, y, R * .68, col) + rc(x, y, R * .5, `url(#${u}cav)`);
+      [30, 150, 270].forEach(a => { const [a0, b0] = P(a, R * .3); g += `<rect x="${RN(a0 - R * .13)}" y="${RN(b0 - R * .05)}" width="${RN(R * .26)}" height="${RN(R * .1)}" fill="url(#${u}metal)" transform="rotate(${a + 90} ${RN(a0)} ${RN(b0)})"/>`; });
+      return g; }
+    case 'din': { if (e.w) return null; const r = e.r || 8;
+      let g = rc(x + .4, y + .6, r, '#000', 'opacity=".45"') + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .8, `url(#${u}metal)`) + rc(x, y, r * .66, `url(#${u}cav)`);
+      [180, 225, 270, 315, 0].forEach(a => { const [a0, b0] = P(a, r * .4); g += rc(a0, b0, r * .08, '#000', 'stroke="#70757c" stroke-width=".25"'); });
+      return g + rr_(x - r * .1, y + r * .42, r * .2, r * .22, `url(#${u}metal)`, .2); }
+    case 'usb': case 'usba': { const s = e.s || 9, a = e.t === 'usba', w = a ? s * 1.25 : s * .95, h = a ? s * .6 : s * .85;
+      return rr_(x - w / 2, y - h / 2, w, h, `url(#${u}metal)`, .5) + rr_(x - w / 2 + .7, y - h / 2 + .7, w - 1.4, h - 1.4, '#050506', a ? .2 : 1) + rr_(x - w * .3, y - (a ? h * .05 : h * .14), w * .6, a ? h * .22 : h * .28, a ? '#1d5fc0' : '#d9dde2', .2); }
+    case 'opt': { const s = (e.s || 9) * .8; return rr_(x - s / 2, y - s / 2, s, s, `url(#${u}shell)`, .8, 'stroke="#5a5f66" stroke-width=".3"') + rr_(x - s * .32, y - s * .28, s * .64, s * .56, '#08090a', .4) + rc(x, y, s * .1, '#7a1020'); }
+    case 'db9': { let g = rr_(x - 13, y - 6, 26, 12, `url(#${u}metal)`, 2.5) + [-1, 1].map(k => rScrew(x + k * 10.5, y, 1.7, u)).join('') + `<polygon points="${[[-7.4, -3.8], [7.4, -3.8], [5.8, 3.8], [-5.8, 3.8]].map(([a, b]) => RN(x + a) + ',' + RN(y + b)).join(' ')}" fill="#0b0c0d"/>`;
+      for (let k = 0; k < 9; k++) g += rc(x + (k < 5 ? -4 + k * 2 : -3 + (k - 5) * 2), y + (k < 5 ? -1.4 : 1.4), .55, `url(#${u}gold)`);
+      return g; }
+    case 'btn': { const C = { 'exbtn-w': '#e4e7ea', 'exbtn-r': '#e8403c', 'exbtn-a': '#f2b431', 'exbtn-g': '#3fce74', 'exbtn-gd': '#1b2b20', 'exbtn-cr': '#f6ead0', 'exbtn-bl': '#1e4fa0' }[e.c] || '#3a3e45', light = e.c === 'exbtn-w' || e.c === 'exbtn-cr';
+      return rr_(x - e.w / 2 - .6, y - e.h / 2 - .6, e.w + 1.2, e.h + 1.2, '#060607', 1.2) + rr_(x - e.w / 2, y - e.h / 2, e.w, e.h, C, .9) + rr_(x - e.w / 2 + .4, y - e.h / 2 + .4, e.w - .8, e.h * .28, '#fff', .6, `opacity="${light ? .7 : .2}"`) + rr_(x - e.w / 2, y + e.h / 2 - e.h * .2, e.w, e.h * .2, '#000', .6, 'opacity=".28"')
+        + (e.v ? `<text x="${RN(x)}" y="${RN(y)}" text-anchor="middle" dominant-baseline="central" fill="${light ? '#17181a' : '#f2f3f4'}" font-weight="600" style="font-family:var(--f-display);font-size:${RN(Math.min(3.2, e.w / 3.2, e.w * 1.75 / Math.max(1, e.v.length)))}px">${esc(e.v)}</text>` : ''); }
+    case 'screen': return rr_(x - 1.2, y - 1.2, e.w + 2.4, e.h + 2.4, `url(#${u}shell)`, 1.6) + rr_(x, y, e.w, e.h, '#070b12', .8) + `<path d="M${RN(x + e.w * .62)} ${RN(y)} H ${RN(x + e.w)} V ${RN(y + e.h)} H ${RN(x + e.w * .42)} Z" fill="#fff" opacity=".045"/>`;
     case 'screw': return rScrew(x, y, e.r || 2, u);
-    case 'bar': return rr_(x + 1, y + 2, e.w, e.h, '#000', Math.min(e.w, e.h) / 2, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}shell)`, Math.min(e.w, e.h) / 2) + (e.w < e.h ? rr_(x + e.w * .22, y + 2, e.w * .16, e.h - 4, '#8a9097', .4, 'opacity=".6"') : rr_(x + 2, y + e.h * .22, e.w - 4, e.h * .16, '#8a9097', .4, 'opacity=".6"'));
+    case 'bar': if (NO_BAR) return rr_(x + .6, y + 1, e.w, e.h, '#000', Math.min(e.w, e.h) / 2, 'opacity=".22"');
+      if (e.c === 'chrome') { const v = e.h > e.w, R = Math.min(e.w, e.h) / 2;
+      return rr_(x + 1.2, y + 2.4, e.w, e.h, '#000', R, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}metal)`, R, 'stroke="#5a5f66" stroke-width=".3"') + (v ? rr_(x + e.w * .2, y + 2.5, e.w * .2, e.h - 5, '#fff', .5, 'opacity=".75"') : rr_(x + 2.5, y + e.h * .2, e.w - 5, e.h * .2, '#fff', .5, 'opacity=".75"')); }
+      return rr_(x + 1, y + 2, e.w, e.h, '#000', Math.min(e.w, e.h) / 2, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}shell)`, Math.min(e.w, e.h) / 2) + (e.w < e.h ? rr_(x + e.w * .22, y + 2, e.w * .16, e.h - 4, '#8a9097', .4, 'opacity=".6"') : rr_(x + 2, y + e.h * .22, e.w - 4, e.h * .16, '#8a9097', .4, 'opacity=".6"'));
     case 'xlr': case 'xlrf': {
       const r = (e.s || 11) * .875, f = e.t === 'xlrf', w = Math.min(2 * r + 3, 23);
-      let g = rr_(x - w / 2 + .4, y - r - 2.4, w, 2 * r + 5, '#000', 1.6, 'opacity=".4"') + rr_(x - w / 2, y - r - 3, w, 2 * r + 5.4, `url(#${u}plate)`, 1.6, 'stroke="#44484e" stroke-width=".25"')
+      let g = rearCut(e, x, y, r, rr_(x - w / 2 + .4, y - r - 2.4, w, 2 * r + 5, '#000', 1.6, 'opacity=".4"') + rr_(x - w / 2, y - r - 3, w, 2 * r + 5.4, `url(#${u}plate)`, 1.6, 'stroke="#44484e" stroke-width=".25"'))
         + rScrew(x - w / 2 + 2.2, y + r + .2, 1.15, u) + rScrew(x + w / 2 - 2.2, y - r - .8, 1.15, u)
         + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .85, `url(#${u}lip)`) + rc(x, y, r * .74, f ? `url(#${u}insert)` : `url(#${u}cav)`);
       if (f) {
         [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .38); g += rc(a0, b0, r * .17, '#4b4f55') + rc(a0, b0, r * .12, '#000'); });
-        g += rr_(x - r * .36, y - r - 1.6, r * .72, r * .42, `url(#${u}metal)`, .5) + rr_(x - r * .22, y - r - .9, r * .44, .35, '#50555b', 0);
+        g += rr_(x - r * .36, y - r - 1.6, r * .72, r * .42, `url(#${u}metal)`, .5) + `<text x="${RN(x)}" y="${RN(y - r - .75)}" text-anchor="middle" dominant-baseline="central" fill="#3b4046" font-weight="700" style="font-family:var(--f-display);font-size:${RN(r * .26)}px">PUSH</text>`;
       } else [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .34); g += rc(a0 + .5, b0 + .7, r * .13, '#000', 'opacity=".8"') + rc(a0, b0, r * .12, `url(#${u}gold)`); });
       return g;
     }
