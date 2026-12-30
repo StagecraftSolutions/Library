@@ -96,7 +96,8 @@
       "railMax": 490,
       "incl": 24,
       "shock": true,
-      "use": 548
+      "use": 548,
+      "body": {"style": "qsd", "w": 600, "d": 600, "pad": 65, "front": 40, "castor": 130, "wheel": 100}
     }
   }
 }

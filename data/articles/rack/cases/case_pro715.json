@@ -81,7 +81,8 @@
       "rear": "opt",
       "rail": "rss",
       "incl": 4,
-      "use": 637
+      "use": 637,
+      "body": {"style": "rackmodul", "w": 525, "d": 715, "pad": 16.3, "front": 78}
     }
   }
 }

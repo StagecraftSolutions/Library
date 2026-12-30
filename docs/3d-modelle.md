@@ -35,6 +35,16 @@ Flansch vorn aufliegt (Steckerfelder und Blenden, z. B. camtec), bekommt das Ele
 - `brand` (`v`: `square`, `triangle`, `u`; Höhe `s`) ist ein neutraler Platzhalter am Ort des Markenzeichens. Echte Logos
   kommen nicht ins Repository.
 
+## Cases
+
+Die ProCase-Cases (Pro Rackmodul 560/715, QSD-Rack 2.0 600/800) haben ein eigenes 3D-Modell aus Code: Block
+`CASE3D` in der Rackmanufaktur (`case3d`), hierher übernommen nach `public/assets/case3d.js`
+(`node scripts/sync-renderer.mjs`). Die Maße stehen im Artikel unter `rackmanufaktur.extra.body` (mm):
+`style` (`qsd`/`rackmodul`), `w`, `d`, `pad` (Überstand je über und unter der 19″-Öffnung), `front` (Vorderkante bis
+Frontschiene), `castor`/`wheel` (Rollenhöhe und Raddurchmesser) bzw. `dolly` (Rollenbrett, nur 560 mm: 1355RB2).
+Gezeichnet nach den Produktfotos von procaseshop.de (30.12.2026); Wandstärken, Beschläge und Griffpositionen sind
+geschätzt. Thon-Cases zeigt der Konfigurator weiter als durchsichtige Hülle.
+
 ## Umbauplan für die vorhandenen Geräte
 
 Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255 Rackmanufaktur-Geräten sind:

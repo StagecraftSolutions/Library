@@ -166,7 +166,8 @@
       "rail": "rss",
       "incl": 4,
       "lids": true,
-      "use": 482
+      "use": 482,
+      "body": {"style": "rackmodul", "w": 525, "d": 560, "pad": 16.3, "front": 78, "dolly": {"w": 528, "d": 495, "h": 150, "wheel": 100, "partNumber": "ProCase 1355RB2"}}
     }
   }
 }
