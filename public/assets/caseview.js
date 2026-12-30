@@ -19,14 +19,14 @@
         ${qsd || body.dolly ? check('wheels', qsd ? 'Rollen' : 'Rollenbrett') : ''}${check('f', (qsd ? 'Tür' : 'Deckel') + ' vorn zu')}${check('r', (qsd ? 'Tür' : 'Deckel') + ' hinten zu')}
         ${x.rear === 'opt' ? check('rear', 'Hintere Schiene') : ''}${check('glass', 'Durchsichtig')}
         <label data-c3rail>Hintere Schiene <input type="range" data-c3="rail" min="${lo}" max="${hi}" value="${S.rail}"> <output></output></label>
-        <span class="dims"></span></div>
+        ${window.Light3D.control()}<span class="dims"></span></div>
       <p class="m3dnote">Ziehen zum Drehen, Mausrad zum Zoomen, Doppelklick setzt zurück. Nach Produktfotos gezeichnet, Wandstärken und Beschläge geschätzt.</p>`;
     const wrap = box.querySelector('.c3d');
     if (!gl) { try { gl = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { const err = new Error('webgl'); err.code = 'webgl'; throw err; } gl.setPixelRatio(Math.min(2, devicePixelRatio || 1)); gl.outputEncoding = THREE.sRGBEncoding; }
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, 5, 30000);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a96a6, .95));
-    const d1 = new THREE.DirectionalLight(0xffffff, .55); d1.position.set(.5, 1, .8); scene.add(d1);
-    const d2 = new THREE.DirectionalLight(0xffffff, .25); d2.position.set(-.6, .3, -1); scene.add(d2);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x8a96a6); scene.add(hemi);
+    const d1 = new THREE.DirectionalLight(0xffffff); d1.position.set(.5, 1, .8); scene.add(d1);
+    const d2 = new THREE.DirectionalLight(0xffffff); d2.position.set(-.6, .3, -1); scene.add(d2);
     wrap.innerHTML = ''; wrap.appendChild(gl.domElement);
     const V = { th: .6, ph: 1.15, zoom: 1 }, tgt = new THREE.Vector3();
     let group = null, fit = 1000;
@@ -35,6 +35,7 @@
       const w = wrap.clientWidth || 600, h = wrap.clientHeight || 340; gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
       const r = fit * V.zoom / Math.min(1, cam.aspect);
       cam.position.set(tgt.x + r * Math.sin(V.ph) * Math.sin(V.th), tgt.y + r * Math.cos(V.ph), tgt.z + r * Math.sin(V.ph) * Math.cos(V.th)); cam.lookAt(tgt);
+      const L = window.Light3D; hemi.intensity = .95 * L.ambient; d1.intensity = .55 * L.direct; d2.intensity = .25 * L.direct;
       gl.render(scene, cam);
     };
     const build = () => {
@@ -58,7 +59,7 @@
     el.addEventListener('wheel', e => { e.preventDefault(); V.zoom = Math.min(3, Math.max(.3, V.zoom * Math.exp(e.deltaY * .001))); draw(); }, { passive: false, signal: ac });
     el.addEventListener('dblclick', () => { Object.assign(V, { th: .6, ph: 1.15, zoom: 1 }); draw(); }, { signal: ac });
     addEventListener('resize', draw, { signal: ac });
-    build();
+    build(); window.Light3D.on(wrap, draw);
   }
   window.CaseView = { mount };
 })();

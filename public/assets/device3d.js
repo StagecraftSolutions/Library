@@ -183,9 +183,10 @@
     if (!alive()) { r.dispose(); return null; }
     r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputEncoding = THREE.sRGBEncoding;
     const scene = new THREE.Scene(); scene.add(built.group);
-    const glow = article?.part3d && parts && article.part3d.kind !== 'inlay' ? 1.8 : 1;   // schwarze Bleche und Sender sonst kaum zu erkennen
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xa9b3c2, 1.25 * glow));
-    for (const [i, p] of [[.7, [.5, 1, .8]], [.4, [-.6, .3, -1]]]) { const l = new THREE.DirectionalLight(0xffffff, i * glow); l.position.set(...p); scene.add(l); }
+    const glow = article?.part3d && parts && article.part3d.kind !== 'inlay' ? 1.5 : 1;   // schwarze Bleche und Sender sonst kaum zu erkennen
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xa9b3c2), dirs = []; scene.add(hemi);
+    for (const [i, p] of [[.7, [.5, 1, .8]], [.4, [-.6, .3, -1]]]) { const l = new THREE.DirectionalLight(0xffffff); l.position.set(...p); scene.add(l); dirs.push([l, i]); }
+    const lights = () => { hemi.intensity = 1.25 * glow * window.Light3D.ambient; for (const [l, i] of dirs) l.intensity = i * glow * window.Light3D.direct; };
     const box = new THREE.Box3().setFromObject(built.group), mid = box.getCenter(new THREE.Vector3()), ext = box.getSize(new THREE.Vector3());
     const rad = ext.length() / 2, cam = new THREE.PerspectiveCamera(30, 1, rad / 100, rad * 30);
     const st = { th: VIEWS.iso[0], ph: VIEWS.iso[1], zoom: 1, tgt: mid.clone() };
@@ -207,7 +208,7 @@
         dist = Math.max(dist, p.dot(Z) + Math.abs(p.dot(X)) / (t * asp), p.dot(Z) + Math.abs(p.dot(Y)) / t);
       }
       cam.position.copy(st.tgt).addScaledVector(dir, dist * 1.08 * st.zoom); cam.updateMatrixWorld();
-      r.render(scene, cam);
+      lights(); r.render(scene, cam);
     };
     const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
     const ptr = new Map(); let pinch = 0;
@@ -228,7 +229,7 @@
     cv.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .0015)); }, { passive: false });
     const go = n => { const v = VIEWS[n]; if (!v) return; Object.assign(st, { th: v[0], ph: v[1], zoom: 1 }); st.tgt.copy(mid); redraw(); };
     cv.addEventListener('dblclick', () => go('iso'));
-    const ro = new ResizeObserver(redraw); ro.observe(el);
+    const ro = new ResizeObserver(redraw); ro.observe(el); window.Light3D.on(cv, redraw);
     live = { r, scene, ro }; draw();
     const T = built.toggle;
     return { dims: built.dims, dimsTitle: built.dimsTitle, view: go, toggle: T && { label: T.label, set: on => { T.set(on); redraw(); } } };

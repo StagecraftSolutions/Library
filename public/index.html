@@ -462,10 +462,12 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .seg button+button{border-left:1px solid var(--line2)}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
 .vimg img{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff}
-.m3d{position:relative;height:340px;background:var(--well);border:1px solid var(--well-line);border-radius:7px;overflow:hidden;touch-action:none}
+.m3d{position:relative;height:340px;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,white var(--l3d,77%),var(--well)),color-mix(in srgb,white var(--l3d-edge,59%),var(--well)));border:1px solid var(--line2);border-radius:7px;overflow:hidden;touch-action:none}
 .m3d canvas{display:block;width:100%;height:100%;cursor:grab}
 .m3d canvas:active{cursor:grabbing}
-.m3d .vload{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+.m3d .vload{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--l3d-text,black)}
+.light3d{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.light3d input{width:110px;accent-color:var(--accent-solid)}
 .m3dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .m3dbar .dims{font:12px var(--mono);color:var(--muted);margin-left:auto}
 .c3d{height:460px}
@@ -650,9 +652,10 @@ dd.open{color:var(--faint)!important;font-style:italic}
 
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
-<script src="assets/model3d.js?v=3"></script>
+<script src="assets/light3d.js?v=1"></script>
+<script src="assets/model3d.js?v=5"></script>
 <script src="assets/device3d.js?v=3"></script>
-<script src="assets/caseview.js?v=1"></script>
+<script src="assets/caseview.js?v=2"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -1000,7 +1003,7 @@ function modelSection(a) {
   const views = [['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']];
   return `<section><h3>3D-Ansicht${file && m.schematic ? ' <span class="tag warn">schematisch</span>' : ''}</h3>
     ${can ? `<div class="m3d${file ? '' : ' big'}" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
-    <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${views.map(([k, t], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</span><span class="dims" id="m3d-dims"></span></div>
+    <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${views.map(([k, t], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${t}</button>`).join('')}</span>${window.Light3D.control()}<span class="dims" id="m3d-dims"></span></div>
     <p class="m3dnote">Ziehen dreht, Mausrad oder zwei Finger zoomen, Doppelklick setzt zurück. ${note}</p>`
     : `<p class="sub" style="margin:0">Für ${esc(fmt.toUpperCase())} gibt es hier keine Vorschau. ${note}</p>`}
     ${file ? `<div class="actions" style="margin-top:10px"><a class="btn" href="${esc(src)}" download>Modell herunterladen (${esc(fmt.toUpperCase())})</a></div>` : ''}</section>`;
@@ -1029,7 +1032,7 @@ async function loadModel(a) {
     if (v.toggle) {
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: v.toggle.label });
       b.setAttribute('aria-pressed', 'true'); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v.toggle.set(on); };
-      const s = document.createElement('span'); s.className = 'seg'; b.className = ''; s.append(b); document.getElementById('m3d-dims').before(s);
+      const s = document.createElement('span'); s.className = 'seg'; b.className = ''; s.append(b); document.querySelector('#m3d + .m3dbar .light3d').before(s);
     }
     const d = document.getElementById('m3d-dims');
     if (d && v.dims && !m?.schematic) { d.textContent = v.dims.map(x => nf(x, x < 100 || x % 1 ? 1 : 0).replace(',0', '')).join(' × ') + ' mm'; d.title = v.dimsTitle || 'Breite × Höhe × Tiefe'; }

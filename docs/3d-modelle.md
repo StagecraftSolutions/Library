@@ -27,6 +27,9 @@ Die Katalogseite zeigt jeden Artikel mit Daten in 3D (Feld `model3d` der API):
 Rackmanufaktur>` – dort ändern, nicht hier. three.js liegt in `public/assets/vendor/` (MIT, gleiche Fassung wie dort) und
 wird erst beim Öffnen einer 3D-Ansicht geladen.
 
+Alle Ansichten teilen sich den Regler „Licht“ (`public/assets/light3d.js`): Er hellt Raum und Körper auf, der Wert bleibt im
+Browser gespeichert. Neue Ansichten nehmen `Light3D.control()`, `ambient`/`direct` und `on()`, statt eigene Werte zu setzen.
+
 Regeln: Die Ansicht hat Vorrang (Maße dort ändern, nicht in den Modellen). Schriftzüge werden als Text gesetzt, nicht als
 Logo-Grafik. Formen nach perspektivischen Produktfotos; die Tiefen der Körper sind derzeit geschätzt.
 Elemente und Felder: siehe [data-format.md](data-format.md).
