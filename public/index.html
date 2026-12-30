@@ -175,6 +175,7 @@ details summary:hover{color:var(--accent)}
 .section{padding:64px 0;border-top:1px solid var(--line)}
 .section h2{font:650 clamp(28px,3.8vw,40px)/1.08 var(--display);letter-spacing:-.025em;margin:14px 0 14px}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.cols>*{min-width:0}.cols :is(p,li) code{overflow-wrap:anywhere}
 .ep{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
 .ep div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:13.5px}
 .ep div:first-child{border-top:0}
@@ -226,16 +227,19 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--text);t
 .blk{padding:34px 0 10px}
 .blk>h2{font:650 26px/1.15 var(--display);letter-spacing:-.02em;margin:10px 0 6px}
 .blk>p.lead{margin-bottom:18px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.tile:hover{border-color:var(--accent)}
-.tile .th{display:flex;align-items:center;gap:10px}
-.tile .th b{font:650 17px var(--display);color:var(--head)}
-.tile .th span{margin-left:auto;font:12px var(--mono);color:var(--faint)}
-.tile .ic{width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
-.tile .subs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}
-.tile .subs a{text-decoration:none}.tile .subs a:hover{color:var(--accent);text-decoration:underline}
-.tile .subs a.empty{color:var(--faint)}
+.tiles{columns:4 250px;column-gap:14px}
+.tile{break-inside:avoid;margin-bottom:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer}
+.tile:hover{border-color:var(--line2)}
+.tile .hd{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 10px;border-radius:6px;color:var(--head)}
+.tile .hd svg{color:var(--accent);flex:none}
+.tile .hd b{font-weight:600;font-size:16px}
+.tile .hd span,.tile .subs small{margin-left:auto;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--faint)}
+.tile:hover .hd b{color:var(--accent)}
+.tile .subs{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;font-size:14px}
+.tile .subs a{display:flex;align-items:center;gap:10px;min-height:30px;padding:3px 10px;border-radius:5px;text-decoration:none;color:var(--text)}
+.tile .subs a:hover{background:var(--accent-soft);color:var(--accent)}
+.tile .subs a.zero{color:var(--faint)}
+@media (pointer:coarse){.tile .subs a{min-height:40px}}
 /* Einbau-Hierarchie */
 .chain{display:grid;gap:10px}
 .lvl{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
@@ -250,25 +254,44 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--text);t
 /* ---------- Durchsuchen ---------- */
 .browse .tools .row{flex-wrap:nowrap}
 .browse .search{flex:1 1 auto}
-.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;align-items:start;padding-top:14px}
+.layout{display:grid;grid-template-columns:312px minmax(0,1fr);gap:24px;align-items:start;padding-top:14px}
 .side{position:sticky;top:calc(var(--tools-h,130px) + 8px);max-height:calc(100dvh - var(--tools-h,130px) - 16px);overflow:auto;padding-right:4px;scrollbar-width:thin}
 .side>summary{display:none}
-.navsw{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-bottom:10px}
-.navsw button{all:unset;text-align:center;font-size:12.5px;padding:7px 2px;cursor:pointer;color:var(--muted);border-left:1px solid var(--line2)}
-.navsw button:first-child{border-left:0}
-.navsw button[aria-pressed=true]{background:var(--accent-solid);color:#fff;font-weight:600}
-.tree{list-style:none;margin:0;padding:0;font-size:14px}
-.tree ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line);margin-left:9px}
-.tree li>div{display:flex;align-items:center;gap:4px}
-.tree .tg{all:unset;width:18px;height:18px;display:grid;place-items:center;color:var(--faint);cursor:pointer;flex:none;font-size:10px}
+.navbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.navsw{display:flex;padding:0 6px;border-bottom:1px solid var(--line)}
+.navsw button{all:unset;box-sizing:border-box;flex:1 1 auto;text-align:center;font-size:13px;height:40px;padding:0 6px;cursor:pointer;color:var(--muted);box-shadow:inset 0 -2px transparent}
+.navsw button:hover{color:var(--head)}
+.navsw button[aria-pressed=true]{color:var(--accent);font-weight:600;box-shadow:inset 0 -2px var(--accent-solid)}
+/* Ordnerbaum: Zeile = ganze Breite, Einrückung über --d (Tiefe), Führungslinie unter Symbol bzw. Pfeil der Ebene darüber */
+.tree{--d:0;--step:18px;--rail:-6px;list-style:none;margin:0;padding:6px;font-size:14px}
+.tree.icons{--step:26px;--rail:8px}
+.tree ul{--d:1;list-style:none;margin:0 0 4px;padding:0;position:relative}
+.tree ul ul{--d:2}.tree ul ul ul{--d:3}
+.tree ul:before{content:"";position:absolute;top:0;bottom:4px;left:calc(var(--d)*var(--step) + var(--rail));width:1px;background:var(--line)}
+.tree .rw{display:flex;align-items:center;min-height:32px;border-radius:5px;padding-left:calc(var(--d)*var(--step));color:var(--text)}
+.tree .rw:hover{background:var(--hover)}
+.tree .rw.cur{background:var(--accent-soft);color:var(--accent)}
+.tree .tg{all:unset;width:24px;height:32px;display:grid;place-items:center;color:var(--faint);cursor:pointer;flex:none}
+.tree .tg svg{transition:transform .15s}
+.tree .tg[aria-expanded=true] svg{transform:rotate(90deg)}
+.tree .tg:hover{color:var(--head)}
 .tree .tg[hidden]{display:grid!important;visibility:hidden}
-.tree .nd{all:unset;flex:1;display:flex;gap:8px;align-items:baseline;padding:4px 6px;border-radius:5px;cursor:pointer;min-width:0}
-.tree .nd span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tree .nd small{margin-left:auto;font:11px var(--mono);color:var(--faint);flex:none}
-.tree .nd:hover{background:var(--hover);color:var(--head)}
-.tree .nd[aria-current=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.tree .nd{all:unset;box-sizing:border-box;flex:1;display:flex;gap:9px;align-items:center;min-height:32px;padding:0 10px 0 2px;cursor:pointer;min-width:0}
+.tree .nd svg{flex:none;color:var(--faint)}
+.tree .nd span{min-width:0;padding:6px 0;line-height:1.4;overflow-wrap:break-word}
+.tree .nd small{margin-left:auto;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint);flex:none}
+.tree .path>.nd{color:var(--head);font-weight:600}
+.tree .cur>.nd{font-weight:500}
+.tree .cur svg,.tree .path>.nd svg,.tree .cur small{color:var(--accent)}
 .tree .nd.zero{color:var(--faint)}
-.tree .note{font-size:11.5px;color:var(--faint);padding:0 6px 4px 28px}
+.tree :is(.tg,.nd):focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:5px}
+.tree .all{margin-bottom:6px}
+/* Listen ohne Unterordner (Hersteller, Typ) brauchen keine Spalte für den Pfeil */
+.tree.flat .tg{display:none!important}
+.tree.flat .nd{padding-left:10px}
+.tree .note{font-size:12px;line-height:1.4;color:var(--faint);padding:0 10px 6px calc(var(--d)*var(--step) + 26px)}
+@media (pointer:coarse){.tree .rw,.tree .nd,.tree .tg{min-height:40px}.tree .tg{width:32px}.tree{--rail:-2px}.tree.icons{--rail:16px}}
+@media (prefers-reduced-motion:reduce){.tree .tg svg{transition:none}}
 .facet{border-top:1px solid var(--line);padding:12px 0}
 .facet h4{margin:0 0 8px;font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--faint);display:flex;justify-content:space-between}
 .facet h4 button{all:unset;cursor:pointer;color:var(--accent);text-transform:none;letter-spacing:0;font-size:12px}
@@ -297,6 +320,7 @@ footer .flinks{display:flex;gap:18px;flex-wrap:wrap}footer a{color:var(--text);t
 @media (max-width:980px){
   .layout{grid-template-columns:1fr}
   .side{position:static;max-height:none;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel)}
+  .navbox{border-width:1px 0 0;border-radius:0;margin:0 -12px}
   .side>summary{display:flex;justify-content:space-between;padding:12px 0;cursor:pointer;font-weight:600;color:var(--head)}
 }
 
@@ -396,6 +420,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
     <div class="wrap layout">
       <details class="side" id="side" open>
         <summary>Ordner &amp; Filter <span id="sideCount"></span></summary>
+        <div class="navbox">
         <div class="navsw" role="group" aria-label="Navigation">
           <button type="button" data-nav="cat">Kategorie</button>
           <button type="button" data-nav="mount">Einbau</button>
@@ -403,6 +428,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
           <button type="button" data-nav="kind">Typ</button>
         </div>
         <ul class="tree" id="tree"></ul>
+        </div>
         <div id="facets"></div>
       </details>
       <div>
@@ -509,6 +535,7 @@ const fmtKg = k => k == null ? '' : nf(k, k < 1 ? 3 : 1).replace(/,?0+$/, '') + 
 const fmtHE = u => nf(u, 1).replace(',0', '') + ' HE';
 const frac = f => ({ 0.5: '½', 0.333: '⅓', 0.667: '⅔', 0.25: '¼', 0.75: '¾', 0.167: '⅙' }[Math.round(f * 1000) / 1000] || nf(f, 2));
 const ICON = {
+  alle: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
   rack: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16M4 13h16M7 5.5h.01M7 10.5h.01M7 15.5h.01"/>',
   audio: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>',
   funk: '<path d="M12 20v-8"/><circle cx="12" cy="10" r="2"/><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"/>',
@@ -628,8 +655,8 @@ function apply(keepShown = false) {
 // ---------- Startseite ----------
 function renderHome() {
   $('#tiles').innerHTML = DB.taxonomy.map(t => `<div class="tile" role="button" tabindex="0" data-cat="${esc(t.path)}">
-    <div class="th"><span class="ic">${ico(t.icon, 20)}</span><b>${esc(t.name)}</b><span>${nf(t.count)}</span></div>
-    <div class="subs">${(t.children || []).map(c => `<a href="?cat=${encodeURIComponent(c.path)}" data-cat="${esc(c.path)}" class="${c.count ? '' : 'empty'}">${esc(c.name)}${c.count ? ` <small>${c.count}</small>` : ''}</a>`).join('')}</div></div>`).join('');
+    <div class="hd">${ico(t.icon, 20)}<b>${esc(t.name)}</b><span>${t.count ? nf(t.count) : ''}</span></div>
+    <div class="subs">${(t.children || []).map(c => `<a href="?cat=${encodeURIComponent(c.path)}" data-cat="${esc(c.path)}" class="${c.count ? '' : 'zero'}">${esc(c.name)}${c.count ? ` <small>${c.count}</small>` : ''}</a>`).join('')}</div></div>`).join('');
   const sys = DB.systems, under = p => Object.entries(sys).filter(([k, s]) => s.parent[0] === p);
   const btn = (v, n, sub) => `<button type="button" class="sys" data-mnt="${v}"><span>${esc(n)}</span><small>${esc(sub)}</small></button>`;
   const cnt = k => `${sys[k].providedBy ? sys[k].providedBy + ' Träger · ' : ''}${sys[k].fits} passen hinein`;
@@ -686,11 +713,13 @@ function showView() {
 
 // ---------- Ordnerbaum (Kategorie / Einbau / Hersteller / Typ) ----------
 const opened = new Set(), closed = new Set();
-function node(v, name, count, kids = '', note = '') {
+const CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+function node(v, name, count, kids = '', note = '', icon = '') {
   const cur = { cat: S.cat, mount: S.mnt, mk: S.mk, kind: S.kind }[S.nav] === v;
+  const inPath = !cur && !!v && ((S.nav === 'cat' && S.cat.startsWith(v + '/')) || (S.nav === 'mount' && !!S.mnt && kids.includes(`data-v="${S.mnt}"`)));
   const has = !!kids, isOpen = !closed.has(S.nav + v) && (opened.has(S.nav + v) || cur || (S.nav === 'cat' && S.cat.startsWith(v + '/')) || (S.nav === 'mount' && kids.includes(`data-v="${S.mnt}"`)));
-  return `<li><div><button type="button" class="tg" data-tg="${esc(v)}" ${has ? '' : 'hidden'} aria-label="auf-/zuklappen" aria-expanded="${isOpen}">${isOpen ? '▾' : '▸'}</button>
-    <button type="button" class="nd ${count ? '' : 'zero'}" data-v="${esc(v)}" ${cur ? 'aria-current="true"' : ''}><span>${esc(name)}</span><small>${count ?? ''}</small></button></div>
+  return `<li${v ? '' : ' class="all"'}><div class="rw${cur ? ' cur' : inPath ? ' path' : ''}"><button type="button" class="tg" data-tg="${esc(v)}" ${has ? '' : 'hidden'} aria-label="${esc(name)} auf-/zuklappen" aria-expanded="${isOpen}">${CHEV}</button>
+    <button type="button" class="nd ${count === 0 ? 'zero' : ''}" data-v="${esc(v)}" ${cur ? 'aria-current="true"' : ''}>${icon ? ico(icon, 17) : ''}<span title="${esc(name)}">${esc(name)}</span><small>${count || ''}</small></button></div>
     ${note ? `<div class="note">${esc(note)}</div>` : ''}${has && isOpen ? `<ul>${kids}</ul>` : ''}</li>`;
 }
 function renderTree() {
@@ -698,8 +727,8 @@ function renderTree() {
   let h = '';
   if (S.nav === 'cat') {
     const c = countBy('cat', a => { const p = a.category.split('/'); return [p[0], a.category]; });
-    const walk = (ns) => ns.map(n => node(n.path, n.name, c[n.path] || 0, n.children ? walk(n.children) : '')).join('');
-    h = node('', 'Alle Kategorien', Object.values(countBy('cat', () => 'x'))[0] || 0) + walk(DB.taxonomy);
+    const walk = (ns) => ns.map(n => node(n.path, n.name, c[n.path] || 0, n.children ? walk(n.children) : '', '', n.icon)).join('');
+    h = node('', 'Alle Kategorien', Object.values(countBy('cat', () => 'x'))[0] || 0, '', '', 'alle') + walk(DB.taxonomy);
   } else if (S.nav === 'mount') {
     const c = countBy('mnt', a => [...(a.mount?.fits || []).map(f => 'fit:' + f), ...(a.mount?.provides || []).map(p => 'prov:' + p.system)].filter((v, i, l) => l.indexOf(v) === i));
     const sys = DB.systems;
@@ -716,6 +745,8 @@ function renderTree() {
     const c = countBy('kind', a => a.kind);
     h = node('', 'Alle Typen', null) + Object.entries(DB.kinds).filter(([k]) => !k.startsWith('_')).map(([k, v]) => node(k, v.n, c[k] || 0)).join('');
   }
+  $('#tree').classList.toggle('icons', S.nav === 'cat');
+  $('#tree').classList.toggle('flat', S.nav === 'mk' || S.nav === 'kind');
   $('#tree').innerHTML = h;
 }
 
