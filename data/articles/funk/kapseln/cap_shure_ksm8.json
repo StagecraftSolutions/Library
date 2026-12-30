@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cap_shure_ksm8",
+  "name": "Shure KSM8 Dualdyne Kapsel (RPW174)",
+  "shortName": "KSM8",
+  "category": "funk/kapseln",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "RPW174",
+  "description": "Dynamische Nierenkapsel mit zwei Membranen, schwarzer Korb mit Stegen.",
+  "url": "https://www.shure.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "capsule:cap_shure_ksm8",
+    "order": 2,
+    "extra": {
+      "capsule": {
+        "family": "shure",
+        "collar": [
+          [
+            0,
+            37
+          ],
+          [
+            2,
+            39
+          ],
+          [
+            20,
+            39.5
+          ],
+          [
+            22,
+            41
+          ],
+          [
+            32,
+            41.5
+          ],
+          [
+            34,
+            44
+          ]
+        ],
+        "grille": [
+          [
+            34,
+            44
+          ],
+          [
+            36,
+            50
+          ],
+          [
+            50,
+            53
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            72,
+            47
+          ],
+          [
+            77,
+            36
+          ],
+          [
+            80,
+            20
+          ],
+          [
+            80.5,
+            0
+          ]
+        ],
+        "color": "black",
+        "ring": 62,
+        "struts": 4,
+        "badge": 50,
+        "logo": 14,
+        "name": 27
+      }
+    }
+  }
+}

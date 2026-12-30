@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bp_sennheiser_ewdx_sk",
+  "name": "Sennheiser EW-DX SK Taschensender",
+  "shortName": "EW-DX SK",
+  "category": "funk/taschensender",
+  "kind": "accessory",
+  "manufacturer": "Sennheiser",
+  "partNumber": "EW-DX SK",
+  "description": "EW-DX-Taschensender mit Metallgehäuse.",
+  "url": "https://www.sennheiser.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "bodypack:bp_sennheiser_ewdx_sk",
+    "order": 6,
+    "extra": {
+      "bodypack": {
+        "brand": "SENNHEISER",
+        "model": "SK",
+        "w": 63.5,
+        "h": 85,
+        "d": 20,
+        "corner": 4,
+        "door": 0.54,
+        "antenna": {
+          "x": 19,
+          "base": "thick"
+        },
+        "jack": -18,
+        "display": {
+          "y": 20,
+          "w": 34,
+          "h": 18,
+          "oled": true,
+          "lines": [
+            "CH 1",
+            "606.200"
+          ]
+        }
+      }
+    }
+  }
+}

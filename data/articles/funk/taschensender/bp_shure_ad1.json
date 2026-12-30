@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bp_shure_ad1",
+  "name": "Shure AD1 Taschensender",
+  "shortName": "AD1 Axient Digital",
+  "category": "funk/taschensender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "AD1",
+  "description": "Axient Digital-Taschensender, 86 × 66 × 23 mm, Metallgehäuse.",
+  "url": "https://pubs.shure.com/view/guide/AD1/en-US.pdf",
+  "weightKg": 0.155,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "bodypack:bp_shure_ad1",
+    "order": 3,
+    "extra": {
+      "bodypack": {
+        "brand": "SHURE",
+        "w": 66,
+        "h": 86,
+        "d": 23,
+        "corner": 5,
+        "door": 0.56,
+        "antenna": {
+          "x": 21,
+          "base": "sma"
+        },
+        "jack": -20,
+        "display": {
+          "y": 20,
+          "w": 30,
+          "h": 16,
+          "oled": false,
+          "lines": [
+            "1:01  G51",
+            "478.350"
+          ]
+        },
+        "model": "AD1"
+      }
+    }
+  }
+}

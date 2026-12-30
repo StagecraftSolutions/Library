@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bp_shure_qlxd1",
+  "name": "Shure QLXD1 Taschensender",
+  "shortName": "QLXD1 QLX-D",
+  "category": "funk/taschensender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "QLXD1",
+  "description": "QLX-D-Taschensender, 86 × 66 × 23 mm, Metallgehäuse.",
+  "url": "https://www.shure.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "bodypack:bp_shure_qlxd1",
+    "order": 2,
+    "extra": {
+      "bodypack": {
+        "brand": "SHURE",
+        "w": 66,
+        "h": 86,
+        "d": 23,
+        "corner": 5,
+        "door": 0.56,
+        "antenna": {
+          "x": 21,
+          "base": "sma"
+        },
+        "jack": -20,
+        "display": {
+          "y": 20,
+          "w": 30,
+          "h": 16,
+          "oled": false,
+          "lines": [
+            "1:01  G51",
+            "478.350"
+          ]
+        },
+        "model": "QLXD1"
+      }
+    }
+  }
+}

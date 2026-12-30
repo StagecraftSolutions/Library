@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bp_shure_slxd1",
+  "name": "Shure SLXD1 Taschensender",
+  "shortName": "SLXD1 SLX-D",
+  "category": "funk/taschensender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "SLXD1",
+  "description": "SLX-D-Taschensender, 98 × 68 × 25,5 mm, 89 g.",
+  "url": "https://pubs.shure.com/view/guide/SLXD/en-US.pdf",
+  "weightKg": 0.089,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "bodypack:bp_shure_slxd1",
+    "order": 5,
+    "extra": {
+      "bodypack": {
+        "brand": "SHURE",
+        "model": "SLXD1",
+        "w": 68,
+        "h": 98,
+        "d": 25.5,
+        "corner": 20,
+        "contacts": true,
+        "antenna": {
+          "x": 15,
+          "base": "thin"
+        },
+        "jack": 0,
+        "display": {
+          "y": 14,
+          "w": 22,
+          "h": 18,
+          "oled": true,
+          "bezel": true,
+          "lines": [
+            "Shure1",
+            "470.525",
+            "8:15"
+          ]
+        }
+      }
+    }
+  }
+}

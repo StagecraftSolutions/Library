@@ -4,7 +4,7 @@
 //
 //   node scripts/sync-renderer.mjs [Pfad zu Rackmanufactur]
 //
-// Schreibt public/assets/rackview.js, public/assets/rackview.css und public/assets/rack3d.js (im Repository, nicht von Hand ändern).
+// Schreibt public/assets/rackview.js, public/assets/rackview.css, rack3d.js und case3d.js (alle im Repository, nicht von Hand ändern).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -132,4 +132,12 @@ const css = `/* Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur${commit
 ${rules.join('\n')}
 `;
 writeFileSync(join(ROOT, 'public', 'assets', 'rackview.css'), css);
+// ---------- Cases in 3D: derselbe Block wie im Konfigurator ----------
+const case3d = `// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur${commit ? ' (Commit ' + commit + ')' : ''} – nicht von Hand ändern.
+// case3d(THREE, body, optionen) baut ein ProCase-Gehäuse; body = rackmanufaktur.extra.body des Artikels.
+${between('/* ---------- CASE3D:', '/* ---------- /CASE3D')}
+window.case3d = case3d;
+`;
+writeFileSync(join(ROOT, 'public', 'assets', 'case3d.js'), case3d);
+console.log(`✓ case3d.js (${(case3d.length / 1024).toFixed(0)} kB)`);
 console.log(`✓ rack3d.js (${(out3d.length / 1024).toFixed(0)} kB), rackview.js (${(out.length / 1024).toFixed(0)} kB) und rackview.css (${rules.length} Regeln, ${defs.length} Variablen) geschrieben`);

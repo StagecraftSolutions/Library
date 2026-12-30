@@ -15,7 +15,7 @@
     s.onerror = () => { delete once[src]; rej(new Error(src + ' konnte nicht geladen werden')); };
     document.head.appendChild(s);
   });
-  const load = async () => { await Promise.all([script('vendor/three-0.149.0.min.js'), script('rack3d.js')]); return window.THREE; };
+  const load = async () => { await Promise.all([window.THREE || script('vendor/three-0.149.0.min.js'), script('rack3d.js')]); return window.THREE; };
 
   // Stile und Schriften der Ansicht: ein SVG als Bild sieht das Stylesheet der Seite nicht
   let cssP;

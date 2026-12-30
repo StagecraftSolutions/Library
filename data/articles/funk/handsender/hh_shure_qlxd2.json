@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_qlxd2",
+  "name": "Shure QLXD2 Handsender",
+  "shortName": "QLXD2 QLX-D",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "QLXD2/SM58",
+  "description": "QLX-D-Digitalhandsender, 256 × 51 mm mit SM58-Kapsel.",
+  "url": "https://www.thomann.de/de/shure_qlxd2_sm58_h51.htm",
+  "weightKg": 0.347,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_qlxd2",
+    "order": 4,
+    "extra": {
+      "handheld": {
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            19,
+            "cap"
+          ],
+          [
+            3,
+            24,
+            "cap"
+          ],
+          [
+            29,
+            25,
+            "cap"
+          ],
+          [
+            31,
+            32,
+            "body"
+          ],
+          [
+            34,
+            34,
+            "body"
+          ],
+          [
+            104,
+            34.5,
+            "body"
+          ],
+          [
+            105,
+            33.2,
+            "ring"
+          ],
+          [
+            106.5,
+            34.5,
+            "body"
+          ],
+          [
+            140,
+            33.4,
+            "body"
+          ],
+          [
+            176,
+            37,
+            "body"
+          ]
+        ],
+        "joint": 176,
+        "capsule": "cap_shure_sm58",
+        "panel": {
+          "model": "QLXD2",
+          "plate": {
+            "y": [
+              114,
+              162
+            ],
+            "w": 23
+          },
+          "display": {
+            "y": 148,
+            "w": 19,
+            "h": 11,
+            "lines": [
+              "1:01  G51",
+              "534.150",
+              "ShureQLXD"
+            ],
+            "oled": false
+          },
+          "ir": {
+            "y": 138,
+            "w": 19,
+            "h": 3.5
+          },
+          "rocker": {
+            "y": 124,
+            "w": 16,
+            "h": 9
+          },
+          "series": {
+            "text": "QLX-D",
+            "y": 62
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_ad2",
+  "name": "Shure AD2 Axient Digital Handsender",
+  "shortName": "AD2 Axient Digital",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "AD2/SM58",
+  "description": "Axient-Digital-Handsender, 256 × 51 mm mit SM58-Kapsel, ca. 340 g ohne Akku.",
+  "url": "https://pubs.shure.com/view/guide/AD2/en-US.pdf",
+  "weightKg": 0.34,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_ad2",
+    "order": 1,
+    "extra": {
+      "handheld": {
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            19,
+            "cap"
+          ],
+          [
+            3,
+            24,
+            "cap"
+          ],
+          [
+            29,
+            25.5,
+            "cap"
+          ],
+          [
+            31,
+            32,
+            "body"
+          ],
+          [
+            34,
+            34,
+            "body"
+          ],
+          [
+            119,
+            34.5,
+            "body"
+          ],
+          [
+            120,
+            33,
+            "ring"
+          ],
+          [
+            121.5,
+            34.5,
+            "body"
+          ],
+          [
+            150,
+            33.4,
+            "body"
+          ],
+          [
+            176,
+            37,
+            "body"
+          ]
+        ],
+        "joint": 176,
+        "capsule": "cap_shure_sm58",
+        "panel": {
+          "model": "AD2",
+          "plate": {
+            "y": [
+              134,
+              168
+            ],
+            "w": 23
+          },
+          "display": {
+            "y": 155,
+            "w": 19,
+            "h": 14,
+            "lines": [
+              "AD2",
+              "518.200",
+              "G56"
+            ],
+            "oled": false
+          },
+          "ir": {
+            "y": 141,
+            "w": 17,
+            "h": 4
+          },
+          "series": {
+            "text": "AXIENT DIGITAL",
+            "y": 62
+          }
+        }
+      }
+    }
+  }
+}

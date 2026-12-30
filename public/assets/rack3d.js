@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 84972b0) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 0d5c07c) – nicht von Hand ändern.
 // 3D-Körper der Anschlüsse und Bedienteile (Maße in mm, x rechts, y oben, z aus der Fläche heraus). Braucht three.js.
 window.Rack3D = (() => {
 const WIRE = { models3d: null }, W3 = {};

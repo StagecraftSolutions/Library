@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cap_shure_sm58",
+  "name": "Shure SM58 Kapsel (RPW112)",
+  "shortName": "SM58",
+  "category": "funk/kapseln",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "RPW112",
+  "description": "Dynamische Nierenkapsel mit silbernem Kugelkorb.",
+  "url": "https://www.shure.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "capsule:cap_shure_sm58",
+    "order": 1,
+    "extra": {
+      "capsule": {
+        "family": "shure",
+        "collar": [
+          [
+            0,
+            37
+          ],
+          [
+            2,
+            38.5
+          ],
+          [
+            30,
+            40
+          ],
+          [
+            36,
+            42
+          ]
+        ],
+        "grille": [
+          [
+            36,
+            44
+          ],
+          [
+            40,
+            48
+          ],
+          [
+            46,
+            50.5
+          ],
+          [
+            52,
+            51
+          ],
+          [
+            60,
+            49.5
+          ],
+          [
+            68,
+            45
+          ],
+          [
+            74,
+            36
+          ],
+          [
+            78,
+            24
+          ],
+          [
+            80,
+            0
+          ]
+        ],
+        "color": "silver",
+        "ring": 46,
+        "logo": 19
+      }
+    }
+  }
+}

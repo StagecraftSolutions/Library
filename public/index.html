@@ -347,13 +347,16 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .m3d .vload{position:absolute;inset:0;display:grid;place-items:center;margin:0}
 .m3dbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}
 .m3dbar .dims{font:12px var(--mono);color:var(--muted);margin-left:auto}
+.c3d{height:460px}
+.c3dbar label{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.c3dbar label[hidden]{display:none}
 .m3d.big{height:400px}
 .src{list-style:none;margin:0;padding:0;font-size:13.5px}
 .src li{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:4px 14px;padding:7px 0;border-top:1px solid var(--line)}
 .src li:first-child{border-top:0}
 .src b{font-weight:500;color:var(--muted)}
 .src span{overflow-wrap:anywhere}
-@media (max-width:640px){.m3d,.m3d.big{height:280px}.src li{grid-template-columns:1fr}.m3dbar .seg button{padding:6px 8px;letter-spacing:.02em}}
+@media (max-width:640px){.m3d,.m3d.big{height:280px}.c3d{height:340px}.src li{grid-template-columns:1fr}.m3dbar .seg button{padding:6px 8px;letter-spacing:.02em}}
 </style>
 </head>
 <body>
@@ -526,8 +529,9 @@ dd.open{color:var(--faint)!important;font-style:italic}
 
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
-<script src="assets/model3d.js?v=2"></script>
+<script src="assets/model3d.js?v=3"></script>
 <script src="assets/device3d.js?v=2"></script>
+<script src="assets/caseview.js?v=1"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -865,7 +869,7 @@ const M3D_NOTE = {
   box: 'Nur der Hüllkörper aus den Außenmaßen: Für diesen Artikel ist noch keine Vorder- und Rückansicht gezeichnet.',
 };
 function modelSection(a) {
-  const kind = a.model3d; if (!kind) return '';
+  const kind = a.model3d; if (!kind || kind === 'case') return '';   // Cases: caseSection
   const m = a.media?.model, src = mediaSrc(m), file = kind === 'file';
   const fmt = file && (m.format || window.Model3D.formatOf(src)), can = !file || window.Model3D.VIEWABLE.includes(fmt);
   const note = [file ? m.note : M3D_NOTE[kind]].filter(Boolean).map(esc).join(' ');
@@ -876,6 +880,12 @@ function modelSection(a) {
     <p class="m3dnote">Ziehen dreht, Mausrad oder zwei Finger zoomen, Doppelklick setzt zurück. ${note}</p>`
     : `<p class="sub" style="margin:0">Für ${esc(fmt.toUpperCase())} gibt es hier keine Vorschau. ${note}</p>`}
     ${file ? `<div class="actions" style="margin-top:10px"><a class="btn" href="${esc(src)}" download>Modell herunterladen (${esc(fmt.toUpperCase())})</a></div>` : ''}</section>`;
+}
+// ProCase-Cases mit Maßen im Artikel bekommen ein aus Daten erzeugtes 3D-Modell
+const caseSection = a => a.model3d === 'case' ? '<section><h3>3D-Ansicht</h3><div id="c3dbox"><p class="vload">Modell wird geladen …</p></div></section>' : '';
+function loadCase(a) {
+  const box = document.getElementById('c3dbox');
+  window.CaseView.mount(box, a).catch(e => { if (document.getElementById('c3dbox') === box) box.innerHTML = `<p class="vload">${e.code === 'webgl' ? 'Dieser Browser kann keine 3D-Vorschau zeigen.' : 'Modell konnte nicht geladen werden.'}</p>`; });
 }
 let m3d = null, conData, partsData;
 const rmJSON = n => fetch(`api/v1/rackmanufaktur/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -956,6 +966,7 @@ function detail(id, push = true) {
       ${a.kind === 'connector' && a.rackmanufaktur?.key?.startsWith('con:') ? `<section><h3>Vorschau</h3><div class="cviews" id="conviews"><p class="vload">Vorschau wird geladen …</p></div></section>` : ''}
       ${a.panelCutout ? cutoutSection(a) : ''}
       ${viewsSection(a)}
+      ${caseSection(a)}
       ${modelSection(a)}
       ${a.description ? `<p class="desc">${esc(a.description)}</p>` : ''}
       ${a.notes ? `<p class="desc">Hinweis: ${esc(a.notes)}</p>` : ''}
@@ -980,6 +991,7 @@ function detail(id, push = true) {
   S.id = id; if (push) syncURL();
   if (a.view) loadView(a);
   window.Device3D.dispose(); m3d = null; if (document.getElementById('m3d')) loadModel(a);
+  if (document.getElementById('c3dbox')) loadCase(a);
   if (document.getElementById('conviews')) loadConnector(a);
 }
 

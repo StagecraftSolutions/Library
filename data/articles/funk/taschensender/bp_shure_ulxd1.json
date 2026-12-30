@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bp_shure_ulxd1",
+  "name": "Shure ULXD1 Taschensender",
+  "shortName": "ULXD1 ULX-D",
+  "category": "funk/taschensender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "ULXD1",
+  "description": "ULX-D-Taschensender, 86 × 66 × 23 mm, Metallgehäuse.",
+  "url": "https://pubs.shure.com/view/guide/ULXD/en-US.pdf",
+  "weightKg": 0.142,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "bodypack:bp_shure_ulxd1",
+    "order": 1,
+    "extra": {
+      "bodypack": {
+        "brand": "SHURE",
+        "w": 66,
+        "h": 86,
+        "d": 23,
+        "corner": 5,
+        "door": 0.56,
+        "antenna": {
+          "x": 21,
+          "base": "sma"
+        },
+        "jack": -20,
+        "display": {
+          "y": 20,
+          "w": 30,
+          "h": 16,
+          "oled": false,
+          "lines": [
+            "1:01  G51",
+            "478.350"
+          ]
+        },
+        "model": "ULXD1"
+      }
+    }
+  }
+}

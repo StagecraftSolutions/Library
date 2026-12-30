@@ -1,0 +1,105 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_sennheiser_ewdx_skm",
+  "name": "Sennheiser EW-DX SKM Handsender",
+  "shortName": "EW-DX SKM",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Sennheiser",
+  "partNumber": "EW-DX SKM + MMD 835",
+  "description": "EW-DX-Handsender, 268 × 50 mm mit MMD-835-Kapsel.",
+  "url": "https://docs.cloud.sennheiser.com/en-us/ew-d/ew-d/specifications-ew-dx-skm.html",
+  "weightKg": 0.304,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Ausführung und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_sennheiser_ewdx_skm",
+    "order": 6,
+    "extra": {
+      "handheld": {
+        "family": "ewdx",
+        "brand": "SENNHEISER",
+        "profile": [
+          [
+            0,
+            0,
+            "rubber"
+          ],
+          [
+            0.5,
+            28,
+            "rubber"
+          ],
+          [
+            4,
+            33,
+            "rubber"
+          ],
+          [
+            24,
+            34,
+            "rubber"
+          ],
+          [
+            25,
+            35,
+            "ring"
+          ],
+          [
+            28,
+            36,
+            "body"
+          ],
+          [
+            120,
+            39,
+            "body"
+          ],
+          [
+            196,
+            40,
+            "body"
+          ],
+          [
+            200,
+            40,
+            "body"
+          ]
+        ],
+        "joint": 200,
+        "capsule": "cap_sennheiser_mmd835",
+        "panel": {
+          "model": "SKM",
+          "plate": {
+            "y": [
+              138,
+              180
+            ],
+            "w": 22
+          },
+          "display": {
+            "y": 161,
+            "w": 17,
+            "h": 24,
+            "lines": [
+              "CH 1",
+              "606.200",
+              "EW-DX"
+            ],
+            "oled": true
+          },
+          "series": {
+            "text": "EW-DX",
+            "y": 66
+          }
+        }
+      }
+    }
+  }
+}

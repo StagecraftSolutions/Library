@@ -19,6 +19,7 @@ Die Katalogseite zeigt jeden Artikel mit Daten in 3D (Feld `model3d` der API):
 | `file` | eigene Datei in `media.model` (`public/assets/model3d.js`) |
 | `view` | Ansicht und Einbautiefe wie oben (`public/assets/device3d.js`) |
 | `connector` | Einbaustecker aus `body3d`, eingesetzt in ein Stück Blech |
+| `case` | ProCase-Case aus `rackmanufaktur.extra.body` (`public/assets/caseview.js`), siehe [Cases](#cases) |
 | `box` | nur Hüllkörper aus den Außenmaßen |
 
 `public/assets/rack3d.js` ist der 3D-Code der Rackmanufaktur, übernommen mit `node scripts/sync-renderer.mjs <Pfad zur
@@ -49,6 +50,16 @@ Flansch vorn aufliegt (Steckerfelder und Blenden, z. B. camtec), bekommt das Ele
 - `brand` (`v`: `square`, `triangle`, `u`; Höhe `s`) ist ein neutraler Platzhalter am Ort des Markenzeichens. Echte Logos
   kommen nicht ins Repository.
 
+## Cases
+
+Die ProCase-Cases (Pro Rackmodul 560/715, QSD-Rack 2.0 600/800) haben ein eigenes 3D-Modell aus Code: Block
+`CASE3D` in der Rackmanufaktur (`case3d`), hierher übernommen nach `public/assets/case3d.js`
+(`node scripts/sync-renderer.mjs`). Die Maße stehen im Artikel unter `rackmanufaktur.extra.body` (mm):
+`style` (`qsd`/`rackmodul`), `w`, `d`, `pad` (Überstand je über und unter der 19″-Öffnung), `front` (Vorderkante bis
+Frontschiene), `castor`/`wheel` (Rollenhöhe und Raddurchmesser) bzw. `dolly` (Rollenbrett, nur 560 mm: 1355RB2).
+Gezeichnet nach den Produktfotos von procaseshop.de (30.12.2026); Wandstärken, Beschläge und Griffpositionen sind
+geschätzt. Thon-Cases zeigt der Konfigurator weiter als durchsichtige Hülle.
+
 ## Umbauplan für die vorhandenen Geräte
 
 Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255 Rackmanufaktur-Geräten sind:
@@ -76,3 +87,19 @@ Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten h
 ### Ohne belastbare Vorlage zurückgestellt
 
 (noch keine)
+
+## Blenden, Wannen, Schubladen
+
+Die Rackmanufaktur zeichnet Rackblenden, Lüftungs- und Bürstenblenden, Rackwannen und Schubladen als eigene Körper aus
+Code (`w3Parts`). Schubladen fahren per Klick aus. Maße innen stehen in `data/meta/rackmanufaktur-drawers.json` (`inner`,
+[B, H, T] in mm je Höhe; die Höhen der 1-, 3- und 4-HE-Schubladen von Adam Hall sind geschätzt).
+
+Ein **Inlay** ist ein Artikel mit `rackmanufaktur.key` = `inlay:<id>` und der Form unter `rackmanufaktur.extra.inlay`
+(mm, Ursprung hinten links, y nach vorn): `w`, `d`, `h`; `pockets` mit Tiefe `d` und entweder Rechteck `r` [x, y, b, t]
+(`rr` Eckradius) oder Vieleck `p`; `gear` mit dem Inhalt (`t` = `handheld`, `bodypack`, `battery`; Mitte `x`/`y`, Drehung
+`a` in Grad, Länge `len`). Die drei Thomann-Inlays sind nach den Maßzeichnungen auf den Produktseiten nachgebaut
+(30.12.2026), die Konturen vereinfacht.
+
+## Handsender, Kapseln, Taschensender
+
+`data/articles/funk/handsender`, `kapseln`, `taschensender`: Maße und Bedienfeld unter `rackmanufaktur.extra.handheld`, `capsule`, `bodypack`. Höhen zählen ab Fuß, bei Kapseln ab der Trennstelle. Daraus baut die Rack-Manufaktur die 3D-Modelle. Vorbelegung eines Inlays: `inlay.mic` und `inlay.pack`.

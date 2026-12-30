@@ -77,7 +77,7 @@ const articles = db.articles.map(({ data }) => {
   const c = cutoutOf(a);
   // nur in der API: woraus die Katalogseite die 3D-Ansicht zeigt (eigene Datei, Ansicht, Steckermaße, nur Hüllkörper)
   const r = a.rack || {}, sized = r.depth && (r.units || (r.width && r.height)), con = a.rackmanufaktur?.key?.startsWith('con:') && ['d', 'panel'].includes(a.connector?.form);
-  const model3d = a.media?.model ? 'file' : v?.real && r.depth ? 'view' : con && a.body3d ? 'connector' : ['device19', 'device'].includes(a.kind) && sized ? 'box' : null;
+  const model3d = a.media?.model ? 'file' : a.rackmanufaktur?.extra?.body && a.variants?.length ? 'case' : v?.real && r.depth ? 'view' : con && a.body3d ? 'connector' : ['device19', 'device'].includes(a.kind) && sized ? 'box' : null;
   if (model3d) a.model3d = model3d;
   if (c) a.panelCutout = { ...c, text: cutoutText(c), dxf: `dxf/${a.id}.dxf` };
   return a;
