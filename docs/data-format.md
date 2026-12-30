@@ -241,7 +241,10 @@ Welche Körper in 3D auf den Frontplatten stehen, steht in dieser Datei, nicht i
 - Teile: `cyl` (`r`, `z`, `seg`), `box` (`size`, `z`, `rot` in Grad, `polar` = im Kreis wiederholen), `ring` (`r` innen/außen, `z`),
   `torus` (`r`, `tube`, `z`), `contacts` (Kontaktbild nach `pins`). `at` verschiebt, `when` wählt z. B. Buchse oder Stecker.
 - `materials`: Name → `[Farbe, Glanz, Spiegelfarbe]`.
-- `connectors.<Stecktyp>`: Modell für Einbaustecker in Steckerfeldern.
+- `connectors.<Stecker oder Stecktyp>`: Modell für Einbaustecker in Steckerfeldern. Ein Eintrag für den einzelnen Stecker geht vor dem Typ;
+  weitere Angaben (`s`, `w`, `c`, `g`) gehen an das Modell.
+- Material `phase` nimmt die Aderfarbe aus `c` (`L1`, `L2`, `L3`, `N`, `PE`). `pins` an `contacts` legt die Polzahl fest.
+- Sicherungsautomaten (`mcb`, `rcd`) berechnet die Rackmanufaktur aus Teilung und Höhe.
 - Griffbügel und Netzschalter folgen aus Breite und Höhe des Elements und werden von der Rackmanufaktur berechnet.
 
 Keine Herstellerbilder: Ansichten werden aus Elementen nachgebaut. Positionen aus Zeichnungen oder Fotos

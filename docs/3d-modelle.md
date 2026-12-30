@@ -28,7 +28,7 @@ Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255
   HDMI, USB und weitere). Vier silberne Geräte bekamen kein dunkles Blech.
 - **124 offen**: Geräte ohne Ansicht. Eine tägliche Aufgabe zeichnet je 12 davon, zuerst die aus dem eigenen Bestand.
 
-Bei den umgestellten Ansichten bleiben Han, PowerLock und Sicherungsautomaten in 3D flach.
+Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten haben einen 3D-Körper. Nur das leere Loch (`open`) bleibt ohne.
 
 ### Ablauf eines täglichen Laufs
 
