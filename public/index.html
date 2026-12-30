@@ -13,32 +13,153 @@
 <link rel="stylesheet" href="assets/rackview.css?v=2">
 <style>
 :root{
-  /* Farben aus dem StageCraft-Design (Stagecraft/apps/web/src/index.css) */
-  --bg:#f3f6fb;--panel:#ffffff;--panel2:#e9eef5;--line:#d3dae2;--line2:#b3bcc4;
-  --text:#2a2c2d;--head:#0f172a;--muted:#4f5b61;--faint:#626d73;
-  --nav:#363839;--nav-fg:#ffffff;--nav-muted:#b4b8ba;
-  --accent:#0d5fc8;--accent-solid:#1171e4;--accent-solid-hover:#0c5fc4;--accent-soft:#e8f1fd;
-  --ok:#17703c;--warn:#a35700;--bad:#b32424;
+  /* Farben und Schriften kommen aus StageCraft (Block LOOK weiter unten). Hier stehen nur Namen dafür und eigene Werte des Katalogs. */
+  --bg:var(--sc-bg);--panel:var(--sc-panel);--panel2:#e9eef5;--line:var(--sc-line);--line2:var(--sc-line);
+  --text:var(--sc-fg);--head:var(--sc-fg);--muted:var(--sc-muted);--faint:var(--sc-faint);
+  --nav:var(--sc-nav);--nav-fg:var(--sc-nav-fg);--nav-muted:var(--sc-nav-muted);
+  --accent:var(--sc-accent);--accent-solid:var(--sc-accent-solid);--accent-solid-hover:var(--sc-accent-solid-hover);--accent-soft:var(--sc-accent-soft);
+  --ok:var(--sc-ok);--warn:var(--sc-warn);--bad:var(--sc-bad);
   --brand-a:#08bfff;--brand-b:#0757ff;
   --hover:#0d5fc80a;--backdrop:#0f172a8c;
   --well:#101316;--well-line:#2d343b;
   --shadow:0 1px 2px #0f172a0d,0 24px 60px -24px #0f172a59;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--display:var(--body);--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --body:var(--sc-family-sans);--display:var(--body);--mono:var(--sc-family-mono);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#17191b;--panel:#212426;--panel2:#1c1f21;--line:#34383b;--line2:#464b4f;
-    --text:#e8eaeb;--head:#f2f3f4;--muted:#9aa3a8;--faint:#939ca1;
-    --nav:#101213;--nav-fg:#f2f3f4;--nav-muted:#8d9498;
-    --accent:#4b94f0;--accent-solid:#1a73e0;--accent-solid-hover:#1666d0;--accent-soft:#172a44;
-    --ok:#4fcf83;--warn:#f2b13b;--bad:#f37474;
+    --panel2:var(--sc-sunken);--line2:var(--sc-line-strong);--head:var(--sc-nav-fg);
     --hover:#ffffff08;--backdrop:#000000b3;
-    --well:#101213;--well-line:#34383b;
+    --well:var(--sc-nav);--well-line:var(--sc-line);
     --shadow:0 1px 2px #0000004d,0 24px 60px -24px #000000b3;
     color-scheme:dark;
   }
 }
+/* LOOK:START 7cd9abd3d319 – generated from StageCraft apps/web/src/tokens.css by scripts/look.mjs, do not edit */
+:root {
+  --sc-bg: #f3f6fb;
+  --sc-panel: #ffffff;
+  --sc-sunken: #f0f3f7;
+  --sc-hover: #eef3fa;
+  --sc-line: #b3bcc4;
+  --sc-line-strong: #8a9399;
+  --sc-fg: #2a2c2d;
+  --sc-fg-2: #35454c;
+  --sc-muted: #4f5b61;
+  --sc-faint: #626d73;
+  --sc-nav: #363839;
+  --sc-nav-2: #45484a;
+  --sc-nav-sub: #27292a;
+  --sc-nav-fg: #ffffff;
+  --sc-nav-muted: #b4b8ba;
+  --sc-accent: #0d5fc8;
+  --sc-accent-hover: #0b52ad;
+  --sc-accent-fg: #ffffff;
+  --sc-accent-soft: #e8f1fd;
+  --sc-accent-line: #b3d0f6;
+  --sc-accent-solid: #1171e4;
+  --sc-accent-solid-hover: #0c5fc4;
+  --sc-accent-solid-fg: #ffffff;
+  --sc-ok: #17703c;
+  --sc-ok-soft: #e3f4ea;
+  --sc-warn: #a35700;
+  --sc-warn-soft: #fdf0dd;
+  --sc-bad: #b32424;
+  --sc-bad-soft: #fde9e9;
+  --sc-bad-solid: #b32424;
+  --sc-info: #0a6a8a;
+  --sc-info-soft: #e0f2f8;
+  --sc-series-1: #257de0;
+  --sc-series-2: #00b894;
+  --sc-series-3: #f47230;
+  --sc-family-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sc-family-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --sc-radius-control: 4px;
+  --sc-radius-layer: 8px;
+  --sc-shadow: none;
+  --sc-shadow-lg: 0 10px 30px -10px rgb(30 40 50 / 0.3);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sc-series-1: #338ced;
+    --sc-series-2: #00a888;
+    --sc-series-3: #e76624;
+    --sc-bg: #17191b;
+    --sc-panel: #212426;
+    --sc-sunken: #1c1f21;
+    --sc-hover: #2a2e31;
+    --sc-line: #34383b;
+    --sc-line-strong: #464b4f;
+    --sc-fg: #e8eaeb;
+    --sc-fg-2: #c9cfd2;
+    --sc-muted: #9aa3a8;
+    --sc-faint: #939ca1;
+    --sc-nav: #101213;
+    --sc-nav-2: #24272a;
+    --sc-nav-sub: #1c1f22;
+    --sc-nav-fg: #f2f3f4;
+    --sc-nav-muted: #8d9498;
+    --sc-accent: #4b94f0;
+    --sc-accent-hover: #6aa8f3;
+    --sc-accent-fg: #06142a;
+    --sc-accent-soft: #172a44;
+    --sc-accent-line: #29497a;
+    --sc-accent-solid: #1a73e0;
+    --sc-accent-solid-hover: #1666d0;
+    --sc-accent-solid-fg: #ffffff;
+    --sc-ok: #4fcf83;
+    --sc-ok-soft: #12291c;
+    --sc-warn: #f2b13b;
+    --sc-warn-soft: #2d2311;
+    --sc-bad: #f37474;
+    --sc-bad-soft: #301717;
+    --sc-bad-solid: #c42b2b;
+    --sc-info: #5cc6e6;
+    --sc-info-soft: #102a33;
+    --sc-shadow: none;
+    --sc-shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.65);
+  }
+}
+:root[data-theme="dark"] {
+  --sc-series-1: #338ced;
+  --sc-series-2: #00a888;
+  --sc-series-3: #e76624;
+  --sc-bg: #17191b;
+  --sc-panel: #212426;
+  --sc-sunken: #1c1f21;
+  --sc-hover: #2a2e31;
+  --sc-line: #34383b;
+  --sc-line-strong: #464b4f;
+  --sc-fg: #e8eaeb;
+  --sc-fg-2: #c9cfd2;
+  --sc-muted: #9aa3a8;
+  --sc-faint: #939ca1;
+  --sc-nav: #101213;
+  --sc-nav-2: #24272a;
+  --sc-nav-sub: #1c1f22;
+  --sc-nav-fg: #f2f3f4;
+  --sc-nav-muted: #8d9498;
+  --sc-accent: #4b94f0;
+  --sc-accent-hover: #6aa8f3;
+  --sc-accent-fg: #06142a;
+  --sc-accent-soft: #172a44;
+  --sc-accent-line: #29497a;
+  --sc-accent-solid: #1a73e0;
+  --sc-accent-solid-hover: #1666d0;
+  --sc-accent-solid-fg: #ffffff;
+  --sc-ok: #4fcf83;
+  --sc-ok-soft: #12291c;
+  --sc-warn: #f2b13b;
+  --sc-warn-soft: #2d2311;
+  --sc-bad: #f37474;
+  --sc-bad-soft: #301717;
+  --sc-bad-solid: #c42b2b;
+  --sc-info: #5cc6e6;
+  --sc-info-soft: #102a33;
+  --sc-shadow: none;
+  --sc-shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.65);
+}
+/* LOOK:END */
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
