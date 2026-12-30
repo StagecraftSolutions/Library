@@ -4,7 +4,7 @@
 //
 //   node scripts/sync-renderer.mjs [Pfad zu Rackmanufactur]
 //
-// Schreibt public/assets/rackview.js, public/assets/rackview.css, rack3d.js und case3d.js (alle im Repository, nicht von Hand ändern).
+// Schreibt public/assets/rackview.js, public/assets/rackview.css, rack3d.js, case3d.js und parts3d.js (alle im Repository, nicht von Hand ändern).
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execSync } from 'node:child_process';
@@ -139,5 +139,28 @@ ${between('/* ---------- CASE3D:', '/* ---------- /CASE3D')}
 window.case3d = case3d;
 `;
 writeFileSync(join(ROOT, 'public', 'assets', 'case3d.js'), case3d);
+// ---------- Blenden, Wannen, Schubladen, Inlays, Handsender und Taschensender in 3D ----------
+const parts3d = `// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur${commit ? ' (Commit ' + commit + ')' : ''} – nicht von Hand ändern.
+// Parts3D(THREE, PARTS) liefert die Zeichenfunktionen der Einbauteile; PARTS = api/v1/rackmanufaktur/parts.json.
+window.Parts3D = (THREE, PARTS) => {
+const W3 = { THREE }, devOf = () => null;   // Wannen werden hier ohne Geräte gezeigt
+${[
+  line('const HE = 44.45'),
+  line('const partDrawer ='),
+  between('const DRAWERS = Object', 'const slotCount'),
+  line('const capOf ='),
+  line('const drawerOf ='),
+  line('const drawerDepth ='),
+  line('const SHELVES = PARTS'),
+  line('const shelfOf ='),
+  line('const shelfDepth ='),
+  'const inlayOf = () => null;   // Inlays haben eigene Artikel',
+  between('function w3PartKit(', '// Alle Blenden, Wannen und Schubladen des Racks'),
+].join('\n')}
+return { W19, HE, DRAWERS, INLAYS, HANDHELDS, BODYPACKS, CAPSULES, kit: () => w3PartKit(THREE, null), earHoles, cover: w3Cover, shelf: w3Shelf, shelfDepth, drawer: w3Drawer, drawerDepth, inlay: w3Inlay, mic: w3Mic, pack: w3Pack };
+};
+`;
+writeFileSync(join(ROOT, 'public', 'assets', 'parts3d.js'), parts3d);
+console.log(`✓ parts3d.js (${(parts3d.length / 1024).toFixed(0)} kB)`);
 console.log(`✓ case3d.js (${(case3d.length / 1024).toFixed(0)} kB)`);
 console.log(`✓ rack3d.js (${(out3d.length / 1024).toFixed(0)} kB), rackview.js (${(out.length / 1024).toFixed(0)} kB) und rackview.css (${rules.length} Regeln, ${defs.length} Variablen) geschrieben`);

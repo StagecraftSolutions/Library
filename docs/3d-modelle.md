@@ -20,9 +20,10 @@ Die Katalogseite zeigt jeden Artikel mit Daten in 3D (Feld `model3d` der API):
 | `view` | Ansicht und Einbautiefe wie oben (`public/assets/device3d.js`) |
 | `connector` | Einbaustecker aus `body3d`, eingesetzt in ein Stück Blech |
 | `case` | ProCase-Case aus `rackmanufaktur.extra.body` (`public/assets/caseview.js`), siehe [Cases](#cases) |
+| `part` | Blenden, Wannen, Schubladen, Inlays, Handsender, Kapseln und Taschensender aus `parts.json` (`public/assets/parts3d.js`); `part3d` nennt Art und Schlüssel |
 | `box` | nur Hüllkörper aus den Außenmaßen |
 
-`public/assets/rack3d.js` ist der 3D-Code der Rackmanufaktur, übernommen mit `node scripts/sync-renderer.mjs <Pfad zur
+`public/assets/rack3d.js` und `public/assets/parts3d.js` sind 3D-Code der Rackmanufaktur, übernommen mit `node scripts/sync-renderer.mjs <Pfad zur
 Rackmanufaktur>` – dort ändern, nicht hier. three.js liegt in `public/assets/vendor/` (MIT, gleiche Fassung wie dort) und
 wird erst beim Öffnen einer 3D-Ansicht geladen.
 

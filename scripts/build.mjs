@@ -53,6 +53,25 @@ const commit = git.full ? git.full.slice(0, 7) : null;
 const generatedAt = new Date().toISOString();
 const meta = { version: 1, generatedAt, commit, commitFull: git.full ?? null, commitDate: git.date ?? null };
 
+// Einbauteile, die die Rackmanufaktur in 3D zeichnet: Art des Teils und Schlüssel in parts.json
+const DRAWER_META = JSON.parse(readFileSync(join(ROOT, 'data', 'meta', 'rackmanufaktur-drawers.json'), 'utf8'));
+function partOf(a) {
+  const [type, key] = (a.rackmanufaktur?.key || '').split(/:(.*)/s), he = a.rack?.units, x = a.rackmanufaktur?.extra || {};
+  if (['inlay', 'handheld', 'bodypack'].includes(type)) return { kind: type, id: key };
+  if (type === 'capsule') {   // Kapsel auf dem Handsender, zu dem sie gehört, sonst auf dem ersten passenden
+    const H = db.articles.map(o => o.data).filter(h => h.rackmanufaktur?.extra?.handheld?.family === x.capsule?.family).sort((p, q) => (p.rackmanufaktur.order ?? 0) - (q.rackmanufaktur.order ?? 0));
+    const h = H.find(h => h.rackmanufaktur.extra.handheld.capsule === key) || H[0];
+    return h ? { kind: 'handheld', id: h.rackmanufaktur.key.slice(9), capsule: key } : null;
+  }
+  if (type === 'shelf') return a.rack?.depth ? { kind: 'shelf', shelf: key, he } : null;   // Rackkits: das Gerät ist der Einbau
+  if (type !== 'art') return null;
+  if (a.rackmanufaktur.shelf) return { kind: 'shelf', shelf: a.rackmanufaktur.shelf.key, he };
+  const dw = Object.keys(DRAWER_META).find(k => DRAWER_META[k].keys[he] === key);
+  if (dw) return { kind: 'drawer', dw, he };
+  const cover = key.match(/^(blank|vent|brush|label)[\d_]*$/);
+  return cover && he ? { kind: cover[1], he } : null;
+}
+
 const viewOf = new Map(db.views.map(v => [v.id, v.data]));
 const catOf = new Map(db.categories.map(c => [c.path, c]));
 // Platzhalter: alle Felder mit Wert null (rekursiv), z. B. "weightKg", "media.image", "specs.powerW"
@@ -77,8 +96,10 @@ const articles = db.articles.map(({ data }) => {
   const c = cutoutOf(a);
   // nur in der API: woraus die Katalogseite die 3D-Ansicht zeigt (eigene Datei, Ansicht, Steckermaße, nur Hüllkörper)
   const r = a.rack || {}, sized = r.depth && (r.units || (r.width && r.height)), con = a.rackmanufaktur?.key?.startsWith('con:') && ['d', 'panel'].includes(a.connector?.form);
-  const model3d = a.media?.model ? 'file' : a.rackmanufaktur?.extra?.body && a.variants?.length ? 'case' : v?.real && r.depth ? 'view' : con && a.body3d ? 'connector' : ['device19', 'device'].includes(a.kind) && sized ? 'box' : null;
+  const part3d = partOf(a);
+  const model3d = a.media?.model ? 'file' : a.rackmanufaktur?.extra?.body && a.variants?.length ? 'case' : v?.real && r.depth ? 'view' : con && a.body3d ? 'connector' : part3d ? 'part' : ['device19', 'device'].includes(a.kind) && sized ? 'box' : null;
   if (model3d) a.model3d = model3d;
+  if (model3d === 'part') a.part3d = part3d;
   if (c) a.panelCutout = { ...c, text: cutoutText(c), dxf: `dxf/${a.id}.dxf` };
   return a;
 })

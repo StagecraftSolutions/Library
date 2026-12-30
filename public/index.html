@@ -530,7 +530,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/model3d.js?v=3"></script>
-<script src="assets/device3d.js?v=2"></script>
+<script src="assets/device3d.js?v=3"></script>
 <script src="assets/caseview.js?v=1"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
@@ -865,6 +865,7 @@ function viewsSection(a) {
 // 3D: eigene Datei (media.model) oder aus den Daten der Library erzeugt (Ansicht, Steckermaße, Außenmaße)
 const M3D_NOTE = {
   view: 'Erzeugt aus der maßstäblichen Ansicht und der Einbautiefe, wie in der Rackmanufaktur. Die Tiefe der Anschlüsse ist angenähert.',
+  part: 'Erzeugt aus den Maßen im Artikel, wie in der Rackmanufaktur. Lochbild, Griffe und Beschläge sind vereinfacht.',
   connector: 'Vereinfachter Körper, eingesetzt in ein Stück Blech.',
   box: 'Nur der Hüllkörper aus den Außenmaßen: Für diesen Artikel ist noch keine Vorder- und Rückansicht gezeichnet.',
 };
@@ -872,7 +873,7 @@ function modelSection(a) {
   const kind = a.model3d; if (!kind || kind === 'case') return '';   // Cases: caseSection
   const m = a.media?.model, src = mediaSrc(m), file = kind === 'file';
   const fmt = file && (m.format || window.Model3D.formatOf(src)), can = !file || window.Model3D.VIEWABLE.includes(fmt);
-  const note = [file ? m.note : M3D_NOTE[kind]].filter(Boolean).map(esc).join(' ');
+  const note = [file ? m.note : M3D_NOTE[kind], a.part3d?.capsule && 'Die Kapsel ist auf einem passenden Handsender gezeigt.'].filter(Boolean).map(esc).join(' ');
   const views = [['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']];
   return `<section><h3>3D-Ansicht${file && m.schematic ? ' <span class="tag warn">schematisch</span>' : ''}</h3>
     ${can ? `<div class="m3d${file ? '' : ' big'}" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
@@ -887,7 +888,7 @@ function loadCase(a) {
   const box = document.getElementById('c3dbox');
   window.CaseView.mount(box, a).catch(e => { if (document.getElementById('c3dbox') === box) box.innerHTML = `<p class="vload">${e.code === 'webgl' ? 'Dieser Browser kann keine 3D-Vorschau zeigen.' : 'Modell konnte nicht geladen werden.'}</p>`; });
 }
-let m3d = null, conData, partsData;
+let m3d = null, conData, partsData, rackParts;
 const rmJSON = n => fetch(`api/v1/rackmanufaktur/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 const getView = id => viewCache[id] ??= fetch(`api/v1/views/${encodeURIComponent(id)}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x => x.view).catch(e => { delete viewCache[id]; throw e; });
 async function loadModel(a) {
@@ -897,13 +898,18 @@ async function loadModel(a) {
     if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up });
     else {
       const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
-      const [view, parts, cons] = await Promise.all([a.view && getView(a.id), a.model3d === 'box' ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors'))]);
-      v = await window.Device3D.mount(box, { article: a, view, models: parts, conKey: key, con: key && cons.connectors[key], alive });
+      const [view, parts, cons, rp] = await Promise.all([a.view && getView(a.id), ['box', 'part'].includes(a.model3d) ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors')), a.part3d && (rackParts ??= await rmJSON('parts'))]);
+      v = await window.Device3D.mount(box, { article: a, view, models: parts, conKey: key, con: key && cons.connectors[key], parts: rp, alive });
     }
     if (!v || !alive()) return;
     m3d = v;
+    if (v.toggle) {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: v.toggle.label });
+      b.setAttribute('aria-pressed', 'true'); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v.toggle.set(on); };
+      const s = document.createElement('span'); s.className = 'seg'; b.className = ''; s.append(b); document.getElementById('m3d-dims').before(s);
+    }
     const d = document.getElementById('m3d-dims');
-    if (d && v.dims && !m?.schematic) { d.textContent = v.dims.map(x => nf(x, x < 100 || x % 1 ? 1 : 0).replace(',0', '')).join(' × ') + ' mm'; d.title = 'Breite × Höhe × Tiefe'; }
+    if (d && v.dims && !m?.schematic) { d.textContent = v.dims.map(x => nf(x, x < 100 || x % 1 ? 1 : 0).replace(',0', '')).join(' × ') + ' mm'; d.title = v.dimsTitle || 'Breite × Höhe × Tiefe'; }
   } catch (e) {
     console.error(e);
     if (alive()) box.innerHTML = `<p class="vload">${e.code === 'webgl' ? 'Dieser Browser kann keine 3D-Ansicht zeigen.' : '3D-Ansicht konnte nicht geladen werden.'}</p>`;
