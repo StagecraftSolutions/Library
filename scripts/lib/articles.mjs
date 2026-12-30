@@ -197,7 +197,7 @@ export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {}, 
     if (!(m.ref > 0)) errs.push(`models3d.json: ${n}.ref fehlt`);
     (m.parts || []).forEach((q, i) => {
       const p = `models3d.json: ${n}.parts[${i}]`;
-      if (!['cyl', 'box', 'ring', 'torus', 'contacts'].includes(q.k)) errs.push(`${p}.k "${q.k}" unbekannt`);
+      if (!['cyl', 'box', 'round', 'ring', 'torus', 'text', 'contacts'].includes(q.k)) errs.push(`${p}.k "${q.k}" unbekannt`);
       for (const name of q.k === 'contacts' ? (q.d || []).map(d => d[3]) : [q.mat]) if (!mats[name]) errs.push(`${p}: Material "${name}" fehlt`);
     });
   }

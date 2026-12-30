@@ -239,12 +239,13 @@ Welche Körper in 3D auf den Frontplatten stehen, steht in dieser Datei, nicht i
 - `models.<Elementtyp>`: Teile eines Modells, Maße in mm bei der Größe `ref` (Elementfeld `s`, bei `"size": "r"` das Feld `r`).
   Ursprung ist die Mitte des Elements, x rechts, y **oben**, `z` aus der Fläche heraus.
 - Teile: `cyl` (`r`, `z`, `seg`), `box` (`size`, `z`, `rot` in Grad, `polar` = im Kreis wiederholen), `ring` (`r` innen/außen, `z`),
-  `torus` (`r`, `tube`, `z`), `contacts` (Kontaktbild nach `pins`). `at` verschiebt, `when` wählt z. B. Buchse oder Stecker.
+  `torus` (`r`, `tube`, `z`), `round` (Platte mit Eckradius `r`), `text` (`v`, Schrifthöhe `s`), `contacts` (Kontaktbild nach `pins`). `at` verschiebt, `when` wählt z. B. Buchse oder Stecker.
 - `materials`: Name → `[Farbe, Glanz, Spiegelfarbe]`.
 - `connectors.<Stecker oder Stecktyp>`: Modell für Einbaustecker in Steckerfeldern. Ein Eintrag für den einzelnen Stecker geht vor dem Typ;
   weitere Angaben (`s`, `w`, `c`, `g`) gehen an das Modell.
 - Teile mit `"fl": 1` sind der Befestigungsflansch. In Steckerfeldern ersetzt die Rackmanufaktur ihn bei D-Steckern durch den D-Flansch
   (26 × 31 mm) und lässt ihn beim Einbau von hinten weg.
+- Ein Modell mit `"own": 1` bringt seinen Flansch selbst mit (farbig bei powerCON); die Rackmanufaktur legt keinen D-Flansch darunter.
 - Material `phase` nimmt die Aderfarbe aus `c` (`L1`, `L2`, `L3`, `N`, `PE`). `pins` an `contacts` legt die Polzahl fest.
 - Sicherungsautomaten (`mcb`, `rcd`) berechnet die Rackmanufaktur aus Teilung und Höhe.
 - Griffbügel und Netzschalter folgen aus Breite und Höhe des Elements und werden von der Rackmanufaktur berechnet.
