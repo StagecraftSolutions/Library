@@ -34,6 +34,8 @@ export const MAPS = {
   acc: [['n', 'name'], ['art', 'partNumber'], ...PRICE],
   rail: [['n', 'name'], ['art', 'partNumber'], ...PRICE],
   // Schubladen-Inlays; die Form (mm) steht in rackmanufaktur.extra.inlay
+  // Handsender für die Inlays; Form (mm) in rackmanufaktur.extra.handheld
+  handheld: [['n', 'name'], ['short', 'shortName'], ['mk', 'manufacturer'], ['art', 'partNumber'], ['url', 'url'], ['info', 'description'], ['kg', 'weightKg'], ...PRICE],
   inlay: [['n', 'name'], ['short', 'shortName'], ['mk', 'manufacturer'], ['art', 'partNumber'], ['url', 'url'], ['info', 'description'], ...PRICE],
 };
 
@@ -112,7 +114,7 @@ export function exportRM(articles, { taxonomy = null, mountSystems = null, kinds
   }
 
   // Rackteile im Format, das Rackmanufaktur lädt (api/v1/rackmanufaktur/parts.json)
-  const parts = { panels: {}, art: {}, shelves: {}, drawers: rmDrawers, inlays: {}, cases: {}, acc: [], railRear: null };
+  const parts = { panels: {}, art: {}, shelves: {}, drawers: rmDrawers, inlays: {}, handhelds: {}, cases: {}, acc: [], railRear: null };
   for (const a of withPrefix(articles, 'panel:')) parts.panels[keyOf(a, 'panel:')] = toRM('panel', a);
   for (const a of withPrefix(articles, 'art:')) {
     parts.art[keyOf(a, 'art:')] = toRM('art', a);
@@ -124,6 +126,7 @@ export function exportRM(articles, { taxonomy = null, mountSystems = null, kinds
   }
   for (const a of withPrefix(articles, 'shelf:')) parts.shelves[keyOf(a, 'shelf:')] = toRM('shelf', a);
   for (const a of withPrefix(articles, 'inlay:')) parts.inlays[keyOf(a, 'inlay:')] = toRM('inlay', a);
+  for (const a of withPrefix(articles, 'handheld:')) parts.handhelds[keyOf(a, 'handheld:')] = toRM('handheld', a);
   for (const a of withPrefix(articles, 'case:')) {
     const o = toRM('case', a), V = a.variants || [], table = f => Object.fromEntries(V.map(v => [v.units, f(v)]));
     o.he = V.map(v => v.units);

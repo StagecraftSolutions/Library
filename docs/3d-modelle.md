@@ -84,3 +84,7 @@ Ein **Inlay** ist ein Artikel mit `rackmanufaktur.key` = `inlay:<id>` und der Fo
 (`rr` Eckradius) oder Vieleck `p`; `gear` mit dem Inhalt (`t` = `handheld`, `bodypack`, `battery`; Mitte `x`/`y`, Drehung
 `a` in Grad, Länge `len`). Die drei Thomann-Inlays sind nach den Maßzeichnungen auf den Produktseiten nachgebaut
 (30.12.2026), die Konturen vereinfacht.
+
+## Handsender
+
+`data/articles/funk/handsender/*.json`, `rackmanufaktur.extra.handheld`: Länge, Profil `[Höhe ab Fuß, Durchmesser, Werkstoff]`, Korb (`head`), Display, Taster und Aufdruck. Daraus baut die Rack-Manufaktur das 3D-Modell. Welcher Sender in einem Inlay liegt, wenn nichts gewählt ist, steht im Inlay unter `inlay.mic`.

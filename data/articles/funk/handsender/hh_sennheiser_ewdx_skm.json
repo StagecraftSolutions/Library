@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_sennheiser_ewdx_skm",
+  "name": "Sennheiser EW-DX SKM Handsender",
+  "shortName": "EW-DX SKM",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Sennheiser",
+  "partNumber": "EW-DX SKM + MMD 835",
+  "description": "EW-DX-Handsender mit MMD-835-Kapsel, 268 × 50 mm, ca. 304 g ohne Batterien.",
+  "url": "https://docs.cloud.sennheiser.com/en-us/ew-d/ew-d/specifications-ew-dx-skm.html",
+  "weightKg": 0.304,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_sennheiser_ewdx_skm",
+    "order": 5,
+    "extra": {
+      "handheld": {
+        "len": 268,
+        "family": "ewdx",
+        "brand": "SENNHEISER",
+        "profile": [
+          [
+            0,
+            0,
+            "rubber"
+          ],
+          [
+            0.5,
+            28,
+            "rubber"
+          ],
+          [
+            4,
+            33,
+            "rubber"
+          ],
+          [
+            26,
+            34,
+            "rubber"
+          ],
+          [
+            27,
+            35,
+            "ring"
+          ],
+          [
+            30,
+            36,
+            "body"
+          ],
+          [
+            120,
+            39,
+            "body"
+          ],
+          [
+            196,
+            40,
+            "body"
+          ],
+          [
+            200,
+            39,
+            "ring"
+          ],
+          [
+            203,
+            40,
+            "body"
+          ],
+          [
+            216,
+            41,
+            "body"
+          ],
+          [
+            218,
+            44,
+            "ring"
+          ],
+          [
+            222,
+            44,
+            "ring"
+          ]
+        ],
+        "head": {
+          "d": 50,
+          "grille": "black",
+          "band": 236,
+          "from": 222
+        },
+        "logo": {
+          "at": 206,
+          "h": 6
+        },
+        "model": "SKM",
+        "series": "EW-DX",
+        "display": {
+          "from": 150,
+          "to": 172,
+          "w": 17,
+          "lines": [
+            "CH 1",
+            "606.200",
+            "EW-DX"
+          ],
+          "oled": true
+        },
+        "button": null
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_ad2",
+  "name": "Shure AD2 Axient Digital Handsender",
+  "shortName": "AD2 Axient Digital",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "AD2/SM58",
+  "description": "Axient-Digital-Handsender mit SM58-Kapsel, 256 × 51 mm, 340 g ohne Akku.",
+  "url": "https://pubs.shure.com/view/guide/AD2/en-US.pdf",
+  "weightKg": 0.34,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_ad2",
+    "order": 1,
+    "extra": {
+      "handheld": {
+        "len": 256,
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            19,
+            "cap"
+          ],
+          [
+            3,
+            24,
+            "cap"
+          ],
+          [
+            28,
+            25,
+            "cap"
+          ],
+          [
+            30,
+            25,
+            "cap"
+          ],
+          [
+            30.5,
+            32.5,
+            "body"
+          ],
+          [
+            33,
+            34,
+            "body"
+          ],
+          [
+            119,
+            34.5,
+            "body"
+          ],
+          [
+            120,
+            33.4,
+            "ring"
+          ],
+          [
+            121,
+            34.5,
+            "body"
+          ],
+          [
+            150,
+            33.6,
+            "body"
+          ],
+          [
+            180,
+            35.5,
+            "body"
+          ],
+          [
+            183,
+            37,
+            "body"
+          ],
+          [
+            207,
+            37,
+            "body"
+          ],
+          [
+            209,
+            38.5,
+            "ring"
+          ],
+          [
+            214,
+            38.5,
+            "ring"
+          ]
+        ],
+        "head": {
+          "d": 50,
+          "grille": "silver",
+          "band": 232,
+          "from": 214
+        },
+        "logo": {
+          "at": 198,
+          "h": 7
+        },
+        "model": "AD2",
+        "series": "AXIENT DIGITAL",
+        "display": {
+          "from": 128,
+          "to": 159,
+          "w": 22,
+          "lines": [
+            "AD2",
+            "G56 · 518.200",
+            "SM58"
+          ]
+        },
+        "button": null
+      }
+    }
+  }
+}

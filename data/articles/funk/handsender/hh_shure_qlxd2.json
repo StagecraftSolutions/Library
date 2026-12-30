@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_qlxd2",
+  "name": "Shure QLXD2 Handsender",
+  "shortName": "QLXD2 QLX-D",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "QLXD2/SM58",
+  "description": "QLX-D-Digitalhandsender mit SM58-Kapsel, 256 × 51 mm, 347 g ohne Batterien.",
+  "url": "https://www.thomann.de/de/shure_qlxd2_sm58_h51.htm",
+  "weightKg": 0.347,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_qlxd2",
+    "order": 4,
+    "extra": {
+      "handheld": {
+        "len": 256,
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            19,
+            "cap"
+          ],
+          [
+            3,
+            24,
+            "cap"
+          ],
+          [
+            28,
+            25,
+            "cap"
+          ],
+          [
+            30,
+            25,
+            "cap"
+          ],
+          [
+            30.5,
+            32.5,
+            "body"
+          ],
+          [
+            33,
+            34,
+            "body"
+          ],
+          [
+            119,
+            34.5,
+            "body"
+          ],
+          [
+            120,
+            33.4,
+            "ring"
+          ],
+          [
+            121,
+            34.5,
+            "body"
+          ],
+          [
+            150,
+            33.6,
+            "body"
+          ],
+          [
+            180,
+            35.5,
+            "body"
+          ],
+          [
+            183,
+            37,
+            "body"
+          ],
+          [
+            207,
+            37,
+            "body"
+          ],
+          [
+            209,
+            38.5,
+            "ring"
+          ],
+          [
+            214,
+            38.5,
+            "ring"
+          ]
+        ],
+        "head": {
+          "d": 50,
+          "grille": "silver",
+          "band": 232,
+          "from": 214
+        },
+        "logo": {
+          "at": 198,
+          "h": 7
+        },
+        "model": "QLXD2",
+        "series": "QLX-D",
+        "display": {
+          "from": 142,
+          "to": 153,
+          "w": 20,
+          "lines": [
+            "H51  534.150",
+            "QLXD2"
+          ]
+        },
+        "button": [
+          125,
+          134
+        ]
+      }
+    }
+  }
+}

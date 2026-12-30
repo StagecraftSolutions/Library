@@ -1,0 +1,139 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hh_shure_ulxd2",
+  "name": "Shure ULXD2 Handsender",
+  "shortName": "ULXD2 ULX-D",
+  "category": "funk/handsender",
+  "kind": "accessory",
+  "manufacturer": "Shure",
+  "partNumber": "ULXD2/SM58",
+  "description": "ULX-D-Digitalhandsender mit SM58-Kapsel, 256 × 51 mm.",
+  "url": "https://www.shure.com/",
+  "weightKg": null,
+  "price": {
+    "eur": null,
+    "source": "check",
+    "note": "Preis je Kapsel und Frequenzband, beim Händler prüfen"
+  },
+  "media": {
+    "image": null
+  },
+  "rackmanufaktur": {
+    "key": "handheld:hh_shure_ulxd2",
+    "order": 3,
+    "extra": {
+      "handheld": {
+        "len": 256,
+        "family": "shure",
+        "brand": "SHURE",
+        "profile": [
+          [
+            0,
+            0,
+            "cap"
+          ],
+          [
+            0.5,
+            19,
+            "cap"
+          ],
+          [
+            3,
+            24,
+            "cap"
+          ],
+          [
+            28,
+            25,
+            "cap"
+          ],
+          [
+            30,
+            25,
+            "cap"
+          ],
+          [
+            30.5,
+            32.5,
+            "body"
+          ],
+          [
+            33,
+            34,
+            "body"
+          ],
+          [
+            119,
+            34.5,
+            "body"
+          ],
+          [
+            120,
+            33.4,
+            "ring"
+          ],
+          [
+            121,
+            34.5,
+            "body"
+          ],
+          [
+            150,
+            33.6,
+            "body"
+          ],
+          [
+            180,
+            35.5,
+            "body"
+          ],
+          [
+            183,
+            37,
+            "body"
+          ],
+          [
+            207,
+            37,
+            "body"
+          ],
+          [
+            209,
+            38.5,
+            "ring"
+          ],
+          [
+            214,
+            38.5,
+            "ring"
+          ]
+        ],
+        "head": {
+          "d": 50,
+          "grille": "silver",
+          "band": 232,
+          "from": 214
+        },
+        "logo": {
+          "at": 198,
+          "h": 7
+        },
+        "model": "ULXD2",
+        "series": "ULX-D",
+        "display": {
+          "from": 142,
+          "to": 154,
+          "w": 21,
+          "lines": [
+            "G51  478.350",
+            "ULXD2"
+          ]
+        },
+        "button": [
+          126,
+          135
+        ]
+      }
+    }
+  }
+}
