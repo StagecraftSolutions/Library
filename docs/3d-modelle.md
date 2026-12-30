@@ -72,3 +72,15 @@ Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten h
 ### Ohne belastbare Vorlage zurückgestellt
 
 (noch keine)
+
+## Blenden, Wannen, Schubladen
+
+Die Rackmanufaktur zeichnet Rackblenden, Lüftungs- und Bürstenblenden, Rackwannen und Schubladen als eigene Körper aus
+Code (`w3Parts`). Schubladen fahren per Klick aus. Maße innen stehen in `data/meta/rackmanufaktur-drawers.json` (`inner`,
+[B, H, T] in mm je Höhe; die Höhen der 1-, 3- und 4-HE-Schubladen von Adam Hall sind geschätzt).
+
+Ein **Inlay** ist ein Artikel mit `rackmanufaktur.key` = `inlay:<id>` und der Form unter `rackmanufaktur.extra.inlay`
+(mm, Ursprung hinten links, y nach vorn): `w`, `d`, `h`; `pockets` mit Tiefe `d` und entweder Rechteck `r` [x, y, b, t]
+(`rr` Eckradius) oder Vieleck `p`; `gear` mit dem Inhalt (`t` = `handheld`, `bodypack`, `battery`; Mitte `x`/`y`, Drehung
+`a` in Grad, Länge `len`). Die drei Thomann-Inlays sind nach den Maßzeichnungen auf den Produktseiten nachgebaut
+(30.12.2026), die Konturen vereinfacht.
