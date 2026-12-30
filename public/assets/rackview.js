@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 0fde662) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit 1b57925) – nicht von Hand ändern.
 // Zeichnet maßstäbliche Front- und Rückansichten (Koordinaten in mm) als SVG.
 window.RackView = (() => {
 const HE = 44.45, W19 = 482.6, EAR = 16, CW = 18;
@@ -117,6 +117,98 @@ function glyphAt(t, x, cy, s) {   // ein Anschluss, x = linke Kante
     case 'opt': return `<rect x="${f(x)}" y="${f(cy - hh / 2)}" width="${f(ww)}" height="${f(hh)}" rx="${f(hh * .2)}" class="pg-port"/>`;
     case 'sd': return `<rect x="${f(x)}" y="${f(cy - hh / 2)}" width="${f(ww)}" height="${f(hh)}" rx="${f(hh / 2)}" class="pg-slot"/>`;
     default: return `<rect x="${f(x)}" y="${f(cy - hh / 2)}" width="${f(ww)}" height="${f(hh)}" rx="${t === 'usbc' ? f(hh / 2) : '.3'}" class="pg-slot"/>`;
+  }
+}
+
+let RG = 0;
+const rgLin = (id, stops, dir = 'x2="0" y2="1"') => `<linearGradient id="${id}" x1="0" y1="0" ${dir}>${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const rgRad = (id, stops, c = 'cx=".4" cy=".35" r=".75"') => `<radialGradient id="${id}" ${c}>${stops.map(([o, col]) => `<stop offset="${o}" stop-color="${col}"/>`).join('')}</radialGradient>`;
+function realDefs(u) {
+  return '<defs>' + rgLin(u + 'plate', [[0, '#2c2e31'], [.45, '#222427'], [1, '#17181a']])
+    + rgLin(u + 'shell', [[0, '#5a5e64'], [.35, '#2a2c30'], [1, '#0e0f10']], 'x2="1" y2="1"')
+    + rgLin(u + 'lip', [[0, '#0b0c0d'], [.6, '#26282b'], [1, '#63676d']], 'x2="1" y2="1"')
+    + rgLin(u + 'metal', [[0, '#f4f5f6'], [.45, '#a9adb3'], [.7, '#d7dade'], [1, '#70757c']], 'x2="1" y2="1"')
+    + rgRad(u + 'insert', [[0, '#2b2d30'], [.7, '#17181a'], [1, '#070708']])
+    + rgRad(u + 'cav', [[0, '#1b1c1f'], [1, '#020203']], 'cx=".55" cy=".6" r=".7"')
+    + rgRad(u + 'gold', [[0, '#fff1b8'], [.45, '#d9a83f'], [1, '#7a5612']])
+    + rgRad(u + 'knob', [[0, '#585c62'], [.55, '#2b2d31'], [1, '#101113']]) + '</defs>';
+}
+const RN = v => +v.toFixed(2);
+const rc = (x, y, r, fill, extra = '') => `<circle cx="${RN(x)}" cy="${RN(y)}" r="${RN(r)}" fill="${fill}" ${extra}/>`;
+const rr_ = (x, y, w, h, fill, rx = .6, extra = '') => `<rect x="${RN(x)}" y="${RN(y)}" width="${RN(w)}" height="${RN(h)}" rx="${rx}" fill="${fill}" ${extra}/>`;
+const rScrew = (x, y, r, u) => rc(x + .25, y + .35, r, '#000', 'opacity=".55"') + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .5, '#08090a') + rc(x - r * .12, y - r * .12, r * .16, '#4a4e54');
+function mpContacts(pins) {   // Kontaktbild in Ringen (25: 1+8+16, 37: 1+6+12+18)
+  const rings = pins >= 37 ? [[0, 1], [.3, 6], [.6, 12], [.9, 18]] : [[0, 1], [.42, 8], [.85, 16]];
+  return rings.flatMap(([rf, n]) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2 - Math.PI / 2; return [rf * Math.cos(a), rf * Math.sin(a)]; }));
+}
+function realGlyph(e, x, y, u) {
+  const P = (ang, d) => [x + Math.cos(ang * Math.PI / 180) * d, y + Math.sin(ang * Math.PI / 180) * d];
+  switch (e.t) {
+    case 'logo': case 'txt': {   // Schriftzug dLive und ALLEN&HEATH: weiß mit Rot, wie auf den Geräten
+      const v = String(e.v), RED = '#e4002b', W = '#f2f3f4', s = e.s || 3, a = e.t === 'logo' ? 'start' : e.a || 'middle';
+      const open = `<text x="${RN(x)}" y="${RN(y)}" font-weight="800" font-size="${s}" text-anchor="${a}" style="font-size:${s}px"`;
+      if (/^dLive/.test(v)) { const m = v.slice(5).trim();
+        return `${open} font-style="italic"><tspan fill="${RED}" font-size="${RN(s * 1.12)}" style="font-size:${RN(s * 1.12)}px">d</tspan><tspan fill="${W}" letter-spacing="${RN(s * .04)}">LIVE</tspan>${m ? `<tspan fill="${RED}" font-weight="600" font-size="${RN(s * .8)}" style="font-size:${RN(s * .8)}px" dx="${RN(s * .2)}">${esc(m)}</tspan>` : ''}</text>`; }
+      if (v.startsWith('ALLEN&HEATH')) return `${open} fill="${W}">ALLEN<tspan fill="${RED}">&amp;</tspan>${esc(v.slice(6))}</text>`;
+      return null;
+    }
+    case 'plate': return rr_(x, y, e.w, e.h, `url(#${u}plate)`, .8) + rr_(x, y, e.w, .35, '#6a6f76', 0, 'opacity=".55"') + rr_(x, y + e.h - .45, e.w, .45, '#000', 0, 'opacity=".7"') + rr_(x, y, .35, e.h, '#000', 0, 'opacity=".6"') + rr_(x + e.w - .35, y, .35, e.h, '#5a5f66', 0, 'opacity=".4"');
+    case 'screw': return rScrew(x, y, e.r || 2, u);
+    case 'bar': return rr_(x + 1, y + 2, e.w, e.h, '#000', Math.min(e.w, e.h) / 2, 'opacity=".45"') + rr_(x, y, e.w, e.h, `url(#${u}shell)`, Math.min(e.w, e.h) / 2) + (e.w < e.h ? rr_(x + e.w * .22, y + 2, e.w * .16, e.h - 4, '#8a9097', .4, 'opacity=".6"') : rr_(x + 2, y + e.h * .22, e.w - 4, e.h * .16, '#8a9097', .4, 'opacity=".6"'));
+    case 'xlr': case 'xlrf': {
+      const r = (e.s || 11) * .875, f = e.t === 'xlrf', w = Math.min(2 * r + 3, 23);
+      let g = rr_(x - w / 2 + .4, y - r - 2.4, w, 2 * r + 5, '#000', 1.6, 'opacity=".4"') + rr_(x - w / 2, y - r - 3, w, 2 * r + 5.4, `url(#${u}plate)`, 1.6, 'stroke="#44484e" stroke-width=".25"')
+        + rScrew(x - w / 2 + 2.2, y + r + .2, 1.15, u) + rScrew(x + w / 2 - 2.2, y - r - .8, 1.15, u)
+        + rc(x, y, r, `url(#${u}shell)`) + rc(x, y, r * .85, `url(#${u}lip)`) + rc(x, y, r * .74, f ? `url(#${u}insert)` : `url(#${u}cav)`);
+      if (f) {
+        [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .38); g += rc(a0, b0, r * .17, '#4b4f55') + rc(a0, b0, r * .12, '#000'); });
+        g += rr_(x - r * .36, y - r - 1.6, r * .72, r * .42, `url(#${u}metal)`, .5) + rr_(x - r * .22, y - r - .9, r * .44, .35, '#50555b', 0);
+      } else [210, 330, 90].forEach(a => { const [a0, b0] = P(a, r * .34); g += rc(a0 + .5, b0 + .7, r * .13, '#000', 'opacity=".8"') + rc(a0, b0, r * .12, `url(#${u}gold)`); });
+      return g;
+    }
+    case 'ethercon': {
+      const r = (e.s || 12) * .875;
+      let g = rc(x + .4, y + .6, r, '#000', 'opacity=".45"') + rc(x, y, r, `url(#${u}metal)`) + rc(x, y, r * .86, `url(#${u}shell)`) + rc(x, y, r * .74, `url(#${u}cav)`)
+        + rr_(x - r * .45, y - r * .36, r * .9, r * .72, '#050506', .4, 'stroke="#54585e" stroke-width=".3"') + rr_(x - r * .2, y + r * .36, r * .4, r * .16, '#050506', 0);
+      for (let k = 0; k < 8; k++) g += rr_(x - r * .34 + k * r * .09, y - r * .3, r * .045, r * .26, `url(#${u}gold)`, 0);
+      return g + rr_(x - r * .25, y - r - .4, r * .5, r * .3, `url(#${u}metal)`, .3);
+    }
+    case 'rj45': { const s = e.s || 11; let g = rr_(x - s * .65, y - s * .55, s * 1.3, s * 1.1, `url(#${u}metal)`, .8) + rr_(x - s * .5, y - s * .42, s, s * .78, '#050506', .3);
+      for (let k = 0; k < 8; k++) g += rr_(x - s * .36 + k * s * .095, y - s * .36, s * .05, s * .22, `url(#${u}gold)`, 0); return g; }
+    case 'iec': { const k = (e.s || 20) / 20;
+      let g = rr_(x - 15 * k, y - 12 * k, 30 * k, 24 * k, `url(#${u}shell)`, 2) + rr_(x - 12 * k, y - 9 * k, 24 * k, 18 * k, `url(#${u}cav)`, 3 * k, 'stroke="#3b3f45" stroke-width=".4"');
+      [[-6, 2], [0, -3], [6, 2]].forEach(([a, b]) => { g += rr_(x + (a - 1.1) * k, y + (b - 3) * k, 2.2 * k, 6 * k, `url(#${u}metal)`, .5); }); return g; }
+    case 'sw': return rr_(x - e.w / 2 - 1, y - e.h / 2 - 1, e.w + 2, e.h + 2, `url(#${u}shell)`, 1.2) + rr_(x - e.w / 2, y - e.h / 2, e.w, e.h, '#0a0a0b', .8)
+      + rr_(x - e.w / 2 + .8, y - e.h / 2 + .8, e.w - 1.6, e.h / 2 - .8, '#3c4046', .5) + rr_(x - e.w / 2 + .8, y, e.w - 1.6, e.h / 2 - .8, '#17181a', .5)
+      + rr_(x - .3, y - e.h / 4 - 1.6, .6, 3.2, '#e8eaed', 0);
+    case 'enc': { let g = rc(x + .8, y + 1.2, e.r + .6, '#000', 'opacity=".5"') + rc(x, y, e.r + .6, '#141517') + rc(x, y, e.r, `url(#${u}knob)`);
+      for (let k = 0; k < 24; k++) { const [a0, b0] = P(k * 15, e.r * .98), [a1, b1] = P(k * 15, e.r * .8); g += `<line x1="${RN(a0)}" y1="${RN(b0)}" x2="${RN(a1)}" y2="${RN(b1)}" stroke="#0a0b0c" stroke-width=".4"/>`; }
+      return g + rc(x, y, e.r * .68, `url(#${u}knob)`) + `<line x1="${RN(x + e.r * .2)}" y1="${RN(y - e.r * .2)}" x2="${RN(x + e.r * .62)}" y2="${RN(y - e.r * .62)}" stroke="#eef0f2" stroke-width=".7" stroke-linecap="round"/>`; }
+    case 'fan': { let g = rc(x, y, e.r, `url(#${u}cav)`);
+      for (let k = 0; k < 7; k++) g += `<path d="M${RN(x)} ${RN(y)} Q ${P(k * 51 + 20, e.r * .6).map(RN).join(' ')} ${P(k * 51 + 55, e.r * .84).map(RN).join(' ')}" fill="none" stroke="#2b2e32" stroke-width="${RN(e.r * .13)}" stroke-linecap="round"/>`;
+      g += rc(x, y, e.r * .28, `url(#${u}knob)`);
+      for (let q = .4; q <= 1.001; q += .15) g += rc(x, y, e.r * q, 'none', 'stroke="#7c828a" stroke-width=".7"');
+      return g + [0, 45, 90, 135].map(a => { const [a0, b0] = P(a, e.r), [a1, b1] = P(a + 180, e.r); return `<line x1="${RN(a0)}" y1="${RN(b0)}" x2="${RN(a1)}" y2="${RN(b1)}" stroke="#6b7178" stroke-width=".7"/>`; }).join(''); }
+    case 'mp': {
+      const R = (e.s || 52) / 2, fl = R * 1.04, fem = e.g === 'f';
+      let g = rr_(x - fl + 1, y - fl + 1.6, 2 * fl, 2 * fl, '#000', 3, 'opacity=".45"') + rr_(x - fl, y - fl, 2 * fl, 2 * fl, `url(#${u}plate)`, 3, 'stroke="#4c5157" stroke-width=".35"');
+      [-1, 1].forEach(a => [-1, 1].forEach(b => { g += rScrew(x + a * (fl - 3.6), y + b * (fl - 3.6), 2.1, u); }));
+      g += rc(x + .8, y + 1.4, R, '#000', 'opacity=".5"') + rc(x, y, R, `url(#${u}shell)`);
+      for (let k = 0; k < 72; k++) { const [a0, b0] = P(k * 5, R * .995), [a1, b1] = P(k * 5, R * .88); g += `<line x1="${RN(a0)}" y1="${RN(b0)}" x2="${RN(a1)}" y2="${RN(b1)}" stroke="#050506" stroke-width=".9"/>`; }
+      g += rc(x, y, R * .86, `url(#${u}lip)`) + rc(x, y, R * .76, `url(#${u}shell)`) + rc(x, y, R * .7, fem ? '#5b1f1c' : `url(#${u}cav)`) + rc(x, y, R * .65, fem ? `url(#${u}insert)` : `url(#${u}cav)`);
+      mpContacts(e.pins || 25).forEach(([a, b]) => { const px = x + a * R * .52, py = y + b * R * .52, q = (e.pins || 25) >= 37 ? R * .045 : R * .058;
+        g += fem ? rc(px, py, q * 1.25, '#8b9097') + rc(px, py, q * .7, '#050506') : rc(px + .4, py + .6, q, '#000') + rc(px, py, q, `url(#${u}gold)`); });
+      return g;
+    }
+    case 'bnc': { const r = (e.s || 11) * .62;
+      return rc(x + .5, y + .7, r, '#000', 'opacity=".5"') + rc(x, y, r, `url(#${u}metal)`) + rc(x, y, r * .72, '#3a3e44') + rc(x, y, r * .58, `url(#${u}metal)`) + rc(x, y, r * .42, '#111214') + rc(x, y, r * .14, `url(#${u}gold)`)
+        + rc(x - r * .9, y, r * .15, `url(#${u}metal)`) + rc(x + r * .9, y, r * .15, `url(#${u}metal)`); }
+    case 'jack': { const r = (e.s || 11) * .62;
+      return rc(x + .5, y + .7, r, '#000', 'opacity=".5"') + `<polygon points="${[0, 60, 120, 180, 240, 300].map(a => P(a, r).map(RN).join(',')).join(' ')}" fill="url(#${u}metal)"/>` + rc(x, y, r * .72, `url(#${u}shell)`) + rc(x, y, r * .48, '#050506'); }
+    case 'cgland': { const r = (e.s || 24) / 2;
+      let g = rc(x + .8, y + 1.2, r, '#000', 'opacity=".5"') + `<polygon points="${[0, 60, 120, 180, 240, 300].map(a => P(a, r).map(RN).join(',')).join(' ')}" fill="url(#${u}shell)"/>` + rc(x, y, r * .74, `url(#${u}knob)`) + rc(x, y, r * .55, '#0b0b0c');
+      return g + rc(x - r * .1, y - r * .1, r * .34, `url(#${u}knob)`); }
+    default: return null;
   }
 }
 

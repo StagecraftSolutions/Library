@@ -31,6 +31,7 @@ const js = [
   line('const HE = 44.45'),
   line('const esc = s =>'),
   between('const MK_SHORT =', '// Gerätekörper mit Hersteller'),
+  between('let RG = ', 'function exEls('),   // fotorealistische Darstellung (realGlyph und Verläufe)
   between('function exEls(', 'const isExact ='),
   between('function panelBase(', 'let PID'),
   // Steckverbinder: D-Einsätze (glyph/rearGlyph) und Stecker mit eigenem Ausschnitt (cpDraw)
