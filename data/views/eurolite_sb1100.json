@@ -1,6 +1,13 @@
 {
   "hw": 430,
+  "real": 1,
   "f": [
+    {"t": "plate", "x": 0, "y": 0, "w": 22, "h": 133.4},
+    {"t": "plate", "x": 460.6, "y": 0, "w": 22, "h": 133.4},
+    {"t": "rect", "x": 4.5, "y": 4.6, "w": 7, "h": 3.4, "c": "ex-slot"},
+    {"t": "rect", "x": 4.5, "y": 125.3, "w": 7, "h": 3.4, "c": "ex-slot"},
+    {"t": "rect", "x": 471.1, "y": 4.6, "w": 7, "h": 3.4, "c": "ex-slot"},
+    {"t": "rect", "x": 471.1, "y": 125.3, "w": 7, "h": 3.4, "c": "ex-slot"},
     {"t": "logo", "x": 74, "y": 27, "v": "eurolite", "s": 10},
     {"t": "logo", "x": 122, "y": 27, "v": "SB-1100", "s": 8.5},
     {"t": "txt", "x": 160, "y": 27, "v": "POWER DISTRIBUTOR", "s": 2.6, "a": "start"},
@@ -27,6 +34,11 @@
     {"t": "txt", "x": 414, "y": 116, "v": "16A OUTPUT 2", "s": 2.6}
   ],
   "r": [
+    {"t": "plate", "x": 1, "y": 1, "w": 428, "h": 131.4},
+    {"t": "screw", "x": 5, "y": 5, "r": 1.6},
+    {"t": "screw", "x": 5, "y": 128.4, "r": 1.6},
+    {"t": "screw", "x": 425, "y": 5, "r": 1.6},
+    {"t": "screw", "x": 425, "y": 128.4, "r": 1.6},
     {"t": "schuko", "x": 36, "y": 31, "l": "Schuko with hinged lid 1"},
     {"t": "schuko", "x": 128, "y": 31, "l": "Schuko with hinged lid 2"},
     {"t": "schuko", "x": 218, "y": 31, "l": "Schuko with hinged lid 3"},

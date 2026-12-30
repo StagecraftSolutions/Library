@@ -1,5 +1,6 @@
 {
   "hw": 482.6,
+  "real": 1,
   "f": [
     {"t": "txt", "x": 37.6, "y": 21.7, "v": "Smart Videohub CleanSwitch 12x12", "s": 5, "a": "start", "c": "exink"},
     {"t": "btn", "x": 224.4, "y": 9.7, "w": 12, "h": 9.5, "c": "exbtn-dk", "v": "1"},

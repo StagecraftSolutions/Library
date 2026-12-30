@@ -1,6 +1,7 @@
 {
   "w": 214,
   "h": 43,
+  "real": 1,
   "f": [
     {"t": "logo", "x": 2.5, "y": 4, "v": "SHURE", "s": 4},
     {"t": "txt", "x": 31.5, "y": 2.6, "v": "PSM900 Transmitter P9T", "s": 2.4, "a": "start"},

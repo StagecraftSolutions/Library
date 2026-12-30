@@ -2,6 +2,7 @@
   "hw": 140,
   "w": 140,
   "h": 44,
+  "real": 1,
   "f": [
     {"t": "txt", "x": 5, "y": 7.5, "v": "Teranex Mini", "s": 3.3, "a": "start", "c": "exorange"},
     {"t": "txt", "x": 5, "y": 14.5, "v": "HDMI to Optical 12G", "s": 5.4, "a": "start"},

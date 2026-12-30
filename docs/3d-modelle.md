@@ -21,15 +21,26 @@ danach `node scripts/sync-renderer.mjs`).
 
 ## Umbauplan für die vorhandenen Geräte
 
-Stand 30.12.2026: 255 Rackmanufaktur-Geräte. 26 sind fertig, 105 haben eine alte Ansicht, 124 haben noch keine.
-Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten.
+Es ist keine Neuberechnung nötig: 3D entsteht beim Laden aus den Daten. Von 255 Rackmanufaktur-Geräten sind:
 
-| Schritt | Umfang | Wie |
-|---|---|---|
-| 1. `"real": 1` setzen | 105 Geräte | Skript. 2D und 3D wirken sofort für XLR, etherCON, BNC, Klinke, Kaltgeräte, Regler, Lüfter. |
-| 2. Fehlende Körper | RJ45, powerCON, Schuko, Combo, speakON, HDMI, USB, RCA, DIN, DC, D-Sub, SFP, CEE | einmal je Typ in `models3d.json`, teils auch `realGlyph` |
-| 3. Rackohren, Blech, Schrauben ergänzen | 105 Ansichten | Skript, danach jede Ansicht mit Screenshot prüfen, Ausreißer von Hand |
-| 4. Ansichten neu zeichnen | 124 Geräte ohne Ansicht | je Gerät nach Datenblatt und Fotos, in Gruppen nach Hersteller |
+- **131 fertig** (Stand 30.12.2026): die 26 dLive-/camtec-Geräte und 105 ältere Ansichten, die per Skript auf
+  `"real": 1` umgestellt wurden (mit Blech, Schrauben und Körpern für RJ45, powerCON, speakON, Combo, CEE, Schuko,
+  HDMI, USB und weitere). Vier silberne Geräte bekamen kein dunkles Blech.
+- **124 offen**: Geräte ohne Ansicht. Eine tägliche Aufgabe zeichnet je 12 davon, zuerst die aus dem eigenen Bestand.
 
-Schritte 1 bis 3 sind der schnelle Teil, Schritt 4 ist Zeichenarbeit je Gerät.
-Von den 58 Einbausteckern haben 16 schon ein Modell; die übrigen kommen mit Schritt 2 oder behalten ihre vereinfachten Körper.
+Bei den umgestellten Ansichten bleiben Han, PowerLock und Sicherungsautomaten in 3D flach.
+
+### Ablauf eines täglichen Laufs
+
+1. Offene Geräte bestimmen: Artikel mit `rackmanufaktur.key` `dev:…` ohne `data/views/<id>.json`, abzüglich der Liste
+   unten. Die nächsten 12 nehmen.
+2. Je Gerät Front und Rückseite nach Datenblatt, Handbuch oder Produktfotos zeichnen (`"real": 1`, `mm`, keine
+   Herstellerbilder ins Repository). Lässt sich nichts Belastbares finden, das Gerät unten mit Grund eintragen,
+   statt zu raten.
+3. `node scripts/build.mjs --format && node scripts/build.mjs --check`, die neuen Ansichten per Screenshot prüfen.
+4. Stand unten fortschreiben, auf `main` bringen (Rackmanufaktur zuerst, falls sie sich ändert).
+5. Ist nichts mehr offen, die tägliche Aufgabe abschalten.
+
+### Ohne belastbare Vorlage zurückgestellt
+
+(noch keine)

@@ -1,6 +1,7 @@
 {
   "w": 214,
   "h": 43,
+  "real": 1,
   "f": [
     {"t": "txt", "x": 6, "y": 9, "v": "MA Lighting · 2Port Node", "s": 3, "a": "start"},
     {"t": "xlrf", "x": 112, "y": 25, "s": 12, "l": "DMX 1"},
