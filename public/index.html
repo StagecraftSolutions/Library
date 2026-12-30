@@ -490,6 +490,9 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .gform label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .gform input{height:42px;background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:0 10px;color:var(--text)}
 .gform .btn{justify-self:start}
+/* heller Raum in beiden Farbmodi: Scheinwerfer sind meist schwarz */
+.m3d.room{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,white 94%,var(--muted)),color-mix(in srgb,white 66%,var(--muted)));border-color:var(--line2)}
+.m3d.room .vload{color:color-mix(in srgb,black 65%,var(--muted))}
 .gdmx{max-height:360px;overflow:auto;margin-top:10px}
 </style>
 </head>
@@ -670,7 +673,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <script src="assets/model3d.js?v=4"></script>
 <script src="assets/device3d.js?v=2"></script>
 <script src="assets/caseview.js?v=1"></script>
-<script src="assets/gdtf.js?v=1"></script>
+<script src="assets/gdtf.js?v=2"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;

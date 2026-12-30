@@ -224,7 +224,7 @@ window.GDTF = (() => {
         ['Farb-/Goboräder', kids(kids(t, 'Wheels')[0], 'Wheel').map(w => at(w, 'Name')).join(', ')]].filter(([, v]) => v);
       const from = [['Hochgeladen', f.uploader === 'Manuf.' ? 'vom Hersteller' : 'von einem Nutzer'], ['Konto', f.creator], ['Revision', f.revision], ['Geändert', day(f.lastModified)], ['GDTF-Version', f.version], ['Bewertung', +f.rating ? `${nf(+f.rating, 1)} von 5` : ''], ['Revisions-ID', String(+f.rid)]].filter(([, v]) => v);
       const dl = l => `<dl class="kv">${l.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-      $('#gdtfBody').innerHTML = `<section><h3>3D-Ansicht</h3><div class="m3d big" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
+      $('#gdtfBody').innerHTML = `<section><h3>3D-Ansicht</h3><div class="m3d big room" id="m3d"><p class="vload">3D-Ansicht wird geladen …</p></div>
           <div class="m3dbar"><span class="seg" role="group" aria-label="Blickrichtung">${[['iso', '3D'], ['front', 'Vorn'], ['rear', 'Hinten'], ['side', 'Seite'], ['top', 'Oben'], ['bottom', 'Unten']].map(([k, n], i) => `<button type="button" data-m3d="${k}" aria-pressed="${!i}">${n}</button>`).join('')}</span><span class="dims" id="m3d-dims"></span></div>
           <p class="m3dnote" id="gdtfNote">Ziehen dreht, Mausrad oder zwei Finger zoomen, Doppelklick setzt zurück.</p></section>
         ${at(t, 'Description') ? `<p class="desc">${esc(at(t, 'Description'))}</p>` : ''}
@@ -241,6 +241,8 @@ window.GDTF = (() => {
     const rows = channels(cur.g.type, cur.modes[i]), multi = new Set(rows.map(r => r.brk)).size > 1;
     $('#gdtfDmx').innerHTML = rows.length ? `<table class="vt"><thead><tr>${multi ? '<th>Bereich</th>' : ''}<th>Kanal</th><th>Funktion</th><th>Teil</th></tr></thead><tbody>${rows.map(r => `<tr>${multi ? `<td>${esc(r.brk)}</td>` : ''}<td>${r.at.join(', ')}</td><td>${esc(r.attr)}</td><td>${esc(r.geo)}</td></tr>`).join('')}</tbody></table>` : '<p class="sub">Dieser Modus hat keine Kanäle.</p>';
   }
+  // glTF-Farben sind linear; Schwarz etwas anheben, damit Kanten und Flächen erkennbar bleiben
+  const tint = c => c ? c.map(v => 0.32 + 0.68 * Math.max(0, Math.min(1, v)) ** (1 / 2.2)) : [0.42, 0.45, 0.49];
   async function view(i) {
     const me = cur, box = document.getElementById('m3d'), root = at(me.modes[i], 'Geometry');
     if (me.root === root && me.root !== undefined) return;   // gleiche Bauform, Blickrichtung behalten
@@ -249,7 +251,7 @@ window.GDTF = (() => {
     try {
       const { parts, simple } = await assemble(me.g, me.modes[i]); if (!ok()) return;
       if (!parts.length) { box.innerHTML = '<p class="vload">Diese Datei enthält kein 3D-Modell.</p>'; return; }
-      const v = await window.Model3D.mount(box, { parts, up: 'z', scale: 1000 }); if (!ok()) return;
+      const v = await window.Model3D.mount(box, { parts: parts.map(p => ({ ...p, color: tint(p.color) })), up: 'z', scale: 1000 }); if (!ok()) return;
       m3d = v; document.querySelectorAll('[data-m3d]').forEach(b => b.setAttribute('aria-pressed', b.dataset.m3d === 'iso'));
       $('#m3d-dims').textContent = v.dims.map(x => nf(x)).join(' × ') + ' mm'; $('#m3d-dims').title = 'Breite × Höhe × Tiefe';
       if (simple) $('#gdtfNote').textContent += ` ${simple === 1 ? 'Ein Teil ist' : `${simple} Teile sind`} nur als Grundkörper dargestellt.`;
