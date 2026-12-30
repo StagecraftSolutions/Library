@@ -707,7 +707,9 @@ const catName = p => DB.cat[p]?.name || p;
 const catPath = p => DB.cat[p]?.names?.join(' › ') || p;
 const mountShort = a => a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
   : (a.mount?.fits || []).map(sysName).join(' · ');
-const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (a.model3d && a.model3d !== 'box' ? '<span class="tag" title="3D-Ansicht vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
+// echte 3D-Ansicht (Datei oder aus den Daten gezeichnet), nicht nur der graue Hüllkörper
+const has3d = a => !!a.model3d && a.model3d !== 'box';
+const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansicht vorhanden">Ansicht</span> ' : '') + (has3d(a) ? '<span class="tag" title="3D-Ansicht vorhanden">3D</span> ' : '') + (a.status?.placeholder ? '<span class="tag ph">Platzhalter</span> ' : '')
   + ((a.status?.unchecked ? '<span class="tag warn">ungeprüft</span>' : '') || (a.status?.placeholder ? '' : '<span class="tag ok">geprüft</span>'))
   + (a.open?.length ? ` <span class="tag open" title="${esc(a.open.map(openName).join(', '))}">${a.open.length} offen</span>` : '');
 
@@ -754,7 +756,7 @@ function match(a, skip = '') {
   if (skip !== 'dmax' && S.dmax && !(depth(a) != null && depth(a) <= +S.dmax)) return false;
   if (skip !== 'wmax' && S.wmax && !(a.weightKg != null && a.weightKg <= +S.wmax)) return false;
   if (skip !== 'io' && S.io && !['front', 'rear'].some(s => (a.io?.[s] || []).some(p => p.type === S.io))) return false;
-  if (skip !== 'st' && S.st && !(S.st === 'ok' ? !a.status : S.st === 'view' ? !!a.view : S.st === 'model' ? !!a.media?.model : a.status?.[S.st])) return false;
+  if (skip !== 'st' && S.st && !(S.st === 'ok' ? !a.status : S.st === 'view' ? !!a.view : S.st === 'model' ? has3d(a) : a.status?.[S.st])) return false;
   if (skip !== 'miss' && S.miss && !missing(a, S.miss)) return false;
   if (skip !== 'q') {
     const k = P.keys;
@@ -897,8 +899,8 @@ function renderFacets() {
   h += `<div class="facet"><h4>Maße${S.dmax || S.wmax ? '<button type="button" data-clr="dw">zurücksetzen</button>' : ''}</h4><div class="pair"><label>Einbautiefe bis (mm)<input type="number" min="0" step="10" data-f="dmax" value="${esc(S.dmax)}" placeholder="z. B. 450"></label><label>Gewicht bis (kg)<input type="number" min="0" step="0.5" data-f="wmax" value="${esc(S.wmax)}" placeholder="z. B. 5"></label></div></div>`;
   const ic = countBy('io', a => [...new Set(['front', 'rear'].flatMap(s => (a.io?.[s] || []).map(p => p.type)))]);
   h += sel('io', 'Anschluss', Object.keys(ic).sort((a, b) => (DB.ioTypes[a] || a).localeCompare(DB.ioTypes[b] || b, 'de')).map(k => [k, DB.ioTypes[k] || k, ic[k]]), S.io);
-  const sc = countBy('st', a => [a.status ? null : 'ok', a.status?.unchecked && 'unchecked', a.status?.placeholder && 'placeholder', a.view && 'view', a.media?.model && 'model'].filter(Boolean));
-  h += sel('st', 'Datenstand', [['ok', 'Geprüft', sc.ok || 0], ['unchecked', 'Ungeprüft', sc.unchecked || 0], ['placeholder', 'Platzhalter', sc.placeholder || 0], ['view', 'Mit maßstäblicher Ansicht', sc.view || 0], ['model', 'Mit 3D-Modell', sc.model || 0]], S.st);
+  const sc = countBy('st', a => [a.status ? null : 'ok', a.status?.unchecked && 'unchecked', a.status?.placeholder && 'placeholder', a.view && 'view', has3d(a) && 'model'].filter(Boolean));
+  h += sel('st', 'Datenstand', [['ok', 'Geprüft', sc.ok || 0], ['unchecked', 'Ungeprüft', sc.unchecked || 0], ['placeholder', 'Platzhalter', sc.placeholder || 0], ['view', 'Mit maßstäblicher Ansicht', sc.view || 0], ['model', 'Mit 3D-Ansicht', sc.model || 0]], S.st);
   const mc = countBy('miss', a => MISS.map(([k]) => missing(a, k) ? k : null).filter(Boolean));
   h += sel('miss', 'Fehlende Daten', MISS.map(([k, n]) => [k, n + ' fehlt', mc[k] || 0]), S.miss);
   $('#facets').innerHTML = h;
@@ -918,7 +920,7 @@ function renderCrumbs() {
   $('#subtiles').innerHTML = node?.children ? node.children.filter(c => c.count).map(c => `<button class="chip" type="button" data-cat="${esc(c.path)}">${esc(c.name)} <span>${c.count}</span></button>`).join('') : '';
   const P = [];
   const lab = { cat: v => catPath(v), mk: v => v, kind: kindName, mnt: v => (v.startsWith('prov:') ? 'Träger: ' : 'passt in ') + sysName(v.split(':')[1]), he: v => v.replace('.', ',') + ' HE',
-    dmax: v => `Tiefe ≤ ${v} mm`, wmax: v => `Gewicht ≤ ${v} kg`, io: v => DB.ioTypes[v] || v, st: v => ({ ok: 'geprüft', unchecked: 'ungeprüft', placeholder: 'Platzhalter', view: 'mit Ansicht', model: 'mit 3D-Modell' }[v]),
+    dmax: v => `Tiefe ≤ ${v} mm`, wmax: v => `Gewicht ≤ ${v} kg`, io: v => DB.ioTypes[v] || v, st: v => ({ ok: 'geprüft', unchecked: 'ungeprüft', placeholder: 'Platzhalter', view: 'mit Ansicht', model: 'mit 3D-Ansicht' }[v]),
     miss: v => (MISS.find(m => m[0] === v)?.[1] || v) + ' fehlt', q: v => `„${v}“` };
   for (const k of FILTERS) if (S[k]) P.push(`<button type="button" class="pill" data-clr="${k}" title="Filter entfernen">${esc(lab[k](S[k]))}<i aria-hidden="true">×</i></button>`);
   $('#pills').innerHTML = P.join('');
