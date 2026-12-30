@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Einheitliches Aussehen von StageCraft, Stagecraft Library und Rack Manufaktur (StageCraft: docs/06-frontend-design.md).
+// Einheitliches Aussehen von StageCraft, Stagecraft Library, Rack Manufaktur und Vision (StageCraft: docs/06-frontend-design.md).
 // Uniform look of the Stagecraft apps. Maintained in StageCraft, copied by "sync" – do not edit in the other repositories.
 //
 //   node scripts/look.mjs                         prüfen / check
@@ -55,7 +55,7 @@ const RULES = {
     [/\btext-\[[\d.]+(?:px|rem|em)\]/g, "eigene Schriftgröße"],
     [/\brounded(?:-[trbl]{1,2})?-(?:xs|sm|md|xl|[234]xl|\[[^\]]+\])/g, "eigene Ecken"],
   ],
-  // Oberfläche mit eigenem CSS (Library, Rack Manufaktur)
+  // Oberfläche mit eigenem CSS (Library, Rack Manufaktur, Vision)
   css: [
     [new RegExp(COLOR, "g"), "own colour"],
     [/font-family:\s*["'][^;}]+|--[\w-]+:\s*"(?:[A-Z][\w ]+)"[^;}]*/g, "own font"],
@@ -145,7 +145,7 @@ if (cmd === "check") check(ROOT);
 else if (cmd === "baseline") baseline(ROOT);
 else if (cmd === "sync") {
   const block = tokenBlock(readFileSync(join(ROOT, readConfig(ROOT).source), "utf8"));
-  if (!args.length) throw new Error("Pfad zu Library bzw. Rack Manufaktur angeben");
+  if (!args.length) throw new Error("Pfad zu Library, Rack Manufaktur oder Vision angeben");
   for (const target of args.map((a) => resolve(a))) {
     if (!existsSync(join(target, "look.json"))) throw new Error(`${target}: look.json fehlt`);
     for (const file of readConfig(target).block) {

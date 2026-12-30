@@ -17,7 +17,6 @@
       "#0757ff": 1,
       "#08bfff": 1,
       "#0d5fc80a": 1,
-      "#0f172a": 1,
       "#0f172a0d": 2,
       "#0f172a40": 1,
       "#0f172a59": 1,
@@ -30,7 +29,6 @@
       "#7d887b": 1,
       "#a7b0a4": 1,
       "#cfd6cb": 1,
-      "#d3dae2": 1,
       "#d946ef": 1,
       "#e9eef5": 1,
       "#ff5a4f": 1,
@@ -65,8 +63,6 @@
       "font-size:clamp(34px,5vw,54px)": true
     },
     "public/assets/legal.css": {
-      "#0f172a": 1,
-      "#d3dae2": 1,
       "border-radius: 10px": true,
       "font-size: 13.5px": true,
       "font-size: 13px": true,

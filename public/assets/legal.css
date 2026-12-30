@@ -1,13 +1,13 @@
 /* Rechtliche Seiten (Impressum, Datenschutz) – Farben aus dem StageCraft-Design wie der Katalog */
 :root {
-  --bg: var(--sc-bg); --surface: var(--sc-panel); --line: #d3dae2; --fg: var(--sc-fg); --head: #0f172a; --muted: var(--sc-muted); --accent: var(--sc-accent);
+  --bg: var(--sc-bg); --surface: var(--sc-panel); --line: var(--sc-line); --fg: var(--sc-fg); --head: var(--sc-fg); --muted: var(--sc-muted); --accent: var(--sc-accent);
   --f-display: var(--sc-family-sans);
   --f-body: var(--sc-family-sans);
   --f-mono: var(--sc-family-mono);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --line: var(--sc-line); --head: var(--sc-nav-fg); color-scheme: dark; }
+  :root { --head: var(--sc-nav-fg); color-scheme: dark; }
 }
 /* LOOK:START 7cd9abd3d319 – generated from StageCraft apps/web/src/tokens.css by scripts/look.mjs, do not edit */
 :root {
