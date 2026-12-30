@@ -32,6 +32,7 @@ ausschließlich von hier.
 | `scripts/lib/cutout.mjs` | Einbauausschnitt der Steckverbinder (D-Norm oder eigener) und DXF-Erzeugung |
 | `scripts/look.mjs`, `look.json` | prüft das einheitliche Aussehen, siehe unten |
 | `public/index.html` | Katalogseite (ohne Build-Schritt, keine externen Quellen) |
+| `scripts/gdtf-server.mjs`, `public/assets/gdtf.js` | GDTF-Share-Daten lokal mit anzeigen (Testzweig), siehe [docs/gdtf-share.md](docs/gdtf-share.md) |
 | `public/api/` | erzeugt, nicht in Git |
 
 Datenformat und Regeln: [docs/data-format.md](docs/data-format.md).

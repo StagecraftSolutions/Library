@@ -1,5 +1,6 @@
 // 3D-Vorschau für die Katalogseite – ohne fremde Bibliotheken, nur WebGL.
 // Liest STL (binär/ASCII), OBJ und glTF/GLB (Dreiecke, Knoten-Transformationen, Grundfarbe).
+// Statt url auch fertige Teile: { parts: [{ pos, color }], up, scale } (scale: Faktor nach mm).
 // Nutzung: const info = await Model3D.mount(element, { url, format, up }); info.dims = [B, H, T] in mm
 (() => {
   'use strict';
@@ -133,13 +134,13 @@
     return { P, N, C, count: tri * 3, min, max };
   }
 
-  async function mount(el, { url, format, up } = {}) {
-    const fmt = format || formatOf(url);
-    if (!VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
-    const buf = await fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
-    const parts = fmt === 'stl' ? parseSTL(buf) : fmt === 'obj' ? parseOBJ(buf) : await parseGLTF(buf, fmt === 'glb', new URL(url, location.href));
+  async function mount(el, { url, format, up, parts: given, scale } = {}) {
+    const fmt = given ? 'parts' : format || formatOf(url);
+    if (!given && !VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
+    const buf = given ? null : await fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
+    const parts = given || (fmt === 'stl' ? parseSTL(buf) : fmt === 'obj' ? parseOBJ(buf) : await parseGLTF(buf, fmt === 'glb', new URL(url, location.href)));
     const isGL = fmt === 'glb' || fmt === 'gltf';
-    const g = build(parts, (up || (fmt === 'stl' ? 'z' : 'y')) === 'z', isGL ? 1000 : 1);   // glTF in Metern → mm
+    const g = build(parts, (up || (fmt === 'stl' ? 'z' : 'y')) === 'z', scale || (isGL ? 1000 : 1));   // glTF in Metern → mm
     if (!g.count) throw new Error('Modell enthält keine Dreiecke');
 
     const canvas = document.createElement('canvas');
@@ -211,5 +212,5 @@
     };
   }
 
-  window.Model3D = { mount, formatOf, VIEWABLE };
+  window.Model3D = { mount, parseGLTF, formatOf, VIEWABLE };
 })();
