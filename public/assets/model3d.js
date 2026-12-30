@@ -78,17 +78,17 @@
       return out;
     };
     const parts = [];
-    const visit = (ni, parent) => {
-      const n = json.nodes[ni], m = mul(parent, trs(n));
+    const visit = (ni, parent, up) => {
+      const n = json.nodes[ni], m = mul(parent, trs(n)), node = n.extras?.motion ? n.name : up;   // beweglicher Knoten: gilt auch für seine Kinder
       if (n.mesh !== undefined) for (const pr of json.meshes[n.mesh].primitives) {
         if ((pr.mode ?? 4) !== 4 || pr.attributes.POSITION === undefined) continue;
         const P = acc(pr.attributes.POSITION), idx = pr.indices !== undefined ? acc(pr.indices) : null;
         const cnt = idx ? idx.length : P.length / 3, pos = new Float32Array(cnt * 3);
         for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k; pos.set(apply(m, P[j * 3], P[j * 3 + 1], P[j * 3 + 2]), k * 3); }
         const f = json.materials?.[pr.material]?.pbrMetallicRoughness?.baseColorFactor;
-        parts.push({ pos, color: f ? f.slice(0, 3) : null });
+        parts.push({ pos, color: f ? f.slice(0, 3) : null, node });
       }
-      for (const c of n.children || []) visit(c, m);
+      for (const c of n.children || []) visit(c, m, node);
     };
     const scene = json.scenes?.[json.scene ?? 0];
     for (const ni of scene ? scene.nodes : (json.nodes || []).map((_, i) => i)) visit(ni, I());
@@ -110,8 +110,9 @@
     let tri = 0; for (const p of parts) tri += p.pos.length / 9;
     const P = new Float32Array(tri * 9), N = new Float32Array(tri * 9), C = new Float32Array(tri * 9);
     const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-    let o = 0;
+    let o = 0; const ranges = [];
     for (const part of parts) {
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], first = o / 3;
       const col = part.color || [0.74, 0.78, 0.82], s = part.pos;
       for (let i = 0; i < s.length; i += 9) {
         const v = [0, 1, 2].map(k => {
@@ -124,16 +125,18 @@
         for (let k = 0; k < 3; k++) {
           for (let a = 0; a < 3; a++) {
             const x = v[k][a]; P[o + a] = x; N[o + a] = n[a]; C[o + a] = col[a];
-            if (x < min[a]) min[a] = x; if (x > max[a]) max[a] = x;
+            if (x < lo[a]) lo[a] = x; if (x > hi[a]) hi[a] = x;
           }
           o += 3;
         }
       }
+      for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lo[a]); max[a] = Math.max(max[a], hi[a]); }
+      ranges.push({ first, count: o / 3 - first, node: part.node, min: lo, max: hi });
     }
-    return { P, N, C, count: tri * 3, min, max };
+    return { P, N, C, count: tri * 3, min, max, ranges };
   }
 
-  async function mount(el, { url, format, up } = {}) {
+  async function mount(el, { url, format, up, motion = [] } = {}) {
     const fmt = format || formatOf(url);
     if (!VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
     const buf = await fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
@@ -158,12 +161,29 @@
     const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum');
     gl.enable(gl.DEPTH_TEST);
 
-    const center = [0, 1, 2].map(k => (g.min[k] + g.max[k]) / 2);
-    const radius = Math.hypot(...[0, 1, 2].map(k => g.max[k] - g.min[k])) / 2 || 1;
+    // Gelenke (motion im Artikel): Lage eines Teils = Gelenk seines Elternteils mal eigenes Gelenk, alles in mm
+    const pose = {}, joints = Object.fromEntries(motion.map(j => [j.id, j]));
+    const place = id => {
+      const j = joints[id]; if (!j) return I();
+      const v = pose[id] || 0, [x, y, z] = j.origin, [a, b, c] = j.axis; let m = I();
+      if (j.type === 'slide') m = trans(a * v, b * v, c * v);
+      else if (j.type === 'hinge') {
+        const w = v * Math.PI / 180, s = Math.sin(w), k = Math.cos(w), t = 1 - k;
+        m = mul(mul(trans(x, y, z), [t * a * a + k, t * a * b + s * c, t * a * c - s * b, 0, t * a * b - s * c, t * b * b + k, t * b * c + s * a, 0, t * a * c + s * b, t * b * c - s * a, t * c * c + k, 0, 0, 0, 0, 1]), trans(-x, -y, -z));
+      }
+      return j.parent ? mul(place(j.parent), m) : m;
+    };
+    let center, half, radius;
+    const measure = () => {   // Hüllquader in der aktuellen Stellung
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (const q of g.ranges) { q.m = place(q.node); for (let i = 0; i < 8; i++) apply(q.m, ...[0, 1, 2].map(k => i >> k & 1 ? q.max[k] : q.min[k])).forEach((v, k) => { lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); }); }
+      center = lo.map((v, k) => (v + hi[k]) / 2); half = lo.map((v, k) => (hi[k] - v) / 2); radius = Math.hypot(...half) || 1;
+    };
+    measure();
     const FOV = 0.6, VIEWS = { iso: [-0.6, 0.45], front: [0, 0], rear: [Math.PI, 0], side: [-Math.PI / 2, 0], top: [0, Math.PI / 2 - 0.001], bottom: [0, -Math.PI / 2 + 0.001] };
     const st = { yaw: VIEWS.iso[0], pitch: VIEWS.iso[1], zoom: 1 };
     // Abstand, bei dem der Hüllquader in der aktuellen Blickrichtung ganz ins Bild passt (mit Rand)
-    const half = [0, 1, 2].map(k => (g.max[k] - g.min[k]) / 2), tan = Math.tan(FOV / 2);
+    const tan = Math.tan(FOV / 2);
     const need = (rot, asp) => {
       let d = 0;
       for (let i = 0; i < 8; i++) {
@@ -184,10 +204,12 @@
       base = Math.max(base, need(rot, asp));   // beim Drehen nur weiter weg, damit das Bild nicht pumpt
       const dist = base * st.zoom;
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
-      gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv)));
-      gl.uniformMatrix4fv(uRot, false, new Float32Array(rot));
+      const vp = mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv);
       gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
-      gl.drawArrays(gl.TRIANGLES, 0, g.count);
+      for (const q of g.ranges) {
+        gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, q.m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
+        gl.drawArrays(gl.TRIANGLES, q.first, q.count);
+      }
     };
     const redraw = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
 
@@ -208,6 +230,7 @@
     const dims = [0, 1, 2].map(k => g.max[k] - g.min[k]);   // Breite (x), Höhe (y), Tiefe (z)
     return {
       dims, triangles: g.count / 3,
+      move: motion.length ? (id, v) => { pose[id] = v; measure(); redraw(); } : null,
       view(name) { const v = VIEWS[name]; if (!v) return; base = 0; Object.assign(st, { yaw: v[0], pitch: v[1], zoom: 1 }); redraw(); },
     };
   }

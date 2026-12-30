@@ -699,6 +699,30 @@
         }
       }
     },
+    "motion": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Bewegliche Teile: Gelenke in der Lage des 3D-Modells, Maße in mm, Winkel in Grad (docs/bewegung.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "type", "origin", "axis"],
+        "properties": {
+          "id": { "type": "string", "description": "Name des bewegten Knotens im glTF-Modell" },
+          "name": { "type": "string" },
+          "type": { "enum": ["slide", "hinge", "ball", "flex"], "description": "schieben, drehen, Kugelgelenk, Schwanenhals" },
+          "parent": { "type": "string", "description": "id des Gelenks, an dem dieses hängt; ohne = am festen Teil" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "min": { "type": "number", "maximum": 0 },
+          "max": { "type": "number", "minimum": 0 },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "minRadius": { "type": "number", "exclusiveMinimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "media": {
       "type": "object",
       "additionalProperties": false,

@@ -121,7 +121,7 @@
   }
 
   // Einbauteile: article.part3d = { kind, … } (aus scripts/build.mjs), parts = api/v1/rackmanufaktur/parts.json
-  async function buildPart(THREE, p, parts) {
+  async function buildPart(THREE, p, parts, motion) {
     await Promise.all([script('parts3d.js'), ...['500', '600', '700', 'italic 700'].map(w => document.fonts.load(`${w} 20px "Barlow Condensed"`).catch(() => {}))]);
     const P = window.Parts3D(THREE, parts), K = P.kit(), g = new THREE.Group(), h = p.he * P.HE - .8, it = { ...p, devs: [] };
     if (p.kind === 'shelf') {
@@ -131,9 +131,10 @@
     }
     if (p.kind === 'drawer') {
       P.drawer(THREE, K, g, it, h);
-      const tray = g.children.find(o => o.userData.tray !== undefined || o.userData.travel), set = on => { tray.position.z = on ? tray.userData.travel : 0; };
-      set(true);
-      return { group: g, dims: [P.W19, h, P.drawerDepth(it)], toggle: { label: 'Geöffnet', set } };
+      const kasten = g.children.find(o => o.userData.travel), j = motion?.find(q => q.id === 'kasten');   // startet offen
+      const move = j && ((id, v) => { if (id === j.id) kasten.position.set(...j.axis.map(x => x * v)); });
+      move?.('kasten', j.max);
+      return { group: g, dims: [P.W19, h, P.drawerDepth(it)], move, start: j && { kasten: j.max } };
     }
     if (p.kind === 'inlay') {
       const I = P.INLAYS[p.id].inlay; P.inlay(THREE, K, g, it, I, 0, 0);
@@ -178,7 +179,7 @@
     let r;
     try { r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); } catch { throw Object.assign(new Error('WebGL nicht verfügbar'), { code: 'webgl' }); }
     let built;
-    try { built = conKey ? buildConnector(THREE, conKey, con) : article.part3d && parts ? await buildPart(THREE, article.part3d, parts) : await buildDevice(THREE, article, view, Math.min(4096, r.capabilities.maxTextureSize)); }
+    try { built = conKey ? buildConnector(THREE, conKey, con) : article.part3d && parts ? await buildPart(THREE, article.part3d, parts, article.motion) : await buildDevice(THREE, article, view, Math.min(4096, r.capabilities.maxTextureSize)); }
     catch (e) { r.dispose(); throw e; }
     if (!alive()) { r.dispose(); return null; }
     r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.outputEncoding = THREE.sRGBEncoding;
@@ -232,7 +233,7 @@
     const ro = new ResizeObserver(redraw); ro.observe(el); window.Light3D.on(cv, redraw);
     live = { r, scene, ro }; draw();
     const T = built.toggle;
-    return { dims: built.dims, dimsTitle: built.dimsTitle, view: go, toggle: T && { label: T.label, set: on => { T.set(on); redraw(); } } };
+    return { dims: built.dims, dimsTitle: built.dimsTitle, view: go, move: built.move && ((id, v) => { built.move(id, v); redraw(); }), start: built.start, toggle: T && { label: T.label, set: on => { T.set(on); redraw(); } } };
   }
 
   window.Device3D = { mount, dispose };

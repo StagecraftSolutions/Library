@@ -1,0 +1,51 @@
+# Bewegliche Teile (`motion`)
+
+Schubladen fahren aus, Teleskopfüße werden länger, Stative und Magic Arms haben mehrere Gelenke. Damit Library,
+Rackmanufaktur und Vision dieselbe Bewegung zeigen, steht sie einmal im Artikel: welcher Teil sich bewegt, wo die Achse
+verläuft und wie weit er kommt.
+
+```json
+"motion": [
+  { "id": "kasten", "name": "Auszug", "type": "slide", "origin": [0,0,0], "axis": [0,0,1], "min": 0, "max": 367 }
+]
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `id` | Name des bewegten Knotens im glTF-Modell |
+| `name` | Beschriftung des Reglers |
+| `type` | `slide` schieben (mm), `hinge` drehen (Grad), `ball` Kugelgelenk (Grad), `flex` Schwanenhals |
+| `parent` | Gelenk, an dem dieses hängt. Ohne `parent` hängt es am festen Teil |
+| `origin` | Punkt `[x, y, z]` in mm, durch den die Achse läuft |
+| `axis` | Richtung der Achse, Länge 1. Drehsinn: Rechte-Hand-Regel |
+| `min`, `max` | Grenzen. `0` ist die Lage, in der das 3D-Modell gezeichnet ist |
+| `step` | Raster, wenn es nur feste Stufen gibt (z. B. Lochraster 50 mm) |
+| `length`, `minRadius` | nur `flex`: freie Länge und kleinster Biegeradius in mm |
+| `note` | woher der Weg stammt oder was angenommen ist |
+
+## Koordinaten
+
+- x nach rechts, y nach oben, z nach vorn, Maße in mm.
+- Eigene Modelldatei: Ursprung wie im Modell (glTF selbst rechnet in Metern).
+- Einbauteile ohne Datei (Schubladen): x = 0 Rackmitte, y = 0 Unterkante, z = 0 Ebene der Rackschiene.
+- `origin` und `axis` gelten immer für die gezeichnete Lage (alle Gelenke auf 0), auch bei Gelenken mit `parent`.
+
+## Im 3D-Modell
+
+Jeder bewegte Teil ist ein eigener Knoten mit dem Namen aus `id`. Der Knoten trägt dieselben Angaben in `extras.motion`,
+damit das Modell auch ohne die Library verständlich bleibt. Der Artikel ist die Quelle:
+`node scripts/stage-models.mjs` schreibt sie ins Modell, `--check` meldet Abweichungen.
+
+## Ketten: Stative, Magic Arms, Schwanenhälse
+
+Mehrere Gelenke hängen über `parent` aneinander. Stellung eines Teils = Stellung des Elternteils × eigenes Gelenk.
+
+- **Mikrofonstativ:** `slide` Höhe → `hinge` Neigung des Galgens → `slide` Länge des Galgens.
+- **Magic Arm:** `ball` unten → `hinge` Mitte → `ball` oben. Bei `ball` ist `axis` die Mittelachse und `max` der größte Winkel dazu.
+- **Schwanenhals:** ein `flex`; `axis` zeigt am Fuß in Richtung des Halses.
+
+## Stand
+
+`slide` und `hinge` bekommen in der Library einen Regler. `ball` und `flex` werden geprüft und gespeichert, aber noch nicht
+bewegt. Gefüllt sind die Schubladen und die Teleskopfüße von Nivtec und Bütec; dort sind Rohrlängen und Überlappung
+angenommen, der Weg folgt aus den angegebenen Bühnenhöhen.

@@ -14,7 +14,8 @@ const COLOR = {
 };
 // ---------- Grundkörper: Dreiecke je Farbe ----------
 class Mesh {
-  constructor() { this.p = {}; }
+  constructor() { this.p = {}; this.parts = { basis: this.p }; }
+  part(id) { this.p = this.parts[id] ??= {}; }   // ab hier gehört alles zum beweglichen Teil id (motion im Artikel)
   tri(m, ...v) { (this.p[m] ??= []).push(...v[0], ...v[1], ...v[2]); }
   quad(m, a, b, c, d) { this.tri(m, a, b, c); this.tri(m, a, c, d); }
   box(m, x0, y0, z0, x1, y1, z1) {
@@ -43,17 +44,19 @@ class Mesh {
     this.box(m, x - h, y0, z - h, x + h, y1, z - h + w); this.box(m, x - h, y0, z + h - w, x + h, y1, z + h);
     this.box(m, x - h, y0, z - h + w, x - h + w, y1, z + h - w); this.box(m, x + h - w, y0, z - h + w, x + h, y1, z + h - w);
   }
-  size() { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const v of Object.values(this.p)) for (let i = 0; i < v.length; i++) { a[i % 3] = Math.min(a[i % 3], v[i]); b[i % 3] = Math.max(b[i % 3], v[i]); } return b.map((x, i) => x - a[i]); }
-  glb(name) {
-    const mats = Object.keys(this.p), bufs = [], views = [], acc = []; let off = 0;
-    for (const m of mats) {
-      const f = new Float32Array(this.p[m].map(v => Math.round(v * 100) / 100 / 1000)), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+  size() { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const v of Object.values(this.parts).flatMap(Object.values)) for (let i = 0; i < v.length; i++) { a[i % 3] = Math.min(a[i % 3], v[i]); b[i % 3] = Math.max(b[i % 3], v[i]); } return b.map((x, i) => x - a[i]); }
+  glb(name, motion) {
+    const ids = Object.keys(this.parts), mats = [...new Set(ids.flatMap(k => Object.keys(this.parts[k])))], prims = ids.map(() => []), bufs = [], views = [], acc = []; let off = 0;
+    for (const [k, id] of ids.entries()) for (const m of Object.keys(this.parts[id])) {
+      prims[k].push({ attributes: { POSITION: acc.length }, material: mats.indexOf(m) });
+      const f = new Float32Array(this.parts[id][m].map(v => Math.round(v * 100) / 100 / 1000)), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
       f.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
       bufs.push(Buffer.from(f.buffer)); views.push({ buffer: 0, byteOffset: off, byteLength: f.byteLength, target: 34962 });
       acc.push({ bufferView: views.length - 1, componentType: 5126, count: f.length / 3, type: 'VEC3', min: lo, max: hi }); off += f.byteLength;
     }
-    const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0, name }],
-      meshes: [{ name, primitives: mats.map((m, i) => ({ attributes: { POSITION: i }, material: i })) }],
+    const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: ids.length < 2 ? [{ mesh: 0, name }]
+      : [{ name, children: ids.map((_, k) => k + 1) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }) }))],
+      meshes: ids.map((id, k) => ({ name: ids.length < 2 ? name : id, primitives: prims[k] })),
       materials: mats.map(m => ({ name: m, doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...COLOR[m], 1], metallicFactor: 0, roughnessFactor: .7 } })),
       accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
     let j = Buffer.from(JSON.stringify(doc)); j = Buffer.concat([j, Buffer.alloc((4 - j.length % 4) % 4, 32)]);
@@ -96,17 +99,17 @@ function deck(a) {
 }
 // ---------- Füße ----------
 function leg(a) {
-  const M = new Mesh(), s = a.specs, niv = s.system === 'Nivtec', R = s.profileSize / 2, hs = (s.stageHeight ?? s.stageHeightMin) * 10, len = hs - (niv ? 12 : 25);
+  const M = new Mesh(), s = a.specs, niv = s.system === 'Nivtec', R = s.profileSize / 2, hs = (s.stageHeight ?? s.stageHeightMin) * 10, len = hs - (niv ? 12 : 25), run = a.motion?.[0].max ?? 0;
   if (niv) {
     const spin = s.legType !== 'fest', y0 = spin ? 62 : 14;
     if (spin) { M.cyl('blue', 'y', [0, 0], 0, 16, 45, { n: 6 }); M.cyl('steel', 'y', [0, 0], 16, y0 + 20, 12, { n: 18 }); M.cyl('steel', 'y', [0, 0], y0 - 22, y0 - 8, 19, { n: 6 }); }
     else M.box('blue', -30, 0, -30, 30, y0, 30);
-    if (s.legType === 'teleskop') { const mid = Math.max(y0 + 60, len * .38); M.cyl('alu', 'y', [0, 0], y0, mid + 30, s.profileInner / 2, { ri: s.profileInner / 2 - 4 }); M.cyl('blue', 'y', [0, 0], mid, mid + 34, R + 5); M.cyl('alu', 'y', [0, 0], mid + 34, len, R, { ri: R - 4 }); for (let y = y0 + 20; y < mid - 8; y += 50) M.cyl('hole', 'z', [0, y], s.profileInner / 2 - .5, s.profileInner / 2 + .3, 5, { n: 12 }); }
+    if (s.legType === 'teleskop') { const mid = Math.max(y0 + 60, Math.min(len * .38, len - 60 - run)); M.cyl('alu', 'y', [0, 0], y0, len - 20, s.profileInner / 2, { ri: s.profileInner / 2 - 4 }); for (let y = y0 + 20; y < len - 30; y += 50) M.cyl('hole', 'z', [0, y], s.profileInner / 2 - .5, s.profileInner / 2 + .3, 5, { n: 12 }); M.part('oberteil'); M.cyl('blue', 'y', [0, 0], mid, mid + 34, R + 5); M.cyl('alu', 'y', [0, 0], mid + 34, len, R, { ri: R - 4 }); }
     else M.cyl('alu', 'y', [0, 0], y0, len, R, { ri: R - s.wall });
     M.cyl('zinc', 'y', [0, 0], len - 14, len + .5, R + .4, { ri: 13 });
   } else {
     const wall = 3; M.box('black', -R, 0, -R, R, 8, R);
-    if (s.legType === 'teleskop') { const mid = Math.max(60, len * .3), r = s.profileInner / 2; M.box('black', -r, 0, -r, r, 8, r); M.sq('alu', 0, 0, 8, mid + 20, s.profileInner, wall); M.sq('alu', 0, 0, mid, len, s.profileSize, 2.4); M.cyl('steel', 'z', [0, mid + 22], R, R + 14, 7, { n: 12 }); M.box('black', -20, mid + 17, R + 14, 20, mid + 27, R + 22); for (let y = 24; y < mid - 8; y += 25) M.cyl('hole', 'z', [0, y], r - .5, r + .3, 4, { n: 10 }); }
+    if (s.legType === 'teleskop') { const mid = Math.max(60, Math.min(len * .3, len - 60 - run)), r = s.profileInner / 2; M.box('black', -r, 0, -r, r, 8, r); M.sq('alu', 0, 0, 8, len - 20, s.profileInner, wall); for (let y = 24; y < len - 30; y += 25) M.cyl('hole', 'z', [0, y], r - .5, r + .3, 4, { n: 10 }); M.part('oberteil'); M.sq('alu', 0, 0, mid, len, s.profileSize, 2.4); M.cyl('steel', 'z', [0, mid + 22], R, R + 14, 7, { n: 12 }); M.box('black', -20, mid + 17, R + 14, 20, mid + 27, R + 22); }
     else M.sq('alu', 0, 0, 8, len, s.profileSize, wall);
   }
   return M;
@@ -169,7 +172,9 @@ for (const { data: a } of loadAll().articles) {
   if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }
   const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen
   if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > .5) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
-  const buf = M.glb(a.id), file = join(DATA, 'media', `${a.id}.glb`);
+  const moved = Object.keys(M.parts).slice(1);
+  if (moved.length !== (a.motion?.length || 0) || a.motion?.some(j => !moved.includes(j.id))) { errs.push(`${a.id}: motion im Artikel (${a.motion?.map(j => j.id) || '–'}) passt nicht zu den beweglichen Teilen im Modell (${moved.join() || '–'})`); continue; }
+  const buf = M.glb(a.id, a.motion), file = join(DATA, 'media', `${a.id}.glb`);
   n++; bytes += buf.length;
   if (!check) writeFileSync(file, buf); else if (!existsSync(file) || !readFileSync(file).equals(buf)) errs.push(`${a.id}.glb passt nicht zu den Daten – node scripts/stage-models.mjs ausführen`);
 }

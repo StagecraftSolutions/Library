@@ -18,13 +18,14 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
   media: ['image', 'front', 'rear', 'model'],
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
+  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'length', 'minRadius', 'note'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -67,6 +68,7 @@ export function canon(a) {
   if (x.media) { x.media = ordered(x.media, ORDER.media); for (const k of ORDER.media) if (x.media[k]) x.media[k] = ordered(x.media[k], ORDER.mediaRef); }
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
+  if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -306,6 +308,24 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
     }
     // Sicherheitsrelevante Werte nur mit Quelle
     for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
+    if (a.motion !== undefined) {
+      if (!Array.isArray(a.motion) || !a.motion.length) e('motion muss eine Liste mit mindestens einem Gelenk sein');
+      else a.motion.forEach((j, i) => {
+        const p = `motion[${i}]`, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+        for (const k of Object.keys(j)) if (!ORDER.joint.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.joint.join(', ')})`);
+        str(j.id, `${p}.id`, true); str(j.name, `${p}.name`, true);
+        if (a.motion.findIndex(q => q.id === j.id) !== i) e(`${p}.id "${j.id}" gibt es doppelt`);
+        if (!['slide', 'hinge', 'ball', 'flex'].includes(j.type)) e(`${p}.type muss slide, hinge, ball oder flex sein`);
+        if (j.parent !== undefined && !a.motion.slice(0, i).some(q => q.id === j.parent)) e(`${p}.parent "${j.parent}" muss ein weiter oben stehendes Gelenk sein`);
+        if (!vec(j.origin)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (!vec(j.axis) || Math.abs(Math.hypot(...j.axis) - 1) > .001) e(`${p}.axis muss ein Richtungsvektor [x, y, z] der Länge 1 sein`);
+        if (j.type === 'flex') { for (const k of ['length', 'minRadius']) if (!(j[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`); }
+        else {
+          if (!Number.isFinite(j.min) || !Number.isFinite(j.max) || j.min >= j.max || j.min > 0 || j.max < 0) e(`${p}: min und max nötig, min < max, und 0 (Lage im 3D-Modell) dazwischen`);
+          if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
+        }
+      });
+    }
     if (a.media !== undefined) {
       for (const [k, v] of Object.entries(a.media)) {
         if (!ORDER.media.includes(k)) { e(`media.${k} ist unbekannt (image, front, rear, model)`); continue; }
