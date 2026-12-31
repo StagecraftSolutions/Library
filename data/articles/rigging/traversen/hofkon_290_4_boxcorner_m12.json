@@ -33,9 +33,15 @@
     "bracing": "einfach",
     "thread": "M12",
     "included": "8 Halbkonen mit Schrauben, Bolzen und Federsteckern",
-    "material": "Aluminium EN AW-6082 T6"
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
   },
   "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite Box Corner M12 HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2798/box-corner-m12-hofkon-290-4-black-line"
+    },
     {
       "for": ["partNumber","weightKg","tube","wall","brace","thread","included"],
       "ref": "Herstellerseite Box Corner M12 HOFKON 290-4",

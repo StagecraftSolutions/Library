@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_spindelaufnahme",
+  "name": "Spindelaufnahme für HOFKON 290-4 (Platzhalter)",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "description": "Höhenverstellbarer Fuß mit 50 cm Gerüstspindel unter einer stehenden Traverse HOFKON 290-4.",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Spindelfuß",
+    "lengthMin": null,
+    "lengthMax": null,
+    "spindle": 500
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_spindelaufnahme.glb",
+      "schematic": true,
+      "note": "Platzhalter: Form und Höhe an ein ähnliches Bauteil angelehnt, Maße nicht belegt."
+    }
+  },
+  "motion": [
+    {"id": "oberteil", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 350}
+  ],
+  "dock": [
+    {
+      "id": "a",
+      "system": "truss-hofkon-290-4",
+      "gender": "f",
+      "part": "oberteil",
+      "origin": [0,350,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    }
+  ],
+  "status": {
+    "unchecked": true,
+    "placeholder": true
+  },
+  "notes": "Beim Hersteller war kein einzelnes Bauteil mit Maßen zu finden. Höhe 350 bis 700 mm ist angenommen."
+}

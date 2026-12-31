@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hof_eckaussteifung_1500",
+  "name": "HOF Eckaussteifung 1,50 m",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "HOF0000017",
+  "description": "Aluminiumrohr 50 × 3 mm mit angeschweißten Schellen an beiden Enden. Sitzt schräg zwischen zwei Gurtrohren, an Würfelecken auf den freien Gurten.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/3040/eckaussteifung-1-5-meter-50x3mm",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Eckaussteifung",
+    "length": 1500,
+    "tube": 50,
+    "wall": 3,
+    "material": "Aluminium"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","length","tube","wall","material"],
+      "ref": "Herstellerseite Eckaussteifung 1,50 m",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/3040/eckaussteifung-1-5-meter-50x3mm"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hof_eckaussteifung_1500.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Schellen: Rohrlänge plus 120 mm."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "origin": [1620,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

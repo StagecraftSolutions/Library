@@ -33,11 +33,12 @@
     "bracing": "gekreuzt",
     "thread": "M10 (Stahl)",
     "included": "8 Halbkonen, 16 Schrauben M10, 16 Bolzen, 16 Federstecker",
-    "material": "Aluminium EN AW-6082 T6"
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (H1229040495)"
   },
   "sources": [
     {
-      "for": ["partNumber","dimensions","weightKg","tube","wall","brace","thread","included","material"],
+      "for": ["partNumber","dimensions","weightKg","tube","wall","brace","thread","included","material","finish"],
       "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4 XHD Box Corner",
       "url": "https://shop.h-of.de/media/pdf/14/6f/c0/hofkon_290-4XHD_BC_datenblatt_de-en.pdf"
     }

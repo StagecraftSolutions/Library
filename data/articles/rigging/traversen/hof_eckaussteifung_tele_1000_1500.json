@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hof_eckaussteifung_tele_1000_1500",
+  "name": "HOF Eckaussteifung 1,00–1,50 m teleskopierbar",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "HOF0000013",
+  "description": "Ausziehbares Aluminiumrohr mit angeschweißten Schellen, vier Längen: 1000, 1170, 1340 und 1500 mm.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/2013/eckaussteifung-1m-1-5m-teleskopierbar",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Eckaussteifung",
+    "lengthMin": 1000,
+    "lengthMax": 1500,
+    "tube": 50,
+    "wall": 2,
+    "material": "Aluminium, Rohre 50 × 2 und 45 × 3 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","lengthMin","lengthMax","tube","wall","material"],
+      "ref": "Herstellerseite Eckaussteifung teleskopierbar",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/2013/eckaussteifung-1m-1-5m-teleskopierbar"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hof_eckaussteifung_tele_1000_1500.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Schellen: Rohrlänge plus 120 mm."
+    }
+  },
+  "motion": [
+    {
+      "id": "auszug",
+      "name": "Auszug",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 500,
+      "note": "Rasten laut Hersteller bei 0, 170, 340 und 500 mm."
+    }
+  ],
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "part": "auszug", "origin": [1120,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

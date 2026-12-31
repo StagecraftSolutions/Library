@@ -31,9 +31,15 @@
     "tube": 50,
     "wall": 2,
     "brace": 20,
-    "material": "Aluminium EN AW-6082 T6"
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
   },
   "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite C55 HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2808/ecke-5-wege-c55-hofkon-290-4-black-line"
+    },
     {
       "for": ["partNumber","weightKg"],
       "ref": "Herstellerseite C55 HOFKON 290-4",

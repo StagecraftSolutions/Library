@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_treppe_60_100",
+  "name": "Global Truss Treppe variabel 60–100 cm, 4 Stufen",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "117331",
+  "description": "Treppe mit 4 mitdrehenden Stufen für 60 bis 100 cm hohe Podeste, wird an der Bühnenkante eingehängt.",
+  "url": "https://globaltruss.de/Treppe-variabel-60-100cm-vier-Stufen-fuer-GT-Stage-Deck/117331",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Treppe",
+    "steps": 4,
+    "stageHeightMin": 600,
+    "stageHeightMax": 1000,
+    "material": "Stahl"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","steps","stageHeightMin","stageHeightMax","material"],
+      "ref": "Herstellerseite 117331",
+      "url": "https://globaltruss.de/Treppe-variabel-60-100cm-vier-Stufen-fuer-GT-Stage-Deck/117331"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_treppe_60_100.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Gezeichnet für die größte Bühnenhöhe, Breite 1 m und Stufentiefe 25 cm angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

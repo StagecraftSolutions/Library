@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_treppe_80_140",
+  "name": "Global Truss Treppe variabel 80–140 cm, 5 Stufen",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "117332",
+  "description": "Treppe mit 5 mitdrehenden Stufen für 80 bis 140 cm hohe Podeste, wird an der Bühnenkante eingehängt.",
+  "url": "https://globaltruss.de/Treppe-variabel-80-140cm-fuenf-Stufen-fuer-GT-Stage-Deck/117332",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Treppe",
+    "steps": 5,
+    "stageHeightMin": 800,
+    "stageHeightMax": 1400,
+    "material": "Stahl"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","steps","stageHeightMin","stageHeightMax","material"],
+      "ref": "Herstellerseite 117332",
+      "url": "https://globaltruss.de/Treppe-variabel-80-140cm-fuenf-Stufen-fuer-GT-Stage-Deck/117332"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_treppe_80_140.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Gezeichnet für die größte Bühnenhöhe, Breite 1 m und Stufentiefe 25 cm angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

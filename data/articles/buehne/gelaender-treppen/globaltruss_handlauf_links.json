@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_handlauf_links",
+  "name": "Global Truss Handlauf links für variable Treppe",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "117334",
+  "description": "Handlauf links für die variablen Treppen mit 4, 5 und 7 Stufen.",
+  "url": "https://globaltruss.de/Handlauf-links-fuer-variable-Treppe/117334",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Handlauf",
+    "side": "links",
+    "material": "Stahl"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","side","material"],
+      "ref": "Herstellerseite 117334",
+      "url": "https://globaltruss.de/Handlauf-links-fuer-variable-Treppe/117334"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_handlauf_links.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Gezeichnet passend zur Treppe mit 4 Stufen bei 1 m Bühnenhöhe."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

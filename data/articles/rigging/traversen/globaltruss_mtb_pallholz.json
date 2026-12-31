@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_mtb_pallholz",
+  "name": "Global Truss MTB Pallholz 380 × 380 mm (Woodpad)",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "GT-MTB/PALL",
+  "description": "Unterlegplatte aus Siebdruckholz für Spindelfüße, mit runder Ausfräsung für die Fußplatte.",
+  "url": "https://globaltruss.de/MTB-Pallholz-380x380mm/GT-MTB-PALL",
+  "dimensions": {
+    "w": 380,
+    "h": 21,
+    "d": 380
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Unterlage",
+    "recess": 160,
+    "recessDepth": 3,
+    "material": "Siebdruckplatte, Birke Multiplex"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","recess","recessDepth","material"],
+      "ref": "Herstellerseite MTB Pallholz",
+      "url": "https://globaltruss.de/MTB-Pallholz-380x380mm/GT-MTB-PALL"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_mtb_pallholz.glb",
+      "note": "Eigenes Modell nach den Maßen des Herstellers."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -31,9 +31,15 @@
     "wall": 2,
     "brace": 20,
     "included": "4 Konusverbinder, 8 Bolzen, 8 Federstecker",
-    "material": "Aluminium EN AW-6082 T6"
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
   },
   "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite Traversenstrecke HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2810/traversenstrecke-hofkon-290-4-black-line"
+    },
     {
       "for": ["partNumber","length"],
       "ref": "Herstellerseite Traversenstrecke HOFKON 290-4",

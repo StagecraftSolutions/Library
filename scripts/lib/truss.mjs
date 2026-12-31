@@ -58,22 +58,94 @@ export function trussFrame(dock, sys) {
   }
   return { chords, braces, knots };
 }
+const LATTICE = ['Gerade', 'Ecke', 'T-Stück', 'X-Stück'];
 // Gurte als rails: Klammern dürfen überall sitzen, nur nicht auf den letzten 50 mm am Verbinder
 export function trussRails(a, sys) {
-  const chords = a.specs.form === 'Boxcorner' ? boxChords(sys, 95) : ['Bodenplatte', 'Verbinder'].includes(a.specs.form) ? [] : trussFrame(a.dock, sys).chords;
+  const chords = a.specs.form === 'Boxcorner' ? boxChords(sys, 95) : !LATTICE.includes(a.specs.form) ? [] : trussFrame(a.dock, sys).chords;
   let g = 0, f = 0;
   return chords.map(c => { const d = unit(add(c.b, c.a, -1)); return { id: c.free ? `frei${++f}` : `gurt${++g}`, system: `tube-${sys.tube}`, from: (c.endA ? add(c.a, d, 50) : c.a).map(r2), to: (c.endB ? add(c.b, d, -50) : c.b).map(r2) }; });
 }
 const boxChords = (sys, k) => [[0, 1, 2], [1, 2, 0], [2, 0, 1]].flatMap(([x, y, z]) => [-1, 1].flatMap(s => [-1, 1].map(t => { const p = v => { const q = [0, 0, 0]; q[x] = v; q[y] = s * sys.axis / 2; q[z] = t * sys.axis / 2; return q; }; return { a: p(-k), b: p(k), free: x === 1 }; })));   // frei: Gurte ohne Strebe, im Modell die senkrechten
 
+// ---------- Zubehör. clamps: Mitte des Rohrs, das die Klammer greift; along = Richtung dieses Rohrs ----------
+// Halbschelle um ein Rohr entlang z bei c, Öffnung nach oben oder unten
+function hook(M, c, along = [0, 0, 1], m = 'aluDark') { const a = add(c, along, -25), b = add(c, along, 25); tube(M, m, a, b, 34, { ri: 25.5, n: 20 }); }
+const PARTS = {
+  Eckaussteifung(a, M) {   // Rohr entlang x zwischen zwei Schellen, Achsabstand aus clamps
+    const { tube: t = 50, wall = 3 } = a.specs, [p, q] = a.clamps.map(c => c.origin), L = q[0] - p[0], move = a.motion?.[0];
+    hook(M, p); tube(M, 'aluDark', [30, 0, 0], [62, 0, 0], 16, { n: 12 });
+    if (!move) { tube(M, 'alu', [60, 0, 0], [L - 60, 0, 0], t / 2, { ri: t / 2 - wall }); }
+    else { tube(M, 'alu', [60, 0, 0], [L - 90, 0, 0], t / 2, { ri: t / 2 - wall }); M.part(move.id); tube(M, 'alu', [120, 0, 0], [L - 60, 0, 0], 22.5, { ri: 19.5 }); }
+    tube(M, 'aluDark', [L - 62, 0, 0], [L - 30, 0, 0], 16, { n: 12 }); hook(M, q);
+    return M;
+  },
+  Planenträger(a, M) {   // Haken unten, Rohr 60 mm über der Mitte des Gurtrohrs
+    const L = a.clamps[1].origin[0], y = 60, m = a.motion[0];
+    const claw = x => { hook(M, [x, 0, 0]); tube(M, 'aluDark', [x, 32, 0], [x, y, 0], 12, { n: 12 }); };
+    claw(0); tube(M, 'alu', [-25, y, 0], [L - 120, y, 0], 25, { ri: 21 }); M.part(m.id); tube(M, 'alu', [100, y, 0], [L + 25, y, 0], 20, { ri: 17 }); claw(L);
+    return M;
+  },
+  Spindelfuß(a, M) {   // y 0 = Boden, gezeichnet ganz eingefahren
+    const top = a.dock[0].origin[1], H = 120, c = [[-H, -H], [H, -H], [H, H], [-H, H]], id = a.motion[0].id;
+    M.box('steel', -75, 0, -75, 75, 8, 75); tube(M, 'steel', [0, 8, 0], [0, 500, 0], 19); 
+    M.part(id); tube(M, 'steel', [-80, 40, 0], [80, 40, 0], 9, { n: 12 }); tube(M, 'steel', [0, 28, 0], [0, 56, 0], 28); tube(M, 'alu', [0, 56, 0], [0, 110, 0], 25);
+    c.forEach(([x, z], i) => { const n = c[(i + 1) % 4]; tube(M, 'alu', [0, 85, 0], [x, top - 140, z], 25); ball(M, 'alu', [x, top - 140, z], 25); tube(M, 'alu', [x, top - 140, z], [x, top - 50, z], 25); tube(M, 'aluDark', [x, top - 50, z], [x, top, z], 25, { ri: 19 }); tube(M, 'alu', [x, top - 75, z], [n[0], top - 75, n[1]], 10, { n: 10 }); });
+    return M;
+  },
+  Unterlage(a, M) {   // Holzplatte mit runder Ausfräsung oben
+    const { w, h, d } = a.dimensions, { recess: r, recessDepth: t } = a.specs, n = 32, R = r / 2, at = (q, i, y) => { const v = i / n * 2 * Math.PI; return [q * Math.cos(v), y, q * Math.sin(v)]; };
+    M.box('birch', -w / 2, 0, -d / 2, w / 2, h - t, d / 2);
+    const edge = i => { const v = i / n * 2 * Math.PI, k = 1 / Math.max(Math.abs(Math.cos(v)), Math.abs(Math.sin(v))); return [w / 2 * k * Math.cos(v), h, d / 2 * k * Math.sin(v)]; }, low = p => [p[0], h - t, p[2]];
+    for (let i = 0; i < n; i++) { M.quad('film', at(R, i, h), edge(i), edge(i + 1), at(R, i + 1, h)); M.quad('birch', at(R, i, h - t), at(R, i, h), at(R, i + 1, h), at(R, i + 1, h - t)); M.quad('birch', low(edge(i)), edge(i), edge(i + 1), low(edge(i + 1))); M.tri('birch', [0, h - t + .05, 0], at(R, i + 1, h - t + .05), at(R, i, h - t + .05)); }
+    return M;
+  },
+  Schelle(a, M) {   // zwei Schellen übereinander, die obere um 90° gedreht; Breite 50, Öffnung für Rohr 48–51
+    const D = a.clamps[1].origin[1], one = (y, s, w) => {
+      const P = (u, v, k) => w ? [k, y + v * s, u] : [u, y + v * s, k], bar = (u0, v0, u1, v1, r, m = 'aluDark', k0 = 0, k1 = 0) => tube(M, m, P(u0, v0, k0), P(u1, v1, k1), r, { n: 14 });
+      tube(M, 'aluDark', P(0, 0, -25), P(0, 0, 25), 37, { ri: 25.5 }); tube(M, 'aluDark', P(-37.5, -15, -25), P(-37.5, -15, 25), 11.5, { n: 14 }); tube(M, 'aluDark', P(37.5, -15, -25), P(37.5, -15, 25), 11.5, { n: 14 });
+      tube(M, 'aluDark', P(47, 25, -25), P(47, 25, 25), 12, { n: 14 }); bar(39, -10, 39, 50, 6, 'steel'); bar(39, 38, 39, 45, 11, 'steel'); bar(26, 55.2, 52, 55.2, 6, 'steel');
+    };
+    one(0, -1, 0); one(D, 1, 1); tube(M, 'aluDark', [0, 30, 0], [0, D - 30, 0], 25);
+    return M;
+  },
+};
+// ---------- Podestzubehör: Ursprung Mitte unten; Geländer y 0 = Oberkante Podest, Treppe y 0 = Boden und z 0 = Bühnenkante ----------
+export function stageExtra(a, M) {
+  const s = a.specs, gt = s.system === 'GT Stage Deck', m = gt ? 'black' : 'steel', bar = (p, q, r, n = 14) => tube(M, m, p, q, r, { n });
+  if (s.form === 'Geländer') {
+    const w = s.length / 2, h = s.height ?? 1100, r = gt ? 20 : 33.7 / 2, x = w - r, top = h - r, foot = gt ? 60 : 110;
+    for (const k of [-x, x]) bar([k, 0, 0], [k, top, 0], r);
+    bar([-x, top, 0], [x, top, 0], r); for (const k of [-x, x]) ball(M, m, [k, top, 0], r);
+    bar([-x, foot, 0], [x, foot, 0], r);
+    if (s.fill === 'Senkrechte Stäbe') { const n = Math.ceil(2 * x / 118); for (let i = 1; i < n; i++) { const k = -x + 2 * x * i / n; bar([k, foot, 0], [k, top, 0], 6, 8); } }
+    else bar([-x, (foot + top) / 2, 0], [x, (foot + top) / 2, 0], r);
+    return M;
+  }
+  if (s.form === 'Treppe') {   // gezeichnet für die größte Bühnenhöhe
+    const n = s.steps, H = s.stageHeightMax, rise = H / (n + 1), run = 250, W = 500;
+    for (let i = 1; i <= n; i++) { const y = rise * i, z = run * (n - i); M.box('black', -W + 30, y - 30, z, W - 30, y, z + run + 20); M.box('alu', -W + 30, y - 31, z + run + 14, W - 30, y + .5, z + run + 22); }
+    for (const x of [-W + 15, W - 15]) { const p = [x, H - 40, 0], q = [x, 20, run * (n + .6)]; for (const o of [0, -110]) bar(add(p, [0, o, 0]), add(q, [0, o < 0 ? 0 : 0, o * .9]), 15, 10); M.box('steel', x - 6, 0, run * (n - .1), x + 6, 60, run * (n + .75)); }
+    return M;
+  }
+  if (s.form === 'Handlauf') {
+    const n = s.steps ?? 4, H = s.stageHeightMax ?? 1000, k = (H - 40) / (250 * (n + .6)), y = z => H - 40 - z * k, z1 = 250 * (n + .3), r = 17;
+    for (const z of [150, z1 - 200]) bar([0, y(z), 0].map((v, i) => i === 2 ? z : v), [0, y(z) + 950, z], r);
+    for (const o of [500, 950]) bar([0, y(-50) + o, -50], [0, y(z1) + o, z1], r);
+    for (const z of [-50, z1]) bar([0, y(z) + 500, z], [0, y(z) + 950, z], r);
+    return M;
+  }
+  if (s.form === 'Stoffblende') { const w = a.dimensions.w / 2, h = a.dimensions.h; M.box('black', -w, 0, -.75, w, h - 25, .75); M.box('hole', -w, h - 25, -1.5, w, h, 1.5); return M; }
+}
+
 const cone = (M, c, y0, y1) => { tube(M, 'zinc', [c[0], y0, c[1]], [c[0], y1, c[1]], 22, { rb: 17 }); const y = (y0 + y1) / 2; tube(M, 'steel', [c[0] - 28, y, c[1]], [c[0] + 28, y, c[1]], 5, { n: 10 }); };
 export function trussModel(a, sys, M) {
+  if (PARTS[a.specs.form]) return PARTS[a.specs.form](a, M);
   const { form, tube: tb = sys.tube, brace = sys.brace } = a.specs, R = tb / 2, H = sys.axis / 2, rb = brace / 2;
   if (form === 'Bodenplatte') {
     const { w, h, d } = a.dimensions, T = 5, q = 34.5, P = [];
     for (const [sx, sz, w0] of [[1, 1, 0], [-1, 1, 90], [-1, -1, 180], [1, -1, 270]]) for (let i = 0; i <= 6; i++) { const b = (w0 + i * 15) * Math.PI / 180; P.push([sx * (w / 2 - q) + q * Math.cos(b), sz * (d / 2 - q) + q * Math.sin(b)]); }
     P.forEach((p, i) => { const n = P[(i + 1) % P.length]; M.tri('alu', [0, T, 0], [n[0], T, n[1]], [p[0], T, p[1]]); M.tri('alu', [0, 0, 0], [p[0], 0, p[1]], [n[0], 0, n[1]]); M.quad('alu', [p[0], 0, p[1]], [p[0], T, p[1]], [n[0], T, n[1]], [n[0], 0, n[1]]); });
-    for (const x of [-H, H]) for (const z of [-H, H]) if (a.dock[0].gender === 'f') { tube(M, 'zinc', [x, T, z], [x, h, z], R, { ri: 19 }); tube(M, 'steel', [x, T, z], [x, T + 4, z], 19); } else cone(M, [x, z], T, h);
+    for (const x of [-H, H]) for (const z of [-H, H]) if (a.dock[0].gender === 'f') { tube(M, 'aluDark', [x, T, z], [x, h, z], R, { ri: 19 }); tube(M, 'steel', [x, T, z], [x, T + 4, z], 19); } else cone(M, [x, z], T, h);
     return M;
   }
   if (form === 'Verbinder') {
@@ -82,7 +154,7 @@ export function trussModel(a, sys, M) {
     return M;
   }
   if (form === 'Boxcorner') {
-    for (const c of boxChords(sys, H)) { const d = unit(add(c.b, c.a, -1)); tube(M, 'alu', c.a, c.b, R - .6); for (const [p, s] of [[c.a, -1], [c.b, 1]]) { tube(M, 'zinc', add(p, d, -s * 20), add(p, d, s * R), R); tube(M, 'hole', add(p, d, s * R), add(p, d, s * (R + .2)), 6, { n: 14 }); } }
+    for (const c of boxChords(sys, H)) { const d = unit(add(c.b, c.a, -1)); tube(M, 'alu', c.a, c.b, R - .6); for (const [p, s] of [[c.a, -1], [c.b, 1]]) { tube(M, 'aluDark', add(p, d, -s * 20), add(p, d, s * R), R); tube(M, 'hole', add(p, d, s * R), add(p, d, s * (R + .2)), 6, { n: 14 }); } }
     // Streben: [Flächennormale, Achse der Gurte, an denen sie sitzen]; die vier Gurte in y bleiben frei. Bei einer Strebe je Fläche kreuzen sich die gegenüberliegenden
     for (const [x, y] of [[0, 2], [1, 0], [2, 0]]) for (const s of [-1, 1]) for (const k of a.specs.bracing === 'gekreuzt' ? [-1, 1] : [s]) { const p = v => { const q = [0, 0, 0]; q[x] = s * H; q[y] = v * k * 62; q[3 - x - y] = v * H; return q; }; tube(M, 'alu', p(-1), p(1), rb, { n: 8 }); }
     return M;
@@ -92,7 +164,7 @@ export function trussModel(a, sys, M) {
     const d = unit(add(c.b, c.a, -1)), S = Math.min(50, len(add(c.b, c.a, -1)) / 2 - 10), a1 = c.endA ? add(c.a, d, S) : c.a, b1 = c.endB ? add(c.b, d, -S) : c.b;
     tube(M, 'alu', a1, b1, R);
     for (const [on, p, q] of [[c.endA, c.a, a1], [c.endB, c.b, b1]]) if (on) {   // Verbinderhülse mit Rillen und Bolzenloch
-      tube(M, 'zinc', p, q, R, { ri: 19 }); const g = unit(add(q, p, -1));
+      tube(M, 'aluDark', p, q, R, { ri: 19 }); const g = unit(add(q, p, -1));
       for (const k of [10, 38]) if (k < S) tube(M, 'steel', add(p, g, k), add(p, g, k + 2), R + .1);
       const o = Math.abs(g[1]) > .9 ? [1, 0, 0] : [0, 1, 0], m = add(p, g, S / 2); tube(M, 'hole', add(m, o, -R - .1), add(m, o, R + .1), 6, { n: 12 });
     }

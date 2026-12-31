@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_gelaender_100_135",
+  "name": "Nivtec Geländer 100 cm hoch, 135 cm",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Nivtec",
+  "partNumber": "301 04 0",
+  "description": "Geländer aus verzinktem Stahlrohr für eine 150 cm lange Podestseite, mit Querstäben.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 1350,
+    "h": 1000,
+    "d": 33.7
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 11.6,
+  "specs": {
+    "system": "Nivtec",
+    "form": "Geländer",
+    "length": 1350,
+    "height": 1000,
+    "deckWidth": 1500,
+    "fill": "Querstab",
+    "tube": 33.7,
+    "material": "Stahl, verzinkt"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","length","height","deckWidth","fill","tube","material"],
+      "ref": "Nivtec Catalogue 2019, S. 24 und Preisliste",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_gelaender_100_135.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen. Lage der Stäbe nach Abbildung."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

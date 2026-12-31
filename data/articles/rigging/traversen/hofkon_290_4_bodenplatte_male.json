@@ -24,9 +24,15 @@
     "system": "truss-hofkon-290-4",
     "form": "Bodenplatte",
     "ways": 1,
-    "material": "Aluminium EN AW-6082 T6"
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
   },
   "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite Bodenplatte male HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2795/bodenplatte-male-hofkon-290-4-black-line"
+    },
     {
       "for": ["partNumber","dimensions","weightKg","material"],
       "ref": "H.O.F. Alutec, Zeichnung Bodenplatte HOFKON 290-4 male",

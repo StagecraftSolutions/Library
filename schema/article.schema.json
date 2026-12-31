@@ -735,10 +735,28 @@
           "id": { "type": "string" },
           "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json; nur gleiche Systeme passen zusammen" },
           "gender": { "enum": ["m", "f"], "description": "m = Konen fest am Teil, f = Hülsen; m an m passt nicht" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
           "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "up": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "turns": { "type": "integer", "minimum": 1, "description": "Anzahl gleichmäßig verteilter Drehlagen" }
+        }
+      }
+    },
+    "clamps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Klammern und Haken am Teil: Mitte des Rohrs, das sie greifen, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "origin", "along"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Rohr, auf das die Klammer passt, z. B. tube-50" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem die Klammer mitfährt" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "along": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
         }
       }
     },

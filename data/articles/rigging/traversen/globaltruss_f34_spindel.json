@@ -1,0 +1,64 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_f34_spindel",
+  "name": "Global Truss F34 Spindel",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "F34SPINDEL",
+  "description": "Höhenverstellbarer Fuß unter einer stehenden Traverse F34, 35 bis 70 cm hoch.",
+  "url": "https://globaltruss.de/F34-Spindel/F34SPINDEL",
+  "dimensions": {
+    "w": 290,
+    "h": 350,
+    "d": 290
+  },
+  "mount": {
+    "fits": ["truss-f34"],
+    "provides": [
+      {"system": "truss-f34"}
+    ]
+  },
+  "weightKg": 2.5,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Spindelfuß",
+    "lengthMin": 350,
+    "lengthMax": 700,
+    "spindle": 500,
+    "included": "Konusverbinder"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","lengthMin","lengthMax","spindle","included"],
+      "ref": "Herstellerseite F34SPINDEL",
+      "url": "https://globaltruss.de/F34-Spindel/F34SPINDEL"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_f34_spindel.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Gezeichnet bei 35 cm Höhe, die Spindel steht dabei oben über."
+    }
+  },
+  "motion": [
+    {"id": "oberteil", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 350}
+  ],
+  "dock": [
+    {
+      "id": "a",
+      "system": "truss-f34",
+      "gender": "f",
+      "part": "oberteil",
+      "origin": [0,350,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}
