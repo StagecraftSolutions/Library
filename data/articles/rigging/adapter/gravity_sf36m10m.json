@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gravity_sf36m10m",
+  "name": "Gravity SF 36 M10 M",
+  "shortName": "SF 36 M10 M",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Gravity",
+  "partNumber": "GSF36M10M",
+  "description": "Boxenflansch-Adapter: unten Hülse für Rohr 35 mm, oben Schraube M10 × 18 mm. Setzt einen Lautsprecher mit M10-Gewinde auf Stativ oder Distanzstange.",
+  "url": "https://www.adamhall.com/shop/en/stands-tripods/sf-36-m-10-m-gsf36m10m",
+  "dimensions": {
+    "w": null,
+    "h": 100,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stand35","thread-m10"]
+  },
+  "weightKg": 0.49,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Hülse 35 mm",
+    "sideB": "Schraube M10 × 18 mm",
+    "length": 100,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Gravity / Adam Hall, Produktseite SF 36 M10 M",
+      "url": "https://www.adamhall.com/shop/en/stands-tripods/sf-36-m-10-m-gsf36m10m"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gravity_sf36m10m.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge nach Hersteller, Durchmesser und Tiefe der Hülse angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben",
+      "system": "thread-m10",
+      "gender": "m",
+      "origin": [0,10,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

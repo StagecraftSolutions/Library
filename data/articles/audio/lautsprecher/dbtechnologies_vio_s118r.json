@@ -16,7 +16,10 @@
     "d": 695
   },
   "mount": {
-    "fits": ["desk"]
+    "fits": ["desk"],
+    "provides": [
+      {"system": "thread-m20"}
+    ]
   },
   "weightKg": 47,
   "specs": {
@@ -41,6 +44,17 @@
       "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo. Lage der M20-Platte und der Stapelmulden auf dem Deckel aus Fotos geschätzt. Anschlüsse hinter der durchsichtigen Regenklappe nach Handbuch."
     }
   },
+  "dock": [
+    {
+      "id": "m20",
+      "system": "thread-m20",
+      "gender": "f",
+      "origin": [0,519,-30],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
   "status": {
     "unchecked": true
   }

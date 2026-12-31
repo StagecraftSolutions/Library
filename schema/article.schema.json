@@ -734,6 +734,55 @@
         }
       }
     },
+    "beam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lens", "edge", "angle"],
+      "description": "Lichtaustritt eines Scheinwerfers in der gezeichneten Lage, Maße in mm (docs/scheinwerfer.md)",
+      "properties": {
+        "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem die Linse mitfährt" },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "axis", "d"],
+          "properties": {
+            "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+            "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+            "d": { "type": "number", "exclusiveMinimum": 0, "description": "Durchmesser" }
+          }
+        },
+        "edge": { "enum": ["soft", "hard"], "description": "weicher Rand (Stufenlinse, Wash) oder scharf abbildend (Spot)" },
+        "angle": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "kleinster und größter Öffnungswinkel in Grad" },
+        "lumens": { "type": ["number", "array"], "exclusiveMinimum": 0, "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "Lichtstrom bei voller Leistung, oder zwei Werte: beim kleinsten und beim größten Winkel" },
+        "kelvin": { "type": "number", "exclusiveMinimum": 0 },
+        "source": { "enum": ["halogen", "led", "discharge"] },
+        "doors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["offset", "leaves"],
+          "properties": {
+            "part": { "type": "string", "description": "Drehbarer Rahmen (id aus motion)" },
+            "offset": { "type": "number", "exclusiveMinimum": 0, "description": "Abstand der Scharniere von der Strahlmitte" },
+            "leaves": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["side", "part", "length"],
+                "properties": {
+                  "side": { "enum": ["oben", "unten", "links", "rechts"] },
+                  "part": { "type": "string", "description": "Scharnier (id aus motion). Angezeigter Winkel: 0 zu, 90 parallel zum Strahl" },
+                  "length": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "assumed": { "type": "array", "items": { "type": "string" }, "description": "Felder ohne Beleg" }
+      }
+    },
     "dock": {
       "type": "array",
       "minItems": 1,
@@ -803,6 +852,36 @@
         }
       }
     },
+    "loads": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Traglast je Anschluss nach Hersteller (docs/traglasten.md); jeder Eintrag gilt für die Summe an allen genannten Punkten",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "use", "kg"],
+        "properties": {
+          "at": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id aus dock, clamps oder hang, an der die Last angreift" },
+          "use": { "enum": ["top", "hang", "any"], "description": "top = Last steht oben drauf, hang = Last hängt darunter, any = beides" },
+          "kg": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "größte Last laut Hersteller, null = noch offen" },
+          "overPeopleKg": { "type": "number", "exclusiveMinimum": 0, "description": "Traglast über Personen (BGV C1), falls der Hersteller sie nennt" },
+          "minKg": { "type": "number", "exclusiveMinimum": 0, "description": "Mindestlast laut Hersteller" },
+          "curve": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["by", "origin", "axis", "points"],
+            "description": "Traglast nach Höhe oder Ausladung",
+            "properties": {
+              "by": { "enum": ["height", "reach"] },
+              "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "points": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }, "description": "[Abstand in mm entlang axis ab origin, kg]" }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "strands": {
       "type": "array",
       "minItems": 1,
@@ -840,7 +919,7 @@
         }
       }
     },
-    "optics": {"type": "object", "additionalProperties": false, "required": ["lm", "zoom", "edge", "pan", "tilt"], "properties": {"lm": {"type": "number", "description": "Lichtstrom in Lumen, Summe aller Lichtaustritte"}, "beam": {"type": "number", "description": "Abstrahlwinkel in Grad"}, "field": {"type": "number", "description": "Feldwinkel in Grad"}, "zoom": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "kleinster und größter Abstrahlwinkel in Grad; ohne Zoom zweimal derselbe"}, "edge": {"enum": ["hart", "weich"]}, "beamType": {"type": "string"}, "pan": {"type": "number", "description": "Schwenken in jede Richtung, Grad"}, "tilt": {"type": "number", "description": "Neigen in jede Richtung, Grad"}, "kelvin": {"type": "number"}, "cri": {"type": "number"}, "cct": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "Farbtemperatur in Kelvin, kleinste und größte"}, "lamp": {"type": "string"}, "tungsten": {"type": "boolean"}, "mix": {"type": "boolean"}, "wheel": {"type": "boolean"}, "gobos": {"type": "boolean"}, "statics": {"type": "boolean"}, "prism": {"type": "boolean"}, "iris": {"type": "boolean"}, "frost": {"type": "boolean"}, "strobe": {"type": "boolean"}, "shaper": {"type": "boolean"}, "animation": {"type": "boolean"}, "unset": {"type": "array", "items": {"type": "string"}, "description": "Felder, die nur dem Vorgabewert des Quellformats entsprechen"}, "beams": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["origin", "axis"], "properties": {"origin": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "axis": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "radius": {"type": "number"}, "part": {"type": "string"}}}, "description": "Lichtaustritte: Mitte in mm, Richtung, Radius in mm, bewegliches Teil aus motion"}, "wheels": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "slots"], "properties": {"name": {"type": "string"}, "slots": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "color": {"type": "string"}, "image": {"type": "string"}, "facets": {"type": "number"}}}}}}}, "emitters": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "color": {"type": "string"}, "nm": {"type": "number"}}}}}, "description": "Licht und Fähigkeiten eines Scheinwerfers (docs/licht.md)"},
+    "optics": {"type": "object", "additionalProperties": false, "properties": {"lm": {"type": "number", "description": "Lichtstrom in Lumen, Summe aller Lichtaustritte"}, "beam": {"type": "number", "description": "Abstrahlwinkel in Grad"}, "field": {"type": "number", "description": "Feldwinkel in Grad"}, "zoom": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "kleinster und größter Abstrahlwinkel in Grad; ohne Zoom zweimal derselbe"}, "edge": {"enum": ["hart", "weich"]}, "beamType": {"type": "string"}, "pan": {"type": "number", "description": "Schwenken in jede Richtung, Grad"}, "tilt": {"type": "number", "description": "Neigen in jede Richtung, Grad"}, "kelvin": {"type": "number"}, "cri": {"type": "number"}, "cct": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "Farbtemperatur in Kelvin, kleinste und größte"}, "lamp": {"type": "string"}, "tungsten": {"type": "boolean"}, "mix": {"type": "boolean"}, "wheel": {"type": "boolean"}, "gobos": {"type": "boolean"}, "statics": {"type": "boolean"}, "prism": {"type": "boolean"}, "iris": {"type": "boolean"}, "frost": {"type": "boolean"}, "strobe": {"type": "boolean"}, "shaper": {"type": "boolean"}, "animation": {"type": "boolean"}, "unset": {"type": "array", "items": {"type": "string"}, "description": "Felder, die nur dem Vorgabewert des Quellformats entsprechen"}, "beams": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["origin", "axis"], "properties": {"origin": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "axis": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "radius": {"type": "number"}, "part": {"type": "string"}}}, "description": "Lichtaustritte: Mitte in mm, Richtung, Radius in mm, bewegliches Teil aus motion"}, "wheels": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "slots"], "properties": {"name": {"type": "string"}, "slots": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "color": {"type": "string"}, "image": {"type": "string"}, "facets": {"type": "number"}}}}}}}, "cells": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "origin": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "size": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "part": {"type": "string"}}}, "description": "Einzeln steuerbare Leuchtflächen: Mitte und Größe in mm, bewegliches Teil. dmx.channels.part nennt die id"}, "emitters": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "color": {"type": "string"}, "nm": {"type": "number"}}}}}, "description": "Licht und Fähigkeiten eines Scheinwerfers (docs/licht.md). Ohne beam sind lm, zoom, edge, pan und tilt Pflicht"},
     "dmx": {"type": "object", "additionalProperties": false, "required": ["modes"], "properties": {"modes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["name", "footprint"], "properties": {"name": {"type": "string"}, "description": {"type": "string"}, "footprint": {"type": "integer"}, "channels": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["at", "attr"], "properties": {"break": {"type": "number"}, "at": {"type": "array", "items": {"type": "number"}}, "attr": {"type": "string"}, "part": {"type": "string"}, "default": {"type": "number"}, "highlight": {"type": "number"}, "functions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["attr", "from", "to"], "properties": {"attr": {"type": "string"}, "name": {"type": "string"}, "from": {"type": "number"}, "to": {"type": "number"}, "phys": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "physikalischer Wert am Anfang und Ende"}, "wheel": {"type": "string"}, "when": {"type": "string"}, "sets": {"type": "array", "items": {"type": "object", "additionalProperties": false, "properties": {"name": {"type": "string"}, "from": {"type": "number"}, "to": {"type": "number"}, "slot": {"type": "number"}}}}}}}}}}}}, "minItems": 1}}, "description": "DMX-Belegung je Modus, Werte 0–255 (docs/licht.md)"},
     "media": {
       "type": "object",

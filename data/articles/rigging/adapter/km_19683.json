@@ -1,0 +1,70 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_19683",
+  "name": "K&M 19683 Adapterbolzen M20 auf 35 mm",
+  "shortName": "K&M 19683",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "König & Meyer",
+  "partNumber": "19683-000-29",
+  "description": "Bolzen Ø 35 mm mit Schraube M20: macht aus einem M20-Gewinde eine Aufnahme für den Lautsprecherflansch.",
+  "url": "https://www.k-m.de/us/distance-and-extension-rods/19683-adapter-bolt-zinc-plated",
+  "dimensions": {
+    "w": 35,
+    "h": 50,
+    "d": 35
+  },
+  "mount": {
+    "fits": ["thread-m20","stand35"]
+  },
+  "weightKg": 0.4,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Schraube M20",
+    "sideB": "Rohr 35 mm",
+    "length": 50,
+    "material": "Stahl, verzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","dimensions","specs.material","specs.length"],
+      "ref": "K&M, Produktseite 19683-000-29, Technische Daten",
+      "url": "https://www.k-m.de/us/distance-and-extension-rods/19683-adapter-bolt-zinc-plated"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_19683.glb",
+      "note": "Eigenes, vereinfachtes Modell. Höhe und Durchmesser nach Hersteller, Länge des Gewindes angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "thread-m20",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben",
+      "system": "stand35",
+      "gender": "m",
+      "origin": [0,30,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

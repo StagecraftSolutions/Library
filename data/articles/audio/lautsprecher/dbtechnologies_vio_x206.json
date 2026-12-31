@@ -16,7 +16,7 @@
     "d": 270
   },
   "mount": {
-    "fits": ["m10-vio-x206"]
+    "fits": ["m10-vio-x206","thread-m10"]
   },
   "weightKg": 17.3,
   "specs": {
@@ -43,7 +43,25 @@
   },
   "dock": [
     {"id": "unten", "system": "m10-vio-x206", "origin": [0,0,9], "axis": [0,-1,0], "up": [0,0,1], "turns": 2},
-    {"id": "oben", "system": "m10-vio-x206", "origin": [0,650,9], "axis": [0,1,0], "up": [0,0,1], "turns": 2}
+    {"id": "oben", "system": "m10-vio-x206", "origin": [0,650,9], "axis": [0,1,0], "up": [0,0,1], "turns": 2},
+    {
+      "id": "unten_m10",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [0,0,9],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben_m10",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [0,650,9],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
   ],
   "status": {
     "unchecked": true

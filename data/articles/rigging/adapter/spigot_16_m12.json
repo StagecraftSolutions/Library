@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "spigot_16_m12",
+  "name": "Mini-TV-Zapfen 16 mm mit Schraube M12",
+  "shortName": "Mini-TV-Zapfen M12",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "description": "Zapfen 16 mm (5/8″) mit Außengewinde M12. Zum Beispiel für Movinglights mit M12-Bohrung.",
+  "mount": {
+    "fits": ["tv16","thread-m12"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Zapfen",
+    "sideA": "Zapfen 16 mm",
+    "sideB": "Schraube M12",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "spigot_16_m12.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Alle Maße außer Zapfen und Gewinde angenommen."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "tv16", "gender": "m", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 24},
+    {
+      "id": "oben",
+      "system": "thread-m12",
+      "gender": "m",
+      "origin": [0,8,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "any", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich). Hersteller, Maße und Traglast offen."
+}

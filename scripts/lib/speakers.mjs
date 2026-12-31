@@ -10,7 +10,7 @@ export const MATERIALS = {
   gitter: { map: 'gitter.png', rough: .5, mask: true }, blech: { color: [.026, .027, .029], rough: .5 }, dunkel: { color: [.004, .004, .0045], rough: .9 },
   kunststoff: { color: [.0145, .015, .016], rough: .5 }, griffschale: { color: [.0075, .0077, .0082], rough: .7 }, gummi: { color: [.009, .009, .0095], rough: .85 }, stoff: { map: 'stoff.jpg', rough: 1, tile: 26 }, rippen: { color: [.05, .051, .055], rough: .42, metal: .1 },
   schwarzstahl: { color: [.013, .0135, .0145], rough: .38, metal: .2 }, schraube: { color: [.02, .02, .022], rough: .3, metal: .2 }, chrom: { color: [.45, .46, .48], rough: .24, metal: .62 }, silber: { color: [.42, .43, .45], rough: .36, metal: .35 },
-  messing: { color: [.5, .36, .14], rough: .3, metal: .5 }, orange: { color: [.45, .13, .02], rough: .6 },
+  messing: { color: [.5, .36, .14], rough: .3, metal: .5 }, orange: { color: [.45, .13, .02], rough: .6 }, lampe: { color: [.095, .098, .104], rough: .5 }, lampe_blech: { color: [.07, .072, .077], rough: .55 }, linse: { color: [.62, .68, .7], rough: .12, alpha: .5 }, geraet: { color: [.028, .029, .031], rough: .5 }, geraet_rippe: { color: [.02, .0205, .022], rough: .5 }, linse_led: { color: [.5, .53, .56], rough: .1, metal: .25 }, led: { color: [.72, .7, .55], rough: .35 }, led_weiss: { color: [.85, .82, .62], rough: .35 }, blau: { color: [.03, .1, .5], rough: .4 },
   // durchsichtig gezeichnet, damit die Anschlüsse dahinter zu sehen sind
   stoff_klar: { map: 'stoff.jpg', rough: 1, tile: 26, alpha: .3 }, gummi_klar: { color: [.02, .02, .021], rough: .8, alpha: .35 },
   rot: { color: [.55, .02, .02], rough: .3 }, gruen: { color: [.04, .4, .12], rough: .3 }, gelb: { color: [.6, .42, .03], rough: .3 }, weiss: { color: [.7, .7, .7], rough: .5 },
@@ -178,6 +178,8 @@ function l208(a, M) {
   }
   grille(S, { x0: -256, x1: 256, y0: -125.6, y1: 125.6, z: D - 3.4, depth: 11, pitch: 9.6, edge: 3, free: [[-249, -20, -151, 26], [151, -20, 249, 26]] });
   for (const [k, x0] of [[0, -243], [1, 157]]) { S.extrude('blech', 'z', [[x0 - 5, -13.5, 5], [x0 + 91, -13.5, 5], [x0 + 91, 20.5, 5], [x0 - 5, 20.5, 5]], D - 4, D - 1.2, { e: [0, 2] }); plate(S, 'schild_schiefer', k, x0 + 2, -7.5, x0 + 84, 14.5, D - 2, D); }
+  S.box('schwarzstahl', -4, 60, -181, 4, H, -160);   // Arm des Elements darüber, er steckt zwischen den Blechen
+  M.part('winkel'); M.box('black', -4, -H, -181, 4, -96, -160);   // eigener Arm zum Element darunter
   return M;
 }
 // ---------- VIO S118R: 720 × 520 × 695 ----------

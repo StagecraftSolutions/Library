@@ -9,6 +9,12 @@
   "partNumber": "TL-A300",
   "description": "Traversen- und Line-Array-Lift mit Seilwinde und Gabeln, bis 5,80 m. 300 kg bei höchstens 50 cm Abstand der Last zur Mastachse, darüber weniger.",
   "url": "https://prolifts.es/portfolio/tl-a300/",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "truss"}
+    ]
+  },
   "weightKg": 165,
   "specs": {
     "minHeight": 1580,
@@ -20,6 +26,11 @@
     {
       "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.loadKg","specs.flange","motion"],
       "ref": "VMB, Bedienungsanleitung TL-A300 (V.08.19), Abschnitt 2, und Produktseite",
+      "url": "https://prolifts.es/portfolio/tl-a300/"
+    },
+    {
+      "for": ["loads"],
+      "ref": "VMB, Bedienungsanleitung TL-A300 (V.08.19), Abschnitt 2.4 und Diagramm 4.6.1, S. 10",
       "url": "https://prolifts.es/portfolio/tl-a300/"
     }
   ],
@@ -89,8 +100,36 @@
       "drive": "hoehe"
     }
   ],
+  "clamps": [
+    {"id": "gabel_links", "system": "tube-50", "part": "gabel", "origin": [-155,1025,437], "along": [1,0,0]},
+    {"id": "gabel_rechts", "system": "tube-50", "part": "gabel", "origin": [155,1025,437], "along": [1,0,0]}
+  ],
+  "hang": [
+    {"id": "flugpunkt", "role": "down", "part": "gabel", "origin": [0,940,557]}
+  ],
+  "loads": [
+    {
+      "at": ["gabel_links","gabel_rechts","flugpunkt"],
+      "use": "any",
+      "kg": 300,
+      "minKg": 25,
+      "curve": {
+        "by": "reach",
+        "origin": [0,0,100],
+        "axis": [0,0,1],
+        "points": [
+          [500,300],
+          [550,272],
+          [600,250],
+          [650,230],
+          [700,182]
+        ]
+      },
+      "note": "Ausladung vom Mast bis zum Schwerpunkt der Last, gemessen ab Vorderseite des Mastes. Über 700 mm nennt der Hersteller keinen Wert."
+    }
+  ],
   "status": {
     "unchecked": true
   },
-  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch."
+  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch. Flugpunkt mittig zwischen den Gabeln für Line-Arrays, dafür gehört der Flugbügel VMB FAS-01 auf die Gabeln (nicht gezeichnet). Lage von Flugpunkt und Traverse angenommen, etwa 50 cm vor der Mastachse."
 }

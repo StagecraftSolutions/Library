@@ -40,11 +40,29 @@ x nach rechts, y nach oben, z nach vorn in Abstrahlrichtung.
 | `m10-vio-x205`, `m10-vio-x206` | Gewinde M10 oben und unten am Topteil mit Bügel oder Stativadapter |
 | `rig-vio-l208` | Elemente der VIO L208 untereinander und mit dem Flugrahmen DRK-208 |
 | `stand35` | Stativrohr 35 mm (`m`) mit Hülse (`f`) |
+| `thread-m10` | dasselbe Gewinde M10 am Topteil (`f`) mit Adapter oder TV-Zapfen (`m`) |
+| `thread-m20` | Subwoofer oder Bodenplatte (`f`) mit Distanzstange (`m`) |
 
-`hang` am Flugrahmen nennt Anschlagpunkte. `mitte` ist das Loch nahe der Gehäusemitte, `hinten` das vorletzte. Welches
+`hang` am Flugrahmen nennt Anschlagpunkte. `mitte` ist das gewählte Loch, voreingestellt nahe der Gehäusemitte, `hinten` das vorletzte. Welches
 Loch nötig ist, rechnet die Software des Herstellers aus.
 
 ## Schwenkbügel VB-2X6
 
-Zwei Einträge für denselben Bügel: auf dem Stativ und auf den Kopf gestellt mit C-Klammer. Das Teil ist dasselbe, für
-Bestand und Preis zählt `dbtechnologies_vb_2x6`.
+Drei Einträge für denselben Bügel: auf dem Stativ, auf den Kopf gestellt mit C-Klammer und nur der Bügel mit Bohrung M10
+für Haken, TV-Zapfen oder Adapter. Das Teil ist dasselbe, für Bestand und Preis zählt `dbtechnologies_vb_2x6`.
+
+Zwei Achsen, beide ganz drehbar (−180 bis 180): `schwenken` senkrecht durch die M10-Bohrung, daran `neigung` waagerecht
+durch die seitlichen Bohrungen. Beide bleiben beweglich, wenn die Teile verschränkt sind.
+
+## Stativadapter SA-VIOX205
+
+`neigung` kennt nur zwei Stellungen: gerade und 10° schräg (`step` 10). Um die Hochachse dreht der Adapter auf dem Stativrohr,
+das steht als `turns` 24 am Andockpunkt `rohr` und braucht kein eigenes Gelenk.
+
+## Line-Array L208 am Flugrahmen DRK-208
+
+Aufnahme an drei Punkten wie im Handbuch (Rev. 1.1, S. 36 bis 38): vorn zwei Bolzen, um die das nächste Element kippt, hinten der Bügel mit den
+Winkeln 0 bis 10° in Schritten von 1°. In den Daten der L208 ist das die Bewegung `winkel` um die vordere Bolzenachse, der Verbindungspunkt `unten`
+hängt daran. Der Flugrahmen hat die Bewegung `flugpunkt`: das Loch für den Schäkel im Raster von 22 mm, gezählt ab den vorderen Bolzen. Welche
+Neigung sich daraus ergibt, rechnet Vision aus dem Schwerpunkt. `specs.loadKg` (260 kg) steht im Handbuch auf S. 53. Was ein Aufbau wirklich
+tragen darf, prüft der dBTechnologies Composer. Das Gewicht des Flugrahmens steht nicht im Handbuch und bleibt offen.

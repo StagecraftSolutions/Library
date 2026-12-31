@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "ringoese_m12",
+  "name": "Ringöse M12 mit Scheibe und Mutter",
+  "shortName": "Ringöse M12",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "description": "Ringschraube M12 mit Scheibe und Mutter als Anschlagpunkt. Gezeichnet mit dem Ring nach unten.",
+  "mount": {
+    "fits": ["thread-m12"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Ringöse",
+    "sideA": "Ring",
+    "sideB": "Schraube M12",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "ringoese_m12.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Ring nach üblichen Maßen für M12, Schraubenlänge angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "schraube",
+      "system": "thread-m12",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "hang": [
+    {"id": "oese", "role": "down", "origin": [0,-41,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Hersteller offen, deshalb keine Traglast eingetragen."
+}

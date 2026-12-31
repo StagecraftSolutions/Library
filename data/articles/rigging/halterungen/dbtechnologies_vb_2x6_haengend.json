@@ -25,7 +25,7 @@
     "form": "Schwenkbügel",
     "forModels": "VIO X206",
     "mounting": "M10 in der Oberseite",
-    "tilt": "stufenweise über Rosetten",
+    "tilt": "in Schritten von 5° über Rosetten",
     "flange": "C-Klammer Ø 48–51 mm",
     "loadKg": null
   },
@@ -34,6 +34,11 @@
       "for": ["dimensions"],
       "ref": "dBTechnologies, Maßzeichnung VB-2X6 (DWG aus dem Download-Bereich)",
       "url": "https://www.dbtechnologies.com"
+    },
+    {
+      "for": ["specs.tilt"],
+      "ref": "dBTechnologies, Quick Guide VB-2X6 (Rev. 2.0)",
+      "url": "https://www.dbtechnologies.com/docs/299/7174/QUICK_VB-2x6_REV2.0.pdf"
     }
   ],
   "media": {
@@ -45,14 +50,26 @@
   },
   "motion": [
     {
+      "id": "schwenken",
+      "name": "Schwenken",
+      "type": "hinge",
+      "origin": [0,-45,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180,
+      "note": "Ganz drehbar um die M10-Bohrung, nach Angabe aus der Praxis."
+    },
+    {
       "id": "neigung",
       "name": "Neigung",
       "type": "hinge",
+      "parent": "schwenken",
       "origin": [0,-419,0],
       "axis": [1,0,0],
-      "min": -30,
-      "max": 30,
-      "note": "Drehpunkt nach Maßzeichnung. Grenzen angenommen, der Hersteller nennt keine."
+      "min": -180,
+      "max": 180,
+      "step": 5,
+      "note": "Drehpunkt nach Maßzeichnung. Raster 5° laut Anleitung. Ganz drehbar um die seitlichen Bohrungen, nach Angabe aus der Praxis. Ob der Lautsprecher in jeder Stellung am Bügel vorbeikommt, ist nicht geprüft."
     }
   ],
   "dock": [
@@ -68,6 +85,9 @@
   ],
   "clamps": [
     {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["box"], "use": "hang", "kg": null}
   ],
   "status": {
     "unchecked": true

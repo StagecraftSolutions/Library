@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'beam', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -27,9 +27,15 @@ const ORDER = {
   source: ['for', 'ref', 'url'],
   joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
   dock: ['id', 'system', 'gender', 'part', 'origin', 'axis', 'up', 'turns'],
+  beam: ['part', 'lens', 'edge', 'angle', 'lumens', 'kelvin', 'source', 'doors', 'assumed'],
+  beamLens: ['origin', 'axis', 'd'],
+  beamDoors: ['part', 'offset', 'leaves'],
+  beamLeaf: ['side', 'part', 'length'],
   clamp: ['id', 'system', 'part', 'origin', 'along'],
   rail: ['id', 'system', 'from', 'to'],
   hang: ['id', 'role', 'part', 'origin'],
+  load: ['at', 'use', 'kg', 'overPeopleKg', 'minKg', 'curve', 'note'],
+  loadCurve: ['by', 'origin', 'axis', 'points'],
   strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
   strandEnd: ['part', 'origin'],
   hitch: ['id', 'name', 'loadKg', 'note', 'clamps', 'hang'],
@@ -76,10 +82,12 @@ export function canon(a) {
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
   if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
+  if (x.beam) { x.beam = ordered(x.beam, ORDER.beam); x.beam.lens = ordered(x.beam.lens, ORDER.beamLens); if (x.beam.doors) { x.beam.doors = ordered(x.beam.doors, ORDER.beamDoors); x.beam.doors.leaves = x.beam.doors.leaves?.map(l => ordered(l, ORDER.beamLeaf)); } }
   if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
   if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
   if (Array.isArray(x.hang)) x.hang = x.hang.map(h => ordered(h, ORDER.hang));
+  if (Array.isArray(x.loads)) x.loads = x.loads.map(l => { const o = ordered(l, ORDER.load); if (o.curve) o.curve = ordered(o.curve, ORDER.loadCurve); return o; });
   if (Array.isArray(x.strands)) x.strands = x.strands.map(s => { const o = ordered(s, ORDER.strand); for (const k of ['from', 'to']) if (o[k]) o[k] = ordered(o[k], ORDER.strandEnd); return o; });
   if (Array.isArray(x.hitches)) x.hitches = x.hitches.map(h => { const o = ordered(h, ORDER.hitch); if (Array.isArray(o.clamps)) o.clamps = o.clamps.map(j => ordered(j, ORDER.clamp)); if (Array.isArray(o.hang)) o.hang = o.hang.map(j => ordered(j, ORDER.hang)); return o; });
   if (x.price) x.price = ordered(x.price, ORDER.price);
@@ -116,7 +124,7 @@ export function canon(a) {
   return x;
 }
 
-// Kompakte JSON-Ausgabe: Ports, Varianten und kleine Objekte in eine Zeile, Rest eingerückt.
+// Kompakte JSON-Ausgabe: Ports, Varianten, DMX-Kanäle und kleine Objekte in eine Zeile, Rest eingerückt.
 export function formatArticle(a) {
   const inline = v => JSON.stringify(v);
   const small = v => v && typeof v === 'object' && inline(v).length <= 100;
@@ -130,7 +138,8 @@ export function formatArticle(a) {
       const ks = Object.keys(v);
       if (!ks.length) return '{}';
       if (ind.length >= 4 && inline(v).length <= 70) return inline(v).replace(/,"/g, ', "').replace(/":/g, '": ');
-      return '{\n' + ks.map(k => `${ind}  ${JSON.stringify(k)}: ${fmt(v[k], ind + '  ')}`).join(',\n') + '\n' + ind + '}';
+      const lines = l => '[\n' + l.map(x => ind + '    ' + inline(x).replace(/,"/g, ', "').replace(/":/g, '": ')).join(',\n') + '\n' + ind + '  ]';
+      return '{\n' + ks.map(k => `${ind}  ${JSON.stringify(k)}: ${k === 'channels' && Array.isArray(v[k]) && v[k].length ? lines(v[k]) : fmt(v[k], ind + '  ')}`).join(',\n') + '\n' + ind + '}';
     }
     return inline(v);
   };
@@ -328,13 +337,26 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
     for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
     if (a.optics !== undefined) {   // Licht, siehe docs/licht.md
       const o = a.optics || {}, pair = (v, p) => { if (v !== undefined && !(Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1])) e(`${p} muss [kleinster, größter Wert] sein`); };
-      for (const k of ['lm', 'zoom', 'edge', 'pan', 'tilt']) if (o[k] === undefined) e(`optics.${k} fehlt`);
+      // Mit beam stehen Linse, Winkel und Lichtstrom dort und die Wege in motion. optics nennt dann nur die Fähigkeiten
+      if (a.beam) { for (const k of ['lm', 'zoom', 'edge', 'kelvin', 'beams', 'pan', 'tilt']) if (o[k] !== undefined) e(`optics.${k} steht schon in ${k === 'pan' || k === 'tilt' ? 'motion' : 'beam'}`); }
+      else for (const k of ['lm', 'zoom', 'edge', 'pan', 'tilt']) if (o[k] === undefined) e(`optics.${k} fehlt`);
       for (const k of ['lm', 'beam', 'field', 'pan', 'tilt', 'kelvin', 'cri']) num(o[k], `optics.${k}`);
       pair(o.zoom, 'optics.zoom'); pair(o.cct, 'optics.cct');
       if (o.edge !== undefined && !['hart', 'weich'].includes(o.edge)) e('optics.edge muss hart oder weich sein');
       (o.beams || []).forEach((b, i) => { if (b.part !== undefined && !a.motion?.some(j => j.id === b.part)) e(`optics.beams[${i}].part "${b.part}" gibt es nicht in motion`); });
+      (o.cells || []).forEach((c, i) => { str(c.id, `optics.cells[${i}].id`, true); if (c.part !== undefined && !a.motion?.some(j => j.id === c.part)) e(`optics.cells[${i}].part "${c.part}" gibt es nicht in motion`); });
     }
     if (a.dmx !== undefined && !(Array.isArray(a.dmx?.modes) && a.dmx.modes.every(m => m.name && Number.isInteger(m.footprint)))) e('dmx.modes: Liste mit name und footprint nötig');
+    // Handgepflegte Belegungen: jede Adresse genau einmal, Teil und Rad vorhanden, Bereiche lückenlos im Wertebereich
+    if (a.beam && Array.isArray(a.dmx?.modes)) for (const m of a.dmx.modes) {
+      const p = `dmx "${m.name}"`, at = (m.channels || []).flatMap(c => c.at || []), parts = [...(a.motion || []), ...(a.optics?.cells || [])].map(x => x.id), wheels = (a.optics?.wheels || []).map(w => w.name);
+      if (at.length !== m.footprint || new Set(at).size !== at.length || at.some(n => !(n >= 1 && n <= m.footprint))) e(`${p}: die Kanäle belegen nicht jede Adresse von 1 bis ${m.footprint} genau einmal`);
+      for (const c of m.channels || []) {
+        const q = `${p} Kanal ${c.at?.[0]}`; if (c.part !== undefined && !parts.includes(c.part)) e(`${q}: part "${c.part}" gibt es weder in motion noch in optics.cells`);
+        let last = -1; for (const f of c.functions || []) { if (f.from <= last || f.to < f.from || f.to > 255) e(`${q}: Bereich ${f.from}–${f.to} überschneidet sich oder liegt außerhalb von 0–255`); last = f.to; if (f.wheel !== undefined && !wheels.includes(f.wheel)) e(`${q}: Rad "${f.wheel}" fehlt in optics.wheels`);
+          let l = f.from - 1; for (const t of f.sets || []) { if (t.from <= l || t.to < t.from || t.to > f.to) e(`${q}: Bereich ${t.from}–${t.to} (${t.name}) passt nicht`); l = t.to; } }
+      }
+    }
     if (a.motion !== undefined) {
       if (!Array.isArray(a.motion) || !a.motion.length) e('motion muss eine Liste mit mindestens einem Gelenk sein');
       else a.motion.forEach((j, i) => {
@@ -354,6 +376,26 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
         }
       });
+    }
+    if (a.beam !== undefined) {   // Lichtaustritt eines Scheinwerfers (docs/scheinwerfer.md)
+      const b = a.beam || {}, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), pos = (v, p) => { if (!(v > 0)) e(`${p} fehlt oder ist nicht größer als 0`); }, joint = (id, p) => { if (!a.motion?.some(q => q.id === id)) e(`${p} "${id}" muss eine id aus motion sein`); };
+      const only = (o, order, p) => { for (const k of Object.keys(o || {})) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`); };
+      only(b, ORDER.beam, 'beam'); only(b.lens, ORDER.beamLens, 'beam.lens'); only(b.doors, ORDER.beamDoors, 'beam.doors');
+      if (b.part !== undefined) joint(b.part, 'beam.part');
+      if (!vec(b.lens?.origin)) e('beam.lens.origin muss [x, y, z] in mm sein');
+      if (!vec(b.lens?.axis) || Math.abs(Math.hypot(...b.lens.axis) - 1) > .001) e('beam.lens.axis muss ein Richtungsvektor [x, y, z] der Länge 1 sein');
+      pos(b.lens?.d, 'beam.lens.d (mm)');
+      if (!Array.isArray(b.angle) || b.angle.length !== 2 || !(b.angle[0] > 0) || !(b.angle[1] >= b.angle[0]) || !(b.angle[1] < 180)) e('beam.angle: kleinster und größter Öffnungswinkel in Grad');
+      if (Array.isArray(b.lumens)) { if (b.lumens.length !== 2) e('beam.lumens: eine Zahl oder zwei, beim kleinsten und beim größten Winkel'); b.lumens.forEach(v => pos(v, 'beam.lumens')); } else if (b.lumens !== undefined) pos(b.lumens, 'beam.lumens');
+      if (b.kelvin !== undefined) pos(b.kelvin, 'beam.kelvin');
+      if (!['soft', 'hard'].includes(b.edge)) e('beam.edge muss soft oder hard sein');
+      if (b.source !== undefined && !['halogen', 'led', 'discharge'].includes(b.source)) e('beam.source muss halogen, led oder discharge sein');
+      if (b.doors) {
+        pos(b.doors.offset, 'beam.doors.offset (mm)'); if (b.doors.part !== undefined) joint(b.doors.part, 'beam.doors.part');
+        const L = b.doors.leaves || []; if (L.length !== 4 || ['oben', 'unten', 'links', 'rechts'].some(s => !L.some(l => l.side === s))) e('beam.doors.leaves: je ein Flügel für oben, unten, links und rechts');
+        L.forEach((l, i) => { only(l, ORDER.beamLeaf, `beam.doors.leaves[${i}]`); joint(l.part, `beam.doors.leaves[${i}].part`); pos(l.length, `beam.doors.leaves[${i}].length (mm)`); });
+      }
+      if (b.assumed !== undefined && (!Array.isArray(b.assumed) || b.assumed.some(k => typeof k !== 'string'))) e('beam.assumed: Liste der angenommenen Felder');
     }
     // Verbindungspunkte und Gurtrohre (docs/verbindungspunkte.md)
     for (const [f, order] of [['dock', ORDER.dock], ['rails', ORDER.rail], ['clamps', ORDER.clamp]]) if (a[f] !== undefined) {
@@ -390,6 +432,33 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
         for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }
       });
+    }
+    // Traglast je Anschluss (docs/traglasten.md)
+    const pts = [...(Array.isArray(a.dock) ? a.dock : []), ...(Array.isArray(a.clamps) ? a.clamps : []), ...(Array.isArray(a.hang) ? a.hang : [])].map(q => q.id);
+    if (a.loads === undefined) { if (['stand', 'adapter', 'speaker_mount', 'hoist'].includes(a.kind) && pts.length) e('loads fehlt: Traglast je Anschluss, unbekannt mit kg null'); }
+    else if (!Array.isArray(a.loads) || !a.loads.length) e('loads muss eine Liste mit mindestens einem Eintrag sein');
+    else {
+      const vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), pos = v => Number.isFinite(v) && v > 0, all = [];
+      a.loads.forEach((l, i) => {
+        const p = `loads[${i}]`;
+        for (const k of Object.keys(l)) if (!ORDER.load.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.load.join(', ')})`);
+        if (!Array.isArray(l.at) || !l.at.length) e(`${p}.at braucht mindestens eine id aus dock, clamps oder hang`);
+        else for (const q of l.at) if (pts.filter(x => x === q).length !== 1) e(`${p}.at "${q}" muss genau einmal in dock, clamps oder hang vorkommen`);
+        if (!['top', 'hang', 'any'].includes(l.use)) e(`${p}.use muss top, hang oder any sein`);
+        if (l.kg !== null && !pos(l.kg)) e(`${p}.kg muss größer als 0 sein oder null (offen)`);
+        for (const k of ['overPeopleKg', 'minKg']) if (l[k] !== undefined && (!pos(l[k]) || !(l[k] <= l.kg))) e(`${p}.${k} muss größer als 0 und höchstens kg sein`);
+        if (l.curve !== undefined) {
+          const c = l.curve || {};
+          for (const k of Object.keys(c)) if (!ORDER.loadCurve.includes(k)) e(`${p}.curve.${k} ist unbekannt (${ORDER.loadCurve.join(', ')})`);
+          if (!['height', 'reach'].includes(c.by)) e(`${p}.curve.by muss height oder reach sein`);
+          if (!vec(c.origin) || !vec(c.axis) || Math.abs(Math.hypot(...c.axis) - 1) > .001) e(`${p}.curve braucht origin [x, y, z] und axis der Länge 1`);
+          if (!Array.isArray(c.points) || !c.points.length || c.points.some((q, k) => !Array.isArray(q) || q.length !== 2 || !pos(q[0]) || !pos(q[1]) || q[1] > l.kg || (k && (q[0] <= c.points[k - 1][0] || q[1] > c.points[k - 1][1])))) e(`${p}.curve.points: [mm, kg] mit wachsendem Abstand und nicht steigender Last, höchstens kg`);
+          else all.push(...c.points.map(q => q[1]));
+        }
+        if (l.kg !== null) all.push(l.kg);
+      });
+      if (a.loads.some(l => l.kg !== null) && !(a.sources || []).some(q => q.for?.includes('loads'))) e('loads (Traglast) braucht eine Quelle in sources');
+      if (a.specs && 'loadKg' in a.specs && (a.specs.loadKg === null ? all.length : !all.includes(a.specs.loadKg))) e(`specs.loadKg ${a.specs.loadKg} passt nicht zu loads`);
     }
     if (a.hitches !== undefined) {   // Anschlagarten einer Schlinge (docs/anschlagmittel.md)
       if (!Array.isArray(a.hitches) || a.hitches.length < 2) e('hitches muss eine Liste mit mindestens zwei Anschlagarten sein');

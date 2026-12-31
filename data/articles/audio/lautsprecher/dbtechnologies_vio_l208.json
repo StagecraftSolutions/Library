@@ -35,6 +35,11 @@
       "for": ["dimensions","weightKg","specs"],
       "ref": "dBTechnologies, Produktseite VIO L208, Technical Data",
       "url": "https://www.dbtechnologies.com/us/products/vio-l/vio-l208"
+    },
+    {
+      "for": ["motion"],
+      "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 36 bis 38 (Mechanics)",
+      "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
     }
   ],
   "media": {
@@ -44,9 +49,30 @@
       "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo. Das Gehäuse läuft nach hinten zusammen. Anschlüsse hinter der durchsichtigen Regenklappe nach Handbuch."
     }
   },
+  "motion": [
+    {
+      "id": "winkel",
+      "name": "Winkel zum nächsten Element",
+      "type": "hinge",
+      "origin": [0,-113.5,180],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "note": "0 bis 10° in 1°-Schritten nach Handbuch. Drehachse sind die beiden vorderen Bolzen unten, Lage nach Maßzeichnung. Hinten hält der Arm in der Lochreihe."
+    }
+  ],
   "dock": [
     {"id": "oben", "system": "rig-vio-l208", "origin": [0,130,0], "axis": [0,1,0], "up": [0,0,1], "turns": 1},
-    {"id": "unten", "system": "rig-vio-l208", "origin": [0,-130,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 1}
+    {
+      "id": "unten",
+      "system": "rig-vio-l208",
+      "part": "winkel",
+      "origin": [0,-130,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
   ],
   "status": {
     "unchecked": true

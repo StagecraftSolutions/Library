@@ -1,0 +1,85 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_21337",
+  "name": "K&M 21337 Distanzstange",
+  "shortName": "K&M 21337",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "21337-000-55",
+  "description": "Distanzstange zwischen Subwoofer und Lautsprecher, 905 bis 1.450 mm, unten Schraube M20, oben Rohr 35 mm, bis 50 kg.",
+  "url": "https://www.k-m.de/us/distance-and-extension-rods/21337-distance-rod-black",
+  "mount": {
+    "fits": ["thread-m20","stand35"]
+  },
+  "weightKg": 2.54,
+  "specs": {
+    "minHeight": 905,
+    "maxHeight": 1450,
+    "loadKg": 50,
+    "flange": "unten Schraube M20, oben Rohr 35 mm"
+  },
+  "sources": [
+    {
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.minHeight",
+        "specs.maxHeight",
+        "specs.loadKg",
+        "specs.flange",
+        "motion",
+        "loads"
+      ],
+      "ref": "K&M, Produktseite 21337-000-55, Technische Daten",
+      "url": "https://www.k-m.de/us/distance-and-extension-rods/21337-distance-rod-black"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_21337.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Höhen und Rohrende nach Hersteller, übrige Form angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 545,
+      "zero": 905
+    }
+  ],
+  "dock": [
+    {
+      "id": "unten",
+      "system": "thread-m20",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "m",
+      "part": "hoehe",
+      "origin": [0,905,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["rohr"], "use": "top", "kg": 50}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

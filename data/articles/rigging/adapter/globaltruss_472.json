@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_472",
+  "name": "Global Truss 472 TV-Zapfen M10 mit Schraube",
+  "shortName": "TV-Zapfen M10 mit Schraube",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Global Truss",
+  "partNumber": "472",
+  "description": "TV-Zapfen 28 × 110 mm mit Innengewinde M10, dazu Schraube und Scheibe. Die Schraube hält Bügel oder Lautsprecher mit M10.",
+  "url": "https://www.thomannmusic.com/global_truss_472_tv_zapfen_m10.htm",
+  "dimensions": {
+    "w": 28,
+    "h": null,
+    "d": 28
+  },
+  "mount": {
+    "fits": ["tv28","thread-m10"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Zapfen",
+    "sideA": "Zapfen 28 mm",
+    "sideB": "Schraube M10",
+    "length": 110,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","specs.length"],
+      "ref": "Global Truss 472, Händlerseite Thomann",
+      "url": "https://www.thomannmusic.com/global_truss_472_tv_zapfen_m10.htm"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_472.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge und Durchmesser nach Händlerangabe, Schraube angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "tv28",
+      "gender": "m",
+      "origin": [0,15,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben",
+      "system": "thread-m10",
+      "gender": "m",
+      "origin": [0,17.5,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "any", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

@@ -7,7 +7,7 @@
   "kind": "speaker_mount",
   "manufacturer": "dBTechnologies",
   "partNumber": "SA-VIOX205",
-  "description": "Stativadapter für die VIO X205: Hülse für Stativrohr 35 mm, darauf ein um 10° geneigter Arm mit M10-Schraube. Je nach Drehung neigt sich der Lautsprecher nach vorn oder hinten.",
+  "description": "Stativadapter für die VIO X205: Hülse für Stativrohr 35 mm, darauf ein um 10° geneigter Arm mit M10-Schraube. Der Lautsprecher steht gerade oder 10° schräg, je nach Drehung nach vorn oder hinten. Um die Hochachse dreht der Adapter auf dem Rohr.",
   "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x205",
   "dimensions": {
     "w": 54,
@@ -20,12 +20,12 @@
       {"system": "m10-vio-x205"}
     ]
   },
-  "weightKg": null,
+  "weightKg": 0.5,
   "specs": {
     "form": "Stativadapter",
     "forModels": "VIO X205",
     "mounting": "M10 in der Unterseite",
-    "tilt": "10° nach vorn oder hinten",
+    "tilt": "gerade oder 10° nach vorn oder hinten",
     "flange": "Rohr 35 mm",
     "loadKg": null
   },
@@ -34,6 +34,16 @@
       "for": ["dimensions","specs.tilt"],
       "ref": "dBTechnologies, Maßzeichnung SA-VIOX205 (DWG aus dem Download-Bereich)",
       "url": "https://www.dbtechnologies.com"
+    },
+    {
+      "for": ["specs.tilt","motion"],
+      "ref": "dBTechnologies, Handbuch VIO X205 (Rev. 1.1), S. 28",
+      "url": "https://www.dbtechnologies.com/docs/299/5458/VIO-X-205_MAN_REV.1.1.pdf"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "dBTechnologies, Produktseite SA-VIOX205",
+      "url": "https://www.dbtechnologies.com/us/products/accessories/installation/sa-viox205"
     }
   ],
   "media": {
@@ -43,6 +53,20 @@
       "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung: Arm 141,65 mm lang, Hülse Ø 40 × 100 mm, Schrauben abgemessen."
     }
   },
+  "motion": [
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "origin": [0,5,64.4],
+      "axis": [1,0,0],
+      "min": -10,
+      "max": 0,
+      "step": 10,
+      "zero": 10,
+      "note": "Nur zwei Stellungen, 0° und 10° laut Handbuch. Drehpunkt angenommen."
+    }
+  ],
   "dock": [
     {
       "id": "rohr",
@@ -56,11 +80,15 @@
     {
       "id": "box",
       "system": "m10-vio-x205",
+      "part": "neigung",
       "origin": [0,1.04,86.85],
       "axis": [0,0.9848,0.1736],
       "up": [0,-0.1736,0.9848],
       "turns": 2
     }
+  ],
+  "loads": [
+    {"at": ["box"], "use": "top", "kg": null}
   ],
   "status": {
     "unchecked": true

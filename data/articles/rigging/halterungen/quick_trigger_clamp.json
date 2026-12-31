@@ -1,0 +1,69 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "quick_trigger_clamp",
+  "name": "Doughty Quick Trigger Clamp T58201, schwarz",
+  "shortName": "Quick Trigger Clamp",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Doughty",
+  "partNumber": "T58201",
+  "description": "Schnellspannschelle für Rohr Ø 38–51 mm, 50 mm breit. In der Nut unten sitzt eine Schraube M10 oder M12.",
+  "url": "https://doughty-engineering.co.uk/products/quick-trigger-clamp/",
+  "mount": {
+    "fits": ["thread-m10","thread-m12","tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schelle",
+    "sideA": "Schraube M10 oder M12",
+    "sideB": "Rohr 38–51 mm",
+    "clampRange": "38–51 mm",
+    "finish": "schwarz",
+    "loadKg": 250
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.loadKg","specs.clampRange","loads"],
+      "ref": "Doughty Engineering, Produktseite Quick Trigger Clamp",
+      "url": "https://doughty-engineering.co.uk/products/quick-trigger-clamp/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "quick_trigger_clamp.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Breite nach Hersteller, übrige Form angenommen. Gezeichnet mit M10."
+    }
+  },
+  "dock": [
+    {
+      "id": "schraube_m10",
+      "system": "thread-m10",
+      "gender": "m",
+      "origin": [0,-40.5,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "schraube_m12",
+      "system": "thread-m12",
+      "gender": "m",
+      "origin": [0,-40.5,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube_m10", "schraube_m12"], "use": "hang", "kg": 250}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Bei eigenen Schellen den Hersteller prüfen, unter dem Namen gibt es mehrere."
+}

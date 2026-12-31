@@ -33,7 +33,7 @@ Unterbrechung dort weiter. Nach drei Verbindungsfehlern hintereinander hält er 
 |---|---|
 | `scripts/lib/gdtf.mjs` | rechnet eine `.gdtf`-Datei in einen Library-Artikel und ein GLB um |
 | `scripts/gdtf-server.mjs` | liefert `public/` aus, holt Liste und Dateien, reiht die Geräte in die lokale API ein. Nur `127.0.0.1` |
-| `public/assets/gdtf.js` | Konto, Einlesen, Abschnitte Licht, DMX-Belegung und Herkunft. Ohne den Dienst bleibt die Seite unverändert |
+| `public/assets/gdtf.js` | Konto, Einlesen, Abschnitt Herkunft (Licht und DMX-Belegung zeigt `light.js`). Ohne den Dienst bleibt die Seite unverändert |
 
 Zugangsdaten: `~/.config/stagecraft/gdtf-share.json`, unverschlüsselt, nur für den eigenen Benutzer lesbar (0600).
 Ablage: `~/.cache/stagecraft/gdtf-share/`. „Konto entfernen“ löscht beides.
@@ -47,16 +47,19 @@ sie lesen, zum Beispiel Vision mit `?library=http://localhost:8754/api/v1/`.
 |---|---|
 | `articles.json` | alle Artikel; GDTF-Geräte haben `gdtf`. `gdtf.pending`: noch nicht eingelesen |
 | `articles/gdtf-<rid>.json` | vollständiger Artikel mit Kanaltabelle, Rädern und Lichtaustritten |
-| `media/gdtf-<rid>.glb` | 3D-Modell mit den Knoten `pan` und `tilt` |
+| `media/gdtf-<rid>.glb` | 3D-Modell, die beweglichen Knoten heißen wie in `motion` |
 | `media/gdtf-<rid>/<name>.png` | Vorschaubild oder Gobo |
 
-`optics` und `dmx` beschreibt [licht.md](licht.md), `motion` [bewegung.md](bewegung.md).
+`beam` beschreibt [scheinwerfer.md](scheinwerfer.md), `optics` und `dmx` [licht.md](licht.md), `motion` [bewegung.md](bewegung.md).
 
 ## Umrechnung
 
 - Das Modell folgt dem Geometriebaum des ersten DMX-Modus (GLB, sonst 3DS) und den Maßen im `Model`-Eintrag. Haben andere Modi eine
   andere Bauform, fehlt diese. Ohne lesbares Netz steht ein Quader oder Zylinder, die Seite nennt die Anzahl. Texturen fehlen.
-- Ursprung ist wie in GDTF die Mitte der Grundplatte, das Gerät hängt, Tilt 0 zeigt nach unten.
+- Lampen mit einem Kopf stehen im selben Format wie die eigenen: `beam`, Gelenke `drehung` und `neigung`, Ursprung in der Rohrmitte,
+  gezeichnet waagerecht nach vorn. Die Grundplatte liegt 80 mm unter der Rohrmitte (angenommen). Ein Bügel ohne DMX zählt als von Hand gekippt.
+- Mehrere Köpfe, Lampen ohne Kipppunkt und Rundumlicht bleiben bei `optics.beams` mit `pan` und `tilt`: Ursprung ist dann wie in GDTF
+  die Mitte der Grundplatte, Tilt 0 zeigt nach unten.
 - Klammern, Schutzart und Preis nennt GDTF nicht, diese Felder bleiben leer.
 - `lm` und Leistung addieren die Lichtaustritte ohne solche mit dem Vorgabewert (10.000 lm, 1000 W), sofern andere Werte da sind. Viele Dateien enthalten nur die Vorgabewerte des Formats, sie stehen in `optics.unset`.
 

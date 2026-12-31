@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "greenpin_g4161_3250",
+  "name": "Green Pin Schäkel G-4161, 3,25 t",
+  "shortName": "Schäkel 3,25 t",
+  "category": "rigging/anschlagmittel",
+  "kind": "adapter",
+  "manufacturer": "Green Pin",
+  "partNumber": "GPGHBB16",
+  "description": "Geschweifter Schäkel mit Schraubbolzen, feuerverzinkt, Tragfähigkeit 3,25 t. Bruchlast laut Hersteller das Sechsfache.",
+  "url": "https://cdn.shopify.com/s/files/1/0645/0534/8345/files/Green_Pin_Bow_Shackle_SC_-_Green_Pin.pdf",
+  "dimensions": {
+    "w": null,
+    "h": 110,
+    "d": 40
+  },
+  "weightKg": 0.63,
+  "specs": {
+    "form": "Schäkel",
+    "sideA": "Bolzen",
+    "sideB": "Bügel",
+    "material": "Stahl Güteklasse 6, vergütet",
+    "finish": "feuerverzinkt",
+    "loadKg": 3250,
+    "loadNote": "EN 13889, Bruchlast 6 × WLL. Gilt für Zug in Längsrichtung."
+  },
+  "sources": [
+    {
+      "for": [
+        "partNumber",
+        "dimensions",
+        "weightKg",
+        "specs.loadKg",
+        "specs.loadNote",
+        "specs.material",
+        "specs.finish",
+        "loads"
+      ],
+      "ref": "Green Pin, Datenblatt Bow Shackle SC G-4161",
+      "url": "https://cdn.shopify.com/s/files/1/0645/0534/8345/files/Green_Pin_Bow_Shackle_SC_-_Green_Pin.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "greenpin_g4161_3250.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Maßen im Datenblatt."
+    }
+  },
+  "hang": [
+    {"id": "buegel", "role": "up", "origin": [0,0,0]},
+    {"id": "bolzen", "role": "down", "origin": [0,-64,0]}
+  ],
+  "loads": [
+    {"at": ["bolzen"], "use": "hang", "kg": 3250}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

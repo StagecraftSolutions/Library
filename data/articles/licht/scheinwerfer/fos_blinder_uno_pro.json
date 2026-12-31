@@ -1,0 +1,153 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "fos_blinder_uno_pro",
+  "name": "FOS Blinder Uno Pro",
+  "shortName": "Blinder Uno Pro",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · FOS Technologies",
+  "manufacturer": "FOS Technologies",
+  "description": "LED-Blinder für außen mit einer warmweißen 100-W-LED und einer 10-W-LED in Amber, die das Nachglühen einer Glühlampe zeigt.",
+  "url": "https://www.fos-lighting.eu/fos-blinder-uno-pro-p-585.html",
+  "dimensions": {
+    "w": 200,
+    "h": 230,
+    "d": 115
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 3.1,
+  "io": {
+    "front": null,
+    "rear": [
+      {"type": "powercon", "count": 1, "label": "Netz In (TRUE1, IP65)"},
+      {"type": "powercon", "count": 1, "label": "Netz Out (TRUE1, IP65)"},
+      {"type": "xlr", "count": 1, "label": "DMX In (IP65)"},
+      {"type": "xlrf", "count": 1, "label": "DMX Out (IP65)"}
+    ]
+  },
+  "specs": {
+    "powerW": 120,
+    "dmxChannels": "1, 2, 3, 7 oder 8",
+    "lamp": "LED 100 W warmweiß und 10 W Amber",
+    "lens": "Linse 60°",
+    "ip": "IP65"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs","beam","optics","dmx"],
+      "ref": "Bedienungsanleitung „FOS Uno“ und Produktseite",
+      "url": "https://www.fos-lighting.eu/fos-blinder-uno-pro-p-585.html"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "fos_blinder_uno_pro.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße nach Anleitung, Aufteilung und Drehpunkt aus Produktfotos geschätzt. Omega-Bügel und Klammer sind angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180,
+      "note": "Drehung um die Schraube der Klammer, von Hand"
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung nach unten",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-248,0],
+      "axis": [1,0,0],
+      "min": -45,
+      "max": 180,
+      "note": "0° waagerecht, 90° nach unten. Grenzen angenommen, Höhe des Drehpunkts aus Fotos geschätzt"
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-248,42], "axis": [0,0,1], "d": 106},
+    "edge": "soft",
+    "angle": [60,60],
+    "lumens": 8000,
+    "kelvin": 3000,
+    "source": "led",
+    "assumed": ["lens","lumens"]
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "optics": {
+    "lamp": "LED",
+    "strobe": true,
+    "emitters": [
+      {"name": "Warmweiß", "color": "#ffd9a3"},
+      {"name": "Amber", "color": "#ffb000"}
+    ]
+  },
+  "dmx": {
+    "modes": [
+      {
+        "name": "1 Kanal",
+        "footprint": 1,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "2 Kanäle",
+        "footprint": 2,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_RY", "functions": [{"attr": "ColorAdd_RY", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "3 Kanäle",
+        "footprint": 3,
+        "channels": [
+          {"at": [1,2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 10},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 11, "to": 240},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig", "from": 241, "to": 255}]}
+        ]
+      },
+      {
+        "name": "7 Kanäle",
+        "footprint": 7,
+        "channels": [
+          {"at": [1,2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 10},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 11, "to": 240},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig", "from": 241, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_RY", "functions": [{"attr": "ColorAdd_RY", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Automatik", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 35},{"name": "Glühlampe", "from": 36, "to": 41},{"name": "Puls auf", "from": 42, "to": 71},{"name": "Puls ab", "from": 72, "to": 107},{"name": "Puls auf und ab", "from": 108, "to": 143},{"name": "Zwei Farben", "from": 144, "to": 215},{"name": "Zufall", "from": 216, "to": 255}]}]},
+          {"at": [7], "attr": "DimmerCurve", "default": 0, "functions": [{"attr": "DimmerCurve", "name": "Dimmerkurve", "from": 0, "to": 255, "sets": [{"name": "Linear", "from": 0, "to": 63},{"name": "Quadratisch", "from": 64, "to": 127},{"name": "Umgekehrt quadratisch", "from": 128, "to": 191},{"name": "S-Kurve", "from": 192, "to": 255}]}]}
+        ]
+      },
+      {
+        "name": "8 Kanäle",
+        "footprint": 8,
+        "channels": [
+          {"at": [1,2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 10},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 11, "to": 240},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig", "from": 241, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_RY", "functions": [{"attr": "ColorAdd_RY", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Automatik", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 35},{"name": "Glühlampe", "from": 36, "to": 41},{"name": "Puls auf", "from": 42, "to": 71},{"name": "Puls ab", "from": 72, "to": 107},{"name": "Puls auf und ab", "from": 108, "to": 143},{"name": "Zwei Farben", "from": 144, "to": 215},{"name": "Zufall", "from": 216, "to": 255}]}]},
+          {"at": [7], "attr": "DimmerCurve", "default": 0, "functions": [{"attr": "DimmerCurve", "name": "Dimmerkurve", "from": 0, "to": 255, "sets": [{"name": "Linear", "from": 0, "to": 63},{"name": "Quadratisch", "from": 64, "to": 127},{"name": "Umgekehrt quadratisch", "from": 128, "to": 191},{"name": "S-Kurve", "from": 192, "to": 255}]}]},
+          {"at": [8], "attr": "IntensityMSpeed", "default": 0, "functions": [{"attr": "IntensityMSpeed", "name": "Dimmertempo", "from": 0, "to": 255, "sets": [{"name": "Nachglühen aus", "from": 0, "to": 254},{"name": "Nachglühen ein", "from": 255, "to": 255}]}]}
+        ]
+      }
+    ]
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße ohne Klammer. Der Hersteller nennt keinen Lichtstrom, 8000 lm sind aus 100 W geschätzt."
+}

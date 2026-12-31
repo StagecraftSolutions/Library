@@ -2,7 +2,7 @@
 // Was in der Datei fehlt, bleibt weg. Werte, die nur dem Vorgabewert des Formats entsprechen, stehen in optics.unset.
 import { inflateRawSync } from 'node:zlib';
 
-export const VERSION = 1;   // hochzählen, wenn sich das Ergebnis ändert: dann werden alle Geräte neu eingelesen
+export const VERSION = 2;   // hochzählen, wenn sich das Ergebnis ändert: dann werden alle Geräte neu eingelesen
 const MAX_INFLATE = 300e6, MAX_NODES = 5000, MAX_FLOATS = 30e6;
 
 // ---------- ZIP ----------
@@ -181,7 +181,7 @@ function dmxModes(type, wheels) {
         return [...groups.values()].flatMap(g => ranges(g, 255)).map(({ f, from, to }) => {
           const w = wheels.find(x => x.name === at(f, 'Wheel').split('.')[0]), lo = num(f, 'PhysicalFrom'), hi = num(f, 'PhysicalTo');
           const sets = ranges(kids(f, 'ChannelSet').map(s => ({ name: at(s, 'Name'), from: dmx8(at(s, 'DMXFrom') || '0/1'), slot: num(s, 'WheelSlotIndex') || 0 })), to)
-            .filter(s => s.name || s.slot).map(s => ({ name: s.name || w?.slots[s.slot - 1]?.name || `Platz ${s.slot}`, from: s.from, to: s.to, ...(w && s.slot > 0 && { slot: s.slot }) }));
+            .filter(s => s.name || s.slot > 0).map(s => ({ name: s.name || w?.slots[s.slot - 1]?.name || `Platz ${s.slot}`, from: s.from, to: s.to, ...(w && s.slot > 0 && { slot: s.slot }) }));
           return { attr: at(f, 'Attribute') || at(l, 'Attribute'), ...(at(f, 'OriginalAttribute') && { name: at(f, 'OriginalAttribute') }), from, to, ...((lo !== null || hi !== null) && { phys: [r(lo ?? 0, 3), r(hi ?? 1, 3)] }), ...(w && { wheel: w.name }), ...(at(f, 'ModeMaster') && { when: at(f, 'ModeMaster') }), ...(sets.length && { sets }) };
         });
       });
@@ -204,6 +204,42 @@ export function cie(s) {
   const [x, y] = s.split(',').map(parseFloat); if (!(x >= 0) || !(y > 0)) return null;
   const X = x / y, Z = (1 - x - y) / y, c = [3.2406 * X - 1.5372 - .4986 * Z, -.9689 * X + 1.8758 + .0415 * Z, .0557 * X - .204 + 1.057 * Z].map(v => Math.max(0, v)), m = Math.max(...c) || 1;
   return '#' + c.map(v => { const q = v / m; return Math.round(255 * (q <= .0031308 ? 12.92 * q : 1.055 * q ** (1 / 2.4) - .055)).toString(16).padStart(2, '0'); }).join('');
+}
+
+// ---------- Gemeinsames Lampenformat (docs/scheinwerfer.md) ----------
+const DROP = 80;   // mm von der Rohrmitte bis zur Grundplatte, wie bei den eigenen Lampen angenommen
+const HAND = 'von Hand, Grenzen angenommen';
+/**
+ * Bringt eine Lampe mit einem Kopf auf beam mit den Gelenken drehung und neigung: Ursprung in der Rohrmitte, gezeichnet waagerecht nach vorn.
+ * Alles andere (mehrere Köpfe, kein Kipppunkt, Rundumlicht) bleibt bei optics.beams mit pan und tilt.
+ * @param {object} a  Artikel mit optics.beams und motion in GDTF-Lage: hängend, Licht nach unten
+ * @returns {{ article: object, pivot: number[]|null }}  pivot: Kipppunkt in mm in GDTF-Lage, null = unverändert
+ */
+export function lampFormat(a, { hand } = {}) {
+  const o = a.optics, same = { article: a, pivot: null }, m = a.motion ?? [], pans = m.filter(j => /^pan/.test(j.id)), tilts = m.filter(j => /^tilt/.test(j.id));
+  if (!o?.beams?.length || /^(None|Glow)$/.test(o.beamType) || !(o.zoom[0] > 0) || !(o.zoom[1] < 180) || pans.length > 1 || tilts.length > 1 || o.beams.some(b => b.axis[1] > -.9)) return same;
+  const pan = pans[0], tilt = tilts[0] ?? (hand && { origin: hand, axis: [1, 0, 0], min: -135, max: 90, note: HAND });
+  if (!tilt || (tilts.length && o.beams.some(b => b.part !== tilt.id)) || Math.abs(tilt.axis[0]) < .99 || (pan && (Math.abs(pan.axis[1]) < .99 || (tilts.length && tilt.parent !== pan.id)))) return same;
+  const lim = (j, sign) => sign < 0 ? [-j.max + 0, -j.min + 0] : [j.min, j.max], [lo, hi] = lim(tilt, tilt.axis[0]).map(v => r(v + 90, 1)), turn = pan ? lim(pan, pan.axis[1]) : [-180, 180];
+  if (lo > 0 || hi < 0 || lo === hi) return same;   // kommt nie in die Waagerechte
+  const p = tilt.origin, down = ([x, y, z]) => [x, y - DROP, z].map(v => r(v, 1)), aim = ([x, y, z]) => down([x, p[1] + z - p[2], p[2] - (y - p[1])]);   // Kopf um 90° nach vorn gekippt
+  const src = o.beams, many = src.length > 1, used = new Set(), cells = many ? src.map((b, i) => { let id = b.name || `licht_${i + 1}`; while (used.has(id)) id += '_'; used.add(id); return { id, origin: aim(b.origin), size: [r(b.radius * 2, 1), r(b.radius * 2, 1)], part: 'neigung' }; }) : null;
+  const mid = [0, 1, 2].map(k => r(src.reduce((n, b) => n + aim(b.origin)[k], 0) / src.length, 1)), axis = b => { const [x, y, z] = b.axis; return [x, z, -y].map(v => v + 0); };
+  // Dieselben Namen wie in motion und cells; alles andere gilt für die ganze Lampe
+  const partOf = c => (c.functions.some(f => /^Pan(Rotate)?$/.test(f.attr)) && 'drehung') || (c.functions.some(f => /^Tilt(Rotate)?$/.test(f.attr)) && 'neigung') || (used.has(c.part) ? c.part : null);
+  const { lm, zoom, edge, kelvin, beams, pan: _p, tilt: _t, beam, ...skills } = o, un = o.unset ?? [];
+  const assumed = [...(un.includes('beam') ? ['angle'] : []), ...(un.includes('lm') ? ['lumens'] : []), ...(un.includes('kelvin') ? ['kelvin'] : [])], source = { LED: 'led', Discharge: 'discharge', Halogen: 'halogen', Tungsten: 'halogen' }[o.lamp];
+  const note = (t, q) => [t, q].filter(Boolean).join(', '), out = {
+    ...a, mount: { fits: ['tube-50'] },
+    motion: [{ id: 'drehung', name: pan ? 'Drehung (Pan)' : 'Drehung', type: 'hinge', origin: pan ? down(pan.origin) : [0, 0, 0], axis: [0, 1, 0], min: turn[0], max: turn[1], ...((pan ? pan.note : true) && { note: pan ? pan.note : HAND }) },
+      { id: 'neigung', name: tilts.length ? 'Neigung (Tilt)' : 'Neigung', type: 'hinge', parent: 'drehung', origin: down(p), axis: [1, 0, 0], min: lo, max: hi, note: note('0° waagerecht, 90° nach unten', tilt.note) }],
+    beam: { part: 'neigung', lens: { origin: mid, axis: axis(src[0]), d: r(2 * Math.min(Math.sqrt(src.reduce((n, b) => n + b.radius ** 2, 0)), Math.max(...src.map(b => Math.hypot(...aim(b.origin).map((v, k) => v - mid[k])) + b.radius))), 1) || 1 }, edge: edge === 'hart' ? 'hard' : 'soft', angle: zoom, ...(lm > 0 && { lumens: lm }), kelvin, ...(source && { source }), ...(assumed.length && { assumed }) },
+    clamps: [{ id: 'klammer', system: 'tube-50', origin: [0, 0, 0], along: [1, 0, 0] }],
+    optics: { ...skills, ...(cells && { cells }) },
+  };
+  if (a.dmx) out.dmx = { modes: a.dmx.modes.map(q => ({ ...q, channels: q.channels.map(({ part, functions, ...c }) => { const id = partOf({ part, functions }); return { ...c, ...(id && { part: id }), functions }; }) })) };
+  if (a.media?.model) out.media = { ...a.media, model: { ...a.media.model, note: [a.media.model.note, `Der Abstand von ${DROP} mm zum Rohr ist angenommen, die Klammer nicht gezeichnet.`].filter(Boolean).join(' ') } };
+  return { article: out, pivot: p };
 }
 
 // ---------- Anschlüsse ----------
@@ -254,7 +290,7 @@ export function convert(buf, { id, name, manufacturer, mesh = true }) {
     cache.set(n, parts ?? []); return parts ?? [];
   };
   const NAMES = { Pan: 'Schwenken (Pan)', Tilt: 'Neigen (Tilt)' }, count = {};
-  const walk = (g, up, joint, depth, over) => {
+  const walk = (g, up, joint, depth, over, hinge) => {
     if (depth > 40 || ++visited > MAX_NODES) return;
     const ref = g.tag === 'GeometryReference' ? byName.get(at(g, 'Geometry')) : null; if (g.tag === 'GeometryReference' && !ref) return;
     const here = mul(up, over ? ID : matrix(at(g, 'Position'))), src = ref ?? g;
@@ -264,9 +300,10 @@ export function convert(buf, { id, name, manufacturer, mesh = true }) {
       motion.push({ id: jid, name: NAMES[kind] + (n > 1 ? ` ${n}` : ''), type: 'hinge', ...(joint && { parent: joint }), origin: point(here), axis: dir(here, kind === 'Pan' ? 2 : 0), min: r(lim[0], 1), max: r(lim[1], 1), ...(q.endless && { note: q.v.length ? 'dreht auch endlos' : 'dreht endlos, gezeigt ist eine Umdrehung' }) });
       nodes.set(joint = jid, []);
     }
-    for (const p of load(at(g, 'Model') || at(src, 'Model'))) { floats += p.pos.length; if (floats > MAX_FLOATS) throw new Error('3D-Modell ist zu groß'); nodes.get(joint).push({ pos: move(mul(LIB, here), p.pos), color: p.color }); }
-    if (src.tag === 'Beam') beams.push({ g: src, origin: point(here), axis: dir(here, 2).map(v => -v + 0), part: joint });
-    for (const c of kids(src)) if (c.a.Name !== undefined && c.tag !== 'Break') walk(c, here, joint, depth + 1);
+    for (const p of load(at(g, 'Model') || at(src, 'Model'))) { floats += p.pos.length; if (floats > MAX_FLOATS) throw new Error('3D-Modell ist zu groß'); nodes.get(joint).push({ pos: move(mul(LIB, here), p.pos), color: p.color, hinge: !!hinge || (src.tag === 'Axis' && !axes.has(at(src, 'Name'))) }); }
+    if (src.tag === 'Axis' && !axes.has(at(src, 'Name'))) hinge = point(here);   // Bügel ohne DMX: von Hand gekippt
+    if (src.tag === 'Beam') beams.push({ g: src, name: at(g, 'Name'), hinge, origin: point(here), axis: dir(here, 2).map(v => -v + 0), part: joint });
+    for (const c of kids(src)) if (c.a.Name !== undefined && c.tag !== 'Break') walk(c, here, joint, depth + 1, false, hinge);
   };
   const mode0 = kid(type, 'DMXModes', 'DMXMode'), root = byName.get(at(mode0, 'Geometry')) || roots[0];
   if (root) walk(root, ID, '', 0);
@@ -294,7 +331,7 @@ export function convert(buf, { id, name, manufacturer, mesh = true }) {
       ...(has(/^(ColorAdd_[RGB]|ColorSub_[CMY]|ColorRGB_|HSB_Hue|CIE_X)/) && { mix: true }), ...(has(/^Color\d+$/) && { wheel: true }), ...(gobo.some(turns) && { gobos: true }), ...(gobo.some(g => !turns(g)) && { statics: true }),
       ...(has(/^Prism\d*/) && { prism: true }), ...(has(/^Iris$/) && { iris: true }), ...(has(/^Frost\d*$/) && { frost: true }), ...(has(/Strobe/) && { strobe: true }), ...(has(/^(Blade|Shaper)/) && { shaper: true }), ...(has(/^AnimationWheel/) && { animation: true }),
       ...(unset.length && { unset }),
-      beams: use.map(b => ({ origin: b.origin, axis: b.axis, radius: r((num(b.g, 'BeamRadius') ?? .05) * 1000, 1), ...(b.part && { part: b.part }) })),
+      beams: use.map(b => ({ name: b.name, origin: b.origin, axis: b.axis, radius: r((num(b.g, 'BeamRadius') ?? .05) * 1000, 1), ...(b.part && { part: b.part }) })),
       ...(wheels.length && { wheels }),
     };
     const em = kids(kid(phys, 'Emitters'), 'Emitter').map(e => ({ name: at(e, 'Name'), ...(at(e, 'Color') && cie(at(e, 'Color')) && { color: cie(at(e, 'Color')) }), ...(num(e, 'DominantWaveLength') && { nm: r(num(e, 'DominantWaveLength')) }) }));
@@ -321,7 +358,18 @@ export function convert(buf, { id, name, manufacturer, mesh = true }) {
     ...(motion.length && { motion }), ...(optics && { optics }), ...(modes.length && { dmx: { modes } }),
   };
   if (article.media?.model) { if (!article.media.model.note) delete article.media.model.note; article.model3d = 'file'; }
-  return { article, temperature: temp ? [num(temp, 'Low') ?? 0, num(temp, 'High') ?? 40] : null, glb: mesh && solid ? writeGLB(nodes, motion) : null };
+  // Feste Lampe mit Bügel: Was am Bügel hängt, kippt mit
+  const hinges = new Set(use.map(b => b.hinge?.join())), hand = !motion.some(j => /^tilt/.test(j.id)) && hinges.size === 1 && use[0].hinge;
+  const lamp = lampFormat(article, { hand }); let joints = motion, bodies = nodes;
+  if (lamp.pivot && mesh) {
+    const m = v => v / 1000, [, y, z] = lamp.pivot.map(m), low = m(DROP), fwd = [1, 0, 0, 0, 0, 0, 1, y - z - low, 0, -1, 0, z + y], drop = [1, 0, 0, 0, 0, 1, 0, -low, 0, 0, 1, 0];
+    const put = (l, q) => l.map(p => ({ ...p, pos: move(q, p.pos) })), tilted = p => p.hinge || p.joint?.startsWith('tilt');
+    const list = [...nodes].flatMap(([joint, l]) => l.map(p => ({ ...p, joint })));
+    joints = lamp.article.motion;
+    bodies = new Map([['', motion.some(j => j.id === 'pan') ? put(list.filter(p => !p.joint && !tilted(p)), drop) : []], ['drehung', put(list.filter(p => (p.joint || !motion.some(j => j.id === 'pan')) && !tilted(p)), drop)], ['neigung', put(list.filter(tilted), fwd)]]);
+  }
+  for (const b of lamp.article.optics?.beams ?? []) delete b.name;
+  return { article: lamp.article, temperature: temp ? [num(temp, 'Low') ?? 0, num(temp, 'High') ?? 40] : null, glb: mesh && solid ? writeGLB(bodies, joints) : null };
 }
 /** Bild aus der Datei: Vorschaubild oder Gobo. Nur PNG, nur aus der obersten Ebene oder wheels/ */
 export function image(buf, name) {
@@ -333,6 +381,6 @@ export function image(buf, name) {
 export function brief(a) {
   const b = { ...a };
   if (a.dmx) b.dmx = { modes: a.dmx.modes.map(({ name, footprint }) => ({ name, footprint })) };
-  if (a.optics) { b.optics = { ...a.optics }; delete b.optics.wheels; delete b.optics.emitters; if (b.optics.beams.length > 4) delete b.optics.beams; }
+  if (a.optics) { b.optics = { ...a.optics }; delete b.optics.wheels; delete b.optics.emitters; delete b.optics.cells; if (b.optics.beams?.length > 4) delete b.optics.beams; }
   return b;
 }

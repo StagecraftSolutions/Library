@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_5033_b",
+  "name": "Global Truss Half Coupler mit Ringöse 5033-B, 200 kg, schwarz",
+  "shortName": "Half Coupler Ringöse 5033-B",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Global Truss",
+  "partNumber": "5033-B",
+  "description": "Halbschelle für Rohr Ø 48–51 mm mit Ringöse M10 als Anschlagpunkt für Schäkel oder Stahlseil.",
+  "url": "https://img.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5033_db.pdf",
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schelle",
+    "sideA": "Ringöse M10",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "material": "Aluminium 6061 T6",
+    "finish": "schwarz",
+    "loadKg": 200,
+    "loadNote": "100 kg nach BGV C1"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.loadKg","specs.loadNote","specs.clampRange","specs.material","loads"],
+      "ref": "Global Truss, Datenblatt 5033",
+      "url": "https://img.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5033_db.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_5033_b.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Breite und Höhen nach Datenblatt, Form vereinfacht."
+    }
+  },
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "hang": [
+    {"id": "oese", "role": "down", "origin": [0,-77.5,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 200, "overPeopleKg": 100}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

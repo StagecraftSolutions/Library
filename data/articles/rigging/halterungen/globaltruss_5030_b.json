@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_5030_b",
+  "name": "Global Truss Selflock Hook 5030-B, 250 kg, schwarz",
+  "shortName": "Selflock Hook 5030-B",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Global Truss",
+  "partNumber": "5030-B",
+  "description": "Haken für Traversenrohr Ø 48–51 mm, 30 mm breit, sitzt schon beim Einhängen sicher. Unten Schraube M10.",
+  "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/253949_global_truss_5030_db.pdf",
+  "mount": {
+    "fits": ["thread-m10","tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Haken",
+    "sideA": "Schraube M10 × 30 mm",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "material": "Aluminium 6061 T6",
+    "finish": "schwarz",
+    "loadKg": 250,
+    "loadNote": "120 kg nach BGV C1"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.loadKg","specs.loadNote","specs.clampRange","specs.material","loads"],
+      "ref": "Global Truss, Datenblatt 5030 / 5030-B",
+      "url": "https://images.static-thomann.de/pics/atg/atgdata/document/specs/253949_global_truss_5030_db.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_5030_b.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Breite nach Datenblatt, Lage der Schraube aus der Zeichnung abgelesen."
+    }
+  },
+  "dock": [
+    {
+      "id": "schraube",
+      "system": "thread-m10",
+      "gender": "m",
+      "origin": [0,-81,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube"], "use": "hang", "kg": 250, "overPeopleKg": 120}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

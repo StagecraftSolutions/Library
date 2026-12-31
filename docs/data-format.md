@@ -53,6 +53,8 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `media.model.schematic` | `true`, wenn die Form ohne belegte Maße gebaut ist. Die Seite zeigt dann „schematisch“ und keine Maße |
 | `motion` | Bewegliche Teile mit Achse und Grenzen, siehe [bewegung.md](bewegung.md) |
 | `optics`, `dmx` | Licht, Fähigkeiten und DMX-Belegung eines Scheinwerfers, siehe [licht.md](licht.md) |
+| `loads` | Traglast je Anschluss, nach Höhe oder Ausladung, siehe [traglasten.md](traglasten.md) |
+| `beam` | Lichtaustritt eines Scheinwerfers mit Zoom und Torblenden, siehe [scheinwerfer.md](scheinwerfer.md) |
 | `dock`, `rails`, `clamps` | Verbindungspunkte, Gurtrohre und Klammern von Traversen und Zubehör, siehe [verbindungspunkte.md](verbindungspunkte.md) |
 | `hang`, `strands` | Aufhängepunkte und Ketten von Kettenzügen, siehe [hebezeuge.md](hebezeuge.md) |
 | `sources` | Quellen der technischen Werte: `[{ "for": ["specs.loadKnM2"], "ref": "Dokument, Seite", "url": "https://…" }]`. **Pflicht** für Eigenschaften mit `"safety": true` in `kinds.json` (Traglasten, Grenzhöhe der Aussteifung) – ohne Quelle bricht die Prüfung ab |

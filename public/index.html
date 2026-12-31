@@ -491,10 +491,12 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .gform .btn{justify-self:start}
 .gbar + .gbar{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .gbar progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:var(--accent-solid)}
+/* ---------- Licht und DMX-Belegung (assets/light.js) ---------- */
 .gdmx{max-height:420px;overflow:auto;margin-top:10px}
 .gdmx summary{cursor:pointer}
 .gdmx .fn,.gdmx .fn ul{list-style:none;margin:4px 0;padding:0}
 .gdmx .fn li{display:grid;grid-template-columns:62px 1fr;gap:6px;padding:2px 0}
+.gdmx .fn ul{margin-left:-68px}
 .gdmx .fn b{font:12px var(--mono);color:var(--muted)}
 .slots{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 12px;padding:0;font-size:13px}
 .slots li{display:flex;align-items:center;gap:6px}
@@ -674,10 +676,11 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/light3d.js?v=1"></script>
-<script src="assets/model3d.js?v=10"></script>
+<script src="assets/model3d.js?v=11"></script>
 <script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
-<script src="assets/gdtf.js?v=5"></script>
+<script src="assets/gdtf.js?v=6"></script>
+<script src="assets/light.js?v=1"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -739,7 +742,8 @@ const statusTags = a => a.gdtf ? window.GDTF.tags(a) : (a.view ? '<span class="t
   + (a.open?.length ? ` <span class="tag open" title="${esc(a.open.map(openName).join(', '))}">${a.open.length} offen</span>` : '');
 
 // Offene Felder (Platzhalter) → lesbarer Name
-const OPEN = { weightKg: 'Gewicht', 'rack.depth': 'Einbautiefe', 'io.front': 'Anschlüsse vorn', 'io.rear': 'Anschlüsse hinten', 'media.image': 'Bild', 'media.front': 'Grafik vorn', 'media.rear': 'Grafik hinten', 'media.model': '3D-Modell', 'dimensions.w': 'Breite', 'dimensions.h': 'Höhe', 'dimensions.d': 'Tiefe' };
+const OPEN = { weightKg: 'Gewicht', 'rack.depth': 'Einbautiefe', 'io.front': 'Anschlüsse vorn', 'io.rear': 'Anschlüsse hinten', 'media.image': 'Bild', 'media.front': 'Grafik vorn', 'media.rear': 'Grafik hinten', 'media.model': '3D-Modell', 'dimensions.w': 'Breite', 'dimensions.h': 'Höhe', 'dimensions.d': 'Tiefe',
+  dimensions: 'Maße', specs: 'Technische Daten', motion: 'Bewegung', beam: 'Lichtaustritt', optics: 'Lichtfunktionen', dmx: 'DMX-Belegung' };
 const openName = p => OPEN[p] || (p.startsWith('specs.') ? (DB.kinds._props?.[p.slice(6)] || p.slice(6)) : p);
 const MISS = [['media.image', 'Bild'], ['media.front', 'Grafik vorn'], ['media.rear', 'Grafik hinten'], ['weightKg', 'Gewicht'], ['rack.depth', 'Einbautiefe'], ['io', 'Anschlüsse'], ['specs', 'Eigenschaften'], ['any', 'irgendein Feld']];
 const missing = (a, m) => m === 'any' ? !!a.open?.length : (a.open || []).some(p => p === m || p.startsWith(m + '.'));
@@ -1113,6 +1117,17 @@ function loadSection(a) {
     <p class="sub">${esc(t.note)} Quelle: <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.ref)} ↗</a></p></section>`;
 }
 
+// Traglast je Anschluss (docs/traglasten.md)
+function loadsSection(a) {
+  if (!a.loads) return '';
+  const USE = { top: 'Last von oben', hang: 'hängende Last', any: 'Last von oben oder hängend' }, name = id => esc(id.replace(/_/g, ' '));
+  const q = (a.sources || []).find(s => s.for.includes('loads'));
+  return `<section><h3>Traglast laut Hersteller</h3>${a.loads.map(l => `<dl class="kv"><div><dt>${USE[l.use]} (${l.at.map(name).join(', ')}${l.at.length > 1 ? ', zusammen' : ''})</dt><dd class="${l.kg === null ? 'open' : ''}">${l.kg === null ? OPENTXT : `bis ${nf(l.kg)} kg`}</dd></div>
+    ${l.overPeopleKg ? `<div><dt>Über Personen</dt><dd>bis ${nf(l.overPeopleKg)} kg</dd></div>` : ''}${l.minKg ? `<div><dt>Mindestlast</dt><dd>${nf(l.minKg)} kg</dd></div>` : ''}
+    ${(l.curve?.points || []).map(([d, kg]) => `<div><dt>${l.curve.by === 'height' ? 'Bei Höhe' : 'Bei Ausladung bis'} ${nf(d)} mm</dt><dd>${nf(kg)} kg</dd></div>`).join('')}</dl>${l.note ? `<p class="sub">${esc(l.note)}</p>` : ''}`).join('')}
+    ${q ? `<p class="sub">Quelle: ${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.ref)} ↗</a>` : esc(q.ref)}</p>` : ''}</section>`;
+}
+
 function detail(id, push = true) {
   const a = DB.articles.find(x => x.id === id); if (!a) return;
   if (window.GDTF.prepare(a, push)) return;
@@ -1158,6 +1173,8 @@ function detail(id, push = true) {
       <section><h3>Daten</h3><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v === null ? 'open' : ''}">${esc(v === null ? OPENTXT : v)}</dd></div>`).join('')}</dl></section>
       ${specsSection(a)}
       ${loadSection(a)}
+      ${window.Light.sections(a)}
+      ${loadsSection(a)}
       ${sourcesSection(a)}
       ${window.GDTF.sections(a)}
       ${io}${variants}

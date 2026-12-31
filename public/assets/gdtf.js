@@ -1,6 +1,6 @@
-// GDTF-Share in der Library: Konto, Einlesen und die Abschnitte Licht und DMX-Belegung.
+// GDTF-Share in der Library: Konto, Einlesen und der Abschnitt Herkunft. Licht und DMX-Belegung zeigt light.js.
 // Der lokale Dienst scripts/gdtf-server.mjs reiht die Geräte als normale Artikel in api/v1 ein; ohne ihn bleibt die Seite unverändert.
-// Nutzt $, esc, nf, S, DB, apply, detail, loadDB, renderHome aus index.html. Siehe docs/gdtf-share.md und docs/licht.md
+// Nutzt $, esc, nf, S, DB, apply, detail, loadDB, renderHome aus index.html. Siehe docs/gdtf-share.md
 window.GDTF = (() => {
   'use strict';
   const CAT = 'licht/scheinwerfer';
@@ -76,35 +76,6 @@ window.GDTF = (() => {
     return true;
   }
   const dl = l => `<dl class="kv">${l.filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-  const ang = v => `${nf(v, v % 1 ? 1 : 0)}°`, two = ([a, b], f) => a === b ? f(a) : `${f(a)} bis ${f(b)}`;
-  function lightSection(a) {
-    const o = a.optics; if (!o) return '';
-    const cone = v => 2 * 10 * Math.tan(v / 2 * Math.PI / 180), wide = o.zoom[1] < 170, un = new Set(o.unset || []), mark = (k, t) => t + (un.has(k) ? ' (Vorgabewert der Datei, wohl nicht gemessen)' : '');
-    const can = [['mix', 'Farbmischung'], ['wheel', 'Farbrad'], ['gobos', 'drehbare Gobos'], ['statics', 'feste Gobos'], ['animation', 'Animationsrad'], ['prism', 'Prisma'], ['iris', 'Iris'], ['frost', 'Frost'], ['shaper', 'Blendenschieber'], ['strobe', 'Strobe']].filter(([k]) => o[k]).map(([, n]) => n);
-    const slot = (w, s) => `<li>${s.image && a.gdtf ? `<img src="api/v1/media/${encodeURIComponent(a.id)}/${encodeURIComponent(s.image)}.png" alt="" loading="lazy">` : `<i${s.color ? ` style="background:${esc(s.color)}"` : ''}></i>`}<span>${esc(s.name || 'offen')}${s.facets ? ` (${s.facets}-fach)` : ''}</span></li>`;
-    return `<section><h3>Licht</h3>${dl([
-      ['Lichtstrom', o.lm && mark('lm', `${nf(o.lm)} lm`)], [o.zoom[0] === o.zoom[1] ? 'Abstrahlwinkel' : 'Zoom', mark('beam', two(o.zoom, ang))], ['Feldwinkel', o.field && o.zoom[0] === o.zoom[1] && mark('field', ang(o.field))],
-      ['Lichtkegel in 10 m', wide && `Ø ${two(o.zoom, v => nf(cone(v), 1) + ' m')}`], ['Rand', { hart: 'hart, abbildend', weich: 'weich' }[o.edge]],
-      ['Schwenken', o.pan && `± ${ang(o.pan)}`], ['Neigen', o.tilt && `± ${ang(o.tilt)}`], ['Farbtemperatur', o.cct ? two(o.cct, v => nf(v) + ' K') : o.kelvin && mark('kelvin', `${nf(o.kelvin)} K`)], ['Farbwiedergabe', o.cri && String(o.cri)],
-      ['Leuchtmittel', { LED: 'LED', Discharge: 'Entladungslampe', Tungsten: 'Glühlampe', Halogen: 'Halogen' }[o.lamp] || o.lamp], ['Lichtaustritte', o.beams?.length > 1 && nf(o.beams.length)], ['Funktionen', can.join(', ')],
-      ['Farben der LEDs', o.emitters?.map(e => e.name + (e.nm ? ` (${nf(e.nm)} nm)` : '')).join(', ')]])}
-      ${(o.wheels || []).map(w => `<h4>${esc(w.name)}</h4><ul class="slots">${w.slots.map(s => slot(w, s)).join('')}</ul>`).join('')}</section>`;
-  }
-  function dmxSection(a) {
-    const M = a.dmx?.modes; if (!M?.[0]?.channels) return '';
-    return `<section><h3>DMX-Belegung</h3><select id="dmxMode" aria-label="DMX-Modus">${M.map((m, i) => `<option value="${i}">${esc(m.name)} · ${nf(m.footprint)} Kanäle</option>`).join('')}</select>
-      <div class="gdmx" id="dmxTable" tabindex="0" role="region" aria-label="Kanaltabelle">${dmxTable(M[0])}</div><p class="sub">Werte 0–255, bei 16-Bit-Kanälen für das obere Byte.</p></section>`;
-  }
-  function dmxTable(m) {
-    const multi = m.channels.some(c => c.break), use = f => {
-      const name = f.name || f.attr, ph = f.phys && !(f.phys[0] === 0 && f.phys[1] === 1) ? ` <span class="sub">${f.phys.map(v => nf(v, v % 1 ? 1 : 0)).join(' … ')}</span>` : '';
-      return `<li><b>${f.from}–${f.to}</b> <span>${esc(name)}${ph}${f.sets ? `<ul>${f.sets.map(s => `<li><b>${s.from}–${s.to}</b> <span>${esc(s.name)}</span></li>`).join('')}</ul>` : ''}</span></li>`;
-    };
-    return m.channels.length ? `${m.description ? `<p class="sub">${esc(m.description)}</p>` : ''}<table class="vt"><thead><tr>${multi ? '<th>Bereich</th>' : ''}<th>Kanal</th><th>Funktion</th><th>Teil</th></tr></thead><tbody>${m.channels.map(c => {
-      const plain = c.functions.length === 1 && !c.functions[0].sets && !c.functions[0].phys;
-      return `<tr>${multi ? `<td>${c.break || 1}</td>` : ''}<td>${c.at.join(', ') || 'ohne'}</td><td>${plain ? esc(c.attr) : `<details><summary>${esc(c.attr)}</summary><ul class="fn">${c.functions.map(use).join('')}</ul></details>`}</td><td>${esc(c.part)}</td></tr>`;
-    }).join('')}</tbody></table>` : '<p class="sub">Dieser Modus hat keine Kanäle.</p>';
-  }
   function originSection(a) {
     const f = a.gdtf; if (!f) return '';
     return `<section><h3>Herkunft</h3>${dl([['Hochgeladen', f.uploader === 'Manuf.' ? 'vom Hersteller' : 'von einem Nutzer'], ['Konto', f.creator], ['Revision', f.revision], ['Geändert', f.lastModified && new Date(f.lastModified * 1000).toLocaleDateString('de-DE')], ['GDTF-Version', f.version], ['Bewertung', f.rating ? `${nf(f.rating, 1)} von 5` : ''], ['Betriebstemperatur', f.temperature && `${nf(f.temperature[0])} bis ${nf(f.temperature[1])} °C`]])}
@@ -117,7 +88,7 @@ window.GDTF = (() => {
     const l = DB.articles.filter(x => x.gdtf && x.manufacturer === a.manufacturer && [nm, short].includes(norm(x.name)));
     return l.length ? `<section><h3>GDTF-Share</h3><div class="mnt">${l.map(x => `<div class="m"><b>${esc(x.name)}</b>${origin(x.gdtf)}<span class="sub">${esc(x.gdtf.revision)}</span><button class="linkbtn" type="button" data-gid="${esc(x.id)}">GDTF-Daten zeigen</button></div>`).join('')}</div><p class="sub">Powered by GDTF</p></section>` : '';
   }
-  const sections = a => lightSection(a) + dmxSection(a) + originSection(a) + matchSection(a);
+  const sections = a => originSection(a) + matchSection(a);
 
   async function init() {
     if (!['localhost', '127.0.0.1'].includes(location.hostname)) return;   // auf dem Server gibt es den Dienst nicht
@@ -139,7 +110,6 @@ window.GDTF = (() => {
     } catch (x) { msg = x.message; }
     b.disabled = false; $('#gdtf')._html = ''; update();
   });
-  document.addEventListener('change', e => { if (e.target.id === 'dmxMode') { const a = DB.articles.find(x => x.id === S.id); if (a) $('#dmxTable').innerHTML = dmxTable(a.dmx.modes[+e.target.value]); } });
   document.addEventListener('submit', async e => {
     if (e.target.id !== 'gdtfLogin') return;
     e.preventDefault();

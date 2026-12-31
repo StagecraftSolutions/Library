@@ -1,0 +1,391 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "eurolite_led_ip_pix_strobe_mk2",
+  "name": "Eurolite LED IP PIX Strobe RGB/CW+WW 5pol MK2",
+  "shortName": "PIX Strobe MK2",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · Eurolite",
+  "manufacturer": "Eurolite",
+  "partNumber": "52200941",
+  "description": "LED-Strobe für außen mit 240 RGB-LEDs in 8 Feldern und einem weißen Streifen in 4 Feldern, alle einzeln steuerbar.",
+  "url": "https://www.steinigke.de/mpn52200941-eurolite-led-ip-pix-strobe-rgb-cw+ww-5pol-mk2.html",
+  "dimensions": {
+    "w": 380,
+    "h": 176,
+    "d": 110
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 3.68,
+  "io": {
+    "front": null,
+    "rear": [
+      {"type": "powercon", "count": 1, "label": "Netz In (IP T-Con)"},
+      {"type": "powercon", "count": 1, "label": "Netz Out (IP T-Con)"},
+      {"type": "xlr5", "count": 1, "label": "DMX In (IP65)"},
+      {"type": "xlr5f", "count": 1, "label": "DMX Out (IP65)"}
+    ]
+  },
+  "specs": {
+    "powerW": 135,
+    "dmxChannels": "6, 10, 18, 24, 25, 32, 33 oder 34",
+    "lamp": "LED 240 × 0,5 W RGB und 40 × 1 W CW/WW",
+    "lens": "ohne Linse, 120°",
+    "ip": "IP65"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs","beam","optics"],
+      "ref": "Bedienungsanleitung 00159220 V1.1, Technische Daten; Maßzeichnung V1",
+      "url": "https://www.steinigke.de/mpn52200941-eurolite-led-ip-pix-strobe-rgb-cw+ww-5pol-mk2.html"
+    },
+    {
+      "for": ["dmx"],
+      "ref": "Bedienungsanleitung 00159220 V1.1, Seiten 13 bis 19",
+      "url": "https://www.steinigke.de/mpn52200941-eurolite-led-ip-pix-strobe-rgb-cw+ww-5pol-mk2.html"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "eurolite_led_ip_pix_strobe_mk2.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße, Gehäuse, Bügel und LED-Feld nach der Maßzeichnung, Einzelheiten nach Produktfotos. Die Klammer ist angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180,
+      "note": "Drehung um die Schraube der Klammer, von Hand"
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung nach unten",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-205,0],
+      "axis": [1,0,0],
+      "min": -90,
+      "max": 180,
+      "note": "0° waagerecht, 90° nach unten. Grenzen angenommen, der Bügel lässt den Kopf durchdrehen"
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-205,43], "axis": [0,0,1], "d": 142},
+    "edge": "soft",
+    "angle": [120,120],
+    "lumens": 6000,
+    "kelvin": 6500,
+    "source": "led",
+    "assumed": ["lumens","kelvin"]
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "optics": {
+    "cct": [3200,6600],
+    "lamp": "LED",
+    "mix": true,
+    "strobe": true,
+    "cells": [
+      {"id": "weiss_1", "name": "CW/WW Segment 1", "origin": [-108.6,-205,43], "size": [72.4,8], "part": "neigung"},
+      {"id": "weiss_2", "name": "CW/WW Segment 2", "origin": [-36.2,-205,43], "size": [72.4,8], "part": "neigung"},
+      {"id": "weiss_3", "name": "CW/WW Segment 3", "origin": [36.2,-205,43], "size": [72.4,8], "part": "neigung"},
+      {"id": "weiss_4", "name": "CW/WW Segment 4", "origin": [108.6,-205,43], "size": [72.4,8], "part": "neigung"},
+      {"id": "rgb_1", "name": "RGB Segment 1", "origin": [-108.6,-189.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_2", "name": "RGB Segment 2", "origin": [-108.6,-220.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_3", "name": "RGB Segment 3", "origin": [-36.2,-189.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_4", "name": "RGB Segment 4", "origin": [-36.2,-220.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_5", "name": "RGB Segment 5", "origin": [36.2,-189.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_6", "name": "RGB Segment 6", "origin": [36.2,-220.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_7", "name": "RGB Segment 7", "origin": [108.6,-189.5,43], "size": [72.4,23], "part": "neigung"},
+      {"id": "rgb_8", "name": "RGB Segment 8", "origin": [108.6,-220.5,43], "size": [72.4,23], "part": "neigung"},
+      {
+        "id": "rgb_1_2",
+        "name": "RGB Segment 1 und 2",
+        "origin": [-108.6,-205,43],
+        "size": [72.4,54],
+        "part": "neigung"
+      },
+      {
+        "id": "rgb_3_4",
+        "name": "RGB Segment 3 und 4",
+        "origin": [-36.2,-205,43],
+        "size": [72.4,54],
+        "part": "neigung"
+      },
+      {
+        "id": "rgb_5_6",
+        "name": "RGB Segment 5 und 6",
+        "origin": [36.2,-205,43],
+        "size": [72.4,54],
+        "part": "neigung"
+      },
+      {
+        "id": "rgb_7_8",
+        "name": "RGB Segment 7 und 8",
+        "origin": [108.6,-205,43],
+        "size": [72.4,54],
+        "part": "neigung"
+      },
+      {"id": "hintergrund", "name": "Hintergrund der Programme"}
+    ],
+    "emitters": [
+      {"name": "Rot", "color": "#ff0000"},
+      {"name": "Grün", "color": "#00ff00"},
+      {"name": "Blau", "color": "#0000ff"},
+      {"name": "Warmweiß", "color": "#ffd9a3"},
+      {"name": "Kaltweiß", "color": "#e8f1ff"}
+    ]
+  },
+  "dmx": {
+    "modes": [
+      {
+        "name": "6 Kanäle",
+        "footprint": 6,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]}
+        ]
+      },
+      {
+        "name": "10 Kanäle",
+        "footprint": 10,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [7], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Programme Weiß", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 47},{"name": "Programm 2", "from": 48, "to": 67},{"name": "Programm 3", "from": 68, "to": 87},{"name": "Programm 4", "from": 88, "to": 107},{"name": "Programm 5", "from": 108, "to": 127},{"name": "Programm 6", "from": 128, "to": 147},{"name": "Programm 7", "from": 148, "to": 167},{"name": "Programm 8", "from": 168, "to": 187},{"name": "Programm 9", "from": 188, "to": 207},{"name": "Programm 10", "from": 208, "to": 227},{"name": "Programm 11", "from": 228, "to": 247},{"name": "Programm 12", "from": 248, "to": 255}]}]},
+          {"at": [8], "attr": "Effects1Rate", "functions": [{"attr": "Effects1Rate", "name": "Tempo der Programme Weiß, langsam bis schnell", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "Effects2", "default": 0, "functions": [{"attr": "Effects2", "name": "Programme RGB", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 15},{"name": "Programm 2", "from": 16, "to": 23},{"name": "Programm 3", "from": 24, "to": 31},{"name": "Programm 4", "from": 32, "to": 39},{"name": "Programm 5", "from": 40, "to": 47},{"name": "Programm 6", "from": 48, "to": 55},{"name": "Programm 7", "from": 56, "to": 63},{"name": "Programm 8", "from": 64, "to": 71},{"name": "Programm 9", "from": 72, "to": 87},{"name": "Programm 10", "from": 88, "to": 95},{"name": "Programm 11", "from": 96, "to": 103},{"name": "Programm 12", "from": 104, "to": 111},{"name": "Programm 13", "from": 112, "to": 119},{"name": "Programm 14", "from": 120, "to": 127},{"name": "Programm 15", "from": 128, "to": 135},{"name": "Programm 16", "from": 136, "to": 143},{"name": "Programm 17", "from": 144, "to": 151},{"name": "Programm 18", "from": 152, "to": 159},{"name": "Programm 19", "from": 160, "to": 167},{"name": "Programm 20", "from": 168, "to": 175},{"name": "Programm 21", "from": 176, "to": 183},{"name": "Programm 22", "from": 184, "to": 191},{"name": "Programm 23", "from": 192, "to": 199},{"name": "Programm 24", "from": 200, "to": 207},{"name": "Programm 25", "from": 208, "to": 215},{"name": "Programm 26", "from": 216, "to": 223},{"name": "Programm 27", "from": 224, "to": 231},{"name": "Programm 28", "from": 232, "to": 239},{"name": "Programm 29", "from": 240, "to": 247},{"name": "Programm 30", "from": 248, "to": 255}]}]},
+          {"at": [10], "attr": "Effects2Rate", "functions": [{"attr": "Effects2Rate", "name": "Tempo der Programme RGB, langsam bis schnell", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "18 Kanäle",
+        "description": "Shutter1 und Shutter2 gelten für Weiß, Shutter3 für RGB.",
+        "footprint": 18,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_WW", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "CTO", "default": 0, "functions": [{"attr": "CTO", "name": "Keine Funktion", "from": 0, "to": 0},{"attr": "CTO", "name": "Warmweiß bis Kaltweiß", "from": 1, "to": 255, "phys": [3200,6600]}]},
+          {"at": [8], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Programme Weiß", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 47},{"name": "Programm 2", "from": 48, "to": 67},{"name": "Programm 3", "from": 68, "to": 87},{"name": "Programm 4", "from": 88, "to": 107},{"name": "Programm 5", "from": 108, "to": 127},{"name": "Programm 6", "from": 128, "to": 147},{"name": "Programm 7", "from": 148, "to": 167},{"name": "Programm 8", "from": 168, "to": 187},{"name": "Programm 9", "from": 188, "to": 207},{"name": "Programm 10", "from": 208, "to": 227},{"name": "Programm 11", "from": 228, "to": 247},{"name": "Programm 12", "from": 248, "to": 255}]}]},
+          {"at": [9], "attr": "Effects1Rate", "functions": [{"attr": "Effects1Rate", "name": "Tempo der Programme Weiß, langsam bis schnell", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe Weiß, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [11], "attr": "Shutter2", "default": 0, "functions": [{"attr": "Shutter2", "name": "Keine Funktion", "from": 0, "to": 127},{"attr": "Shutter2StrobePulseOpen", "name": "Öffnender Puls, langsam bis schnell", "from": 128, "to": 169},{"attr": "Shutter2StrobePulseClose", "name": "Schließender Puls, langsam bis schnell", "from": 170, "to": 209},{"attr": "Shutter2StrobeRandom", "name": "Strobe zufällig", "from": 210, "to": 255}]},
+          {"at": [12], "attr": "Effects2", "default": 0, "functions": [{"attr": "Effects2", "name": "Programme RGB", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 15},{"name": "Programm 2", "from": 16, "to": 23},{"name": "Programm 3", "from": 24, "to": 31},{"name": "Programm 4", "from": 32, "to": 39},{"name": "Programm 5", "from": 40, "to": 47},{"name": "Programm 6", "from": 48, "to": 55},{"name": "Programm 7", "from": 56, "to": 63},{"name": "Programm 8", "from": 64, "to": 71},{"name": "Programm 9", "from": 72, "to": 87},{"name": "Programm 10", "from": 88, "to": 95},{"name": "Programm 11", "from": 96, "to": 103},{"name": "Programm 12", "from": 104, "to": 111},{"name": "Programm 13", "from": 112, "to": 119},{"name": "Programm 14", "from": 120, "to": 127},{"name": "Programm 15", "from": 128, "to": 135},{"name": "Programm 16", "from": 136, "to": 143},{"name": "Programm 17", "from": 144, "to": 151},{"name": "Programm 18", "from": 152, "to": 159},{"name": "Programm 19", "from": 160, "to": 167},{"name": "Programm 20", "from": 168, "to": 175},{"name": "Programm 21", "from": 176, "to": 183},{"name": "Programm 22", "from": 184, "to": 191},{"name": "Programm 23", "from": 192, "to": 199},{"name": "Programm 24", "from": 200, "to": 207},{"name": "Programm 25", "from": 208, "to": 215},{"name": "Programm 26", "from": 216, "to": 223},{"name": "Programm 27", "from": 224, "to": 231},{"name": "Programm 28", "from": 232, "to": 239},{"name": "Programm 29", "from": 240, "to": 247},{"name": "Programm 30", "from": 248, "to": 255}]}]},
+          {"at": [13], "attr": "Effects2Rate", "functions": [{"attr": "Effects2Rate", "name": "Tempo der Programme RGB, langsam bis schnell", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "Shutter3", "default": 0, "functions": [{"attr": "Shutter3", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter3Strobe", "name": "Strobe RGB, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [15], "attr": "ColorAdd_R", "part": "hintergrund", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_G", "part": "hintergrund", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_B", "part": "hintergrund", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "Effects2Adjust1", "default": 0, "functions": [{"attr": "Effects2Adjust1", "name": "Laufrichtung der Programme", "from": 0, "to": 255, "sets": [{"name": "Vorwärts", "from": 0, "to": 127},{"name": "Rückwärts", "from": 128, "to": 255}]}]}
+        ]
+      },
+      {
+        "name": "24 Kanäle",
+        "footprint": 24,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_R", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorAdd_G", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [8], "attr": "ColorAdd_B", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "ColorAdd_WW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "ColorAdd_CW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_R", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_G", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_B", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "ColorAdd_WW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [15], "attr": "ColorAdd_CW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_R", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_G", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "ColorAdd_B", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "ColorAdd_WW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "ColorAdd_CW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [21], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [22], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Programme Weiß", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 47},{"name": "Programm 2", "from": 48, "to": 67},{"name": "Programm 3", "from": 68, "to": 87},{"name": "Programm 4", "from": 88, "to": 107},{"name": "Programm 5", "from": 108, "to": 127},{"name": "Programm 6", "from": 128, "to": 147},{"name": "Programm 7", "from": 148, "to": 167},{"name": "Programm 8", "from": 168, "to": 187},{"name": "Programm 9", "from": 188, "to": 207},{"name": "Programm 10", "from": 208, "to": 227},{"name": "Programm 11", "from": 228, "to": 247},{"name": "Programm 12", "from": 248, "to": 255}]}]},
+          {"at": [23], "attr": "Effects2", "default": 0, "functions": [{"attr": "Effects2", "name": "Programme RGB", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 15},{"name": "Programm 2", "from": 16, "to": 23},{"name": "Programm 3", "from": 24, "to": 31},{"name": "Programm 4", "from": 32, "to": 39},{"name": "Programm 5", "from": 40, "to": 47},{"name": "Programm 6", "from": 48, "to": 55},{"name": "Programm 7", "from": 56, "to": 63},{"name": "Programm 8", "from": 64, "to": 71},{"name": "Programm 9", "from": 72, "to": 87},{"name": "Programm 10", "from": 88, "to": 95},{"name": "Programm 11", "from": 96, "to": 103},{"name": "Programm 12", "from": 104, "to": 111},{"name": "Programm 13", "from": 112, "to": 119},{"name": "Programm 14", "from": 120, "to": 127},{"name": "Programm 15", "from": 128, "to": 135},{"name": "Programm 16", "from": 136, "to": 143},{"name": "Programm 17", "from": 144, "to": 151},{"name": "Programm 18", "from": 152, "to": 159},{"name": "Programm 19", "from": 160, "to": 167},{"name": "Programm 20", "from": 168, "to": 175},{"name": "Programm 21", "from": 176, "to": 183},{"name": "Programm 22", "from": 184, "to": 191},{"name": "Programm 23", "from": 192, "to": 199},{"name": "Programm 24", "from": 200, "to": 207},{"name": "Programm 25", "from": 208, "to": 215},{"name": "Programm 26", "from": 216, "to": 223},{"name": "Programm 27", "from": 224, "to": 231},{"name": "Programm 28", "from": 232, "to": 239},{"name": "Programm 29", "from": 240, "to": 247},{"name": "Programm 30", "from": 248, "to": 255}]}]},
+          {"at": [24], "attr": "Effects1Rate", "functions": [{"attr": "Effects1Rate", "name": "Tempo der Programme Weiß und RGB, langsam bis schnell", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "25 Kanäle",
+        "footprint": 25,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "part": "rgb_1_2", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_R", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorAdd_G", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [8], "attr": "ColorAdd_B", "part": "rgb_3_4", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "ColorAdd_WW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "ColorAdd_CW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_R", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_G", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_B", "part": "rgb_5_6", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "ColorAdd_WW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [15], "attr": "ColorAdd_CW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_R", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_G", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "ColorAdd_B", "part": "rgb_7_8", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "ColorAdd_WW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "ColorAdd_CW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [21], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [22], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Programme Weiß", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 47},{"name": "Programm 2", "from": 48, "to": 67},{"name": "Programm 3", "from": 68, "to": 87},{"name": "Programm 4", "from": 88, "to": 107},{"name": "Programm 5", "from": 108, "to": 127},{"name": "Programm 6", "from": 128, "to": 147},{"name": "Programm 7", "from": 148, "to": 167},{"name": "Programm 8", "from": 168, "to": 187},{"name": "Programm 9", "from": 188, "to": 207},{"name": "Programm 10", "from": 208, "to": 227},{"name": "Programm 11", "from": 228, "to": 247},{"name": "Programm 12", "from": 248, "to": 255}]}]},
+          {"at": [23], "attr": "Effects1Rate", "functions": [{"attr": "Effects1Rate", "name": "Tempo der Programme Weiß, langsam bis schnell", "from": 0, "to": 255}]},
+          {"at": [24], "attr": "Effects2", "default": 0, "functions": [{"attr": "Effects2", "name": "Programme RGB", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 7},{"name": "Programm 1", "from": 8, "to": 15},{"name": "Programm 2", "from": 16, "to": 23},{"name": "Programm 3", "from": 24, "to": 31},{"name": "Programm 4", "from": 32, "to": 39},{"name": "Programm 5", "from": 40, "to": 47},{"name": "Programm 6", "from": 48, "to": 55},{"name": "Programm 7", "from": 56, "to": 63},{"name": "Programm 8", "from": 64, "to": 71},{"name": "Programm 9", "from": 72, "to": 87},{"name": "Programm 10", "from": 88, "to": 95},{"name": "Programm 11", "from": 96, "to": 103},{"name": "Programm 12", "from": 104, "to": 111},{"name": "Programm 13", "from": 112, "to": 119},{"name": "Programm 14", "from": 120, "to": 127},{"name": "Programm 15", "from": 128, "to": 135},{"name": "Programm 16", "from": 136, "to": 143},{"name": "Programm 17", "from": 144, "to": 151},{"name": "Programm 18", "from": 152, "to": 159},{"name": "Programm 19", "from": 160, "to": 167},{"name": "Programm 20", "from": 168, "to": 175},{"name": "Programm 21", "from": 176, "to": 183},{"name": "Programm 22", "from": 184, "to": 191},{"name": "Programm 23", "from": 192, "to": 199},{"name": "Programm 24", "from": 200, "to": 207},{"name": "Programm 25", "from": 208, "to": 215},{"name": "Programm 26", "from": 216, "to": 223},{"name": "Programm 27", "from": 224, "to": 231},{"name": "Programm 28", "from": 232, "to": 239},{"name": "Programm 29", "from": 240, "to": 247},{"name": "Programm 30", "from": 248, "to": 255}]}]},
+          {"at": [25], "attr": "Effects2Rate", "functions": [{"attr": "Effects2Rate", "name": "Tempo der Programme RGB, langsam bis schnell", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "32 Kanäle",
+        "footprint": 32,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_WW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_WW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_WW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_CW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorAdd_CW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [8], "attr": "ColorAdd_CW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "ColorAdd_R", "part": "rgb_1", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "ColorAdd_G", "part": "rgb_1", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_B", "part": "rgb_1", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_R", "part": "rgb_2", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_G", "part": "rgb_2", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "ColorAdd_B", "part": "rgb_2", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [15], "attr": "ColorAdd_R", "part": "rgb_3", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_G", "part": "rgb_3", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_B", "part": "rgb_3", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "ColorAdd_R", "part": "rgb_4", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "ColorAdd_G", "part": "rgb_4", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "ColorAdd_B", "part": "rgb_4", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [21], "attr": "ColorAdd_R", "part": "rgb_5", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [22], "attr": "ColorAdd_G", "part": "rgb_5", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [23], "attr": "ColorAdd_B", "part": "rgb_5", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [24], "attr": "ColorAdd_R", "part": "rgb_6", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [25], "attr": "ColorAdd_G", "part": "rgb_6", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [26], "attr": "ColorAdd_B", "part": "rgb_6", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [27], "attr": "ColorAdd_R", "part": "rgb_7", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [28], "attr": "ColorAdd_G", "part": "rgb_7", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [29], "attr": "ColorAdd_B", "part": "rgb_7", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [30], "attr": "ColorAdd_R", "part": "rgb_8", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [31], "attr": "ColorAdd_G", "part": "rgb_8", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [32], "attr": "ColorAdd_B", "part": "rgb_8", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "33 Kanäle",
+        "footprint": 33,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_WW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_WW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_WW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_CW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorAdd_CW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [8], "attr": "ColorAdd_CW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "ColorAdd_R", "part": "rgb_1", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "ColorAdd_G", "part": "rgb_1", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_B", "part": "rgb_1", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_R", "part": "rgb_2", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_G", "part": "rgb_2", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "ColorAdd_B", "part": "rgb_2", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [15], "attr": "ColorAdd_R", "part": "rgb_3", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_G", "part": "rgb_3", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_B", "part": "rgb_3", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "ColorAdd_R", "part": "rgb_4", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "ColorAdd_G", "part": "rgb_4", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "ColorAdd_B", "part": "rgb_4", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [21], "attr": "ColorAdd_R", "part": "rgb_5", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [22], "attr": "ColorAdd_G", "part": "rgb_5", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [23], "attr": "ColorAdd_B", "part": "rgb_5", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [24], "attr": "ColorAdd_R", "part": "rgb_6", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [25], "attr": "ColorAdd_G", "part": "rgb_6", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [26], "attr": "ColorAdd_B", "part": "rgb_6", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [27], "attr": "ColorAdd_R", "part": "rgb_7", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [28], "attr": "ColorAdd_G", "part": "rgb_7", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [29], "attr": "ColorAdd_B", "part": "rgb_7", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [30], "attr": "ColorAdd_R", "part": "rgb_8", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [31], "attr": "ColorAdd_G", "part": "rgb_8", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [32], "attr": "ColorAdd_B", "part": "rgb_8", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [33], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]}
+        ]
+      },
+      {
+        "name": "34 Kanäle",
+        "description": "Shutter1 gilt für Weiß, Shutter2 für RGB. Ab Software 1.2.",
+        "footprint": 34,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_WW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_WW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_WW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_WW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_WW", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_CW", "part": "weiss_1", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_CW", "part": "weiss_2", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorAdd_CW", "part": "weiss_3", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [8], "attr": "ColorAdd_CW", "part": "weiss_4", "functions": [{"attr": "ColorAdd_CW", "from": 0, "to": 255}]},
+          {"at": [9], "attr": "ColorAdd_R", "part": "rgb_1", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [10], "attr": "ColorAdd_G", "part": "rgb_1", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_B", "part": "rgb_1", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_R", "part": "rgb_2", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_G", "part": "rgb_2", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "ColorAdd_B", "part": "rgb_2", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [15], "attr": "ColorAdd_R", "part": "rgb_3", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [16], "attr": "ColorAdd_G", "part": "rgb_3", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "ColorAdd_B", "part": "rgb_3", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [18], "attr": "ColorAdd_R", "part": "rgb_4", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "ColorAdd_G", "part": "rgb_4", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "ColorAdd_B", "part": "rgb_4", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [21], "attr": "ColorAdd_R", "part": "rgb_5", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [22], "attr": "ColorAdd_G", "part": "rgb_5", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [23], "attr": "ColorAdd_B", "part": "rgb_5", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [24], "attr": "ColorAdd_R", "part": "rgb_6", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [25], "attr": "ColorAdd_G", "part": "rgb_6", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [26], "attr": "ColorAdd_B", "part": "rgb_6", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [27], "attr": "ColorAdd_R", "part": "rgb_7", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [28], "attr": "ColorAdd_G", "part": "rgb_7", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [29], "attr": "ColorAdd_B", "part": "rgb_7", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [30], "attr": "ColorAdd_R", "part": "rgb_8", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [31], "attr": "ColorAdd_G", "part": "rgb_8", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [32], "attr": "ColorAdd_B", "part": "rgb_8", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [33], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter1Strobe", "name": "Strobe Weiß, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]},
+          {"at": [34], "attr": "Shutter2", "default": 0, "functions": [{"attr": "Shutter2", "name": "Aus, Licht an", "from": 0, "to": 8},{"attr": "Shutter2Strobe", "name": "Strobe RGB, langsam bis schnell", "from": 9, "to": 255, "phys": [1,25]}]}
+        ]
+      }
+    ]
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße mit Bügel, ohne Klammer. Der Hersteller nennt keinen Lichtstrom, 6000 lm sind aus 135 W geschätzt. Gewicht laut Produktseite 3,8 kg, laut Anleitung 3,68 kg. Die Leuchtfläche ist als runde Fläche gleicher Größe eingetragen. Segmente 1 bis 8 von vorn gesehen von links nach rechts, ungerade oben."
+}

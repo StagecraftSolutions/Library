@@ -12,7 +12,7 @@ import { homedir } from 'node:os';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { VERSION, brief, convert, image } from './lib/gdtf.mjs';
+import { VERSION, brief, convert, image, lampFormat } from './lib/gdtf.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const PORT = Number(process.env.PORT) || 8754;
@@ -160,13 +160,31 @@ const getGLB = rid => once('g' + rid, async () => {
   const { glb } = store(f, readFileSync(await getFile(f.rid)), true); if (!glb) throw new Fail(404, 'missing', 'Diese Datei enthält kein 3D-Modell.');
   savePrivate(file, glb); return file;
 });
+// Mit Version 1 eingelesene Artikel ohne neuen Download auf das gemeinsame Lampenformat bringen. Lampen mit mehreren
+// Lichtaustritten oder ohne Tilt brauchen Angaben aus der Datei und werden beim nächsten Einlesen neu geholt
+let upgraded = null;
+const upgrade = () => upgraded ??= (async () => {
+  let n = 0;
+  for (const [rid, e] of [...loadIndex()]) {
+    if (e.v !== 1) continue;
+    const file = join(DERIVED, `${rid}.json.gz`);
+    if (e.err) { note(rid, { ...e, v: VERSION }); continue; }
+    try {
+      const a = JSON.parse(gunzipSync(readFileSync(file)));
+      if (a.optics && !(a.optics.beams?.length === 1 && a.motion?.some(j => j.id === 'tilt'))) continue;
+      const { article } = lampFormat(a); savePrivate(file, gzipSync(JSON.stringify(article))); note(rid, { v: VERSION, m: e.m, a: brief(article) });
+      rmSync(join(CACHE, `${rid}.glb`), { force: true });
+    } catch { /* fehlt oder unlesbar: wird neu geholt */ }
+    if (++n % 20 === 0) await new Promise(r => setImmediate(r));
+  }
+})().catch(e => console.error('Umstellen:', e.code || e.name));
 // Alle Geräte nacheinander einlesen. Läuft nur, wenn die Person es startet, und macht nach einem Abbruch dort weiter
 const sync = { running: false, error: '' };
 const progress = () => { const { l } = devices(); let done = 0, failed = 0; for (const f of l) { const e = current(f); if (e) e.err ? failed++ : done++; } return { ...sync, total: l.length, done, failed, open: l.length - done - failed }; };
 async function readAll() {
   if (sync.running) return; sync.running = true; sync.error = ''; let bad = 0;
   try {
-    await getList(); const { l } = devices();
+    await upgrade(); await getList(); const { l } = devices();
     for (const f of l) {
       if (!sync.running) break;
       if (current(f)) continue;
@@ -275,7 +293,7 @@ function file(req, res, url) {
   createReadStream(f).on('error', () => res.destroy()).pipe(res);
 }
 
-purge(); setInterval(purge, HOUR).unref();
+purge(); setInterval(purge, HOUR).unref(); upgrade();
 createServer(async (req, res) => {
   try {
     if (!HOSTS.has(req.headers.host)) throw new Fail(403, 'origin', 'Nur über localhost erreichbar.');

@@ -1,0 +1,205 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cameo_auro_spot_z300",
+  "name": "Cameo AURO SPOT Z300",
+  "shortName": "AURO SPOT Z300",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · Cameo",
+  "manufacturer": "Cameo",
+  "partNumber": "CLASZ300",
+  "description": "Spot-Moving-Head mit 200-W-LED, Zoom 10 bis 20°, Farbrad, zwei Goborädern, zwei Prismen und Frost.",
+  "url": "https://www.cameolight.com/en/spot/auro-spot-z300-clasz300",
+  "dimensions": {
+    "w": 282,
+    "h": 469,
+    "d": 186
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 11.2,
+  "io": {
+    "front": null,
+    "rear": [
+      {"type": "powercon", "count": 1, "label": "Netz In (blau)"},
+      {"type": "powercon", "count": 1, "label": "Netz Out (weiß)"},
+      {"type": "xlr", "count": 1, "label": "DMX In 3-pol"},
+      {"type": "xlrf", "count": 1, "label": "DMX Out 3-pol"},
+      {"type": "xlr5", "count": 1, "label": "DMX In"},
+      {"type": "xlr5f", "count": 1, "label": "DMX Out"}
+    ]
+  },
+  "specs": {
+    "powerW": 320,
+    "dmxChannels": "17 oder 20",
+    "lamp": "LED 200 W",
+    "lens": "Zoom 10–20°",
+    "ip": "IP20"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs","motion"],
+      "ref": "Bedienungsanleitung D002969, Technische Daten",
+      "url": "https://www.cameolight.com/en/spot/auro-spot-z300-clasz300"
+    },
+    {
+      "for": ["beam","optics"],
+      "ref": "Lichtmessung D002967 und Produktseite",
+      "url": "https://www.cameolight.com/en/spot/auro-spot-z300-clasz300"
+    },
+    {
+      "for": ["dmx"],
+      "ref": "DMX-Tabelle D002965",
+      "url": "https://www.cameolight.com/en/spot/auro-spot-z300-clasz300"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "cameo_auro_spot_z300.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße nach Anleitung, Aufteilung und Drehpunkt aus Produktfotos geschätzt. Omega-Bügel und Klammern sind angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung (Pan)",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -270,
+      "max": 270,
+      "note": "540° Gesamtweg, am Gerät auf 630° umstellbar"
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung (Tilt)",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-378,0],
+      "axis": [1,0,0],
+      "min": -45,
+      "max": 225,
+      "note": "0° waagerecht, 90° nach unten, 270° Gesamtweg. Höhe des Drehpunkts aus Fotos geschätzt"
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-378,158], "axis": [0,0,1], "d": 96},
+    "edge": "hard",
+    "angle": [10,20],
+    "lumens": 7500,
+    "kelvin": 19500,
+    "source": "led",
+    "assumed": ["lens"]
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "optics": {
+    "cri": 77,
+    "lamp": "LED",
+    "wheel": true,
+    "gobos": true,
+    "statics": true,
+    "prism": true,
+    "frost": true,
+    "strobe": true,
+    "wheels": [
+      {
+        "name": "Farbrad",
+        "slots": [
+          {"name": "Offen", "color": "#ffffff"},
+          {"name": "Tiefrot", "color": "#d00010"},
+          {"name": "Mittelblau", "color": "#2060ff"},
+          {"name": "Tiefgrün", "color": "#00a030"},
+          {"name": "Gelb", "color": "#ffe000"},
+          {"name": "Lavendel", "color": "#b080ff"},
+          {"name": "Amber/Tieforange", "color": "#ff8a00"},
+          {"name": "CTO 3200 K", "color": "#ffc27a"},
+          {"name": "Kongoblau", "color": "#3a00b0"}
+        ]
+      },
+      {
+        "name": "Goborad 1",
+        "slots": [
+          {"name": "Offen"},
+          {"name": "Gobo 1"},
+          {"name": "Gobo 2"},
+          {"name": "Gobo 3"},
+          {"name": "Gobo 4"},
+          {"name": "Gobo 5"},
+          {"name": "Gobo 6"}
+        ]
+      },
+      {
+        "name": "Goborad 2",
+        "slots": [
+          {"name": "Offen"},
+          {"name": "Gobo 1"},
+          {"name": "Gobo 2"},
+          {"name": "Gobo 3"},
+          {"name": "Gobo 4"},
+          {"name": "Gobo 5"},
+          {"name": "Gobo 6"}
+        ]
+      }
+    ]
+  },
+  "dmx": {
+    "modes": [
+      {
+        "name": "17 Kanäle",
+        "description": "Geräteeinstellungen wirken, wenn der Wert 1,5 bis 5 s anliegt, danach auf 0 zurück.",
+        "footprint": 17,
+        "channels": [
+          {"at": [1,2], "attr": "Pan", "part": "drehung", "default": 128, "functions": [{"attr": "Pan", "from": 0, "to": 255, "phys": [-270,270]}]},
+          {"at": [3,4], "attr": "Tilt", "part": "neigung", "default": 128, "functions": [{"attr": "Tilt", "from": 0, "to": 255, "phys": [-135,135]}]},
+          {"at": [5,6], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [8], "attr": "Color1", "default": 0, "functions": [{"attr": "Color1", "name": "Farbrad", "from": 0, "to": 53, "wheel": "Farbrad", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Tiefrot", "from": 6, "to": 11, "slot": 2},{"name": "Mittelblau", "from": 12, "to": 17, "slot": 3},{"name": "Tiefgrün", "from": 18, "to": 23, "slot": 4},{"name": "Gelb", "from": 24, "to": 29, "slot": 5},{"name": "Lavendel", "from": 30, "to": 35, "slot": 6},{"name": "Amber/Tieforange", "from": 36, "to": 41, "slot": 7},{"name": "CTO 3200 K", "from": 42, "to": 47, "slot": 8},{"name": "Kongoblau", "from": 48, "to": 53, "slot": 9}]},{"attr": "Color1WheelIndex", "name": "Farbrad Lage", "from": 54, "to": 192, "phys": [0,360], "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Farbrad"}]},
+          {"at": [9], "attr": "Gobo1", "default": 0, "functions": [{"attr": "Gobo1", "name": "Goborad 1", "from": 0, "to": 95, "wheel": "Goborad 1", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Gobo 1", "from": 6, "to": 20, "slot": 2},{"name": "Gobo 2", "from": 21, "to": 35, "slot": 3},{"name": "Gobo 3", "from": 36, "to": 50, "slot": 4},{"name": "Gobo 4", "from": 51, "to": 65, "slot": 5},{"name": "Gobo 5", "from": 66, "to": 80, "slot": 6},{"name": "Gobo 6", "from": 81, "to": 95, "slot": 7}]},{"attr": "Gobo1SelectShake", "name": "Schütteln, langsam bis schnell", "from": 96, "to": 185, "wheel": "Goborad 1", "sets": [{"name": "Gobo 1", "from": 96, "to": 110, "slot": 2},{"name": "Gobo 2", "from": 111, "to": 125, "slot": 3},{"name": "Gobo 3", "from": 126, "to": 140, "slot": 4},{"name": "Gobo 4", "from": 141, "to": 155, "slot": 5},{"name": "Gobo 5", "from": 156, "to": 170, "slot": 6},{"name": "Gobo 6", "from": 171, "to": 185, "slot": 7}]},{"attr": "Gobo1", "name": "Offen", "from": 186, "to": 192, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Goborad 1"}]},
+          {"at": [10], "attr": "Gobo1Pos", "default": 0, "functions": [{"attr": "Gobo1Pos", "name": "Gobo Drehung aus", "from": 0, "to": 5},{"attr": "Gobo1Pos", "name": "Gobo Lage", "from": 6, "to": 127, "phys": [0,540]},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung vorwärts, langsam bis schnell", "from": 128, "to": 191},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung Halt", "from": 192, "to": 192},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung rückwärts, schnell bis langsam", "from": 193, "to": 255}]},
+          {"at": [11], "attr": "Gobo2", "default": 0, "functions": [{"attr": "Gobo2", "name": "Goborad 2", "from": 0, "to": 95, "wheel": "Goborad 2", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Gobo 1", "from": 6, "to": 20, "slot": 2},{"name": "Gobo 2", "from": 21, "to": 35, "slot": 3},{"name": "Gobo 3", "from": 36, "to": 50, "slot": 4},{"name": "Gobo 4", "from": 51, "to": 65, "slot": 5},{"name": "Gobo 5", "from": 66, "to": 80, "slot": 6},{"name": "Gobo 6", "from": 81, "to": 95, "slot": 7}]},{"attr": "Gobo2SelectShake", "name": "Schütteln, langsam bis schnell", "from": 96, "to": 185, "wheel": "Goborad 2", "sets": [{"name": "Gobo 1", "from": 96, "to": 110, "slot": 2},{"name": "Gobo 2", "from": 111, "to": 125, "slot": 3},{"name": "Gobo 3", "from": 126, "to": 140, "slot": 4},{"name": "Gobo 4", "from": 141, "to": 155, "slot": 5},{"name": "Gobo 5", "from": 156, "to": 170, "slot": 6},{"name": "Gobo 6", "from": 171, "to": 185, "slot": 7}]},{"attr": "Gobo2", "name": "Offen", "from": 186, "to": 192, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Goborad 2"}]},
+          {"at": [12], "attr": "Zoom", "functions": [{"attr": "Zoom", "from": 0, "to": 255, "phys": [10,20]}]},
+          {"at": [13], "attr": "Focus1", "functions": [{"attr": "Focus1", "name": "Fokus", "from": 6, "to": 255}]},
+          {"at": [14], "attr": "Prism1", "default": 0, "functions": [{"attr": "Prism1", "name": "Prismenwahl", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Prisma 1, rund", "from": 6, "to": 127},{"name": "Prisma 2, linear", "from": 128, "to": 255}]}]},
+          {"at": [15], "attr": "Prism1Pos", "default": 0, "functions": [{"attr": "Prism1Pos", "name": "Prisma Drehung aus", "from": 0, "to": 5},{"attr": "Prism1Pos", "name": "Prisma Lage", "from": 6, "to": 127, "phys": [0,540]},{"attr": "Prism1PosRotate", "name": "Prisma Drehung vorwärts, langsam bis schnell", "from": 128, "to": 191},{"attr": "Prism1PosRotate", "name": "Prisma Drehung Halt", "from": 192, "to": 192},{"attr": "Prism1PosRotate", "name": "Prisma Drehung rückwärts, schnell bis langsam", "from": 193, "to": 255}]},
+          {"at": [16], "attr": "Frost1", "default": 0, "functions": [{"attr": "Frost1", "name": "Kein Frost", "from": 0, "to": 5},{"attr": "Frost1", "name": "Frost", "from": 6, "to": 255, "phys": [0,1]}]},
+          {"at": [17], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 5},{"name": "Dunkel bei Bewegung ein", "from": 6, "to": 15},{"name": "Dunkel bei Bewegung aus", "from": 16, "to": 25},{"name": "Pan umkehren ein", "from": 26, "to": 35},{"name": "Pan umkehren aus", "from": 36, "to": 45},{"name": "Tilt umkehren ein", "from": 46, "to": 55},{"name": "Tilt umkehren aus", "from": 56, "to": 65},{"name": "Display an", "from": 66, "to": 75},{"name": "Display aus", "from": 76, "to": 85},{"name": "Dimmerkurve linear", "from": 86, "to": 95},{"name": "Dimmerkurve exponentiell", "from": 96, "to": 105},{"name": "Dimmerkurve logarithmisch", "from": 106, "to": 115},{"name": "Dimmerkurve S", "from": 116, "to": 125},{"name": "PWM 800 Hz", "from": 126, "to": 135},{"name": "PWM 1200 Hz", "from": 136, "to": 145},{"name": "PWM 2000 Hz", "from": 146, "to": 155},{"name": "PWM 3600 Hz", "from": 156, "to": 165},{"name": "PWM 12 kHz", "from": 166, "to": 175},{"name": "PWM 25 kHz", "from": 176, "to": 185},{"name": "Lüfter automatisch", "from": 186, "to": 195},{"name": "Lüfter leise", "from": 196, "to": 205},{"name": "Reset Pan/Tilt", "from": 206, "to": 215},{"name": "Reset Kopf", "from": 216, "to": 225},{"name": "Reset alles", "from": 226, "to": 235},{"name": "Keine Funktion", "from": 236, "to": 255}]}]}
+        ]
+      },
+      {
+        "name": "20 Kanäle",
+        "description": "Geräteeinstellungen wirken, wenn der Wert 1,5 bis 5 s anliegt, danach auf 0 zurück.",
+        "footprint": 20,
+        "channels": [
+          {"at": [1,2], "attr": "Pan", "part": "drehung", "default": 128, "functions": [{"attr": "Pan", "from": 0, "to": 255, "phys": [-270,270]}]},
+          {"at": [3,4], "attr": "Tilt", "part": "neigung", "default": 128, "functions": [{"attr": "Tilt", "from": 0, "to": 255, "phys": [-135,135]}]},
+          {"at": [5,6], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [8], "attr": "Color1", "default": 0, "functions": [{"attr": "Color1", "name": "Farbrad", "from": 0, "to": 53, "wheel": "Farbrad", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Tiefrot", "from": 6, "to": 11, "slot": 2},{"name": "Mittelblau", "from": 12, "to": 17, "slot": 3},{"name": "Tiefgrün", "from": 18, "to": 23, "slot": 4},{"name": "Gelb", "from": 24, "to": 29, "slot": 5},{"name": "Lavendel", "from": 30, "to": 35, "slot": 6},{"name": "Amber/Tieforange", "from": 36, "to": 41, "slot": 7},{"name": "CTO 3200 K", "from": 42, "to": 47, "slot": 8},{"name": "Kongoblau", "from": 48, "to": 53, "slot": 9}]},{"attr": "Color1WheelIndex", "name": "Farbrad Lage", "from": 54, "to": 192, "phys": [0,360], "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Farbrad"},{"attr": "Color1WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Farbrad"}]},
+          {"at": [9], "attr": "Gobo1", "default": 0, "functions": [{"attr": "Gobo1", "name": "Goborad 1", "from": 0, "to": 95, "wheel": "Goborad 1", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Gobo 1", "from": 6, "to": 20, "slot": 2},{"name": "Gobo 2", "from": 21, "to": 35, "slot": 3},{"name": "Gobo 3", "from": 36, "to": 50, "slot": 4},{"name": "Gobo 4", "from": 51, "to": 65, "slot": 5},{"name": "Gobo 5", "from": 66, "to": 80, "slot": 6},{"name": "Gobo 6", "from": 81, "to": 95, "slot": 7}]},{"attr": "Gobo1SelectShake", "name": "Schütteln, langsam bis schnell", "from": 96, "to": 185, "wheel": "Goborad 1", "sets": [{"name": "Gobo 1", "from": 96, "to": 110, "slot": 2},{"name": "Gobo 2", "from": 111, "to": 125, "slot": 3},{"name": "Gobo 3", "from": 126, "to": 140, "slot": 4},{"name": "Gobo 4", "from": 141, "to": 155, "slot": 5},{"name": "Gobo 5", "from": 156, "to": 170, "slot": 6},{"name": "Gobo 6", "from": 171, "to": 185, "slot": 7}]},{"attr": "Gobo1", "name": "Offen", "from": 186, "to": 192, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Goborad 1"},{"attr": "Gobo1WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Goborad 1"}]},
+          {"at": [10], "attr": "Gobo1Pos", "default": 0, "functions": [{"attr": "Gobo1Pos", "name": "Gobo Drehung aus", "from": 0, "to": 5},{"attr": "Gobo1Pos", "name": "Gobo Lage", "from": 6, "to": 127, "phys": [0,540]},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung vorwärts, langsam bis schnell", "from": 128, "to": 191},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung Halt", "from": 192, "to": 192},{"attr": "Gobo1PosRotate", "name": "Gobo Drehung rückwärts, schnell bis langsam", "from": 193, "to": 255}]},
+          {"at": [11], "attr": "Gobo2", "default": 0, "functions": [{"attr": "Gobo2", "name": "Goborad 2", "from": 0, "to": 95, "wheel": "Goborad 2", "sets": [{"name": "Offen", "from": 0, "to": 5, "slot": 1},{"name": "Gobo 1", "from": 6, "to": 20, "slot": 2},{"name": "Gobo 2", "from": 21, "to": 35, "slot": 3},{"name": "Gobo 3", "from": 36, "to": 50, "slot": 4},{"name": "Gobo 4", "from": 51, "to": 65, "slot": 5},{"name": "Gobo 5", "from": 66, "to": 80, "slot": 6},{"name": "Gobo 6", "from": 81, "to": 95, "slot": 7}]},{"attr": "Gobo2SelectShake", "name": "Schütteln, langsam bis schnell", "from": 96, "to": 185, "wheel": "Goborad 2", "sets": [{"name": "Gobo 1", "from": 96, "to": 110, "slot": 2},{"name": "Gobo 2", "from": 111, "to": 125, "slot": 3},{"name": "Gobo 3", "from": 126, "to": 140, "slot": 4},{"name": "Gobo 4", "from": 141, "to": 155, "slot": 5},{"name": "Gobo 5", "from": 156, "to": 170, "slot": 6},{"name": "Gobo 6", "from": 171, "to": 185, "slot": 7}]},{"attr": "Gobo2", "name": "Offen", "from": 186, "to": 192, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung vorwärts, langsam bis schnell", "from": 193, "to": 223, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung Halt", "from": 224, "to": 224, "wheel": "Goborad 2"},{"attr": "Gobo2WheelSpin", "name": "Raddrehung rückwärts, schnell bis langsam", "from": 225, "to": 255, "wheel": "Goborad 2"}]},
+          {"at": [12], "attr": "Zoom", "functions": [{"attr": "Zoom", "from": 0, "to": 255, "phys": [10,20]}]},
+          {"at": [13], "attr": "Focus1", "functions": [{"attr": "Focus1", "name": "Fokus", "from": 6, "to": 255}]},
+          {"at": [14], "attr": "Prism1", "default": 0, "functions": [{"attr": "Prism1", "name": "Prismenwahl", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Prisma 1, rund", "from": 6, "to": 127},{"name": "Prisma 2, linear", "from": 128, "to": 255}]}]},
+          {"at": [15], "attr": "Prism1Pos", "default": 0, "functions": [{"attr": "Prism1Pos", "name": "Prisma Drehung aus", "from": 0, "to": 5},{"attr": "Prism1Pos", "name": "Prisma Lage", "from": 6, "to": 127, "phys": [0,540]},{"attr": "Prism1PosRotate", "name": "Prisma Drehung vorwärts, langsam bis schnell", "from": 128, "to": 191},{"attr": "Prism1PosRotate", "name": "Prisma Drehung Halt", "from": 192, "to": 192},{"attr": "Prism1PosRotate", "name": "Prisma Drehung rückwärts, schnell bis langsam", "from": 193, "to": 255}]},
+          {"at": [16], "attr": "Frost1", "default": 0, "functions": [{"attr": "Frost1", "name": "Kein Frost", "from": 0, "to": 5},{"attr": "Frost1", "name": "Frost", "from": 6, "to": 255, "phys": [0,1]}]},
+          {"at": [17], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Automatikprogramm", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Programm 1, langsam bis schnell", "from": 6, "to": 67},{"name": "Programm 2, langsam bis schnell", "from": 68, "to": 129},{"name": "Programm 3, langsam bis schnell", "from": 130, "to": 191},{"name": "Programm 4, langsam bis schnell", "from": 192, "to": 255}]}]},
+          {"at": [18], "attr": "PositionEffect", "default": 0, "functions": [{"attr": "PositionEffect", "name": "Bewegungsprogramm, klein bis groß", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Pan", "from": 6, "to": 40},{"name": "Tilt", "from": 41, "to": 75},{"name": "Pan/Tilt", "from": 76, "to": 110},{"name": "Pan/Tilt gegenläufig", "from": 111, "to": 145},{"name": "Kreis", "from": 146, "to": 180},{"name": "Kreis gegenläufig", "from": 181, "to": 215},{"name": "Zufall", "from": 216, "to": 255}]}]},
+          {"at": [19], "attr": "PositionMSpeed", "functions": [{"attr": "PositionMSpeed", "name": "Geschwindigkeit Pan/Tilt, schnell bis langsam", "from": 0, "to": 255}]},
+          {"at": [20], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 5},{"name": "Dunkel bei Bewegung ein", "from": 6, "to": 15},{"name": "Dunkel bei Bewegung aus", "from": 16, "to": 25},{"name": "Pan umkehren ein", "from": 26, "to": 35},{"name": "Pan umkehren aus", "from": 36, "to": 45},{"name": "Tilt umkehren ein", "from": 46, "to": 55},{"name": "Tilt umkehren aus", "from": 56, "to": 65},{"name": "Display an", "from": 66, "to": 75},{"name": "Display aus", "from": 76, "to": 85},{"name": "Dimmerkurve linear", "from": 86, "to": 95},{"name": "Dimmerkurve exponentiell", "from": 96, "to": 105},{"name": "Dimmerkurve logarithmisch", "from": 106, "to": 115},{"name": "Dimmerkurve S", "from": 116, "to": 125},{"name": "PWM 800 Hz", "from": 126, "to": 135},{"name": "PWM 1200 Hz", "from": 136, "to": 145},{"name": "PWM 2000 Hz", "from": 146, "to": 155},{"name": "PWM 3600 Hz", "from": 156, "to": 165},{"name": "PWM 12 kHz", "from": 166, "to": 175},{"name": "PWM 25 kHz", "from": 176, "to": 185},{"name": "Lüfter automatisch", "from": 186, "to": 195},{"name": "Lüfter leise", "from": 196, "to": 205},{"name": "Reset Pan/Tilt", "from": 206, "to": 215},{"name": "Reset Kopf", "from": 216, "to": 225},{"name": "Reset alles", "from": 226, "to": 235},{"name": "Keine Funktion", "from": 236, "to": 255}]}]}
+        ]
+      }
+    ]
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße stehend mit senkrechtem Kopf, ohne Klammern. Hängt an zwei Klammern, der Bezugspunkt liegt in der Rohrmitte zwischen ihnen. Die sehr hohe Farbtemperatur von 19500 K ist die Messung des Herstellers ohne Filter."
+}

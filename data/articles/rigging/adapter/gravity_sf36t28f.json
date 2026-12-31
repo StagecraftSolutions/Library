@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gravity_sf36t28f",
+  "name": "Gravity SF 36 T28 F",
+  "shortName": "SF 36 T28 F",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Gravity",
+  "partNumber": "GSF36T28F",
+  "description": "Adapter: unten Hülse für Rohr 35 mm, oben Hülse für TV-Zapfen 28 mm.",
+  "url": "https://www.adamhall.com/shop/lr-en/stands-tripods/accessories-for-stands-tripods/2946/sf-36-t28-f",
+  "dimensions": {
+    "w": null,
+    "h": 100,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stand35","tv28"]
+  },
+  "weightKg": 0.72,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Hülse 35 mm",
+    "sideB": "Hülse 28 mm",
+    "length": 100,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Gravity / Adam Hall, Produktseite SF 36 T28 F",
+      "url": "https://www.adamhall.com/shop/lr-en/stands-tripods/accessories-for-stands-tripods/2946/sf-36-t28-f"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gravity_sf36t28f.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge nach Hersteller, Durchmesser und Aufteilung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {"id": "oben", "system": "tv28", "gender": "f", "origin": [0,38,0], "axis": [0,1,0], "up": [0,0,1], "turns": 24}
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

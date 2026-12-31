@@ -16,6 +16,11 @@
   "cutout": { "n": "Eigener Ausschnitt", "d": "Einbaustecker mit eigenem Ausschnitt oder Bohrung in einer Blende (Bohrplan/DXF).", "parent": ["rail19", "sysboxx"] },
   "desk": { "n": "Lose / Tisch", "d": "Steht frei auf Tisch, Boden oder im Case-Fach.", "parent": [] },
   "stand35": { "n": "Stativflansch 35 mm", "d": "Lautsprecher auf Stativ oder Distanzstange.", "parent": [] },
+  "tv28": { "n": "TV-Zapfen 28 mm", "d": "Zapfen Ø 28 mm (m) und Hülse (f) an Lichtstativen, Schellen und Adaptern.", "parent": [], "host": "Stativ oder Adapter mit 28-mm-Hülse" },
+  "tv16": { "n": "Mini-TV-Zapfen 16 mm (5/8″)", "d": "Zapfen Ø 16 mm (m) und Aufnahme (f) an Lichtstativen, Magic Arm und Superclamp.", "parent": [], "host": "Stativ, Klemme oder Adapter mit 16-mm-Zapfen" },
+  "thread-m10": { "n": "Gewinde M10", "d": "Schraube M10 (m) in Gewinde oder Bohrung (f): Haken, Bügel, Lautsprecher, Adapter.", "parent": [] },
+  "thread-m12": { "n": "Gewinde M12", "d": "Schraube M12 (m) in Gewinde oder Bohrung (f).", "parent": [] },
+  "thread-m20": { "n": "Gewinde M20", "d": "Schraube M20 (m) der Distanzstange in Subwoofer oder Bodenplatte (f).", "parent": [], "host": "Subwoofer oder Bodenplatte" },
   "rig-vio-l208": { "n": "Rigging VIO L208", "d": "Dreipunkt-Rigging der dBTechnologies VIO L208: zwei Bolzen vorn, hinten der Strang für den Winkel.", "parent": [], "host": "VIO L208 oder Flugrahmen DRK-208" },
   "m10-vio-x205": { "n": "M10-Punkt VIO X205", "d": "Gewinde M10 mit Rastplatte oben und unten an der dBTechnologies VIO X205.", "parent": [], "host": "VIO X205" },
   "m10-vio-x206": { "n": "M10-Punkt VIO X206", "d": "Gewinde M10 mit Rastplatte oben und unten an der dBTechnologies VIO X206.", "parent": [], "host": "VIO X206" },
@@ -25,6 +30,8 @@
     "truss": { "points": 4, "size": 290, "axis": 240, "tube": 50, "wall": 2, "brace": 20 },
     "loadTable": {
       "columns": ["Spannweite m", "Gleichlast kg/m", "Durchbiegung mm", "Einzellast mittig kg", "Durchbiegung mm", "Einzellast 1/3-Punkte kg", "Durchbiegung mm"],
+      "keys": ["span", "udl", "udlDeflection", "p1", "p1Deflection", "p2", "p2Deflection"],
+      "deflectionUnit": "mm",
       "rows": [
         [2, 867.1, 1.4, 1734.1, 2.9, 867.1, 2],
         [3, 576.2, 4.9, 1465.8, 6.6, 864.3, 8.4],
@@ -50,6 +57,8 @@
     "truss": { "points": 4, "size": 290, "axis": 240, "tube": 50, "wall": 2, "brace": 20, "maxSpanM": 18, "connector": "globaltruss_5002" },
     "loadTable": {
       "columns": ["Spannweite m", "Gleichlast kg/m", "Durchbiegung cm", "Einzellast mittig kg", "Durchbiegung cm", "Einzellast 1/3-Punkte kg", "Durchbiegung cm", "Einzellast 1/4-Punkte kg", "Durchbiegung cm", "Einzellast 1/5-Punkte kg", "Durchbiegung cm"],
+      "keys": ["span", "udl", "udlDeflection", "p1", "p1Deflection", "p2", "p2Deflection", "p3", "p3Deflection", "p4", "p4Deflection"],
+      "deflectionUnit": "cm",
       "rows": [
         [4, 501, 1.36, 922, 1.01, 627, 1.16, 496, 1.28, 393, 1.29],
         [5, 344, 2.3, 763, 1.64, 528, 1.93, 411, 2.09, 324, 2.09],

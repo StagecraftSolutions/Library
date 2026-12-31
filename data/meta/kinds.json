@@ -78,11 +78,23 @@
       { "k": "holePitch", "n": "Lochabstand", "u": "mm", "t": "num" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
-  "stand": { "n": "Stativ", "d": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative.", "dims": true,
+  "adapter": { "n": "Adapter und Haken", "d": "Adapter, Zapfen, Haken und Schellen zwischen zwei Teilen. Anschlüsse stehen in dock, gegriffene Rohre in clamps, Lastpunkte in hang.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Adapter", "Zapfen", "Haken", "Schelle", "Klemme", "Ringöse", "Schäkel"] },
+      { "k": "sideA", "n": "Anschluss unten", "t": "text" },
+      { "k": "sideB", "n": "Anschluss oben", "t": "text" },
+      { "k": "clampRange", "n": "Klemmbereich", "t": "text" },
+      { "k": "length", "n": "Länge", "u": "mm", "t": "num" },
+      { "k": "material", "n": "Material", "t": "text" },
+      { "k": "finish", "n": "Ausführung", "t": "text" },
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true },
+      { "k": "loadNote", "n": "Bedingungen zur Last", "t": "text" }
+    ] },
+  "stand": { "n": "Stativ", "d": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative, Distanzstangen und Bodenplatten.", "dims": true,
     "props": [
       { "k": "minHeight", "n": "Höhe min.", "u": "mm", "t": "num" },
       { "k": "maxHeight", "n": "Höhe max.", "u": "mm", "t": "num" },
-      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num" },
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true },
       { "k": "flange", "n": "Aufnahme", "t": "text" }
     ] },
   "sling": { "n": "Anschlagmittel", "d": "Rundschlingen und Stahlseilschlingen. Jede Anschlagart in hitches hat eigene Rohre, Lastpunkte und Traglasten.", "dims": true,
@@ -130,6 +142,8 @@
     "props": [
       { "k": "powerW", "n": "Leistungsaufnahme", "u": "W", "t": "num" },
       { "k": "dmxChannels", "n": "DMX-Kanäle", "t": "text" },
+      { "k": "lamp", "n": "Leuchtmittel", "t": "text" },
+      { "k": "lens", "n": "Optik", "t": "text" },
       { "k": "ip", "n": "Schutzart", "t": "text" }
     ] },
   "accessory": { "n": "Zubehör", "d": "Kleinteile, Einlagen, Kits.", "props": [] },

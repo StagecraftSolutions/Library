@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_812_b",
+  "name": "Global Truss Selflock Hook Mini Easy 812-B, 100 kg, schwarz",
+  "shortName": "Selflock Mini 812-B",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Global Truss",
+  "partNumber": "812-B",
+  "description": "Leichter Haken für Traversenrohr Ø 48–51 mm, 30 mm breit, unten Schraube M10, Verschluss mit Flügelmutter M8.",
+  "url": "https://www.thomann.gr/global_truss_selflock_812hookeasy_mini.htm",
+  "mount": {
+    "fits": ["thread-m10","tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Haken",
+    "sideA": "Schraube M10",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "finish": "schwarz",
+    "loadKg": 100
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.loadKg","specs.clampRange","loads"],
+      "ref": "Global Truss 812, Händlerseite Thomann",
+      "url": "https://www.thomann.gr/global_truss_selflock_812hookeasy_mini.htm"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_812_b.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Höhe und Lage der Schraube angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "schraube",
+      "system": "thread-m10",
+      "gender": "m",
+      "origin": [0,-62,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube"], "use": "hang", "kg": 100}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

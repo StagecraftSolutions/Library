@@ -1,6 +1,6 @@
 // 3D-Vorschau für die Katalogseite – ohne fremde Bibliotheken, nur WebGL.
 // Liest STL (binär/ASCII), OBJ und glTF/GLB (Dreiecke, Knoten-Transformationen, Grundfarbe; mit Texturen auch Normalen,
-// Bilder, Normalenbild, Glanz). Modelle ohne Texturen sehen aus wie bisher.
+// Bilder, Normalenbild, Glanz). Modelle ohne Normalen sehen aus wie bisher.
 // Nutzung: const info = await Model3D.mount(element, { url, format, up }); info.dims = [B, H, T] in mm
 (() => {
   'use strict';
@@ -79,8 +79,8 @@
       return out;
     };
     // Modelle mit Texturen: Farben sind nach glTF linear, Bilder kommen aus der Datei
-    const rich = !!json.textures?.length, srgb = v => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055;
-    const images = rich ? await Promise.all(json.images.map(async im => {
+    const rich = !!json.textures?.length || !!json.meshes?.some(q => q.primitives.some(r => r.attributes.NORMAL !== undefined)), srgb = v => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055;
+    const images = rich ? await Promise.all((json.images || []).map(async im => {
       const v = json.bufferViews[im.bufferView], url = im.uri ? new URL(im.uri, base).href : URL.createObjectURL(new Blob([buffers[v.buffer].slice(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength)], { type: im.mimeType }));
       const i = new Image(); i.src = url; await i.decode(); if (!im.uri) URL.revokeObjectURL(url); return i;
     })) : [];
