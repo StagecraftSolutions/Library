@@ -98,14 +98,26 @@
       "min": 0,
       "max": 960,
       "drive": "hoehe"
+    },
+    {
+      "id": "auflage",
+      "name": "Auflage auf der Gabel",
+      "type": "slide",
+      "parent": "gabel",
+      "origin": [0,0,0],
+      "axis": [0,0,1],
+      "min": 0,
+      "max": 460,
+      "zero": 337,
+      "note": "Abstand von der Vorderseite des Mastes bis zur Mitte des aufliegenden Rohrs. Vorn endet der Weg mit der Gabel, hinten stößt die Traverse an den Schlitten"
     }
   ],
   "clamps": [
-    {"id": "gabel_links", "system": "tube-50", "part": "gabel", "origin": [-155,1025,437], "along": [1,0,0]},
-    {"id": "gabel_rechts", "system": "tube-50", "part": "gabel", "origin": [155,1025,437], "along": [1,0,0]}
+    {"id": "gabel_links", "system": "tube-50", "part": "auflage", "origin": [-155,1025,437], "along": [1,0,0]},
+    {"id": "gabel_rechts", "system": "tube-50", "part": "auflage", "origin": [155,1025,437], "along": [1,0,0]}
   ],
   "hang": [
-    {"id": "flugpunkt", "role": "down", "part": "gabel", "origin": [0,940,557]}
+    {"id": "flugpunkt", "role": "down", "part": "auflage", "origin": [0,940,467]}
   ],
   "loads": [
     {
@@ -131,5 +143,5 @@
   "status": {
     "unchecked": true
   },
-  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch. Flugpunkt mittig zwischen den Gabeln für Line-Arrays, dafür gehört der Flugbügel VMB FAS-01 auf die Gabeln (nicht gezeichnet). Lage von Flugpunkt und Traverse angenommen, etwa 50 cm vor der Mastachse."
+  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch. Flugpunkt mittig zwischen den Gabeln für Line-Arrays, dafür gehört der Flugbügel VMB FAS-01 auf die Gabeln (nicht gezeichnet). Traverse und Flugpunkt lassen sich auf der Gabel verschieben, ihre gezeichnete Lage ist angenommen."
 }
