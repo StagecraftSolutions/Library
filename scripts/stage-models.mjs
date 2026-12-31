@@ -12,7 +12,7 @@ import { AUDIO } from './lib/audio.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
-  brown: [.085, .075, .07], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
+  brown: [.022, .019, .017], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
 };
 // ---------- Grundkörper: Dreiecke je Farbe ----------
 class Mesh {

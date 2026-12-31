@@ -67,7 +67,7 @@
     }
   ],
   "clamps": [
-    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]}
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
   ],
   "status": {
     "unchecked": true

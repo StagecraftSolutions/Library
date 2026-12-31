@@ -87,7 +87,7 @@ function vb(a, M) {   // y 0 = Ende des Stativrohrs
   bracket(M, 1, 2, a.motion[0]); return M;
 }
 function vbHung(a, M) {   // Ursprung = Mitte des Traversenrohrs
-  M.cyl('black', 'z', [0, 0], -22, 22, 33, { ri: 25.5, n: 32 }); M.box('black', -15, -45, -22, 15, -30, 22); M.box('black', 32, -14, -12, 48, 14, 12); M.cyl('steel', 'y', [40, 0], -44, 22, 5); M.cyl('steel', 'y', [40, 0], -48, -38, 9, { n: 6 });
+  M.cyl('black', 'x', [0, 0], -22, 22, 33, { ri: 25.5, n: 32 }); M.box('black', -22, -45, -15, 22, -30, 15); M.box('black', -12, -14, 32, 12, 14, 48); M.cyl('steel', 'y', [0, 40], -44, 22, 5); M.cyl('steel', 'y', [0, 40], -44, -38, 9, { n: 6 });
   bracket(M, -1, -45, a.motion[0]); return M;
 }
 // DRK-208: y 0 = Oberkante des obersten Lautsprechers, x 0 / z 0 = seine Mitte
