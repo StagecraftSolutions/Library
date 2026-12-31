@@ -20,6 +20,10 @@ Programme dieselben Punkte nutzen, stehen sie einmal im Artikel. Maße in mm, x 
 | `clamps.origin`, `along` | Mitte und Richtung des Rohrs, das die Klammer greift |
 | `part` | Punkt fährt mit diesem beweglichen Teil mit (`id` aus [`motion`](bewegung.md)) |
 
+Hat ein Teil zwei Klammern auf eigenen Gelenken, wie die Eckaussteifungen mit einem Half Coupler je Ende, darf es zwischen
+zwei Rohre gespannt werden: Das Gelenk liegt quer zu Rohr und Aussteifung, deshalb müssen beide Gurtrohre in einer Ebene
+liegen. Die Winkel der Gelenke ergeben sich aus der Lage. Schlingen: siehe [anschlagmittel.md](anschlagmittel.md).
+
 ## Ursprung
 
 - Gerade: Mitte, Länge entlang x. Ecken, T- und X-Stücke, Würfelecken: Schnittpunkt der Traversenachsen.

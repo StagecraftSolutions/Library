@@ -70,13 +70,30 @@ const boxChords = (sys, k) => [[0, 1, 2], [1, 2, 0], [2, 0, 1]].flatMap(([x, y, 
 // ---------- Zubehör. clamps: Mitte des Rohrs, das die Klammer greift; along = Richtung dieses Rohrs ----------
 // Halbschelle um ein Rohr entlang z bei c, Öffnung nach oben oder unten
 function hook(M, c, along = [0, 0, 1], m = 'aluDark') { const a = add(c, along, -25), b = add(c, along, 25); tube(M, m, a, b, 34, { ri: 25.5, n: 20 }); }
+// Halbschelle mit Gabel: c Mitte des gegriffenen Rohrs, u dessen Richtung, p Gelenkpunkt. Maße aus der Zeichnung von CJS 151505024H
+function halfCoupler(M, c, u, p) {
+  const n = unit(add(p, c, -1)), q = cross(u, n), P = (s, t, k = 0) => add(add(add(c, n, s), q, t), u, k), bar = (s0, t0, s1, t1, r, m = 'aluDark') => tube(M, m, P(s0, t0), P(s1, t1), r, { n: 14 });
+  tube(M, 'aluDark', P(0, 0, -25), P(0, 0, 25), 37, { ri: 25.5, n: 28 });
+  for (const t of [-37.5, 37.5]) tube(M, 'aluDark', P(15, t, -25), P(15, t, 25), 11.5, { n: 16 });
+  tube(M, 'aluDark', P(-25, 39, -25), P(-25, 39, 25), 10, { n: 14 });   // Bügelende, durch das die Schraube geht
+  bar(15, 39, -58, 39, 6, 'steel'); bar(-36, 39, -44, 39, 11, 'steel'); bar(-50, 20, -50, 58, 5, 'steel');
+  for (const t of [-17, 17]) {   // Gabel, zum Gelenk hin schmaler
+    const f = (s, k, d) => P(s, t + d, k), S = [[30, -25], [30, 25], [48, 25], [72, 12], [72, -12], [48, -25]];
+    for (const d of [-5, 5]) for (let i = 1; i < 5; i++) M.tri('aluDark', f(...S[0], d), f(...S[i], d), f(...S[i + 1], d));
+    S.forEach((v, i) => { const w = S[(i + 1) % 6]; M.quad('aluDark', f(...v, -5), f(...w, -5), f(...w, 5), f(...v, 5)); });
+  }
+  bar(62, -26, 62, 26, 6, 'steel');
+}
 const PARTS = {
-  Eckaussteifung(a, M) {   // Rohr entlang x zwischen zwei Schellen, Achsabstand aus clamps
-    const { tube: t = 50, wall = 3 } = a.specs, [p, q] = a.clamps.map(c => c.origin), L = q[0] - p[0], move = a.motion?.[0];
-    hook(M, p, a.clamps[0].along); tube(M, 'aluDark', [30, 0, 0], [62, 0, 0], 16, { n: 12 });
-    if (!move) { tube(M, 'alu', [40, 0, 0], [L - 40, 0, 0], t / 2, { ri: t / 2 - wall }); }
-    else { tube(M, 'alu', [60, 0, 0], [L - 90, 0, 0], t / 2, { ri: t / 2 - wall }); M.part(move.id); tube(M, 'alu', [120, 0, 0], [L - 60, 0, 0], 22.5, { ri: 19.5 }); }
-    tube(M, 'aluDark', [L - 62, 0, 0], [L - 30, 0, 0], 16, { n: 12 }); hook(M, q, a.clamps[1].along);
+  // Rohr entlang x. An jedem Ende eine Halbschelle auf einem Gelenk (motion schelle_a, schelle_b), Achse quer zu Rohr und Gurt
+  Eckaussteifung(a, M) {
+    const { tube: t = 50, wall = 3 } = a.specs, J = id => a.motion.find(j => j.id === id), A = J('schelle_a').origin, B = J('schelle_b').origin, move = J('auszug'), y = A[1], x0 = A[0] + 32, x1 = B[0] - 32, r = t / 2;
+    const stub = (P, s) => { tube(M, 'aluDark', [P[0] + s * 26, y, 0], [P[0] + s * 32, y, 0], r, { n: 24 }); M.box('aluDark', ...(s > 0 ? [P[0] - 12, y - 14, -10, P[0] + 28] : [P[0] - 28, y - 14, -10, P[0] + 12]), y + 14, 10); };
+    stub(A, 1);
+    if (!move) tube(M, 'alu', [x0, y, 0], [x1, y, 0], r, { ri: r - wall });
+    else { tube(M, 'alu', [x0, y, 0], [x1 - 50, y, 0], r, { ri: r - wall }); M.part(move.id); tube(M, 'alu', [x0 + 60, y, 0], [x1, y, 0], 22.5, { ri: 19.5 }); }
+    stub(B, -1);
+    for (const [id, c] of [['schelle_a', a.clamps[0]], ['schelle_b', a.clamps[1]]]) { M.part(id); halfCoupler(M, c.origin, c.along, J(id).origin); }
     return M;
   },
   Planenträger(a, M) {   // Haken unten, Rohr 60 mm über der Mitte des Gurtrohrs

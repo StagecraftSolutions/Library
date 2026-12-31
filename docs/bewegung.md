@@ -64,6 +64,11 @@ Ein Regler fährt alle Gelenke mit demselben `drive`. Sein Weg ist die Summe der
 ersten Gelenk. Bei Weg `w` steht jedes Gelenk auf `w × max / Summe`. Echte Stative und Lifte fahren ihre Profile oft
 nacheinander aus; die Höhe oben stimmt, die Stöße dazwischen sind vereinfacht.
 
+### Klammern auf Gelenken
+
+Die Eckaussteifungen haben je Ende ein `hinge` zwischen Rohr und Half Coupler. `zero` 45 heißt: gezeichnet sind 45° zwischen
+Gurtrohr und Aussteifung.
+
 ## Stand
 
 Alle vier Arten haben in der Library Regler, `ball` und `flex` je einen für Winkel und Richtung. Die Library biegt einen

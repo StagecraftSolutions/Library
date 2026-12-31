@@ -34,7 +34,7 @@ Maßblättern der Hersteller: Der Haken der Kette hängt oben am Festpunkt, der 
 
 - **Ursprung:** Auflagepunkt im oberen Haken. Alle Punkte gelten für die gezeichnete Lage, wie bei `motion`.
 - **`hang`:** Aufhängepunkte. `up` = daran wird das Teil aufgehängt, `down` = daran hängt die Last. Mit `part` fährt der Punkt
-  mit. Auch Traversen, Lautsprecher mit Flugrahmen und Schlaufen sollen `up` bekommen.
+  mit. Auch Traversen und Lautsprecher mit Flugrahmen sollen `up` bekommen. Schlingen: [anschlagmittel.md](anschlagmittel.md).
 - **`strands`:** Kette zwischen zwei Punkten, `d` Drahtstärke, `pitch` Teilung, `length` ganze Länge. Sie steht nicht in der
   GLB-Datei. Wer das Modell zeigt, zeichnet Glieder von `from` nach `to` in der aktuellen Länge, jedes zweite um 90° gedreht.
 - **Körper oben (Stationärzug):** dasselbe Gerät um 180° gedreht, im Plan eine Einstellung (`flip`), kein zweiter Artikel.

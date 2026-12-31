@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -32,6 +32,7 @@ const ORDER = {
   hang: ['id', 'role', 'part', 'origin'],
   strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
   strandEnd: ['part', 'origin'],
+  hitch: ['id', 'name', 'loadKg', 'note', 'clamps', 'hang'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -80,6 +81,7 @@ export function canon(a) {
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
   if (Array.isArray(x.hang)) x.hang = x.hang.map(h => ordered(h, ORDER.hang));
   if (Array.isArray(x.strands)) x.strands = x.strands.map(s => { const o = ordered(s, ORDER.strand); for (const k of ['from', 'to']) if (o[k]) o[k] = ordered(o[k], ORDER.strandEnd); return o; });
+  if (Array.isArray(x.hitches)) x.hitches = x.hitches.map(h => { const o = ordered(h, ORDER.hitch); if (Array.isArray(o.clamps)) o.clamps = o.clamps.map(j => ordered(j, ORDER.clamp)); if (Array.isArray(o.hang)) o.hang = o.hang.map(j => ordered(j, ORDER.hang)); return o; });
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -379,6 +381,23 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
         for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }
       });
+    }
+    if (a.hitches !== undefined) {   // Anschlagarten einer Schlinge (docs/anschlagmittel.md)
+      if (!Array.isArray(a.hitches) || a.hitches.length < 2) e('hitches muss eine Liste mit mindestens zwei Anschlagarten sein');
+      else {
+        const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null), vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+        a.hitches.forEach((h, i) => {
+          const p = `hitches[${i}]`;
+          for (const k of Object.keys(h)) if (!ORDER.hitch.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.hitch.join(', ')})`);
+          str(h.id, `${p}.id`, true); str(h.name, `${p}.name`, true);
+          if (a.hitches.findIndex(q => q.id === h.id) !== i) e(`${p}.id "${h.id}" gibt es doppelt`);
+          if (!Array.isArray(h.hang) || !h.hang.some(q => q.role === 'down') || h.hang.some(q => !vec(q.origin))) e(`${p}.hang braucht einen Lastpunkt (role down)`);
+          if (h.clamps !== undefined && (!Array.isArray(h.clamps) || h.clamps.some(q => !mountSystems[q.system] || !vec(q.origin) || !vec(q.along)))) e(`${p}.clamps: system, origin und along nötig`);
+          if (h.loadKg !== undefined && !(h.loadKg > 0)) e(`${p}.loadKg muss größer als 0 sein`);
+        });
+        if (a.hitches.some(h => h.loadKg !== undefined) && !(a.sources || []).some(q => q.for?.includes('hitches.loadKg'))) e('hitches.loadKg (Traglast) braucht eine Quelle in sources');
+        if (!same(a.clamps, a.hitches[0].clamps) || !same(a.hang, a.hitches[0].hang)) e('clamps und hang müssen der ersten Anschlagart in hitches entsprechen');
+      }
     }
     if (a.media !== undefined) {
       for (const [k, v] of Object.entries(a.media)) {

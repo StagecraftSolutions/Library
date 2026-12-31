@@ -10,6 +10,7 @@ import { loadAll, DATA } from './lib/articles.mjs';
 import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
 import { AUDIO } from './lib/audio.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
+import { slingModel, slingHitch } from './lib/sling.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
@@ -70,8 +71,8 @@ class Mesh {
     const F = new Float32Array(P), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; F.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
     return { attributes: { POSITION: add(F, 'VEC3', { min: lo, max: hi }), NORMAL: add(new Float32Array(N), 'VEC3'), TEXCOORD_0: add(new Float32Array(T), 'VEC2') }, indices: add(P.length / 3 < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 'SCALAR') };
   }
-  glb(name, motion) {
-    const ids = Object.keys(this.parts), mats = [...new Set(ids.flatMap(k => Object.keys(this.parts[k])))], prims = ids.map(() => []), bufs = [], views = [], acc = []; let off = 0;
+  glb(name, motion, hitches) {
+    const ids = Object.keys(this.parts).filter(k => Object.keys(this.parts[k]).length), mats = [...new Set(ids.flatMap(k => Object.keys(this.parts[k])))], prims = ids.map(() => []), bufs = [], views = [], acc = []; let off = 0;
     for (const [k, id] of ids.entries()) for (const m of Object.keys(this.parts[id])) {
       if (this.x?.[m]) { prims[k].push({ ...this.indexed(m, id, d => { const pad = (4 - d.byteLength % 4) % 4; bufs.push(Buffer.from(d.buffer), Buffer.alloc(pad)); views.push({ buffer: 0, byteOffset: off, byteLength: d.byteLength, target: d.BYTES_PER_ELEMENT < 4 || d instanceof Uint32Array ? 34963 : 34962 }); off += d.byteLength + pad; return views.length - 1; }, acc), material: mats.indexOf(m) }); continue; }
       prims[k].push({ attributes: { POSITION: acc.length }, material: mats.indexOf(m) });
@@ -86,7 +87,7 @@ class Mesh {
     const images = files.map(f => { const b = readFileSync(join(DATA, 'textures', f)), pad = (4 - b.length % 4) % 4; bufs.push(b, Buffer.alloc(pad)); views.push({ buffer: 0, byteOffset: off, byteLength: b.length }); off += b.length + pad; return { name: f, mimeType: f.endsWith('.png') ? 'image/png' : 'image/jpeg', bufferView: views.length - 1 }; });
     const kids = id => { const c = ids.flatMap((x, k) => motion?.find(j => j.id === x)?.parent === id ? [k + 1] : []); return c.length ? { children: c } : {}; };
     const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: ids.length < 2 ? [{ mesh: 0, name }]   // bewegliche Teile hängen als Kinder an ihrem Elternteil
-      : [{ name, children: ids.flatMap((id, k) => motion?.find(j => j.id === id)?.parent ? [] : [k + 1]) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...kids(id), ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }) }))],
+      : [{ name, children: ids.flatMap((id, k) => motion?.find(j => j.id === id)?.parent ? [] : [k + 1]) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...kids(id), ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }), ...(hitches?.some(j => j.id === id) && { extras: { hitch: id } }) }))],
       meshes: ids.map((id, k) => ({ name: ids.length < 2 ? name : id, primitives: prims[k] })),
       materials, ...(images.length && { images, samplers: [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }], textures: images.map((_, i) => ({ source: i, sampler: 0 })) }),
       accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
@@ -345,7 +346,7 @@ const ARTICLE = {
 };
 
 const { articles, mountSystems } = loadAll(), trussSys = a => mountSystems[a.specs.system]?.truss;
-const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector, truss: a => trussModel(a, trussSys(a), new Mesh()), stage_extra: a => stageExtra(a, new Mesh()) };
+const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector, truss: a => trussModel(a, trussSys(a), new Mesh()), stage_extra: a => stageExtra(a, new Mesh()), sling: a => slingModel(a, new Mesh()) };
 const check = process.argv.includes('--check'), errs = [];
 let n = 0, bytes = 0;
 for (const { data: a } of articles) {
@@ -356,9 +357,10 @@ for (const { data: a } of articles) {
   if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }
   const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen
   if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > (a.kind === 'truss' ? 1.2 : .5)) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
-  const moved = Object.keys(M.parts).slice(1);
+  if (a.kind === 'sling') { const bad = a.hitches.find(({ clamps, hang, id }) => JSON.stringify({ ...(clamps && { clamps }), hang }) !== JSON.stringify(slingHitch(a, id))); if (bad) { errs.push(`${a.id}: hitches „${bad.id}“ passt nicht zur Nutzlänge (soll: ${JSON.stringify(slingHitch(a, bad.id))})`); continue; } }
+  const moved = Object.keys(M.parts).slice(1).filter(id => !a.hitches?.some(j => j.id === id));
   if (moved.length !== (a.motion?.length || 0) || a.motion?.some(j => !moved.includes(j.id))) { errs.push(`${a.id}: motion im Artikel (${a.motion?.map(j => j.id) || '–'}) passt nicht zu den beweglichen Teilen im Modell (${moved.join() || '–'})`); continue; }
-  const buf = M.glb(a.id, a.motion), file = join(DATA, 'media', `${a.id}.glb`);
+  const buf = M.glb(a.id, a.motion, a.hitches), file = join(DATA, 'media', `${a.id}.glb`);
   n++; bytes += buf.length;
   if (!check) writeFileSync(file, buf); else if (!existsSync(file) || !readFileSync(file).equals(buf)) errs.push(`${a.id}.glb passt nicht zu den Daten – node scripts/stage-models.mjs ausführen`);
 }

@@ -71,6 +71,7 @@
     ] },
   { "id": "rigging", "name": "Rigging & Stative", "icon": "rigging", "description": "Motorsteuerungen, Stative, Traversen und Halterungen.",
     "children": [
+      { "id": "anschlagmittel", "name": "Anschlagmittel", "description": "Rundschlingen und andere Anschlagmittel zum Befestigen von Lasten an Traversen." },
       { "id": "hebezeuge", "name": "Kettenzüge", "description": "Elektrische und handbetriebene Kettenzüge." },
       { "id": "motorsteuerung", "name": "Motorsteuerungen", "description": "Kettenzug-Steuerungen." },
       { "id": "stative", "name": "Stative", "description": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative." },

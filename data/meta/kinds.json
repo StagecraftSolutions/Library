@@ -85,6 +85,17 @@
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num" },
       { "k": "flange", "n": "Aufnahme", "t": "text" }
     ] },
+  "sling": { "n": "Anschlagmittel", "d": "Rundschlingen und Stahlseilschlingen. Jede Anschlagart in hitches hat eigene Rohre, Lastpunkte und Traglasten.", "dims": true,
+    "props": [
+      { "k": "loadKg", "n": "Traglast gerade", "u": "kg", "t": "num", "safety": true },
+      { "k": "loadBasis", "n": "Bezug der Traglast", "t": "text" },
+      { "k": "length", "n": "Nutzlänge", "u": "mm", "t": "num" },
+      { "k": "d", "n": "Durchmesser", "u": "mm", "t": "num" },
+      { "k": "core", "n": "Kern", "t": "text" },
+      { "k": "cover", "n": "Mantel", "t": "text" },
+      { "k": "minEdgeRadius", "n": "Kleinster Kantenradius", "u": "mm", "t": "num", "safety": true },
+      { "k": "tempMax", "n": "Temperatur max.", "u": "°C", "t": "num", "safety": true }
+    ] },
   "hoist": { "n": "Kettenzug", "d": "Elektrische und handbetriebene Kettenzüge zum Heben von Traversen und Lasten.", "dims": true,
     "props": [
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true },

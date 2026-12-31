@@ -6,7 +6,7 @@
   "kind": "truss",
   "manufacturer": "H.O.F. Alutec",
   "partNumber": "HOF0000017",
-  "description": "Aluminiumrohr 50 × 3 mm mit angeschweißten Schellen an beiden Enden. Sitzt schräg zwischen zwei Gurtrohren, an Würfelecken auf den freien Gurten.",
+  "description": "Aluminiumrohr 50 × 3 mm. An beiden Enden eine Halbschelle (Half Coupler) auf einem Gelenk: Beide greifen je ein Gurtrohr und drehen sich passend, so lässt sich die Aussteifung zwischen zwei Traversen spannen.",
   "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/3040/eckaussteifung-1-5-meter-50x3mm",
   "dimensions": {
     "w": null,
@@ -29,6 +29,11 @@
       "for": ["partNumber","length","tube","wall","material"],
       "ref": "Herstellerseite Eckaussteifung 1,50 m",
       "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/3040/eckaussteifung-1-5-meter-50x3mm"
+    },
+    {
+      "for": ["description"],
+      "ref": "CJS Zeichnung und Datenblatt Stabiliser Coupler 151505024H (Halbschelle der Aussteifung)",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversenzubehoer/schellen-klemmen/halbschellen/1013/cjs-halbschelle-stabiliser-anschluss-41-5mm-50mm-rohr"
     }
   ],
   "media": {
@@ -36,12 +41,42 @@
     "model": {
       "file": "hof_eckaussteifung_1500.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Schellen (Rohrlänge plus 80 mm) angenommen, Schellen für 45° gezeichnet."
+      "note": "Eigenes, vereinfachtes Modell. Halbschelle nach der Zeichnung von CJS: Rohrmitte bis Gelenk 62 mm, Gelenk bis Rohrende 32 mm (aus der Zeichnung gemessen). Gezeichnet für 45°."
     }
   },
+  "motion": [
+    {
+      "id": "schelle_a",
+      "name": "Half Coupler links",
+      "type": "hinge",
+      "origin": [43.84,-43.84,0],
+      "axis": [0,0,1],
+      "min": -30,
+      "max": 120,
+      "zero": 45,
+      "note": "Winkel zwischen Gurtrohr und Aussteifung. Grenzen angenommen."
+    },
+    {
+      "id": "schelle_b",
+      "name": "Half Coupler rechts",
+      "type": "hinge",
+      "origin": [1607.84,-43.84,0],
+      "axis": [0,0,-1],
+      "min": -30,
+      "max": 120,
+      "zero": 45,
+      "note": "Winkel zwischen Gurtrohr und Aussteifung. Grenzen angenommen."
+    }
+  ],
   "clamps": [
-    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0.707107,0.707107,0]},
-    {"id": "b", "system": "tube-50", "origin": [1580,0,0], "along": [0.707107,-0.707107,0]}
+    {"id": "a", "system": "tube-50", "part": "schelle_a", "origin": [0,0,0], "along": [0.707107,0.707107,0]},
+    {
+      "id": "b",
+      "system": "tube-50",
+      "part": "schelle_b",
+      "origin": [1651.68,0,0],
+      "along": [0.707107,-0.707107,0]
+    }
   ],
   "status": {
     "unchecked": true

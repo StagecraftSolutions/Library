@@ -1,0 +1,116 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "safetex_sx_steel_020_1m",
+  "name": "Safetex SX-STEEL 020 Rundschlinge (Steelflex) 1 m",
+  "category": "rigging/anschlagmittel",
+  "kind": "sling",
+  "manufacturer": "Safetex",
+  "partNumber": "SX-STEEL-020-02.00",
+  "description": "Schwarze Rundschlinge mit Stahlseil-Kern, 1 m Nutzlänge (Umfang 2 m). Je nach Anschlagart hängt die Last verschieden hoch.",
+  "url": "https://www.safetex.de/produkte/veranstaltungstechnik/inhalt/steelflex-rundschlingen-2/",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "loadKg": 1000,
+    "loadBasis": "DGUV, Sicherheit 10:1 (2.000 kg bei 5:1)",
+    "length": 1000,
+    "d": 28,
+    "core": "Stahlseil, endlos gelegt",
+    "cover": "Polyester, schwarz",
+    "minEdgeRadius": 6,
+    "tempMax": 150
+  },
+  "sources": [
+    {
+      "for": [
+        "partNumber",
+        "specs.loadKg",
+        "loadBasis",
+        "length",
+        "core",
+        "cover",
+        "specs.minEdgeRadius",
+        "specs.tempMax"
+      ],
+      "ref": "Herstellerseite Steelflex Rundschlingen SX-STEEL, Tabelle 2026",
+      "url": "https://www.safetex.de/produkte/veranstaltungstechnik/inhalt/steelflex-rundschlingen-2/"
+    },
+    {
+      "for": ["hitches.loadKg"],
+      "ref": "Tragfähigkeits-Etikett nach DGUV der Ausführung WLL 2000 kg, Abbildung auf der Herstellerseite",
+      "url": "https://www.safetex.de/produkte/veranstaltungstechnik/inhalt/steelflex-rundschlingen-2/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "safetex_sx_steel_020_1m.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Lage und Höhe aus der Nutzlänge für Rohr 50 mm gerechnet, Durchmesser 28 mm angenommen. Schäkel ist nicht dabei."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]},
+    {"id": "b", "system": "tube-50", "origin": [0,0,240], "along": [1,0,0]}
+  ],
+  "hang": [
+    {"id": "last", "role": "down", "origin": [0,-280,120]}
+  ],
+  "hitches": [
+    {
+      "id": "durch",
+      "name": "Durch die Traverse, über zwei Gurte",
+      "loadKg": 1400,
+      "note": "Für Vierpunkt-Traversen mit 240 mm Gurtabstand. Beide Schlaufen treffen sich mittig unter der Traverse, Traglast für 0 bis 45° Neigung.",
+      "clamps": [
+        {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]},
+        {"id": "b", "system": "tube-50", "origin": [0,0,240], "along": [1,0,0]}
+      ],
+      "hang": [
+        {"id": "last", "role": "down", "origin": [0,-280,120]}
+      ]
+    },
+    {
+      "id": "umgelegt",
+      "name": "Umgelegt über einen Gurt",
+      "loadKg": 2000,
+      "note": "Traglast für zwei senkrechte Stränge.",
+      "clamps": [
+        {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+      ],
+      "hang": [
+        {"id": "last", "role": "down", "origin": [0,-436,0]}
+      ]
+    },
+    {
+      "id": "geschnuert",
+      "name": "Geschnürt an einem Gurt",
+      "loadKg": 800,
+      "clamps": [
+        {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+      ],
+      "hang": [
+        {"id": "last", "role": "down", "origin": [0,-803,0]}
+      ]
+    },
+    {
+      "id": "gerade",
+      "name": "Gerade an einem Haken",
+      "loadKg": 1000,
+      "hang": [
+        {"id": "oben", "role": "up", "origin": [0,0,0]},
+        {"id": "last", "role": "down", "origin": [0,-1000,0]}
+      ]
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

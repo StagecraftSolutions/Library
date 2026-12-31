@@ -1021,7 +1021,7 @@ async function loadModel(a) {
   const box = document.getElementById('m3d'), m = a.media?.model, alive = () => S.id === a.id && document.getElementById('m3d') === box;
   try {
     let v;
-    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion, strands: a.strands });
+    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion, strands: a.strands, hitches: a.hitches });
     else {
       const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
       const [view, parts, cons, rp] = await Promise.all([a.view && getView(a.id), ['box', 'part'].includes(a.model3d) ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors')), a.part3d && (rackParts ??= await rmJSON('parts'))]);
@@ -1029,6 +1029,12 @@ async function loadModel(a) {
     }
     if (!v || !alive()) return;
     m3d = v;
+    if (v.hitch) {   // Anschlagart einer Schlinge, darunter Höhe und Traglast
+      const l = document.createElement('label'), info = h => [`Last ${nf(-h.hang.find(q => q.role === 'down').origin[1])} mm unter ${h.clamps ? 'der Rohrmitte' : 'dem Haken'}`, h.loadKg && `bis ${nf(h.loadKg)} kg`].filter(Boolean).join(', ');
+      l.className = 'light3d'; l.innerHTML = `Anschlagart <select>${a.hitches.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('')}</select> <output>${esc(info(a.hitches[0]))}</output>`;
+      l.querySelector('select').onchange = e => { const h = a.hitches.find(q => q.id === e.target.value); v.hitch(h.id); l.querySelector('output').textContent = info(h); };
+      document.querySelector('#m3d + .m3dbar > .light3d:has([data-light3d])').before(l);
+    }
     if (v.move) for (const j of a.motion) {   // Regler je Gelenk; Kugelgelenk und Schwanenhals: Winkel und Richtung
       const set = j.drive ? a.motion.filter(q => q.drive === j.drive) : [j]; if (set[0] !== j) continue;   // gemeinsamer Antrieb: ein Regler
       const two = j.type === 'ball' || j.type === 'flex', at = v.start?.[j.id] ?? 0, val = [0, 0], unit = j.type === 'slide' ? ' mm' : '°', zero = j.zero || 0;

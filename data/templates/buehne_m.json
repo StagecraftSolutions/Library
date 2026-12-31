@@ -53,14 +53,12 @@
     {"article":"globaltruss_8231_b","pos":[-3515,4267,-191],"rot":[0,0,0,1]},
     {"article":"globaltruss_8231_b","pos":[3275,4267,-431],"rot":[0,0,0,1]},
     {"article":"globaltruss_8231_b","pos":[3515,4267,-191],"rot":[0,0,0,1]},
-    {"article":"hof_eckaussteifung_1000","pos":[-3275,3263.32,-2515],"rot":[0,0,0.382683,0.92388]},
-    {"article":"hof_eckaussteifung_1000","pos":[-3515,3263.32,-2275],"rot":[-0.270598,-0.653281,0.270598,0.653281]},
-    {"article":"hof_eckaussteifung_1000","pos":[-3515,3263.32,2275],"rot":[0.270598,0.653281,0.270598,0.653281]},
-    {"article":"hof_eckaussteifung_1000","pos":[-3515,4057,2515],"rot":[0.380464,0.924796,0,0]},
-    {"article":"hof_eckaussteifung_1000","pos":[3275,3263.32,-2515],"rot":[0.382683,0.92388,0,0]},
-    {"article":"hof_eckaussteifung_1000","pos":[3515,3263.32,-2275],"rot":[-0.270598,-0.653281,0.270598,0.653281]},
-    {"article":"hof_eckaussteifung_1000","pos":[3515,3263.32,2275],"rot":[0.270598,0.653281,0.270598,0.653281]},
-    {"article":"hof_eckaussteifung_1000","pos":[3515,4057,2515],"rot":[0,0,0.380464,0.924796]}
+    {"article":"hof_eckaussteifung_1000","pos":[-3275,3212.62,-2515],"rot":[0,0,0.382683,0.92388]},
+    {"article":"hof_eckaussteifung_1000","pos":[-3515,3212.62,-2275],"rot":[-0.270598,-0.653281,0.270598,0.653281]},
+    {"article":"hof_eckaussteifung_1000","pos":[-3515,3212.62,2275],"rot":[0.270598,0.653281,0.270598,0.653281]},
+    {"article":"hof_eckaussteifung_1000","pos":[3275,3212.62,-2515],"rot":[0.382683,0.92388,0,0]},
+    {"article":"hof_eckaussteifung_1000","pos":[3515,3212.62,-2275],"rot":[-0.270598,-0.653281,0.270598,0.653281]},
+    {"article":"hof_eckaussteifung_1000","pos":[3515,3212.62,2275],"rot":[0.270598,0.653281,0.270598,0.653281]}
   ],
   "open": [
     {"name":"Planenträger, teleskopierbar","variant":"links","system":"tube-50","from":[-3395,4267,-2275],"to":[-3395,5057,2275],"article":"hof_planentraeger_4500_6800_links","length":4618.07},

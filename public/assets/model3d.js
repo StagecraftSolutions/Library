@@ -86,15 +86,15 @@
     })) : [];
     const image = t => t && json.textures[t.index] ? images[json.textures[t.index].source] : null;
     const parts = [];
-    const visit = (ni, parent, up) => {
-      const n = json.nodes[ni], m = mul(parent, trs(n)), node = n.extras?.motion ? n.name : up;   // beweglicher Knoten: gilt auch für seine Kinder
+    const visit = (ni, parent, up, hitch) => {
+      const n = json.nodes[ni], m = mul(parent, trs(n)), node = n.extras?.motion ? n.name : up, h = n.extras?.hitch ?? hitch;   // beweglicher Knoten: gilt auch für seine Kinder
       if (n.mesh !== undefined) for (const pr of json.meshes[n.mesh].primitives) {
         if ((pr.mode ?? 4) !== 4 || pr.attributes.POSITION === undefined) continue;
         const P = acc(pr.attributes.POSITION), idx = pr.indices !== undefined ? acc(pr.indices) : null;
         const cnt = idx ? idx.length : P.length / 3, pos = new Float32Array(cnt * 3);
         for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k; pos.set(apply(m, P[j * 3], P[j * 3 + 1], P[j * 3 + 2]), k * 3); }
         const mat = json.materials?.[pr.material], pbr = mat?.pbrMetallicRoughness, f = pbr?.baseColorFactor;
-        const part = { pos, color: f ? f.slice(0, 3) : null, node };
+        const part = { pos, color: f ? f.slice(0, 3) : null, node, hitch: h };
         if (rich) {
           const N = pr.attributes.NORMAL !== undefined && acc(pr.attributes.NORMAL), T = pr.attributes.TEXCOORD_0 !== undefined && acc(pr.attributes.TEXCOORD_0);
           part.color = (f || [1, 1, 1]).slice(0, 3).map(srgb);
@@ -104,7 +104,7 @@
         }
         parts.push(part);
       }
-      for (const c of n.children || []) visit(c, m, node);
+      for (const c of n.children || []) visit(c, m, node, h);
     };
     const scene = json.scenes?.[json.scene ?? 0];
     for (const ni of scene ? scene.nodes : (json.nodes || []).map((_, i) => i)) visit(ni, I());
@@ -158,7 +158,7 @@
         }
       }
       if (!part.strand) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lo[a]); max[a] = Math.max(max[a], hi[a]); }
-      ranges.push({ first, count: o / 3 - first, node: part.node, strand: part.strand, look: part.look, min: lo, max: hi });
+      ranges.push({ first, count: o / 3 - first, node: part.node, hitch: part.hitch, strand: part.strand, look: part.look, min: lo, max: hi });
     }
     return { P, N, C, T, count: tri * 3, min, max, ranges };
   }
@@ -204,7 +204,7 @@
     return { l, m: [...x, 0, ...y, 0, ...z, 0, ...A, 1] };
   }
 
-  async function mount(el, { url, format, up, motion = [], strands = [] } = {}) {
+  async function mount(el, { url, format, up, motion = [], strands = [], hitches = [] } = {}) {
     const fmt = format || formatOf(url);
     if (!VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
     const buf = await fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
@@ -249,10 +249,11 @@
       const m = j.type !== 'flex' ? jointMatrix(j, v) : own ? I() : bendMatrix(bendOf(j, v));   // der Hals selbst wird im Shader gebogen
       return j.parent ? mul(place(j.parent), m) : m;
     };
-    let center, half, radius;
+    let center, half, radius, hitch = hitches?.[0]?.id;   // Anschlagart: sichtbar ist nur ihr Knoten
     const measure = () => {   // Hüllquader in der aktuellen Stellung
       const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
       for (const q of g.ranges) {
+        if (q.hitch && q.hitch !== hitch) continue;
         if (q.strand) {
           const [A, B] = ['from', 'to'].map(k => apply(place(q.strand[k].part), ...q.strand[k].origin)), { l, m } = along(A, B);
           q.m = m; q.bend = null; q.count = Math.min(Math.ceil(l / q.strand.pitch), Math.ceil(q.strand.length / q.strand.pitch)) * LINK;
@@ -296,7 +297,7 @@
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
       const vp = mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv);
       gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
-      for (const q of [...g.ranges].sort((a, b) => (b.look?.alpha ?? 1) - (a.look?.alpha ?? 1))) {   // Durchsichtiges zuletzt
+      for (const q of g.ranges.filter(q => !q.hitch || q.hitch === hitch).sort((a, b) => (b.look?.alpha ?? 1) - (a.look?.alpha ?? 1))) {   // Durchsichtiges zuletzt
         // Ketten aus der Ferne verbreitern, sonst sind sie schmaler als ein Bildpunkt und reißen auf
         const wide = q.strand ? Math.max(1, 1.0 * px / q.strand.d) : 1, m = wide > 1 ? q.m.map((v, i) => i < 4 || (i > 7 && i < 12) ? v * wide : v) : q.m;
         gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
@@ -328,6 +329,7 @@
     return {
       dims, triangles: g.count / 3,
       move: motion.length ? (id, v) => { pose[id] = v; measure(); redraw(); } : null,
+      hitch: hitches?.length ? id => { hitch = id; base = 0; measure(); redraw(); } : null,
       view(name) { const v = VIEWS[name]; if (!v) return; base = 0; Object.assign(st, { yaw: v[0], pitch: v[1], zoom: 1 }); redraw(); },
     };
   }

@@ -194,7 +194,7 @@
     },
     "kind": {
       "type": "string",
-      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, speaker_mount, stand, display, computer, light, accessory, other"
+      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, speaker_mount, sling, stand, display, computer, light, accessory, other"
     },
     "area": {
       "type": "string",
@@ -819,6 +819,24 @@
           "length": { "type": "number", "exclusiveMinimum": 0, "description": "ganze Kettenlänge" },
           "from": { "$ref": "#/$defs/strandEnd" },
           "to": { "$ref": "#/$defs/strandEnd" }
+        }
+      }
+    },
+    "hitches": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Anschlagarten einer Schlinge. Die erste ist die Voreinstellung, clamps und hang des Artikels gelten für sie (docs/anschlagmittel.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "hang"],
+        "properties": {
+          "id": { "type": "string", "description": "Name des Knotens im glTF-Modell, sichtbar ist immer nur einer" },
+          "name": { "type": "string" },
+          "loadKg": { "type": "number", "exclusiveMinimum": 0, "description": "Traglast in dieser Anschlagart, nur mit Quelle (hitches.loadKg)" },
+          "note": { "type": "string" },
+          "clamps": { "$ref": "#/properties/clamps" },
+          "hang": { "$ref": "#/properties/hang" }
         }
       }
     },
