@@ -1,0 +1,165 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "martin_mac_aura",
+  "name": "Martin MAC Aura",
+  "shortName": "MAC Aura",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · Martin",
+  "manufacturer": "Martin Professional",
+  "description": "Wash-Moving-Head mit 19 RGBW-LEDs, Zoom 11 bis 58° und eigener Hintergrundbeleuchtung der Linsen (Aura).",
+  "url": "https://www.martin.com/en/products/mac-aura",
+  "dimensions": {
+    "w": 302,
+    "h": 360,
+    "d": 302
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 5.6,
+  "io": {
+    "front": null,
+    "rear": [
+      {"type": "powercon", "count": 1, "label": "Netz In"},
+      {"type": "powercon", "count": 1, "label": "Netz Out"},
+      {"type": "xlr5", "count": 1, "label": "DMX In"},
+      {"type": "xlr5f", "count": 1, "label": "DMX Out"}
+    ]
+  },
+  "specs": {
+    "powerW": 260,
+    "dmxChannels": "14 oder 25",
+    "lamp": "LED 19 × RGBW",
+    "lens": "19 Einzellinsen, Zoom 11–58°",
+    "ip": "IP20"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs","motion","beam","optics","dmx"],
+      "ref": "Open Fixture Library, Martin MAC Aura (MIT-Lizenz), nach der Martin-Anleitung UM_MACAura_EN_B",
+      "url": "https://open-fixture-library.org/martin/mac-aura"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "martin_mac_aura.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße nach der Open Fixture Library, Aufteilung, Drehpunkt und Linsen aus einem Produktfoto geschätzt. Omega-Bügel und Klammern sind angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung (Pan)",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -270,
+      "max": 270,
+      "note": "540° Gesamtweg"
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung (Tilt)",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-322,0],
+      "axis": [1,0,0],
+      "min": -26,
+      "max": 206,
+      "note": "0° waagerecht, 90° nach unten, 232° Gesamtweg. Höhe des Drehpunkts geschätzt"
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-322,106], "axis": [0,0,1], "d": 192},
+    "edge": "soft",
+    "angle": [11,58],
+    "lumens": 3850,
+    "kelvin": 10000,
+    "source": "led",
+    "assumed": ["lens"]
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "optics": {
+    "cct": [2500,10000],
+    "lamp": "LED",
+    "mix": true,
+    "strobe": true,
+    "cells": [
+      {
+        "id": "aura",
+        "name": "Aura, Fläche zwischen den Linsen",
+        "origin": [0,-322,100],
+        "size": [192,192],
+        "part": "neigung"
+      }
+    ],
+    "emitters": [
+      {"name": "Rot", "color": "#ff0000"},
+      {"name": "Grün", "color": "#00ff00"},
+      {"name": "Blau", "color": "#0000ff"},
+      {"name": "Weiß", "color": "#ffffff"}
+    ]
+  },
+  "dmx": {
+    "modes": [
+      {
+        "name": "Standard",
+        "footprint": 14,
+        "channels": [
+          {"at": [1], "attr": "Shutter1", "default": 22, "functions": [{"attr": "Shutter1", "name": "Zu", "from": 0, "to": 19},{"attr": "Shutter1", "name": "Offen", "from": 20, "to": 24},{"attr": "Shutter1Strobe", "name": "Strobe, schnell bis langsam", "from": 25, "to": 64},{"attr": "Shutter1", "name": "Offen", "from": 65, "to": 69},{"attr": "Shutter1StrobePulseOpen", "name": "Aufblenden, schnell bis langsam", "from": 70, "to": 84},{"attr": "Shutter1", "name": "Offen", "from": 85, "to": 89},{"attr": "Shutter1StrobePulseClose", "name": "Abblenden, schnell bis langsam", "from": 90, "to": 104},{"attr": "Shutter1", "name": "Offen", "from": 105, "to": 109},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, schnell bis langsam", "from": 110, "to": 124},{"attr": "Shutter1", "name": "Offen", "from": 125, "to": 129},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, schnell bis langsam", "from": 130, "to": 144},{"attr": "Shutter1", "name": "Offen", "from": 145, "to": 149},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, schnell bis langsam", "from": 150, "to": 164},{"attr": "Shutter1", "name": "Offen", "from": 165, "to": 169},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 170, "to": 184},{"attr": "Shutter1", "name": "Offen", "from": 185, "to": 189},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge zufällig, schnell bis langsam", "from": 190, "to": 204},{"attr": "Shutter1", "name": "Offen", "from": 205, "to": 209},{"attr": "Shutter1StrobePulse", "name": "Sinusförmig, schnell bis langsam", "from": 210, "to": 224},{"attr": "Shutter1", "name": "Offen", "from": 225, "to": 229},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 230, "to": 244},{"attr": "Shutter1", "name": "Offen", "from": 245, "to": 255}]},
+          {"at": [2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Zoom", "functions": [{"attr": "Zoom", "from": 0, "to": 255, "phys": [58,11]}]},
+          {"at": [4,5], "attr": "Pan", "part": "drehung", "default": 128, "functions": [{"attr": "Pan", "from": 0, "to": 255, "phys": [-270,270]}]},
+          {"at": [6,7], "attr": "Tilt", "part": "neigung", "default": 128, "functions": [{"attr": "Tilt", "from": 0, "to": 255, "phys": [-116,116]}]},
+          {"at": [8], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 9},{"name": "Reset", "from": 10, "to": 14},{"name": "Pan/Tilt normal", "from": 40, "to": 44},{"name": "Pan/Tilt schnell", "from": 45, "to": 49},{"name": "Pan/Tilt langsam", "from": 50, "to": 54},{"name": "Lüfter voll", "from": 60, "to": 64},{"name": "Lüfter geregelt", "from": 70, "to": 74},{"name": "Farben kalibriert", "from": 90, "to": 94},{"name": "Farben roh", "from": 100, "to": 104},{"name": "Dimmen schnell", "from": 110, "to": 114},{"name": "Dimmen weich", "from": 120, "to": 124},{"name": "Display beleuchten", "from": 250, "to": 255}]}]},
+          {"at": [9], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 179, "sets": [{"name": "Aus", "from": 0, "to": 9},{"name": "LEE 790 Moroccan Pink", "from": 10, "to": 14},{"name": "LEE 157 Pink", "from": 15, "to": 19},{"name": "LEE 332 Special rose Pink", "from": 20, "to": 24},{"name": "LEE 328 Follies Pink", "from": 25, "to": 29},{"name": "LEE 345 Fuchsia Pink", "from": 30, "to": 34},{"name": "LEE 194 Surprise Pink", "from": 35, "to": 39},{"name": "LEE 181 Congo Blue", "from": 40, "to": 44},{"name": "LEE 071 Tokyo Blue", "from": 45, "to": 49},{"name": "LEE 120 Deep Blue", "from": 50, "to": 54},{"name": "LEE 079 Just Blue", "from": 55, "to": 59},{"name": "LEE 132 Medium Blue", "from": 60, "to": 64},{"name": "LEE 200 Double CT Blue", "from": 65, "to": 69},{"name": "LEE 161 State Blue", "from": 70, "to": 74},{"name": "LEE 201 Full CT Blue", "from": 75, "to": 79},{"name": "LEE 202 Half CT Blue", "from": 80, "to": 84},{"name": "LEE 117 Steel Blue", "from": 85, "to": 89},{"name": "LEE 353 Lighter Blue", "from": 90, "to": 94},{"name": "LEE 118 Light Blue", "from": 95, "to": 99},{"name": "LEE 116 Medium Blue Green", "from": 100, "to": 104},{"name": "LEE 124 Dark Green", "from": 105, "to": 109},{"name": "LEE 139 Primary Green", "from": 110, "to": 114},{"name": "LEE 089 Moss Green", "from": 115, "to": 119},{"name": "LEE 122 Fern Green", "from": 120, "to": 124},{"name": "LEE 738 JAS Green", "from": 125, "to": 129},{"name": "LEE 088 Lime Green", "from": 130, "to": 134},{"name": "LEE 100 Spring Yellow", "from": 135, "to": 139},{"name": "LEE 104 Deep Amber", "from": 140, "to": 144},{"name": "LEE 179 Chrome Orange", "from": 145, "to": 149},{"name": "LEE 105 Orange", "from": 150, "to": 154},{"name": "LEE 021 Gold Amber", "from": 155, "to": 159},{"name": "LEE 778 Millennium Gold", "from": 160, "to": 164},{"name": "LEE 135 Deep Golden Amber", "from": 165, "to": 169},{"name": "LEE 164 Flame Red", "from": 170, "to": 174}]},{"attr": "ColorMacro1Rate", "name": "Farblauf", "from": 180, "to": 229, "sets": [{"name": "Schnell bis langsam", "from": 180, "to": 201},{"name": "Halt", "from": 202, "to": 207},{"name": "Rückwärts, langsam bis schnell", "from": 208, "to": 229}]},{"attr": "ColorMacro1Rate", "name": "Zufallsfarben", "from": 235, "to": 249, "sets": [{"name": "Schnell", "from": 235, "to": 239},{"name": "Mittel", "from": 240, "to": 244},{"name": "Langsam", "from": 245, "to": 249}]}]},
+          {"at": [10], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "CTC", "default": 0, "functions": [{"attr": "CTC", "name": "Aus", "from": 0, "to": 19},{"attr": "CTC", "name": "Farbtemperatur", "from": 20, "to": 255, "phys": [10000,2500]}]}
+        ]
+      },
+      {
+        "name": "Extended",
+        "footprint": 25,
+        "channels": [
+          {"at": [1], "attr": "Shutter1", "default": 22, "functions": [{"attr": "Shutter1", "name": "Zu", "from": 0, "to": 19},{"attr": "Shutter1", "name": "Offen", "from": 20, "to": 24},{"attr": "Shutter1Strobe", "name": "Strobe, schnell bis langsam", "from": 25, "to": 64},{"attr": "Shutter1", "name": "Offen", "from": 65, "to": 69},{"attr": "Shutter1StrobePulseOpen", "name": "Aufblenden, schnell bis langsam", "from": 70, "to": 84},{"attr": "Shutter1", "name": "Offen", "from": 85, "to": 89},{"attr": "Shutter1StrobePulseClose", "name": "Abblenden, schnell bis langsam", "from": 90, "to": 104},{"attr": "Shutter1", "name": "Offen", "from": 105, "to": 109},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, schnell bis langsam", "from": 110, "to": 124},{"attr": "Shutter1", "name": "Offen", "from": 125, "to": 129},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, schnell bis langsam", "from": 130, "to": 144},{"attr": "Shutter1", "name": "Offen", "from": 145, "to": 149},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, schnell bis langsam", "from": 150, "to": 164},{"attr": "Shutter1", "name": "Offen", "from": 165, "to": 169},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 170, "to": 184},{"attr": "Shutter1", "name": "Offen", "from": 185, "to": 189},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge zufällig, schnell bis langsam", "from": 190, "to": 204},{"attr": "Shutter1", "name": "Offen", "from": 205, "to": 209},{"attr": "Shutter1StrobePulse", "name": "Sinusförmig, schnell bis langsam", "from": 210, "to": 224},{"attr": "Shutter1", "name": "Offen", "from": 225, "to": 229},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 230, "to": 244},{"attr": "Shutter1", "name": "Offen", "from": 245, "to": 255}]},
+          {"at": [2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Zoom", "functions": [{"attr": "Zoom", "from": 0, "to": 255, "phys": [58,11]}]},
+          {"at": [4,5], "attr": "Pan", "part": "drehung", "default": 128, "functions": [{"attr": "Pan", "from": 0, "to": 255, "phys": [-270,270]}]},
+          {"at": [6,7], "attr": "Tilt", "part": "neigung", "default": 128, "functions": [{"attr": "Tilt", "from": 0, "to": 255, "phys": [-116,116]}]},
+          {"at": [8], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 9},{"name": "Reset", "from": 10, "to": 14},{"name": "Pan/Tilt normal", "from": 40, "to": 44},{"name": "Pan/Tilt schnell", "from": 45, "to": 49},{"name": "Pan/Tilt langsam", "from": 50, "to": 54},{"name": "Lüfter voll", "from": 60, "to": 64},{"name": "Lüfter geregelt", "from": 70, "to": 74},{"name": "Farben kalibriert", "from": 90, "to": 94},{"name": "Farben roh", "from": 100, "to": 104},{"name": "Dimmen schnell", "from": 110, "to": 114},{"name": "Dimmen weich", "from": 120, "to": 124},{"name": "Display beleuchten", "from": 250, "to": 255}]}]},
+          {"at": [9], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 179, "sets": [{"name": "Aus", "from": 0, "to": 9},{"name": "LEE 790 Moroccan Pink", "from": 10, "to": 14},{"name": "LEE 157 Pink", "from": 15, "to": 19},{"name": "LEE 332 Special rose Pink", "from": 20, "to": 24},{"name": "LEE 328 Follies Pink", "from": 25, "to": 29},{"name": "LEE 345 Fuchsia Pink", "from": 30, "to": 34},{"name": "LEE 194 Surprise Pink", "from": 35, "to": 39},{"name": "LEE 181 Congo Blue", "from": 40, "to": 44},{"name": "LEE 071 Tokyo Blue", "from": 45, "to": 49},{"name": "LEE 120 Deep Blue", "from": 50, "to": 54},{"name": "LEE 079 Just Blue", "from": 55, "to": 59},{"name": "LEE 132 Medium Blue", "from": 60, "to": 64},{"name": "LEE 200 Double CT Blue", "from": 65, "to": 69},{"name": "LEE 161 State Blue", "from": 70, "to": 74},{"name": "LEE 201 Full CT Blue", "from": 75, "to": 79},{"name": "LEE 202 Half CT Blue", "from": 80, "to": 84},{"name": "LEE 117 Steel Blue", "from": 85, "to": 89},{"name": "LEE 353 Lighter Blue", "from": 90, "to": 94},{"name": "LEE 118 Light Blue", "from": 95, "to": 99},{"name": "LEE 116 Medium Blue Green", "from": 100, "to": 104},{"name": "LEE 124 Dark Green", "from": 105, "to": 109},{"name": "LEE 139 Primary Green", "from": 110, "to": 114},{"name": "LEE 089 Moss Green", "from": 115, "to": 119},{"name": "LEE 122 Fern Green", "from": 120, "to": 124},{"name": "LEE 738 JAS Green", "from": 125, "to": 129},{"name": "LEE 088 Lime Green", "from": 130, "to": 134},{"name": "LEE 100 Spring Yellow", "from": 135, "to": 139},{"name": "LEE 104 Deep Amber", "from": 140, "to": 144},{"name": "LEE 179 Chrome Orange", "from": 145, "to": 149},{"name": "LEE 105 Orange", "from": 150, "to": 154},{"name": "LEE 021 Gold Amber", "from": 155, "to": 159},{"name": "LEE 778 Millennium Gold", "from": 160, "to": 164},{"name": "LEE 135 Deep Golden Amber", "from": 165, "to": 169},{"name": "LEE 164 Flame Red", "from": 170, "to": 174}]},{"attr": "ColorMacro1Rate", "name": "Farblauf", "from": 180, "to": 229, "sets": [{"name": "Schnell bis langsam", "from": 180, "to": 201},{"name": "Halt", "from": 202, "to": 207},{"name": "Rückwärts, langsam bis schnell", "from": 208, "to": 229}]},{"attr": "ColorMacro1Rate", "name": "Zufallsfarben", "from": 235, "to": 249, "sets": [{"name": "Schnell", "from": 235, "to": 239},{"name": "Mittel", "from": 240, "to": 244},{"name": "Langsam", "from": 245, "to": 249}]}]},
+          {"at": [10], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [11], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [13], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]},
+          {"at": [14], "attr": "CTC", "default": 0, "functions": [{"attr": "CTC", "name": "Aus", "from": 0, "to": 19},{"attr": "CTC", "name": "Farbtemperatur", "from": 20, "to": 255, "phys": [10000,2500]}]},
+          {"at": [15], "attr": "Effects1", "default": 0, "functions": [{"attr": "Effects1", "name": "Effekt 1", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 9},{"name": "Dimmer gekoppelt", "from": 10, "to": 12},{"name": "Strobe gekoppelt", "from": 13, "to": 15},{"name": "Dimmer und Strobe gekoppelt", "from": 16, "to": 18},{"name": "Aura-Farbe gekoppelt", "from": 19, "to": 21},{"name": "Aura ganz gekoppelt", "from": 22, "to": 24},{"name": "Aura-Strobe verzögert", "from": 40, "to": 42},{"name": "Strobe im Wechsel, einfach", "from": 43, "to": 45},{"name": "Strobe im Wechsel, doppelt", "from": 46, "to": 48},{"name": "Strobe im Wechsel, dreifach", "from": 49, "to": 51},{"name": "Strobe in drei Schritten", "from": 52, "to": 54},{"name": "Helligkeit im Wechsel, zufällig", "from": 61, "to": 63},{"name": "Aura blendet, Strahl blitzt", "from": 64, "to": 66},{"name": "Strahl blendet, Aura blitzt", "from": 67, "to": 69},{"name": "Aura hell, Strahl blendet", "from": 70, "to": 72},{"name": "Strahl hell, Aura blendet", "from": 73, "to": 75},{"name": "Aura-Farbe versetzt", "from": 100, "to": 102},{"name": "Farbton schimmert", "from": 109, "to": 111},{"name": "Sättigung schimmert", "from": 112, "to": 114},{"name": "Farbstrobe", "from": 127, "to": 129},{"name": "Farbstrobe versetzt", "from": 130, "to": 132},{"name": "Aura-Farbstrobe", "from": 133, "to": 135},{"name": "Aura-Farbstrobe versetzt", "from": 136, "to": 138},{"name": "Farbspitzen", "from": 139, "to": 141},{"name": "Farbe und Zoom rampenförmig zu", "from": 160, "to": 162},{"name": "Farbe und Zoom rampenförmig auf", "from": 163, "to": 165},{"name": "Farbe und Zoom weich zu", "from": 166, "to": 168},{"name": "Farbe und Zoom weich auf", "from": 169, "to": 171},{"name": "Zoom rampenförmig auf", "from": 175, "to": 177},{"name": "Zoom rampenförmig zu", "from": 178, "to": 180}]}]},
+          {"at": [16], "attr": "Effects1Adjust1", "functions": [{"attr": "Effects1Adjust1", "name": "Effekt 1 einstellen, Bedeutung je nach Effekt", "from": 0, "to": 255}]},
+          {"at": [17], "attr": "Effects2", "default": 0, "functions": [{"attr": "Effects2", "name": "Effekt 2", "from": 0, "to": 255, "sets": [{"name": "Aus", "from": 0, "to": 9},{"name": "Dimmer gekoppelt", "from": 10, "to": 12},{"name": "Strobe gekoppelt", "from": 13, "to": 15},{"name": "Dimmer und Strobe gekoppelt", "from": 16, "to": 18},{"name": "Aura-Farbe gekoppelt", "from": 19, "to": 21},{"name": "Aura ganz gekoppelt", "from": 22, "to": 24},{"name": "Aura-Strobe verzögert", "from": 40, "to": 42},{"name": "Strobe im Wechsel, einfach", "from": 43, "to": 45},{"name": "Strobe im Wechsel, doppelt", "from": 46, "to": 48},{"name": "Strobe im Wechsel, dreifach", "from": 49, "to": 51},{"name": "Strobe in drei Schritten", "from": 52, "to": 54},{"name": "Helligkeit im Wechsel, zufällig", "from": 61, "to": 63},{"name": "Aura blendet, Strahl blitzt", "from": 64, "to": 66},{"name": "Strahl blendet, Aura blitzt", "from": 67, "to": 69},{"name": "Aura hell, Strahl blendet", "from": 70, "to": 72},{"name": "Strahl hell, Aura blendet", "from": 73, "to": 75},{"name": "Aura-Farbe versetzt", "from": 100, "to": 102},{"name": "Farbton schimmert", "from": 109, "to": 111},{"name": "Sättigung schimmert", "from": 112, "to": 114},{"name": "Farbstrobe", "from": 127, "to": 129},{"name": "Farbstrobe versetzt", "from": 130, "to": 132},{"name": "Aura-Farbstrobe", "from": 133, "to": 135},{"name": "Aura-Farbstrobe versetzt", "from": 136, "to": 138},{"name": "Farbspitzen", "from": 139, "to": 141},{"name": "Farbe und Zoom rampenförmig zu", "from": 160, "to": 162},{"name": "Farbe und Zoom rampenförmig auf", "from": 163, "to": 165},{"name": "Farbe und Zoom weich zu", "from": 166, "to": 168},{"name": "Farbe und Zoom weich auf", "from": 169, "to": 171},{"name": "Zoom rampenförmig auf", "from": 175, "to": 177},{"name": "Zoom rampenförmig zu", "from": 178, "to": 180}]}]},
+          {"at": [18], "attr": "Effects2Adjust1", "functions": [{"attr": "Effects2Adjust1", "name": "Effekt 2 einstellen, Bedeutung je nach Effekt", "from": 0, "to": 255}]},
+          {"at": [19], "attr": "EffectsSync", "default": 0, "functions": [{"attr": "EffectsSync", "name": "Effekte abgleichen", "from": 0, "to": 255, "sets": [{"name": "Kein Abgleich", "from": 0, "to": 49},{"name": "Abgleich", "from": 50, "to": 50},{"name": "Abgleich versetzt, 0 bis größter Versatz", "from": 51, "to": 169},{"name": "Abgleich zufällig", "from": 170, "to": 209},{"name": "Kein Abgleich, zufällig", "from": 210, "to": 255}]}]},
+          {"at": [20], "attr": "Shutter1", "part": "aura", "default": 22, "functions": [{"attr": "Shutter1", "name": "Zu", "from": 0, "to": 19},{"attr": "Shutter1", "name": "Offen", "from": 20, "to": 24},{"attr": "Shutter1Strobe", "name": "Strobe, schnell bis langsam", "from": 25, "to": 64},{"attr": "Shutter1", "name": "Offen", "from": 65, "to": 69},{"attr": "Shutter1StrobePulseOpen", "name": "Aufblenden, schnell bis langsam", "from": 70, "to": 84},{"attr": "Shutter1", "name": "Offen", "from": 85, "to": 89},{"attr": "Shutter1StrobePulseClose", "name": "Abblenden, schnell bis langsam", "from": 90, "to": 104},{"attr": "Shutter1", "name": "Offen", "from": 105, "to": 109},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, schnell bis langsam", "from": 110, "to": 124},{"attr": "Shutter1", "name": "Offen", "from": 125, "to": 129},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, schnell bis langsam", "from": 130, "to": 144},{"attr": "Shutter1", "name": "Offen", "from": 145, "to": 149},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, schnell bis langsam", "from": 150, "to": 164},{"attr": "Shutter1", "name": "Offen", "from": 165, "to": 169},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 170, "to": 184},{"attr": "Shutter1", "name": "Offen", "from": 185, "to": 189},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge zufällig, schnell bis langsam", "from": 190, "to": 204},{"attr": "Shutter1", "name": "Offen", "from": 205, "to": 209},{"attr": "Shutter1StrobePulse", "name": "Sinusförmig, schnell bis langsam", "from": 210, "to": 224},{"attr": "Shutter1", "name": "Offen", "from": 225, "to": 229},{"attr": "Shutter1StrobeEffect", "name": "Blitzfolge, schnell bis langsam", "from": 230, "to": 244},{"attr": "Shutter1", "name": "Offen", "from": 245, "to": 255}]},
+          {"at": [21], "attr": "Dimmer", "part": "aura", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [22], "attr": "ColorMacro1", "part": "aura", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 179, "sets": [{"name": "Aus", "from": 0, "to": 9},{"name": "LEE 790 Moroccan Pink", "from": 10, "to": 14},{"name": "LEE 157 Pink", "from": 15, "to": 19},{"name": "LEE 332 Special rose Pink", "from": 20, "to": 24},{"name": "LEE 328 Follies Pink", "from": 25, "to": 29},{"name": "LEE 345 Fuchsia Pink", "from": 30, "to": 34},{"name": "LEE 194 Surprise Pink", "from": 35, "to": 39},{"name": "LEE 181 Congo Blue", "from": 40, "to": 44},{"name": "LEE 071 Tokyo Blue", "from": 45, "to": 49},{"name": "LEE 120 Deep Blue", "from": 50, "to": 54},{"name": "LEE 079 Just Blue", "from": 55, "to": 59},{"name": "LEE 132 Medium Blue", "from": 60, "to": 64},{"name": "LEE 200 Double CT Blue", "from": 65, "to": 69},{"name": "LEE 161 State Blue", "from": 70, "to": 74},{"name": "LEE 201 Full CT Blue", "from": 75, "to": 79},{"name": "LEE 202 Half CT Blue", "from": 80, "to": 84},{"name": "LEE 117 Steel Blue", "from": 85, "to": 89},{"name": "LEE 353 Lighter Blue", "from": 90, "to": 94},{"name": "LEE 118 Light Blue", "from": 95, "to": 99},{"name": "LEE 116 Medium Blue Green", "from": 100, "to": 104},{"name": "LEE 124 Dark Green", "from": 105, "to": 109},{"name": "LEE 139 Primary Green", "from": 110, "to": 114},{"name": "LEE 089 Moss Green", "from": 115, "to": 119},{"name": "LEE 122 Fern Green", "from": 120, "to": 124},{"name": "LEE 738 JAS Green", "from": 125, "to": 129},{"name": "LEE 088 Lime Green", "from": 130, "to": 134},{"name": "LEE 100 Spring Yellow", "from": 135, "to": 139},{"name": "LEE 104 Deep Amber", "from": 140, "to": 144},{"name": "LEE 179 Chrome Orange", "from": 145, "to": 149},{"name": "LEE 105 Orange", "from": 150, "to": 154},{"name": "LEE 021 Gold Amber", "from": 155, "to": 159},{"name": "LEE 778 Millennium Gold", "from": 160, "to": 164},{"name": "LEE 135 Deep Golden Amber", "from": 165, "to": 169},{"name": "LEE 164 Flame Red", "from": 170, "to": 174}]},{"attr": "ColorMacro1Rate", "name": "Farblauf", "from": 180, "to": 229, "sets": [{"name": "Schnell bis langsam", "from": 180, "to": 201},{"name": "Halt", "from": 202, "to": 207},{"name": "Rückwärts, langsam bis schnell", "from": 208, "to": 229}]},{"attr": "ColorMacro1Rate", "name": "Zufallsfarben", "from": 235, "to": 249, "sets": [{"name": "Schnell", "from": 235, "to": 239},{"name": "Mittel", "from": 240, "to": 244},{"name": "Langsam", "from": 245, "to": 249}]}]},
+          {"at": [23], "attr": "ColorAdd_R", "part": "aura", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [24], "attr": "ColorAdd_G", "part": "aura", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [25], "attr": "ColorAdd_B", "part": "aura", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]}
+        ]
+      }
+    ]
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Die Herstellerseite war beim Anlegen nicht lesbar. Alle Werte stammen aus der Open Fixture Library und sind noch nicht mit der Anleitung von Martin verglichen, die Schutzart IP20 ist angenommen. Hängt an zwei Klammern, der Bezugspunkt liegt in der Rohrmitte zwischen ihnen."
+}

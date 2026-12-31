@@ -1,0 +1,224 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cameo_zenit_w300",
+  "name": "Cameo ZENIT W300",
+  "shortName": "ZENIT W300",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · Cameo",
+  "manufacturer": "Cameo",
+  "partNumber": "CLZW300",
+  "description": "LED-Washer für außen mit 21 RGBW-LEDs zu 15 W, fester Abstrahlwinkel 21°.",
+  "url": "https://www.cameolight.com/en/wash/zenit-w300-clzw300",
+  "dimensions": {
+    "w": 377,
+    "h": 256,
+    "d": 140
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 8.2,
+  "io": {
+    "front": null,
+    "rear": [
+      {"type": "powercon", "count": 1, "label": "Netz In (TRUE1, IP65)"},
+      {"type": "powercon", "count": 1, "label": "Netz Out (TRUE1, IP65)"},
+      {"type": "xlr5", "count": 1, "label": "DMX In (IP65)"},
+      {"type": "xlr5f", "count": 1, "label": "DMX Out (IP65)"}
+    ]
+  },
+  "specs": {
+    "powerW": 300,
+    "dmxChannels": "2, 3, 4, 6, 8, 10 oder 15",
+    "lamp": "LED 21 × 15 W RGBW",
+    "lens": "21 Einzellinsen, 21°",
+    "ip": "IP65"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs"],
+      "ref": "Bedienungsanleitung D004210a, Technische Daten; Maßzeichnung 018971-2",
+      "url": "https://www.cameolight.com/en/wash/zenit-w300-clzw300"
+    },
+    {
+      "for": ["beam","optics"],
+      "ref": "Lichtmessung D004209",
+      "url": "https://www.cameolight.com/en/wash/zenit-w300-clzw300"
+    },
+    {
+      "for": ["dmx"],
+      "ref": "DMX-Tabelle D004204",
+      "url": "https://www.cameolight.com/en/wash/zenit-w300-clzw300"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "cameo_zenit_w300.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße, Kopf, Linsen und Drehpunkt nach der Maßzeichnung, Einzelheiten nach Produktfotos. Omega-Bügel und Klammer sind angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180,
+      "note": "Drehung um die Schraube der Klammer, von Hand"
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung nach unten",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-263,0],
+      "axis": [1,0,0],
+      "min": -10,
+      "max": 145,
+      "note": "0° waagerecht, 90° nach unten. Grenzen vom baugleich aufgebauten ZENIT W600 SMD übernommen"
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-263,52], "axis": [0,0,1], "d": 199},
+    "edge": "soft",
+    "angle": [21,21],
+    "lumens": 10660,
+    "kelvin": 6455,
+    "source": "led"
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "optics": {
+    "field": 40,
+    "cri": 73,
+    "lamp": "LED",
+    "mix": true,
+    "strobe": true,
+    "emitters": [
+      {"name": "Rot", "color": "#ff0000"},
+      {"name": "Grün", "color": "#00ff00"},
+      {"name": "Blau", "color": "#0000ff"},
+      {"name": "Weiß", "color": "#ffffff"}
+    ]
+  },
+  "dmx": {
+    "modes": [
+      {
+        "name": "15 Kanäle Full Access 16 Bit",
+        "description": "Geräteeinstellungen wirken, wenn der Wert 1,5 bis 5 s anliegt, danach auf 0 zurück.",
+        "footprint": 15,
+        "channels": [
+          {"at": [1,2], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [4,5], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [6,7], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [8,9], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [10,11], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]},
+          {"at": [12], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 125, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Rot", "from": 6, "to": 13},{"name": "Amber", "from": 14, "to": 21},{"name": "Warmgelb", "from": 22, "to": 29},{"name": "Gelb", "from": 30, "to": 37},{"name": "Grün", "from": 38, "to": 45},{"name": "Türkis", "from": 46, "to": 53},{"name": "Cyan", "from": 54, "to": 61},{"name": "Blau", "from": 62, "to": 69},{"name": "Lavendel", "from": 70, "to": 77},{"name": "Mauve", "from": 78, "to": 85},{"name": "Magenta", "from": 86, "to": 93},{"name": "Rosa", "from": 94, "to": 101},{"name": "Warmweiß", "from": 102, "to": 109},{"name": "Weiß", "from": 110, "to": 117},{"name": "Kaltweiß", "from": 118, "to": 125}]},{"attr": "ColorMacro1Rate", "name": "Farbwechsel", "from": 126, "to": 255, "sets": [{"name": "Halt", "from": 126, "to": 127},{"name": "Farbsprung, langsam bis schnell", "from": 128, "to": 191},{"name": "Farbüberblendung, langsam bis schnell", "from": 192, "to": 255}]}]},
+          {"at": [13], "attr": "CTC", "default": 0, "functions": [{"attr": "CTC", "name": "Aus", "from": 0, "to": 5},{"attr": "CTC", "name": "Kalt bis warm", "from": 6, "to": 255}]},
+          {"at": [14], "attr": "DimmerCurve", "default": 0, "functions": [{"attr": "DimmerCurve", "name": "Dimmerkurve", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 5},{"name": "Linear", "from": 6, "to": 63},{"name": "Exponentiell", "from": 64, "to": 127},{"name": "Logarithmisch", "from": 128, "to": 191},{"name": "S-Kurve", "from": 192, "to": 255}]}]},
+          {"at": [15], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 77},{"name": "Dimmerverhalten LED", "from": 78, "to": 79},{"name": "Dimmerverhalten Halogen", "from": 80, "to": 81},{"name": "Lüfter leise", "from": 102, "to": 103},{"name": "Lüfter automatisch", "from": 104, "to": 105},{"name": "PWM 800 Hz", "from": 124, "to": 125},{"name": "PWM 1200 Hz", "from": 126, "to": 127},{"name": "PWM 2000 Hz", "from": 128, "to": 129},{"name": "PWM 3600 Hz", "from": 130, "to": 131},{"name": "PWM 12 kHz", "from": 132, "to": 133},{"name": "PWM 25 kHz", "from": 134, "to": 135},{"name": "Display an", "from": 144, "to": 145},{"name": "Display aus", "from": 146, "to": 147},{"name": "Farben roh", "from": 206, "to": 207},{"name": "Farben ab Werk kalibriert", "from": 208, "to": 209},{"name": "Farben selbst kalibriert", "from": 210, "to": 211}]}]}
+        ]
+      },
+      {
+        "name": "10 Kanäle Full Access 8 Bit",
+        "description": "Geräteeinstellungen wirken, wenn der Wert 1,5 bis 5 s anliegt, danach auf 0 zurück.",
+        "footprint": 10,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 125, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Rot", "from": 6, "to": 13},{"name": "Amber", "from": 14, "to": 21},{"name": "Warmgelb", "from": 22, "to": 29},{"name": "Gelb", "from": 30, "to": 37},{"name": "Grün", "from": 38, "to": 45},{"name": "Türkis", "from": 46, "to": 53},{"name": "Cyan", "from": 54, "to": 61},{"name": "Blau", "from": 62, "to": 69},{"name": "Lavendel", "from": 70, "to": 77},{"name": "Mauve", "from": 78, "to": 85},{"name": "Magenta", "from": 86, "to": 93},{"name": "Rosa", "from": 94, "to": 101},{"name": "Warmweiß", "from": 102, "to": 109},{"name": "Weiß", "from": 110, "to": 117},{"name": "Kaltweiß", "from": 118, "to": 125}]},{"attr": "ColorMacro1Rate", "name": "Farbwechsel", "from": 126, "to": 255, "sets": [{"name": "Halt", "from": 126, "to": 127},{"name": "Farbsprung, langsam bis schnell", "from": 128, "to": 191},{"name": "Farbüberblendung, langsam bis schnell", "from": 192, "to": 255}]}]},
+          {"at": [8], "attr": "CTC", "default": 0, "functions": [{"attr": "CTC", "name": "Aus", "from": 0, "to": 5},{"attr": "CTC", "name": "Kalt bis warm", "from": 6, "to": 255}]},
+          {"at": [9], "attr": "DimmerCurve", "default": 0, "functions": [{"attr": "DimmerCurve", "name": "Dimmerkurve", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 5},{"name": "Linear", "from": 6, "to": 63},{"name": "Exponentiell", "from": 64, "to": 127},{"name": "Logarithmisch", "from": 128, "to": 191},{"name": "S-Kurve", "from": 192, "to": 255}]}]},
+          {"at": [10], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 77},{"name": "Dimmerverhalten LED", "from": 78, "to": 79},{"name": "Dimmerverhalten Halogen", "from": 80, "to": 81},{"name": "Lüfter leise", "from": 102, "to": 103},{"name": "Lüfter automatisch", "from": 104, "to": 105},{"name": "PWM 800 Hz", "from": 124, "to": 125},{"name": "PWM 1200 Hz", "from": 126, "to": 127},{"name": "PWM 2000 Hz", "from": 128, "to": 129},{"name": "PWM 3600 Hz", "from": 130, "to": 131},{"name": "PWM 12 kHz", "from": 132, "to": 133},{"name": "PWM 25 kHz", "from": 134, "to": 135},{"name": "Display an", "from": 144, "to": 145},{"name": "Display aus", "from": 146, "to": 147},{"name": "Farben roh", "from": 206, "to": 207},{"name": "Farben ab Werk kalibriert", "from": 208, "to": 209},{"name": "Farben selbst kalibriert", "from": 210, "to": 211}]}]}
+        ]
+      },
+      {
+        "name": "8 Kanäle 8 Bit",
+        "description": "Geräteeinstellungen wirken, wenn der Wert 1,5 bis 5 s anliegt, danach auf 0 zurück.",
+        "footprint": 8,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [5], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [6], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]},
+          {"at": [7], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 125, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Rot", "from": 6, "to": 13},{"name": "Amber", "from": 14, "to": 21},{"name": "Warmgelb", "from": 22, "to": 29},{"name": "Gelb", "from": 30, "to": 37},{"name": "Grün", "from": 38, "to": 45},{"name": "Türkis", "from": 46, "to": 53},{"name": "Cyan", "from": 54, "to": 61},{"name": "Blau", "from": 62, "to": 69},{"name": "Lavendel", "from": 70, "to": 77},{"name": "Mauve", "from": 78, "to": 85},{"name": "Magenta", "from": 86, "to": 93},{"name": "Rosa", "from": 94, "to": 101},{"name": "Warmweiß", "from": 102, "to": 109},{"name": "Weiß", "from": 110, "to": 117},{"name": "Kaltweiß", "from": 118, "to": 125}]},{"attr": "ColorMacro1Rate", "name": "Farbwechsel", "from": 126, "to": 255, "sets": [{"name": "Halt", "from": 126, "to": 127},{"name": "Farbsprung, langsam bis schnell", "from": 128, "to": 191},{"name": "Farbüberblendung, langsam bis schnell", "from": 192, "to": 255}]}]},
+          {"at": [8], "attr": "Control1", "default": 0, "functions": [{"attr": "Control1", "name": "Geräteeinstellungen", "from": 0, "to": 255, "sets": [{"name": "Keine Funktion", "from": 0, "to": 77},{"name": "Dimmerverhalten LED", "from": 78, "to": 79},{"name": "Dimmerverhalten Halogen", "from": 80, "to": 81},{"name": "Lüfter leise", "from": 102, "to": 103},{"name": "Lüfter automatisch", "from": 104, "to": 105},{"name": "PWM 800 Hz", "from": 124, "to": 125},{"name": "PWM 1200 Hz", "from": 126, "to": 127},{"name": "PWM 2000 Hz", "from": 128, "to": 129},{"name": "PWM 3600 Hz", "from": 130, "to": 131},{"name": "PWM 12 kHz", "from": 132, "to": 133},{"name": "PWM 25 kHz", "from": 134, "to": 135},{"name": "Display an", "from": 144, "to": 145},{"name": "Display aus", "from": 146, "to": 147},{"name": "Farben roh", "from": 206, "to": 207},{"name": "Farben ab Werk kalibriert", "from": 208, "to": 209},{"name": "Farben selbst kalibriert", "from": 210, "to": 211}]}]}
+        ]
+      },
+      {
+        "name": "8 Kanäle User-Calibrated 16 Bit",
+        "footprint": 8,
+        "channels": [
+          {"at": [1,2], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [3,4], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [5,6], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [7,8], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "6 Kanäle Factory-Calibrated 16 Bit",
+        "footprint": 6,
+        "channels": [
+          {"at": [1,2], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [3,4], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [5,6], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "4 Kanäle User-Calibrated 8 Bit",
+        "footprint": 4,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]},
+          {"at": [4], "attr": "ColorAdd_W", "functions": [{"attr": "ColorAdd_W", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "3 Kanäle Factory-Calibrated 8 Bit",
+        "footprint": 3,
+        "channels": [
+          {"at": [1], "attr": "ColorAdd_R", "functions": [{"attr": "ColorAdd_R", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "ColorAdd_G", "functions": [{"attr": "ColorAdd_G", "from": 0, "to": 255}]},
+          {"at": [3], "attr": "ColorAdd_B", "functions": [{"attr": "ColorAdd_B", "from": 0, "to": 255}]}
+        ]
+      },
+      {
+        "name": "3 Kanäle Color Macros",
+        "footprint": 3,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "Shutter1", "default": 0, "functions": [{"attr": "Shutter1", "name": "Offen", "from": 0, "to": 5},{"attr": "Shutter1", "name": "Zu", "from": 6, "to": 10},{"attr": "Shutter1StrobeRandomPulse", "name": "Puls zufällig, langsam bis schnell", "from": 11, "to": 33},{"attr": "Shutter1StrobeRandomPulseOpen", "name": "Aufblenden zufällig, langsam bis schnell", "from": 34, "to": 56},{"attr": "Shutter1StrobeRandomPulseClose", "name": "Abblenden zufällig, langsam bis schnell", "from": 57, "to": 79},{"attr": "Shutter1StrobeRandom", "name": "Strobe zufällig, langsam bis schnell", "from": 80, "to": 102},{"attr": "Shutter1StrobeEffect", "name": "Kurze Blitze mit Pause, 5 s bis 1 s", "from": 103, "to": 127},{"attr": "Shutter1Strobe", "name": "Strobe, unter 1 Hz bis 20 Hz", "from": 128, "to": 250, "phys": [1,20]},{"attr": "Shutter1", "name": "Offen", "from": 251, "to": 255}]},
+          {"at": [3], "attr": "ColorMacro1", "default": 0, "functions": [{"attr": "ColorMacro1", "name": "Farbvorgabe", "from": 0, "to": 125, "sets": [{"name": "Aus", "from": 0, "to": 5},{"name": "Rot", "from": 6, "to": 13},{"name": "Amber", "from": 14, "to": 21},{"name": "Warmgelb", "from": 22, "to": 29},{"name": "Gelb", "from": 30, "to": 37},{"name": "Grün", "from": 38, "to": 45},{"name": "Türkis", "from": 46, "to": 53},{"name": "Cyan", "from": 54, "to": 61},{"name": "Blau", "from": 62, "to": 69},{"name": "Lavendel", "from": 70, "to": 77},{"name": "Mauve", "from": 78, "to": 85},{"name": "Magenta", "from": 86, "to": 93},{"name": "Rosa", "from": 94, "to": 101},{"name": "Warmweiß", "from": 102, "to": 109},{"name": "Weiß", "from": 110, "to": 117},{"name": "Kaltweiß", "from": 118, "to": 125}]},{"attr": "ColorMacro1Rate", "name": "Farbwechsel", "from": 126, "to": 255, "sets": [{"name": "Halt", "from": 126, "to": 127},{"name": "Farbsprung, langsam bis schnell", "from": 128, "to": 191},{"name": "Farbüberblendung, langsam bis schnell", "from": 192, "to": 255}]}]}
+        ]
+      },
+      {
+        "name": "2 Kanäle CCT",
+        "footprint": 2,
+        "channels": [
+          {"at": [1], "attr": "Dimmer", "default": 0, "functions": [{"attr": "Dimmer", "from": 0, "to": 255}]},
+          {"at": [2], "attr": "CTC", "functions": [{"attr": "CTC", "name": "Kalt bis warm", "from": 0, "to": 255}]}
+        ]
+      }
+    ]
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße ohne Klammer. Die Linsen sind zu einer runden Fläche gleicher Größe zusammengefasst. Lichtstrom mit allen Farben, Rot 2400 lm, Grün 4000 lm, Blau 880 lm, Weiß 3754 lm. Gewicht laut Produktseite 8 kg, laut Anleitung 8,2 kg."
+}

@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'beam', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'beam', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -121,7 +121,7 @@ export function canon(a) {
   return x;
 }
 
-// Kompakte JSON-Ausgabe: Ports, Varianten und kleine Objekte in eine Zeile, Rest eingerückt.
+// Kompakte JSON-Ausgabe: Ports, Varianten, DMX-Kanäle und kleine Objekte in eine Zeile, Rest eingerückt.
 export function formatArticle(a) {
   const inline = v => JSON.stringify(v);
   const small = v => v && typeof v === 'object' && inline(v).length <= 100;
@@ -135,7 +135,8 @@ export function formatArticle(a) {
       const ks = Object.keys(v);
       if (!ks.length) return '{}';
       if (ind.length >= 4 && inline(v).length <= 70) return inline(v).replace(/,"/g, ', "').replace(/":/g, '": ');
-      return '{\n' + ks.map(k => `${ind}  ${JSON.stringify(k)}: ${fmt(v[k], ind + '  ')}`).join(',\n') + '\n' + ind + '}';
+      const lines = l => '[\n' + l.map(x => ind + '    ' + inline(x).replace(/,"/g, ', "').replace(/":/g, '": ')).join(',\n') + '\n' + ind + '  ]';
+      return '{\n' + ks.map(k => `${ind}  ${JSON.stringify(k)}: ${k === 'channels' && Array.isArray(v[k]) && v[k].length ? lines(v[k]) : fmt(v[k], ind + '  ')}`).join(',\n') + '\n' + ind + '}';
     }
     return inline(v);
   };
@@ -331,6 +332,28 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
     }
     // Sicherheitsrelevante Werte nur mit Quelle
     for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
+    if (a.optics !== undefined) {   // Licht, siehe docs/licht.md
+      const o = a.optics || {}, pair = (v, p) => { if (v !== undefined && !(Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1])) e(`${p} muss [kleinster, größter Wert] sein`); };
+      // Mit beam stehen Linse, Winkel und Lichtstrom dort und die Wege in motion. optics nennt dann nur die Fähigkeiten
+      if (a.beam) { for (const k of ['lm', 'zoom', 'edge', 'kelvin', 'beams', 'pan', 'tilt']) if (o[k] !== undefined) e(`optics.${k} steht schon in ${k === 'pan' || k === 'tilt' ? 'motion' : 'beam'}`); }
+      else for (const k of ['lm', 'zoom', 'edge', 'pan', 'tilt']) if (o[k] === undefined) e(`optics.${k} fehlt`);
+      for (const k of ['lm', 'beam', 'field', 'pan', 'tilt', 'kelvin', 'cri']) num(o[k], `optics.${k}`);
+      pair(o.zoom, 'optics.zoom'); pair(o.cct, 'optics.cct');
+      if (o.edge !== undefined && !['hart', 'weich'].includes(o.edge)) e('optics.edge muss hart oder weich sein');
+      (o.beams || []).forEach((b, i) => { if (b.part !== undefined && !a.motion?.some(j => j.id === b.part)) e(`optics.beams[${i}].part "${b.part}" gibt es nicht in motion`); });
+      (o.cells || []).forEach((c, i) => { str(c.id, `optics.cells[${i}].id`, true); if (c.part !== undefined && !a.motion?.some(j => j.id === c.part)) e(`optics.cells[${i}].part "${c.part}" gibt es nicht in motion`); });
+    }
+    if (a.dmx !== undefined && !(Array.isArray(a.dmx?.modes) && a.dmx.modes.every(m => m.name && Number.isInteger(m.footprint)))) e('dmx.modes: Liste mit name und footprint nötig');
+    // Handgepflegte Belegungen: jede Adresse genau einmal, Teil und Rad vorhanden, Bereiche lückenlos im Wertebereich
+    if (a.beam && Array.isArray(a.dmx?.modes)) for (const m of a.dmx.modes) {
+      const p = `dmx "${m.name}"`, at = (m.channels || []).flatMap(c => c.at || []), parts = [...(a.motion || []), ...(a.optics?.cells || [])].map(x => x.id), wheels = (a.optics?.wheels || []).map(w => w.name);
+      if (at.length !== m.footprint || new Set(at).size !== at.length || at.some(n => !(n >= 1 && n <= m.footprint))) e(`${p}: die Kanäle belegen nicht jede Adresse von 1 bis ${m.footprint} genau einmal`);
+      for (const c of m.channels || []) {
+        const q = `${p} Kanal ${c.at?.[0]}`; if (c.part !== undefined && !parts.includes(c.part)) e(`${q}: part "${c.part}" gibt es weder in motion noch in optics.cells`);
+        let last = -1; for (const f of c.functions || []) { if (f.from <= last || f.to < f.from || f.to > 255) e(`${q}: Bereich ${f.from}–${f.to} überschneidet sich oder liegt außerhalb von 0–255`); last = f.to; if (f.wheel !== undefined && !wheels.includes(f.wheel)) e(`${q}: Rad "${f.wheel}" fehlt in optics.wheels`);
+          let l = f.from - 1; for (const t of f.sets || []) { if (t.from <= l || t.to < t.from || t.to > f.to) e(`${q}: Bereich ${t.from}–${t.to} (${t.name}) passt nicht`); l = t.to; } }
+      }
+    }
     if (a.motion !== undefined) {
       if (!Array.isArray(a.motion) || !a.motion.length) e('motion muss eine Liste mit mindestens einem Gelenk sein');
       else a.motion.forEach((j, i) => {

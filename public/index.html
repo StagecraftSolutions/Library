@@ -480,6 +480,17 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .src b{font-weight:500;color:var(--muted)}
 .src span{overflow-wrap:anywhere}
 @media (max-width:640px){.m3d,.m3d.big{height:280px}.c3d{height:340px}.src li{grid-template-columns:1fr}.m3dbar .seg button{padding:6px 8px;letter-spacing:.02em}}
+/* ---------- Licht und DMX-Belegung (assets/light.js) ---------- */
+.gdmx{max-height:420px;overflow:auto;margin-top:10px}
+.gdmx summary{cursor:pointer}
+.gdmx .fn,.gdmx .fn ul{list-style:none;margin:4px 0;padding:0}
+.gdmx .fn li{display:grid;grid-template-columns:62px 1fr;gap:6px;padding:2px 0}
+.gdmx .fn ul{margin-left:-68px}
+.gdmx .fn b{font:12px var(--mono);color:var(--muted)}
+.slots{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 12px;padding:0;font-size:13px}
+.slots li{display:flex;align-items:center;gap:6px}
+.slots i,.slots img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);object-fit:cover} /* look-ok: runde Farb- und Gobofelder */
+.slots img{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -653,9 +664,10 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/light3d.js?v=1"></script>
-<script src="assets/model3d.js?v=10"></script>
+<script src="assets/model3d.js?v=11"></script>
 <script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
+<script src="assets/light.js?v=1"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -717,7 +729,8 @@ const statusTags = a => (a.view ? '<span class="tag" title="maßstäbliche Ansic
   + (a.open?.length ? ` <span class="tag open" title="${esc(a.open.map(openName).join(', '))}">${a.open.length} offen</span>` : '');
 
 // Offene Felder (Platzhalter) → lesbarer Name
-const OPEN = { weightKg: 'Gewicht', 'rack.depth': 'Einbautiefe', 'io.front': 'Anschlüsse vorn', 'io.rear': 'Anschlüsse hinten', 'media.image': 'Bild', 'media.front': 'Grafik vorn', 'media.rear': 'Grafik hinten', 'media.model': '3D-Modell', 'dimensions.w': 'Breite', 'dimensions.h': 'Höhe', 'dimensions.d': 'Tiefe' };
+const OPEN = { weightKg: 'Gewicht', 'rack.depth': 'Einbautiefe', 'io.front': 'Anschlüsse vorn', 'io.rear': 'Anschlüsse hinten', 'media.image': 'Bild', 'media.front': 'Grafik vorn', 'media.rear': 'Grafik hinten', 'media.model': '3D-Modell', 'dimensions.w': 'Breite', 'dimensions.h': 'Höhe', 'dimensions.d': 'Tiefe',
+  dimensions: 'Maße', specs: 'Technische Daten', motion: 'Bewegung', beam: 'Lichtaustritt', optics: 'Lichtfunktionen', dmx: 'DMX-Belegung' };
 const openName = p => OPEN[p] || (p.startsWith('specs.') ? (DB.kinds._props?.[p.slice(6)] || p.slice(6)) : p);
 const MISS = [['media.image', 'Bild'], ['media.front', 'Grafik vorn'], ['media.rear', 'Grafik hinten'], ['weightKg', 'Gewicht'], ['rack.depth', 'Einbautiefe'], ['io', 'Anschlüsse'], ['specs', 'Eigenschaften'], ['any', 'irgendein Feld']];
 const missing = (a, m) => m === 'any' ? !!a.open?.length : (a.open || []).some(p => p === m || p.startsWith(m + '.'));
@@ -1134,6 +1147,7 @@ function detail(id, push = true) {
       <section><h3>Daten</h3><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v === null ? 'open' : ''}">${esc(v === null ? OPENTXT : v)}</dd></div>`).join('')}</dl></section>
       ${specsSection(a)}
       ${loadSection(a)}
+      ${window.Light.sections(a)}
       ${sourcesSection(a)}
       ${io}${variants}
       ${a.open?.length ? `<p class="sub">Offen (${a.open.length}): ${esc(a.open.map(openName).join(', '))} – in der Artikeldatei steht dafür <code>null</code>.</p>` : ''}
