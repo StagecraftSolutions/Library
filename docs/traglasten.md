@@ -25,6 +25,8 @@ Nachweis: Wind, Schrägzug, Schwingungen und Sicherungsseile sind nicht enthalte
 
 Abstand = Lage des Lastschwerpunkts entlang `axis` ab `origin`, im Artikel gemessen. Bei `height` zählt stattdessen die Höhe des
 Anschlusses in der aktuellen Stellung. `points` sind Paare `[mm, kg]`, zwischen ihnen nennt der Hersteller nichts:
+Bei Stativen liegt der Anschluss etwas tiefer als die Höhe im Datenblatt (Einstecktiefe). `origin` gleicht das aus, zum Beispiel
+`[0,-42,0]`, sonst gilt der Wert für den vollen Auszug nie.
 
 - **Überlast:** mehr als `kg` oder mehr als der letzte erreichte Punkt.
 - **Nicht belegt:** erlaubt nach dem letzten erreichten Punkt, aber mehr als der nächste. Nicht dazwischen rechnen.

@@ -89,7 +89,7 @@
       "at": ["huelse","zapfen"],
       "use": "top",
       "kg": 30,
-      "curve": {"by": "height", "origin": [0,0,0], "axis": [0,1,0], "points": [[3700,30]]},
+      "curve": {"by": "height", "origin": [0,-42,0], "axis": [0,1,0], "points": [[3700,30]]},
       "note": "Gilt laut Hersteller auch bei vollem Auszug."
     }
   ],
