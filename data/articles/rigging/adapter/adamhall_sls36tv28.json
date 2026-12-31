@@ -1,0 +1,59 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "adamhall_sls36tv28",
+  "name": "Adam Hall SLS 36 TV 28",
+  "shortName": "SLS 36 TV 28",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Adam Hall",
+  "partNumber": "SLS36TV28",
+  "description": "Zapfenadapter: unten TV-Zapfen 28 mm für ein Lichtstativ, oben Rohr 35 mm für den Lautsprecherflansch. Stahl, verzinkt.",
+  "url": "https://www.adamhall.com/shop/ro-en/stands-tripods/accessories-for-stands-tripods/5506/sls-36-tv-28",
+  "dimensions": {
+    "w": 45,
+    "h": 190,
+    "d": 45
+  },
+  "mount": {
+    "fits": ["tv28","stand35"]
+  },
+  "weightKg": 0.821,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Zapfen 28 mm",
+    "sideB": "Rohr 35 mm",
+    "length": 190,
+    "material": "Stahl, verzinkt",
+    "loadKg": 25
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","specs.loadKg","specs.material","specs.length"],
+      "ref": "Adam Hall, Produktseite SLS 36 TV 28",
+      "url": "https://www.adamhall.com/shop/ro-en/stands-tripods/accessories-for-stands-tripods/5506/sls-36-tv-28"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "adamhall_sls36tv28.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge und Durchmesser nach Hersteller, Aufteilung der Zapfen angenommen."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "tv28", "gender": "m", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 24},
+    {
+      "id": "oben",
+      "system": "stand35",
+      "gender": "m",
+      "origin": [0,110,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

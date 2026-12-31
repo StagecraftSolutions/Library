@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_5034_b",
+  "name": "Global Truss Half Coupler mit Halbkonus 5034-B, 500 kg, schwarz",
+  "shortName": "Half Coupler Halbkonus 5034-B",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Global Truss",
+  "partNumber": "5034-B",
+  "description": "Halbschelle für Rohr Ø 48–51 mm mit Halbkonus für Traversen F31 bis F44 (nicht PL).",
+  "url": "https://im.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5034_db.pdf",
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schelle",
+    "sideA": "Halbkonus F31–F44",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "finish": "schwarz",
+    "loadKg": 500
+  },
+  "sources": [
+    {
+      "for": ["partNumber","specs.loadKg","specs.clampRange"],
+      "ref": "Global Truss, Datenblatt 5034",
+      "url": "https://im.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5034_db.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_5034_b.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Breite und Höhen nach Datenblatt, Form vereinfacht."
+    }
+  },
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Der Halbkonus hat noch keinen Andockpunkt: Die Traversen sind als ganze Vierpunkt-Verbindung erfasst, nicht je Gurt."
+}

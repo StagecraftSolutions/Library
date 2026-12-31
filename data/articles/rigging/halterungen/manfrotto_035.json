@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "manfrotto_035",
+  "name": "Manfrotto 035 Super Clamp",
+  "shortName": "Super Clamp 035",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "manufacturer": "Manfrotto",
+  "partNumber": "035",
+  "description": "Klemme für Rohr 13 bis 55 mm mit Sechskantaufnahme für Zapfen 16 mm.",
+  "url": "https://www.manfrotto.com/global-en/super-photo-clamp-without-stud-aluminium-035/",
+  "mount": {
+    "fits": ["tv16","tube-50"]
+  },
+  "weightKg": 0.43,
+  "specs": {
+    "form": "Klemme",
+    "sideA": "Aufnahme 16 mm",
+    "sideB": "Rohr 13–55 mm",
+    "clampRange": "13–55 mm",
+    "loadKg": 15
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.loadKg","specs.clampRange"],
+      "ref": "Manfrotto, Produktseite 035, Specifications",
+      "url": "https://www.manfrotto.com/global-en/super-photo-clamp-without-stud-aluminium-035/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "manfrotto_035.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form und Lage der Aufnahme angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "zapfen",
+      "system": "tv16",
+      "gender": "f",
+      "origin": [0,-72,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

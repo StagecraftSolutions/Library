@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "manfrotto_013",
+  "name": "Manfrotto 013 Doppelzapfen",
+  "shortName": "013 Doppelzapfen",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Manfrotto",
+  "partNumber": "013",
+  "description": "Zapfen 16 mm (5/8″) an beiden Enden, Gewinde 1/4″ und 3/8″. Messing.",
+  "url": "https://www.manfrotto.com/global-en/double-end-stud-1-4-20-3-8-adapter-spigot-013/",
+  "dimensions": {
+    "w": null,
+    "h": 68,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tv16"]
+  },
+  "weightKg": 0.07,
+  "specs": {
+    "form": "Zapfen",
+    "sideA": "Zapfen 16 mm, 1/4″",
+    "sideB": "Zapfen 16 mm, 3/8″",
+    "length": 68,
+    "material": "Messing",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","dimensions","specs.length","specs.material"],
+      "ref": "Manfrotto, Produktseite 013",
+      "url": "https://www.manfrotto.com/global-en/double-end-stud-1-4-20-3-8-adapter-spigot-013/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "manfrotto_013.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge nach Hersteller, Mittelstück und Nut angenommen."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "tv16", "gender": "m", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 24},
+    {"id": "oben", "system": "tv16", "gender": "m", "origin": [0,8,0], "axis": [0,1,0], "up": [0,0,1], "turns": 24}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

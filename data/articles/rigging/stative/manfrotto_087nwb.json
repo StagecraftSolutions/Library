@@ -9,6 +9,13 @@
   "partNumber": "087NWB",
   "description": "Kurbelstativ aus Stahl, zweifach ausziehbar, Höhe 1.670 bis 3.700 mm, bis 30 kg, ein Nivellierfuß, Hülse 28 mm und Zapfen 16 mm.",
   "url": "https://www.manfrotto.com/global-en/black-zinc-three-section-wind-up-stand-087nwb/",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "tv28"},
+      {"system": "tv16"}
+    ]
+  },
   "weightKg": 21.7,
   "specs": {
     "minHeight": 1670,
@@ -53,6 +60,28 @@
       "min": 0,
       "max": 1015,
       "drive": "hoehe"
+    }
+  ],
+  "dock": [
+    {
+      "id": "huelse",
+      "system": "tv28",
+      "gender": "f",
+      "part": "auszug2",
+      "origin": [0,1628,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "zapfen",
+      "system": "tv16",
+      "gender": "m",
+      "part": "auszug2",
+      "origin": [0,1628,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
     }
   ],
   "status": {

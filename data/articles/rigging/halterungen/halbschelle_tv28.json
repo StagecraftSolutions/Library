@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "halbschelle_tv28",
+  "name": "Half Coupler mit TV-Zapfen 28 mm",
+  "shortName": "Half Coupler TV 28",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "description": "Halbschelle für Rohr Ø 48–51 mm mit TV-Zapfen 28 mm nach unten.",
+  "mount": {
+    "fits": ["tv28","tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schelle",
+    "sideA": "Zapfen 28 mm",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "halbschelle_tv28.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "zapfen",
+      "system": "tv28",
+      "gender": "m",
+      "origin": [0,-46,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Allgemeines Teil ohne Hersteller, Traglast offen."
+}

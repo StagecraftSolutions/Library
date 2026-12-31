@@ -45,14 +45,25 @@
   },
   "motion": [
     {
+      "id": "schwenken",
+      "name": "Schwenken",
+      "type": "hinge",
+      "origin": [0,-45,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180,
+      "note": "Ganz drehbar um die M10-Bohrung, nach Angabe aus der Praxis."
+    },
+    {
       "id": "neigung",
       "name": "Neigung",
       "type": "hinge",
+      "parent": "schwenken",
       "origin": [0,-419,0],
       "axis": [1,0,0],
-      "min": -30,
-      "max": 30,
-      "note": "Drehpunkt nach Maßzeichnung. Grenzen angenommen, der Hersteller nennt keine."
+      "min": -180,
+      "max": 180,
+      "note": "Drehpunkt nach Maßzeichnung. Ganz drehbar um die seitlichen Bohrungen, nach Angabe aus der Praxis. Ob der Lautsprecher in jeder Stellung am Bügel vorbeikommt, ist nicht geprüft."
     }
   ],
   "dock": [

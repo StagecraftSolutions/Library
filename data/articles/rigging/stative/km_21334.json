@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_21334",
+  "name": "K&M 21334 Verlängerung M20, 500 mm",
+  "shortName": "K&M 21334",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "21334-050-55",
+  "description": "Feste Stange Ø 35 mm, 500 mm lang, unten Schraube M20, bis 50 kg.",
+  "url": "https://www.k-m.de/us/distance-and-extension-rods/21334-distance-rod-black-19-685",
+  "mount": {
+    "fits": ["thread-m20","stand35"]
+  },
+  "weightKg": 0.74,
+  "specs": {
+    "minHeight": 500,
+    "maxHeight": 500,
+    "loadKg": 50,
+    "flange": "unten Schraube M20, oben Rohr 35 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.loadKg","specs.flange"],
+      "ref": "K&M, Produktseite 21334-050-55, Technische Daten",
+      "url": "https://www.k-m.de/us/distance-and-extension-rods/21334-distance-rod-black-19-685"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_21334.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Höhen und Rohrende nach Hersteller, übrige Form angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "thread-m20",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "m",
+      "origin": [0,500,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

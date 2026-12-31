@@ -9,6 +9,12 @@
   "partNumber": "TL-A300",
   "description": "Traversen- und Line-Array-Lift mit Seilwinde und Gabeln, bis 5,80 m. 300 kg bei höchstens 50 cm Abstand der Last zur Mastachse, darüber weniger.",
   "url": "https://prolifts.es/portfolio/tl-a300/",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "truss"}
+    ]
+  },
   "weightKg": 165,
   "specs": {
     "minHeight": 1580,
@@ -89,8 +95,15 @@
       "drive": "hoehe"
     }
   ],
+  "clamps": [
+    {"id": "gabel_links", "system": "tube-50", "part": "gabel", "origin": [-155,1025,437], "along": [1,0,0]},
+    {"id": "gabel_rechts", "system": "tube-50", "part": "gabel", "origin": [155,1025,437], "along": [1,0,0]}
+  ],
+  "hang": [
+    {"id": "flugpunkt", "role": "down", "part": "gabel", "origin": [0,940,557]}
+  ],
   "status": {
     "unchecked": true
   },
-  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch."
+  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch. Flugpunkt mittig zwischen den Gabeln für Line-Arrays, dafür gehört der Flugbügel VMB FAS-01 auf die Gabeln (nicht gezeichnet). Lage von Flugpunkt und Traverse angenommen, etwa 50 cm vor der Mastachse."
 }
