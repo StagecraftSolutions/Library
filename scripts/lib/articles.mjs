@@ -177,7 +177,12 @@ export function loadAll() {
     try { views.push({ file: rel, id: basename(name, '.json'), data: readJSON(join(VIEWS, name)) }); }
     catch (e) { errors.push(`${rel}: kein gültiges JSON (${e.message})`); }
   }
-  return { models3d, taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors };
+  const templates = [], TPL = join(DATA, 'templates');
+  if (existsSync(TPL)) for (const name of readdirSync(TPL).sort()) if (name.endsWith('.json')) {
+    try { templates.push({ file: `data/templates/${name}`, id: basename(name, '.json'), data: readJSON(join(TPL, name)) }); }
+    catch (e) { errors.push(`data/templates/${name}: kein gültiges JSON (${e.message})`); }
+  }
+  return { models3d, taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors, templates };
 }
 
 // Ansicht: ein Zeichenelement pro Zeile, damit Diffs lesbar bleiben
@@ -228,7 +233,7 @@ export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {}, 
   return errs;
 }
 
-export function validate({ models3d, categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], errors = [] }) {
+export function validate({ models3d, categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], templates = [], errors = [] }) {
   const errs = [...errors, ...validateMeta({ ioTypes, connectorFaces, ioFaces, models3d })];
   const catIds = new Set(categories.filter(c => c.leaf).map(c => c.path));
   const ioSet = new Set(Object.keys(ioTypes));
@@ -532,6 +537,18 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (el.l !== undefined && typeof el.l !== 'string') e(`${s}[${i}].l muss Text sein`);
       });
     }
+  }
+  // Vorlagen: ganze Aufbauten aus Artikeln (docs/verbindungspunkte.md)
+  for (const { file, id, data: t } of templates) {
+    const e = m => errs.push(`${file}: ${m}`), vec = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
+    if (t.id !== id) e('id muss dem Dateinamen entsprechen');
+    if (typeof t.name !== 'string' || !Array.isArray(t.parts) || !t.parts.length) { e('name und parts sind Pflicht'); continue; }
+    t.parts.forEach((p, i) => {
+      if (!ids.has(p.article)) e(`parts[${i}].article "${p.article}" gibt es nicht`);
+      if (!vec(p.pos, 3)) e(`parts[${i}].pos muss [x, y, z] in mm sein`);
+      if (!vec(p.rot, 4) || Math.abs(Math.hypot(...p.rot) - 1) > .001) e(`parts[${i}].rot muss ein Quaternion [x, y, z, w] der Länge 1 sein`);
+    });
+    (t.open || []).forEach((o, i) => { if (typeof o.name !== 'string' || !vec(o.from, 3) || !vec(o.to, 3)) e(`open[${i}] braucht name, from und to`); });
   }
   return errs;
 }

@@ -37,7 +37,7 @@
     "model": {
       "file": "hof_eckaussteifung_tele_1000_1500.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Schellen: Rohrlänge plus 120 mm."
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Schellen (Rohrlänge plus 80 mm) angenommen, Schellen für 45° gezeichnet."
     }
   },
   "motion": [
@@ -53,8 +53,8 @@
     }
   ],
   "clamps": [
-    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
-    {"id": "b", "system": "tube-50", "part": "auszug", "origin": [1120,0,0], "along": [0,0,1]}
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0.707107,0.707107,0]},
+    {"id": "b", "system": "tube-50", "part": "auszug", "origin": [1080,0,0], "along": [0.707107,-0.707107,0]}
   ],
   "status": {
     "unchecked": true

@@ -14,6 +14,7 @@ ausschließlich von hier.
 | `data/articles/<bereich>/<unterkategorie>/<id>.json` | **ein Artikel pro Datei** – das ist die Datenbank |
 | `data/taxonomy.json` | Kategoriebaum (Bereich › Unterkategorie, Reihenfolge = Anzeige) |
 | `data/meta/kinds.json` | Elementtypen (19″-Gerät, Case, Rackwanne, Lautsprecher, Stativ, Kabel …) mit ihren Eigenschaften |
+| `data/templates/*.json` | Vorlagen: ganze Aufbauten aus Artikeln, z. B. ein Bühnendach |
 | `data/meta/mount-systems.json` | Einbausysteme: was passt worin (Case › 19″-Schiene › Rackwanne/Systemrahmen › Gerät) |
 | `data/media/` | eigene Bilder, Grafiken und 3D-Modelle (`media.*.file`) |
 | `data/views/<id>.json` | maßstäbliche Front-/Rückansicht eines Artikels (Zeichenelemente in mm) |
@@ -76,6 +77,7 @@ Statische JSON-Dateien unter `/api/v1/`, CORS offen, jede Antwort mit `commit` u
 | `dxf/{id}.dxf` | Einbauausschnitt eines Steckverbinders als DXF (R12, mm, Ursprung = Steckermitte; Ebenen AUSSCHNITT, BOHRUNG, FLANSCH, MITTE, ggf. BLINDPLATTE). Im Artikel: `panelCutout` mit Geometrie, Text und Pfad |
 | `articles.csv` | Tabelle (Semikolon, UTF-8 mit BOM, Dezimalkomma) |
 | `categories.json` (Baum + flache Liste mit Anzahl), `kinds.json`, `mount-systems.json`, `io-types.json`, `connector-types.json`, `connector-faces.json`, `terminations.json`, `io-faces.json`, `article.schema.json` | Stammdaten |
+| `templates.json` | Vorlagen: ganze Aufbauten mit Lage jedes Teils und Stückliste ([docs/verbindungspunkte.md](docs/verbindungspunkte.md)) |
 | `rackmanufaktur/devices.json`, `connectors.json`, `sysboxx.json`, `weights.json`, `views.json`, `parts.json`, `wiring.json`, `catalog.json` | Datenquelle von Rackmanufaktur (rack.stagecraft.solutions), Format wie früher `Rackmanufactur/data/*.json`; `parts.json` = Anschlussfelder, Blenden, Wannen, Schubladen, Cases, Zubehör – siehe unten |
 
 ## Zusammenspiel mit Rackmanufaktur

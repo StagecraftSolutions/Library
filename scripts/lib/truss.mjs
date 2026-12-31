@@ -73,10 +73,10 @@ function hook(M, c, along = [0, 0, 1], m = 'aluDark') { const a = add(c, along, 
 const PARTS = {
   Eckaussteifung(a, M) {   // Rohr entlang x zwischen zwei Schellen, Achsabstand aus clamps
     const { tube: t = 50, wall = 3 } = a.specs, [p, q] = a.clamps.map(c => c.origin), L = q[0] - p[0], move = a.motion?.[0];
-    hook(M, p); tube(M, 'aluDark', [30, 0, 0], [62, 0, 0], 16, { n: 12 });
-    if (!move) { tube(M, 'alu', [60, 0, 0], [L - 60, 0, 0], t / 2, { ri: t / 2 - wall }); }
+    hook(M, p, a.clamps[0].along); tube(M, 'aluDark', [30, 0, 0], [62, 0, 0], 16, { n: 12 });
+    if (!move) { tube(M, 'alu', [40, 0, 0], [L - 40, 0, 0], t / 2, { ri: t / 2 - wall }); }
     else { tube(M, 'alu', [60, 0, 0], [L - 90, 0, 0], t / 2, { ri: t / 2 - wall }); M.part(move.id); tube(M, 'alu', [120, 0, 0], [L - 60, 0, 0], 22.5, { ri: 19.5 }); }
-    tube(M, 'aluDark', [L - 62, 0, 0], [L - 30, 0, 0], 16, { n: 12 }); hook(M, q);
+    tube(M, 'aluDark', [L - 62, 0, 0], [L - 30, 0, 0], 16, { n: 12 }); hook(M, q, a.clamps[1].along);
     return M;
   },
   Planenträger(a, M) {   // Haken unten, Rohr 60 mm über der Mitte des Gurtrohrs

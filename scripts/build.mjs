@@ -165,12 +165,15 @@ writeFileSync(join(OUT, 'articles.csv'), '﻿' + [cols.map(c => c[0]).join(';'),
 const rm = exportRM(articles, { taxonomy: db.taxonomy, mountSystems: db.mountSystems, kinds: db.kinds, connectorTypes: db.connectorTypes, connectorFaces: db.connectorFaces, models3d: db.models3d, terminations: db.terminations, ioFaces: db.ioFaces, sysboxxMeta: readJSON(join(DATA, 'meta', 'sysboxx.json')), views: db.views, rmDrawers: readJSON(join(DATA, 'meta', 'rackmanufaktur-drawers.json')) });
 for (const [name, obj] of Object.entries(rm)) put(`rackmanufaktur/${name}.json`, obj);
 
+// Vorlagen mit Stückliste
+put('templates.json', { ...meta, templates: db.templates.map(({ data: t }) => ({ ...t, bom: Object.entries(t.parts.reduce((m, p) => (m[p.article] = (m[p.article] || 0) + 1, m), {})).map(([article, count]) => ({ article, count })) })) });
+
 put('index.json', {
   ...meta,
   count: articles.length,
   endpoints: {
     articles: 'articles.json', article: 'articles/{id}.json', view: 'views/{id}.json', dxf: 'dxf/{id}.dxf', csv: 'articles.csv', categories: 'categories.json',
-    kinds: 'kinds.json', mountSystems: 'mount-systems.json', ioTypes: 'io-types.json', connectorTypes: 'connector-types.json', connectorFaces: 'connector-faces.json', terminations: 'terminations.json', ioFaces: 'io-faces.json', schema: 'article.schema.json',
+    kinds: 'kinds.json', mountSystems: 'mount-systems.json', ioTypes: 'io-types.json', connectorTypes: 'connector-types.json', connectorFaces: 'connector-faces.json', terminations: 'terminations.json', ioFaces: 'io-faces.json', templates: 'templates.json', schema: 'article.schema.json',
     rackmanufaktur: Object.fromEntries(Object.keys(rm).map(k => [k, `rackmanufaktur/${k}.json`])),
   },
 });
