@@ -7,14 +7,14 @@
   "kind": "hoist",
   "manufacturer": "ChainMaster",
   "partNumber": "CM-960253",
-  "description": "Elektrokettenzug 250 kg nach D8 Plus, 4 m/min, einsträngig, 18 m Kette, Direktsteuerung mit CEE 16 A 4-polig.",
-  "url": "https://ltb.no/media/multicase/documents/chainmaster/ds_ch_d8plus_lk_sb1.1-81u_250kg_4m_1f_400v-50hz_dc.pdf",
+  "description": "Elektrokettenzug 250 kg nach D8 Plus, 4 m/min, einsträngig, 18 m Kette, Schützsteuerung im Gehäuse.",
+  "url": "https://chainmaster.de/wp-content/uploads/2025/06/DS_CH_D8PLUS_LK_SB1.1-81_250kg_4m_1f_400V-50Hz_CCAC-24.pdf",
   "dimensions": {
-    "w": 309,
+    "w": 443,
     "h": null,
     "d": 220
   },
-  "weightKg": 19.3,
+  "weightKg": 21.3,
   "specs": {
     "loadKg": 250,
     "hoistClass": "D8 Plus",
@@ -23,10 +23,10 @@
     "falls": 1,
     "chain": "4 × 12 mm, EN 818-7",
     "chainGM": 350,
-    "bodyKg": 13,
+    "bodyKg": 15,
     "powerW": 180,
-    "control": "Direktsteuerung",
-    "plug": "CEE 16 A 4-polig",
+    "control": "Schützsteuerung",
+    "plug": "Harting 6-polig oder 2 × CEE 16 A 4-polig",
     "ip": "IP55"
   },
   "sources": [
@@ -47,8 +47,8 @@
         "partNumber",
         "specs.plug"
       ],
-      "ref": "ChainMaster, Produktdatenblatt SB1.1/81U 250 kg D8Plus, Rev. 1.2, Abschnitte 2.1 und 3.1",
-      "url": "https://ltb.no/media/multicase/documents/chainmaster/ds_ch_d8plus_lk_sb1.1-81u_250kg_4m_1f_400v-50hz_dc.pdf"
+      "ref": "ChainMaster, Produktdatenblatt SB1.1/81 250 kg D8Plus, Rev. 1.3, Abschnitte 2.1 und 3.1",
+      "url": "https://chainmaster.de/wp-content/uploads/2025/06/DS_CH_D8PLUS_LK_SB1.1-81_250kg_4m_1f_400V-50Hz_CCAC-24.pdf"
     }
   ],
   "media": {
@@ -85,11 +85,11 @@
       "pitch": 12,
       "length": 18000,
       "from": {"origin": [0,-186,0]},
-      "to": {"part": "koerper", "origin": [0,-226,0]}
+      "to": {"part": "koerper", "origin": [0,-216.5,0]}
     }
   ],
   "status": {
     "unchecked": true
   },
-  "notes": "Gewicht mit 18 m Kette, gerechnet aus 13 kg Körper und 0,35 kg/m Kette. Die Ausführung mit Schützsteuerung (SB1.1/81) wiegt 15 kg ohne Kette und ist 443 mm breit."
+  "notes": "Gewicht mit 18 m Kette, gerechnet aus 15 kg Körper und 0,35 kg/m Kette. Die Artikelnummer gilt im Datenblatt für den Grundzug und ist bei der Ausführung Ultra dieselbe. Die Ausführung mit Direktsteuerung heißt Ultra und ist ein eigener Artikel."
 }

@@ -166,7 +166,7 @@ const rm = exportRM(articles, { taxonomy: db.taxonomy, mountSystems: db.mountSys
 for (const [name, obj] of Object.entries(rm)) put(`rackmanufaktur/${name}.json`, obj);
 
 // Vorlagen mit Stückliste
-put('templates.json', { ...meta, templates: db.templates.map(({ data: t }) => ({ ...t, bom: Object.entries(t.parts.reduce((m, p) => (m[p.article] = (m[p.article] || 0) + 1, m), {})).map(([article, count]) => ({ article, count })) })) });
+put('templates.json', { ...meta, templates: db.templates.map(({ data: t }) => ({ ...t, bom: Object.entries([...t.parts, ...(t.open || []).filter(o => o.article)].reduce((m, p) => (m[p.article] = (m[p.article] || 0) + 1, m), {})).map(([article, count]) => ({ article, count })) })) });
 
 put('index.json', {
   ...meta,
