@@ -12,10 +12,10 @@ export const MATERIALS = {
   schwarzstahl: { color: [.013, .0135, .0145], rough: .38, metal: .2 }, schraube: { color: [.02, .02, .022], rough: .3, metal: .2 }, chrom: { color: [.45, .46, .48], rough: .24, metal: .62 }, silber: { color: [.42, .43, .45], rough: .36, metal: .35 },
   messing: { color: [.5, .36, .14], rough: .3, metal: .5 }, orange: { color: [.45, .13, .02], rough: .6 },
   // durchsichtig gezeichnet, damit die Anschlüsse dahinter zu sehen sind
-  stoff_klar: { map: 'stoff.jpg', rough: 1, tile: 26, alpha: .45 }, gummi_klar: { color: [.02, .02, .021], rough: .8, alpha: .35 },
+  stoff_klar: { map: 'stoff.jpg', rough: 1, tile: 26, alpha: .3 }, gummi_klar: { color: [.02, .02, .021], rough: .8, alpha: .35 },
   rot: { color: [.55, .02, .02], rough: .3 }, gruen: { color: [.04, .4, .12], rough: .3 }, gelb: { color: [.6, .42, .03], rough: .3 }, weiss: { color: [.7, .7, .7], rough: .5 },
   schild_dunkel: { map: 'schild_dunkel.png', rough: .45 }, schild_schiefer: { map: 'schild_schiefer.png', rough: .4 }, schild_silber: { map: 'schild_silber.png', rough: .35 },
-  feld_x205: { map: 'feld_x205.png', rough: .55 }, feld_x206: { map: 'feld_x206.png', rough: .55 }, feld_s118r: { map: 'feld_s118r.png', rough: .55 },
+  feld_x205: { map: 'feld_x205.png', rough: .55 }, feld_x206: { map: 'feld_x206.png', rough: .55 }, feld_s118r: { map: 'feld_s118r.png', rough: .55 }, feld_s118r_io: { map: 'feld_s118r_io.png', rough: .55 }, feld_l208_io: { map: 'feld_l208_io.png', rough: .55 }, feld_l208_netz: { map: 'feld_l208_netz.png', rough: .55 },
 };
 const start = M => new Solid(M, Object.fromEntries(Object.entries(MATERIALS).map(([k, m]) => [k, m.tile])));
 const mirror = p => [...p, ...p.toReversed().map(([u, v, ...r]) => [-u, v, ...r])];   // rechte Hälfte → ganzer Umriss
@@ -66,6 +66,8 @@ const back = (S, z) => {
     powerOut: (rx, y, s, r = 14.4) => { const L = local(rx, y, 0), k = r / 14.4; ring('schwarzstahl', rx, y, r, 11 * k, 3.6); D('dunkel', rx, y, 11.1 * k, .8, 28); for (const w of [0, 180]) L.turn('dunkel', [[-2, 10.8 * k], [2, 10.8 * k], [2, 12.4 * k], [-2, 12.4 * k]], w, 3.65); L.turn('silber', [[-3, 10.6 * k], [3, 10.6 * k], [3, 11.4 * k], [-3, 11.4 * k]], 0, 3.8); for (const w of [-90, 90]) L.turn('orange', [[-2.2, 8.9 * k], [2.2, 8.9 * k], [2.2, 9.7 * k], [-2.2, 9.7 * k]], w, 1.6);
       ring('kunststoff', rx, y, 7.9 * k, 6.3 * k, 3.4); ring('kunststoff', rx, y, 2.9 * k, 1.7 * k, 3.4); for (const w of [0, 120, 240]) L.turn('kunststoff', [[-.55, 2.6 * k], [.55, 2.6 * k], [.55, 6.5 * k], [-.55, 6.5 * k]], w, 3.2); if (s) for (const v of [-1, 1]) screw(S, 'z', P(rx + s * 12, y + v * 12), z, -1, 2.6); },
     knob: (rx, y, r = 4) => { D('silber', rx, y, r, 2.4, 20, .5); B('dunkel', rx - r * .8, y - .5, rx + r * .8, y + .5, 2.5); }, fuse: (rx, y, r = 7) => { D('kunststoff', rx, y, r, 3, 24, .8); D('gummi', rx, y, r * .72, 4.6, 24, .6); B('dunkel', rx - r * .5, y - .7, rx + r * .5, y + .7, 4.7); },
+    button: (rx, y) => { B('dunkel', rx - 5.7, y - 3.1, rx + 5.7, y + 3.1, .5); B('griffschale', rx - 5.1, y - 2.5, rx + 5.1, y + 2.5, 3, .4); },
+    miniUsb: (rx, y) => { B('silber', rx - 4.2, y - 2.6, rx + 4.2, y + 2.6, .8); B('dunkel', rx - 3.4, y - 1.8, rx + 3.4, y + 1.8, .9); B('kunststoff', rx - 2.4, y - .5, rx + 2.4, y + .5, 1); },
     usb: (rx, y, m) => { B('silber', rx - 6, y - 6, rx + 6, y + 6, .8); B(m, rx - 4.6, y - 4.6, rx + 4.6, y + 4.6, 1.2); B('dunkel', rx - 2.4, y - 2.6, rx + 2.4, y + 2, 1.3); },
   };
 };
@@ -73,6 +75,12 @@ const countersunk = (S, axis, c, t, dir, r) => { S.disc('schraube', axis, c, r, 
 // Gewinde in der Mitte einer Platte
 const thread = (S, c, y, dir, r) => { const p = [[r + 2, y - dir * .2], [r + 2, y], [r, y]]; S.lathe('silber', 'y', c, dir > 0 ? p : p.reverse(), 24); const q = [[r, y], [r, y - dir * 6], [0, y - dir * 6]]; S.lathe('dunkel', 'y', c, dir > 0 ? q : q.reverse(), 24); };
 
+// powerCON TRUE1 Ein- und Ausgang im Gummirahmen, Gummikappen durchsichtig. up: Rahmen steht hochkant, Kappen hängen links; sonst liegend, Kappen unten
+function mains(S, B, z, cx, cy, up, h) {
+  const f = (a, b, r = 0) => up ? [-(cx + b), cy - a, r] : [-(cx + a), cy + b, r], rect = (a, b, r) => [f(-a, -b, r), f(a, -b, r), f(a, b, r), f(-a, b, r)], at = a => { const [x, y] = f(a, -.5); return [-x, y]; };
+  S.extrude('gummi', 'z', rect(35.4, 23.2, 9), z - h, z, { e: [Math.min(2, h / 2), 0], caps: [1, 0], holes: [rect(30, 18.5, 6)] }); B.powerIn(...at(-15), 0); B.powerOut(...at(14.6), 0);
+  for (const a of [-15, 14.6]) { const p = [f(a - 8, -22.5), f(a + 8, -22.5), f(a + 8, -10.5)]; for (let i = 0; i <= 16; i++) { const w = (-40 + 260 * i / 16) * Math.PI / 180; p.push(f(a + 13.4 * Math.cos(w), -.5 + 13.4 * Math.sin(w))); } p.push(f(a - 8, -10.5)); S.extrude('gummi_klar', 'z', p, z - h - 1.5, z - h, { caps: [1, 0] }); }
+}
 // ---------- VIO X205: 150 × 485 × 240 ----------
 function x205(a, M) {
   const S = start(M), { h, d } = a.dimensions, D = d / 2, top = [[75, D, 4], [75, 105], [55.5, -D, 5]];
@@ -144,12 +152,18 @@ function l208(a, M) {
   S.extrude('lack', 'x', [[-134, top(-134)], [163, 127, 4], [182, 126.6, 3], [182, -126.6, 3], [163, -127, 4], [-134, -101.4]], -IN, IN);
   S.extrude('lack', 'y', [[-285, -124], [-285, -D + .6], [-136, -D + .6, 6], [-82, -141, 14], [82, -141, 14], [136, -D + .6, 6], [285, -D + .6], [285, -124]], 84, 100, { e: [2.5, 4], warp: ([x, y, z]) => [x, y + top(Math.min(z, -133)) - 100, z] });   // Dach über der Rückseite
   S.box('kunststoff', -268, -92, -135.4, 268, 86, -133); for (const s of [-1, 1]) S.box('dunkel', Math.min(s * 230, s * 268), -76, -136, Math.max(s * 230, s * 268), 80, -135);
+  // Verstärkerfeld hinter den Regenklappen: Netz links, Signal rechts (von hinten), Lage nach Handbuch und Maßzeichnung
+  const z = -135.8, B = back(S, z); S.box('blech', -210, -80, z + .1, 210, 64, -135); S.decal('feld_l208_io', -1, 88, -80, 210, 64, z); S.decal('feld_l208_netz', -1, -210, -80, -133, 64, z);
+  B.B('dunkel', -133, -63, 87, 45, .3); for (let i = 0; i < 12; i++) B.B('rippen', -133, -62 + i * 9.5, 87, -59 + i * 9.5, 3); B.screws([-202.5, -101, 100.4, 200.8].flatMap(x => [[x, 55], [x, -71.5]]).concat([[200.8, -8.7]]), 3.6);
+  B.xlrF(136.4, 24.7, 1); B.xlrM(136.4, -.5, 1); B.ether(170.7, 24.7, 1); B.ether(170.7, -.7, 1); ['rot', 'gruen', 'gelb', 'gruen'].forEach((m, i) => B.led(m, 104.6, 34.8 - i * 5.1)); B.led('gelb', 160.5, -17.7); B.led('gruen', 160.5, -22.9); B.led('gruen', 160.5, -34.8);
+  for (const [x, y] of [[104.6, -.5], [104.6, -49.5], [130.7, -49.5]]) B.knob(x, y, 4.2); B.miniUsb(150, -51.2); B.screws([[113, 41.5], [164.5, 41.5], [89.5, 21.2], [190, 21.2], [90, -9], [89.5, -39.2], [190, -39.2], [113, -59.4], [164.5, -59.4]], 2.6);
+  B.fuse(-167, 21.5, 6.5); mains(S, B, z, -178.2, -27.3, true, 4);
   // Stoffklappen über den Anschlüssen, leicht faltig
   const cloth = (x0, x1, y0, y1, z, amp, k) => { const n = 22, m = 16, f = (i, j) => { const u = i / n, v = j / m, b = Math.min(1, 6 * Math.min(u, 1 - u)); return [x0 + (x1 - x0) * u, y1 + (y0 - y1) * v, z - amp * b * (v * .9 + .25) * (1 + .3 * Math.sin(u * 9 + k + v * 2.4) + .22 * Math.sin(u * 4 - v * 6 + k * 2))]; };
     const nrm = (i, j) => { const A = f(Math.min(n, i + 1), j), B = f(Math.max(0, i - 1), j), C = f(i, Math.min(m, j + 1)), E = f(i, Math.max(0, j - 1)), p = A.map((v, q) => v - B[q]), r = C.map((v, q) => v - E[q]), o = [p[1] * r[2] - p[2] * r[1], p[2] * r[0] - p[0] * r[2], p[0] * r[1] - p[1] * r[0]]; return o[2] < 0 ? o : o.map(v => -v); };
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) S.quad(i % (n - 1) && j % (m - 1) ? 'stoff_klar' : 'stoff', [f(i, j), f(i + 1, j), f(i + 1, j + 1), f(i, j + 1)], [nrm(i, j), nrm(i + 1, j), nrm(i + 1, j + 1), nrm(i, j + 1)]);
     for (const [i0, i1] of [[0, 1], [n, n - 1]]) for (let j = 0; j < m; j++) { const p = f(i0, j), q = f(i0, j + 1); S.quad('stoff_klar', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [i0 ? 1 : -1, 0, 0]); } for (let i = 0; i < n; i++) { const p = f(i, m), q = f(i + 1, m); S.quad('stoff_klar', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [0, -1, 0]); } };
-  cloth(-52, 52, -62, 82, -137, 2, 1); for (const s of [-1, 1]) cloth(Math.min(s * 50, s * 221), Math.max(s * 50, s * 221), -98, 83, -141, 9, s * 2 + 3); S.box('gummi', -48, -90, -139, 48, -64, -135, 1);
+  cloth(-52, 52, -62, 82, -139.5, 1.5, 1); for (const s of [-1, 1]) cloth(Math.min(s * 50, s * 221), Math.max(s * 50, s * 221), -98, 83, -141, 9, s * 2 + 3); S.box('gummi', -48, -90, -141.5, 48, -64, -135, 1);
   // Rigging hinten: zwei Bleche mit Lochreihen für die Winkel, Steckbolzen
   const rig = [[-130, 99.5], [-160, 97, 3], [-187, 93, 6], [-187, 16, 4], [-181, -6, 6], [-188, -44, 6], [-190, -92, 9], [-172, -99, 6], [-130, -101]], HOLES = [...[82, 70, 57.5, 45, 33].map(y => [-177, y]), ...[85, 73, 61, 48.5, 36, 24].map(y => [-162, y]), [-186.5 + 4, -73]];
   for (const s of [-1, 1]) S.extrude('schwarzstahl', 'x', rig, s > 0 ? 5 : -10, s > 0 ? 10 : -5, { holes: HOLES.map(([z, y]) => Array.from({ length: 10 }, (_, i) => [z + 4.4 * Math.cos(i * .2 * Math.PI), y + 4.4 * Math.sin(i * .2 * Math.PI)])) });
@@ -201,12 +215,15 @@ function s118r(a, M) {
   for (const x of [-68, 52]) for (const y of [338, 257, 177, 97]) screw(S, 'z', [-x, y], z - 3, -1, 4); B.screws([[-88, 257], [88, 257], [-88, 138], [88, 138], [-88, 23], [1, 23], [1, 43], [88, 23]], 3);
   for (let i = 0; i < 15; i++) for (const [y0, y1] of [[64.6, 81], [44.6, 61.8], [27.5, 41.8]]) B.B('dunkel', -81 + i * 5, y0, -78.6 + i * 5, y1, .4); B.fuse(3, 71, 6.2);
   // Netz: powerCON Ein- und Ausgang im Gummirahmen, Gummikappen durchsichtig
-  S.extrude('gummi', 'z', [[-85.4, 19.5, 9], [-14.6, 19.5, 9], [-14.6, 65.8, 9], [-85.4, 65.8, 9]], z - 6, z, { e: [2, 0], caps: [1, 0], holes: [[[-80, 24, 6], [-20, 24, 6], [-20, 61, 6], [-80, 61, 6]]] });
-  B.powerIn(35, 42, 0); B.powerOut(64, 42, 0); B.D('weiss', 48.5, 57, 1.8, .6, 14);
-  for (const x of [35, 64]) { const p = [[-(x - 8), 20], [-(x + 8), 20], [-(x + 8), 32]]; for (let i = 0; i <= 16; i++) { const w = (-40 + 260 * i / 16) * Math.PI / 180; p.push([-(x + 13.4 * Math.cos(w)), 42 + 13.4 * Math.sin(w)]); } p.push([-(x - 8), 32]); S.extrude('gummi_klar', 'z', p, z - 7.5, z - 5, { caps: [1, 0] }); }
+  mains(S, B, z, 50, 42.6, false, 6); B.D('weiss', 48.5, 57, 1.8, .6, 14);
+  // Anschlussfeld hinter der Regenklappe, Lage nach dem Bedienfeld im Handbuch
+  S.decal('feld_s118r_io', -1, -95, 356, 95, 508, z); S.extrude('kunststoff', 'z', [[86.3, 452.4, 2], [86.3, 507, 2], [-20.5, 507, 2], [-20.5, 452.4, 2]], z - .2, z, { caps: [0, 0] });
+  B.ether(-37.9, 479.3, 0); B.ether(-11.3, 479.3, 0); B.xlrF(36.3, 480.9, 0); B.xlrM(67.8, 479.9, 0); B.led('gruen', -71.1, 469.8); B.led('gelb', -64.7, 469.8); B.led('gelb', -58.4, 469.8);
+  B.knob(-66.5, 433, 4.6); B.knob(-44.1, 433, 4.6); B.knob(67.8, 418.2, 4.6); B.knob(67.8, 388.1, 4.6); B.button(-15.5, 434.4); B.button(33, 434.4); B.button(67.8, 445.5); B.button(-15.7, 405.7); B.led('gelb', 21.7, 434.4); B.led('gelb', -15.5, 413.2); B.usb(-66.5, 408, 'dunkel');
+  ['rot', 'gruen', 'gelb', 'gruen'].forEach((m, i) => B.led(m, 21.7, 405.8 - i * 6.24)); B.screws([[-81.6, 480.6], [11.4, 480], [-55.4, 424.5], [57.6, 445.5], [38.9, 362.3]], 3);
   // Regenklappe oben, durchsichtig
   S.extrude('stoff_klar', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D, 360, 3], [-D + 7, 356], [R, 360]], -90, 90, { caps: [0, 0] });
-  for (const [x0, x1] of [[-94, -90], [90, 94]]) S.extrude('stoff', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D, 360, 3], [-D + 7, 356], [R, 360]], x0, x1); S.box('stoff', -90, 357, -D + .6, 90, 366, -D + 4); S.box('blech', -95, 412, R - .5, 95, h - 9, R + 1);
+  for (const [x0, x1] of [[-94, -90], [90, 94]]) S.extrude('stoff', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D, 360, 3], [-D + 7, 356], [R, 360]], x0, x1); S.box('stoff', -90, 357, -D + .6, 90, 366, -D + 4); 
   return M;
 }
 export const SPEAKERS = { dbtechnologies_vio_x205: x205, dbtechnologies_vio_x206: x206, dbtechnologies_vio_l208: l208, dbtechnologies_vio_s118r: s118r };

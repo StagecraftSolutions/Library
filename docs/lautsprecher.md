@@ -15,9 +15,10 @@ liegen nicht im Repo: Ihre Nutzungsbedingungen erlauben keine Weitergabe. Logos 
 - **Lochblech:** Jede Lochspalte ist ein Streifen mit gekachelter Lochzelle, Teilung 8,2 mm (X205), 9,2 mm (X206, S118R) und
   9,6 mm (L208), aus Fotos gemessen. Aus der Ferne wird die Fläche geschlossen dunkel, statt zu flimmern oder zu verschwinden.
 - **Anschlüsse:** Bausteine `ether`, `xlrF`, `xlrM`, `powerIn`, `powerOut` in `back()`. Entriegelungen zeigen beim X206 nach oben, beim X205
-  nach rechts, beides nach Foto und Zeichnung. S118R: Netz Ein- und Ausgang unten nach Foto, die Buchsenform vom X206 übernommen.
+  nach rechts, beides nach Foto und Zeichnung. Bei L208 und S118R stammen Art und Lage aus den Bedienfeldern im Handbuch (Rev. 1.2): L208 von hinten
+  links Netz, rechts Signal (Entriegelung rechts), S118R oben Signal (Entriegelung oben), unten Netz. Netz ist dort powerCON TRUE1.
+  Den Maßstab der Handbuchbilder liefern Schachtmaß und Gummirahmen, Lage auf etwa 2 mm genau.
 - **Regenklappen und Gummikappen:** durchsichtig (`alpha` in `MATERIALS`, glTF `BLEND`), damit man die Anschlüsse dahinter sieht.
-  **Offen:** Hinter den Klappen von L208 und S118R sind noch keine Anschlüsse gezeichnet, es fehlt eine Vorlage mit offener Klappe.
 - **Nicht gezeichnet:** Seriennummern, Prüfzeichen, Herstelleranschrift, Sicherungsseile der Bolzen, Teile hinter dem Schaumstoff.
 
 ## Ursprung
