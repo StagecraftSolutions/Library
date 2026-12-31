@@ -178,6 +178,8 @@ function l208(a, M) {
   }
   grille(S, { x0: -256, x1: 256, y0: -125.6, y1: 125.6, z: D - 3.4, depth: 11, pitch: 9.6, edge: 3, free: [[-249, -20, -151, 26], [151, -20, 249, 26]] });
   for (const [k, x0] of [[0, -243], [1, 157]]) { S.extrude('blech', 'z', [[x0 - 5, -13.5, 5], [x0 + 91, -13.5, 5], [x0 + 91, 20.5, 5], [x0 - 5, 20.5, 5]], D - 4, D - 1.2, { e: [0, 2] }); plate(S, 'schild_schiefer', k, x0 + 2, -7.5, x0 + 84, 14.5, D - 2, D); }
+  S.box('schwarzstahl', -4, 60, -181, 4, H, -160);   // Arm des Elements darüber, er steckt zwischen den Blechen
+  M.part('winkel'); M.box('black', -4, -H, -181, 4, -96, -160);   // eigener Arm zum Element darunter
   return M;
 }
 // ---------- VIO S118R: 720 × 520 × 695 ----------
