@@ -10,6 +10,9 @@ export const MATERIALS = {
   gitter: { map: 'gitter.png', rough: .5, mask: true }, blech: { color: [.026, .027, .029], rough: .5 }, dunkel: { color: [.004, .004, .0045], rough: .9 },
   kunststoff: { color: [.0145, .015, .016], rough: .5 }, griffschale: { color: [.0075, .0077, .0082], rough: .7 }, gummi: { color: [.009, .009, .0095], rough: .85 }, stoff: { map: 'stoff.jpg', rough: 1, tile: 26 }, rippen: { color: [.05, .051, .055], rough: .42, metal: .1 },
   schwarzstahl: { color: [.013, .0135, .0145], rough: .38, metal: .2 }, schraube: { color: [.02, .02, .022], rough: .3, metal: .2 }, chrom: { color: [.45, .46, .48], rough: .24, metal: .62 }, silber: { color: [.42, .43, .45], rough: .36, metal: .35 },
+  messing: { color: [.5, .36, .14], rough: .3, metal: .5 }, orange: { color: [.45, .13, .02], rough: .6 },
+  // durchsichtig gezeichnet, damit die Anschlüsse dahinter zu sehen sind
+  stoff_klar: { map: 'stoff.jpg', rough: 1, tile: 26, alpha: .45 }, gummi_klar: { color: [.02, .02, .021], rough: .8, alpha: .35 },
   rot: { color: [.55, .02, .02], rough: .3 }, gruen: { color: [.04, .4, .12], rough: .3 }, gelb: { color: [.6, .42, .03], rough: .3 }, weiss: { color: [.7, .7, .7], rough: .5 },
   schild_dunkel: { map: 'schild_dunkel.png', rough: .45 }, schild_schiefer: { map: 'schild_schiefer.png', rough: .4 }, schild_silber: { map: 'schild_silber.png', rough: .35 },
   feld_x205: { map: 'feld_x205.png', rough: .55 }, feld_x206: { map: 'feld_x206.png', rough: .55 }, feld_s118r: { map: 'feld_s118r.png', rough: .55 },
@@ -42,14 +45,26 @@ function screw(S, axis, c, t, dir, r, m = 'schraube') { S.disc(m, axis, c, r, t 
 const back = (S, z) => {
   const P = (rx, y) => [-rx, y], D = (m, rx, y, r, h, n = 20, e = 0, from = 0) => S.disc(m, 'z', P(rx, y), r, z - from, z - h, n, e), B = (m, rx0, y0, rx1, y1, h, e = 0, from = 0) => S.box(m, -rx1, y0, z - h, -rx0, y1, z - from, e);
   const ring = (m, rx, y, ro, ri, h) => { S.lathe(m, 'z', P(rx, y), [[ri, z - h], [ro - .6, z - h], [ro, z - h + .6], [ro, z]].map(([r, t]) => [r, t]), 24); S.lathe(m, 'z', P(rx, y), [[ri, z], [ri, z - h]], 24); };
-  const pair = (rx, y, dx, dy) => { screw(S, 'z', P(rx + dx, y + dy), z, -1, 2.6); screw(S, 'z', P(rx - dx, y - dy), z, -1, 2.6); };
+  // Teile im Maß eines D-Steckers, gezeichnet mit der Entriegelung oben; side dreht alles um 90°, die Entriegelung zeigt dann nach rechts
+  const local = (rx, y, side) => {
+    const f = ([a, b, r = 0]) => side ? [-(rx + b), y - a, r] : [-(rx + a), y + b, r], poly = (m, p, h, e = 0, from = 0) => S.extrude(m, 'z', p.map(f), z - h, z - from, { e: [e, 0], caps: [1, 0], steps: 2 });
+    return { poly, box: (m, a0, b0, a1, b1, h) => poly(m, [[a0, b0], [a1, b0], [a1, b1], [a0, b1]], h), dot: (m, c, r, h, e = 0) => S.disc(m, 'z', f(c), r, z - 1, z - h, 12, e),
+      turn: (m, p, deg, h) => { const w = deg * Math.PI / 180; poly(m, p.map(([a, b]) => [a * Math.cos(w) + b * Math.sin(w), b * Math.cos(w) - a * Math.sin(w)]), h); },
+      latch: () => { poly('silber', [[-5.4, 11, 2.4], [5.4, 11, 2.4], [5.4, 16.4, 2.4], [-5.4, 16.4, 2.4]], 3.4, .7); poly('silber', [[-3, 9], [3, 9], [4, 11.6], [-4, 11.6]], 2.8); },
+      screws: () => { for (const c of [[-9.5, 9.5], [9.5, -9.5]]) screw(S, 'z', f(c), z, -1, 2.6); } };
+  };
   return {
     D, B, ring, screws: (list, r = 3) => list.forEach(([rx, y]) => screw(S, 'z', P(rx, y), z, -1, r)),
     led: (m, rx, y) => { D('dunkel', rx, y, 1.9, .3, 14); D(m, rx, y, 1.5, 1, 14, .6); },
-    ether: (rx, y, side) => { ring('schwarzstahl', rx, y, 11.6, 9, 2.4); D('dunkel', rx, y, 9.1, .4); B('kunststoff', rx - 6, y - 6, rx + 6, y + 6, 1.8, .4); B('dunkel', rx - 4.6, y - 4.6, rx + 4.6, y + 3.6, 1.9); for (let i = 0; i < 8; i++) B('chrom', rx - 3.3 + i * .85, y - 4.4, rx - 2.9 + i * .85, y - 2.4, 2); side ? B('silber', rx + 9, y - 4, rx + 15.5, y + 4, 3, 1) : B('silber', rx - 4, y + 9, rx + 4, y + 15.5, 3, 1); side ? pair(rx, y, 9.5, 9.5) : pair(rx, y, -9.5, 9.5); },
-    xlrF: (rx, y, side) => { ring('schwarzstahl', rx, y, 11.6, 8.6, 2.4); D('kunststoff', rx, y, 8.7, 1.4); for (const [a, b] of [[-3.6, 1.6], [3.6, 1.6], [0, -4]]) D('dunkel', rx + a, y + b, 1.5, 1.5, 12); side ? B('silber', rx + 9, y - 3.5, rx + 15, y + 3.5, 3, 1) : B('silber', rx - 4, y + 9, rx + 4, y + 15, 3, 1); side ? pair(rx, y, 9.5, 9.5) : pair(rx, y, -9.5, 9.5); },
-    xlrM: (rx, y, side) => { ring('schwarzstahl', rx, y, 11.6, 9.4, 2.4); D('dunkel', rx, y, 9.5, .4); for (const [a, b] of [[-3.6, -1.6], [3.6, -1.6], [0, 4]]) D('silber', rx + a, y + b, 1.25, 1.9, 12, .4); pair(rx, y, side ? 9.5 : -9.5, 9.5); },
-    power: (rx, y, r, core) => { ring('schwarzstahl', rx, y, r, r * .72, 3.6); D('dunkel', rx, y, r * .74, .5); core ? (ring('kunststoff', rx, y, r * .5, r * .3, 3), D('silber', rx, y, r * .16, 2.4, 12)) : (D('kunststoff', rx, y, r * .34, 2.6), [[0, .55], [.5, -.3], [-.5, -.3]].forEach(([a, b]) => D('silber', rx + a * r, y + b * r, 1.4, 1.6, 10))); for (const [a, b] of [[-1, 1], [1, -1]]) screw(S, 'z', P(rx + a * r * .82, y + b * r * .95), z, -1, 2.6); },
+    ether: (rx, y, side) => { const L = local(rx, y, side); D('schwarzstahl', rx, y, 12.6, .8, 28); ring('schwarzstahl', rx, y, 11.6, 9, 2.4); D('dunkel', rx, y, 9.1, .9); L.poly('kunststoff', [[-7, 6.4, 1], [7, 6.4, 1], [7, -6.4, 1], [-7, -6.4, 1]], 1.5); L.box('dunkel', -5.9, -1.6, 5.9, 5, 1.6); L.box('dunkel', -3.6, -3.4, 3.6, -1.6, 1.6); L.box('dunkel', -2, -4.8, 2, -3.4, 1.6);
+      for (let i = 0; i < 8; i++) L.box('chrom', -3.7 + i * 1, 3, -3.3 + i * 1, 4.8, 1.7); for (const u of [-1, 1]) L.box('silber', u * 6.6 - .5, -1.4, u * 6.6 + .5, 1.8, 1.8); L.latch(); L.screws(); },
+    xlrF: (rx, y, side) => { const L = local(rx, y, side); D('schwarzstahl', rx, y, 12.6, .8, 28); ring('schwarzstahl', rx, y, 11.6, 8.6, 2.4); D('kunststoff', rx, y, 8.7, 1.6); for (const c of [[-3.6, 1.6], [3.6, 1.6], [0, -4]]) L.dot('dunkel', c, 1.5, 1.7); L.latch(); L.screws(); },
+    xlrM: (rx, y, side) => { const L = local(rx, y, side); D('schwarzstahl', rx, y, 12.6, .8, 28); ring('schwarzstahl', rx, y, 11.6, 9.4, 2.4); D('dunkel', rx, y, 9.5, .9); for (const c of [[-3.6, 1.6], [3.6, 1.6], [0, -4]]) L.dot('messing', c, 1.25, 2.2, .4); L.box('schwarzstahl', -1.4, 8, 1.4, 9.6, 2.3); L.screws(); },
+    // powerCON nach Foto: Eingang mit drei Messern im offenen Schacht, Ausgang größer mit Mittelzapfen und drei Stegen. s = Seite der Schrauben
+    powerIn: (rx, y, s, r = 12) => { const L = local(rx, y, 0), k = r / 12; ring('schwarzstahl', rx, y, r, 8.7 * k, 3.4); D('dunkel', rx, y, 8.8 * k, .8, 28); for (const w of [0, 90, 180, 270]) L.turn('dunkel', [[-1.5, 8.6 * k], [1.5, 8.6 * k], [1.5, 10.2 * k], [-1.5, 10.2 * k]], w, 3.45); L.turn('silber', [[-2.6, 8.4 * k], [2.6, 8.4 * k], [2.6, 9.2 * k], [-2.6, 9.2 * k]], 0, 3.6);
+      ring('kunststoff', rx, y, 7.6 * k, 6.6 * k, 1.6); for (const w of [-60, 60, 180]) L.turn('silber', [[-1.9, 4.7 * k], [1.9, 4.7 * k], [1.9, 5.7 * k], [-1.9, 5.7 * k]], w, 2.6); D('kunststoff', rx, y, 1.3, 1.6, 12); if (s) for (const v of [-1, 1]) screw(S, 'z', P(rx + s * 10, y + v * 12), z, -1, 2.6); },
+    powerOut: (rx, y, s, r = 14.4) => { const L = local(rx, y, 0), k = r / 14.4; ring('schwarzstahl', rx, y, r, 11 * k, 3.6); D('dunkel', rx, y, 11.1 * k, .8, 28); for (const w of [0, 180]) L.turn('dunkel', [[-2, 10.8 * k], [2, 10.8 * k], [2, 12.4 * k], [-2, 12.4 * k]], w, 3.65); L.turn('silber', [[-3, 10.6 * k], [3, 10.6 * k], [3, 11.4 * k], [-3, 11.4 * k]], 0, 3.8); for (const w of [-90, 90]) L.turn('orange', [[-2.2, 8.9 * k], [2.2, 8.9 * k], [2.2, 9.7 * k], [-2.2, 9.7 * k]], w, 1.6);
+      ring('kunststoff', rx, y, 7.9 * k, 6.3 * k, 3.4); ring('kunststoff', rx, y, 2.9 * k, 1.7 * k, 3.4); for (const w of [0, 120, 240]) L.turn('kunststoff', [[-.55, 2.6 * k], [.55, 2.6 * k], [.55, 6.5 * k], [-.55, 6.5 * k]], w, 3.2); if (s) for (const v of [-1, 1]) screw(S, 'z', P(rx + s * 12, y + v * 12), z, -1, 2.6); },
     knob: (rx, y, r = 4) => { D('silber', rx, y, r, 2.4, 20, .5); B('dunkel', rx - r * .8, y - .5, rx + r * .8, y + .5, 2.5); }, fuse: (rx, y, r = 7) => { D('kunststoff', rx, y, r, 3, 24, .8); D('gummi', rx, y, r * .72, 4.6, 24, .6); B('dunkel', rx - r * .5, y - .7, rx + r * .5, y + .7, 4.7); },
     usb: (rx, y, m) => { B('silber', rx - 6, y - 6, rx + 6, y + 6, .8); B(m, rx - 4.6, y - 4.6, rx + 4.6, y + 4.6, 1.2); B('dunkel', rx - 2.4, y - 2.6, rx + 2.4, y + 2, 1.3); },
   };
@@ -75,7 +90,7 @@ function x205(a, M) {
   const z = -111.4; S.box('blech', -51, 46, z + .1, 51, 440, -109, 0); S.decal('feld_x205', -1, -51, 46, 51, 440, z);
   const R = back(S, z); R.screws([-46.5, 46.5].flatMap(x => [435, 339, 243, 147, 51].map(y => [x, y])).concat([[0, 435], [0, 51]]), 3.8); R.screws([-38, 38].flatMap(x => [268, 188, 118].map(y => [x, y])).concat([[-35, 310], [35, 310]]), 3.2);
   R.ether(-24, 412, 1); R.ether(-24, 387, 1); R.xlrF(23, 412, 1); R.xlrM(23, 387, 1); R.led('gruen', -31.5, 369.7); R.led('gelb', -31.5, 364.7); R.led('gelb', -31.5, 352.7); ['rot', 'gruen', 'gelb', 'gruen'].forEach((m, i) => R.led(m, 22, 368 - i * 5));
-  R.usb(-31, 324.5, 'dunkel'); R.knob(28, 341); R.knob(28, 322); R.fuse(-31, 86); R.power(-4, 75, 12, 0); R.power(24, 75, 14.4, 1);
+  R.usb(-31, 324.5, 'dunkel'); R.knob(28, 341); R.knob(28, 322); R.fuse(-31, 86); R.powerIn(-4, 75, -1); R.powerOut(24, 75, 1);
   return M;
 }
 // ---------- VIO X206: 210 × 650 × 270 ----------
@@ -110,7 +125,7 @@ function x206(a, M) {
   const B = back(S, z); B.screws([-65, 65].flatMap(x => [531, 426, 326, 226, 121].map(y => [x, y])).concat([[0, 531], [0, 121]]), 2.8); B.screws([[-48, 430], [48, 430], [31, 492], [48, 505], [24, 160]], 2.8);
   B.ether(-41, 502, 0); B.ether(-16, 502, 0); B.xlrF(-41, 466, 0); B.xlrM(-16, 466, 0); B.led('gruen', 1, 494); B.led('gelb', 6, 494); B.led('gelb', 18, 494); ['rot', 'gruen', 'gelb', 'gruen'].forEach((m, i) => B.led(m, 41, 478 - i * 5)); B.usb(46, 494.5, 'weiss'); B.knob(24, 468);
   for (const x of [-41, -16]) { B.B('dunkel', x - 5, 443, x + 5, 448, .5); B.B('silber', x - 3, 443.6, x + .5, 447.4, 1.6, .3); }
-  B.power(-40, 147, 12, 0); B.power(-12, 147, 14.4, 1); B.fuse(24, 141);
+  B.powerIn(-40, 147, -1); B.powerOut(-12, 147, 1); B.fuse(24, 141);
   S.box('gummi', -54, 187, -112.5, 53, 405, z + .2);   // Kühlkörper: elf gewölbte Rippen
   const arc = []; for (let i = 0; i <= 12; i++) { const y = 187 + 218 * i / 12; arc.push([-114 - 7.6 * Math.sin(Math.PI * i / 12), y]); }
   for (let i = 0; i < 11; i++) { const x = -53 + i * 10.3; S.extrude('rippen', 'x', [[-112, 187], [-112, 405], ...arc.toReversed()], x, x + 3.2); } for (const y of [221, 253, 312, 366]) S.box('kunststoff', -14, y - 11, -115.5, 14, y + 11, -112);
@@ -132,8 +147,8 @@ function l208(a, M) {
   // Stoffklappen über den Anschlüssen, leicht faltig
   const cloth = (x0, x1, y0, y1, z, amp, k) => { const n = 22, m = 16, f = (i, j) => { const u = i / n, v = j / m, b = Math.min(1, 6 * Math.min(u, 1 - u)); return [x0 + (x1 - x0) * u, y1 + (y0 - y1) * v, z - amp * b * (v * .9 + .25) * (1 + .3 * Math.sin(u * 9 + k + v * 2.4) + .22 * Math.sin(u * 4 - v * 6 + k * 2))]; };
     const nrm = (i, j) => { const A = f(Math.min(n, i + 1), j), B = f(Math.max(0, i - 1), j), C = f(i, Math.min(m, j + 1)), E = f(i, Math.max(0, j - 1)), p = A.map((v, q) => v - B[q]), r = C.map((v, q) => v - E[q]), o = [p[1] * r[2] - p[2] * r[1], p[2] * r[0] - p[0] * r[2], p[0] * r[1] - p[1] * r[0]]; return o[2] < 0 ? o : o.map(v => -v); };
-    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) S.quad('stoff', [f(i, j), f(i + 1, j), f(i + 1, j + 1), f(i, j + 1)], [nrm(i, j), nrm(i + 1, j), nrm(i + 1, j + 1), nrm(i, j + 1)]);
-    for (const [i0, i1] of [[0, 1], [n, n - 1]]) for (let j = 0; j < m; j++) { const p = f(i0, j), q = f(i0, j + 1); S.quad('stoff', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [i0 ? 1 : -1, 0, 0]); } for (let i = 0; i < n; i++) { const p = f(i, m), q = f(i + 1, m); S.quad('stoff', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [0, -1, 0]); } };
+    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) S.quad(i % (n - 1) && j % (m - 1) ? 'stoff_klar' : 'stoff', [f(i, j), f(i + 1, j), f(i + 1, j + 1), f(i, j + 1)], [nrm(i, j), nrm(i + 1, j), nrm(i + 1, j + 1), nrm(i, j + 1)]);
+    for (const [i0, i1] of [[0, 1], [n, n - 1]]) for (let j = 0; j < m; j++) { const p = f(i0, j), q = f(i0, j + 1); S.quad('stoff_klar', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [i0 ? 1 : -1, 0, 0]); } for (let i = 0; i < n; i++) { const p = f(i, m), q = f(i + 1, m); S.quad('stoff_klar', [p, q, [q[0], q[1], -135], [p[0], p[1], -135]], [0, -1, 0]); } };
   cloth(-52, 52, -62, 82, -137, 2, 1); for (const s of [-1, 1]) cloth(Math.min(s * 50, s * 221), Math.max(s * 50, s * 221), -98, 83, -141, 9, s * 2 + 3); S.box('gummi', -48, -90, -139, 48, -64, -135, 1);
   // Rigging hinten: zwei Bleche mit Lochreihen für die Winkel, Steckbolzen
   const rig = [[-130, 99.5], [-160, 97, 3], [-187, 93, 6], [-187, 16, 4], [-181, -6, 6], [-188, -44, 6], [-190, -92, 9], [-172, -99, 6], [-130, -101]], HOLES = [...[82, 70, 57.5, 45, 33].map(y => [-177, y]), ...[85, 73, 61, 48.5, 36, 24].map(y => [-162, y]), [-186.5 + 4, -73]];
@@ -179,14 +194,19 @@ function s118r(a, M) {
   // Rückseite: Rollenbretter-Gewinde, Schrauben, Verstärkerschacht mit Kühlkörper und Regenklappe
   for (const s of [-1, 1]) { for (const x of [241, 321]) for (const y of [h - 39, h - 99.5, 102, 41]) { S.disc('schwarzstahl', 'z', [s * x, y], 5.4, -D, -D - .02, 18); S.disc('dunkel', 'z', [s * x, y], 3.8, -D - .02, -D - .04, 14); } for (const y of [h - 69, 71]) countersunk(S, 'z', [s * 281, y], -D + .75, -1, 8.4); }
   const z = R - .4; S.box('dunkel', -97, 10, R - .1, 97, h - 8, R + 4); S.decal('feld_s118r', -1, -95, 12, 95, 412, z); const B = back(S, z);
-  const shift = 62, top = 372, bot = 78, x0 = -72, x1 = 56; S.box('gummi', -x1, bot, z - 3, -x0, top, z);   // Rippen laufen schräg, senkrecht, schräg
+  const shift = 62, top = 351, bot = 85, x0 = -72, x1 = 56; S.box('gummi', -x1, bot, z - 3, -x0, top, z);   // Rippen laufen schräg, senkrecht, schräg
   for (let i = -6; i < 19; i++) { const x = x0 + i * 10.4, L = [[x - shift, top], [x, top - 72], [x, bot + 78], [x + shift, bot]], C = [];
     for (let k = 0; k < 3; k++) { let [p, q] = [L[k], L[k + 1]]; const cut = (p, q, v) => { const t = (v - p[0]) / (q[0] - p[0]); return [v, p[1] + (q[1] - p[1]) * t]; }; if (Math.max(p[0], q[0]) < x0 + 2 || Math.min(p[0], q[0]) > x1 - 2) continue; if (p[0] < x0 + 2) p = cut(p, q, x0 + 2); if (q[0] > x1 - 2) q = cut(p, q, x1 - 2); if (!C.length) C.push(p); C.push(q); }
     if (C.length < 2) continue; const W = 2.1; S.extrude('rippen', 'z', [...C.map(([u, v]) => [-(u - W), v]), ...C.toReversed().map(([u, v]) => [-(u + W), v])], z - 16, z - 2.5, { caps: [1, 0] }); }
-  for (const x of [-68, 52]) for (const y of [350, 245, 170, 95]) screw(S, 'z', [-x, y], z - 3, -1, 4); B.screws([[-88, 270], [84, 270], [-88, 150], [84, 150], [-88, 22], [0, 18], [88, 22]], 3);
-  for (let i = 0; i < 12; i++) for (let k = 0; k < 4; k++) B.B('dunkel', -80 + i * 5.6, 26 + k * 11, -76.6 + i * 5.6, 35 + k * 11, .4); B.B('kunststoff', -82, 23, -12, 71, .2); B.fuse(4, 48, 6.5);
-  B.B('gummi', 16, 18, 82, 62, 7, 4); for (const x of [33, 65]) { B.D('gummi', x, 40, 13.4, 13, 28, 2); B.B('gummi', x - 8, 20, x + 8, 34, 11, 3); }
-  S.extrude('stoff', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D - .0, 372, 3], [-D + 7, 368], [R, 372]], -94, 94);
+  for (const x of [-68, 52]) for (const y of [338, 257, 177, 97]) screw(S, 'z', [-x, y], z - 3, -1, 4); B.screws([[-88, 257], [88, 257], [-88, 138], [88, 138], [-88, 23], [1, 23], [1, 43], [88, 23]], 3);
+  for (let i = 0; i < 15; i++) for (const [y0, y1] of [[64.6, 81], [44.6, 61.8], [27.5, 41.8]]) B.B('dunkel', -81 + i * 5, y0, -78.6 + i * 5, y1, .4); B.fuse(3, 71, 6.2);
+  // Netz: powerCON Ein- und Ausgang im Gummirahmen, Gummikappen durchsichtig
+  S.extrude('gummi', 'z', [[-85.4, 19.5, 9], [-14.6, 19.5, 9], [-14.6, 65.8, 9], [-85.4, 65.8, 9]], z - 6, z, { e: [2, 0], caps: [1, 0], holes: [[[-80, 24, 6], [-20, 24, 6], [-20, 61, 6], [-80, 61, 6]]] });
+  B.powerIn(35, 42, 0); B.powerOut(64, 42, 0); B.D('weiss', 48.5, 57, 1.8, .6, 14);
+  for (const x of [35, 64]) { const p = [[-(x - 8), 20], [-(x + 8), 20], [-(x + 8), 32]]; for (let i = 0; i <= 16; i++) { const w = (-40 + 260 * i / 16) * Math.PI / 180; p.push([-(x + 13.4 * Math.cos(w)), 42 + 13.4 * Math.sin(w)]); } p.push([-(x - 8), 32]); S.extrude('gummi_klar', 'z', p, z - 7.5, z - 5, { caps: [1, 0] }); }
+  // Regenklappe oben, durchsichtig
+  S.extrude('stoff_klar', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D, 360, 3], [-D + 7, 356], [R, 360]], -90, 90, { caps: [0, 0] });
+  for (const [x0, x1] of [[-94, -90], [90, 94]]) S.extrude('stoff', 'x', [[R, h - 12], [-D + 3, h - 12, 3], [-D, 360, 3], [-D + 7, 356], [R, 360]], x0, x1); S.box('stoff', -90, 357, -D + .6, 90, 366, -D + 4); S.box('blech', -95, 412, R - .5, 95, h - 9, R + 1);
   return M;
 }
 export const SPEAKERS = { dbtechnologies_vio_x205: x205, dbtechnologies_vio_x206: x206, dbtechnologies_vio_l208: l208, dbtechnologies_vio_s118r: s118r };

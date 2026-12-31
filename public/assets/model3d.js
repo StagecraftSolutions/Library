@@ -100,7 +100,7 @@
           part.color = (f || [1, 1, 1]).slice(0, 3).map(srgb);
           if (N) { const o = apply(m, 0, 0, 0); part.nrm = new Float32Array(cnt * 3); for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k, v = apply(m, N[j * 3], N[j * 3 + 1], N[j * 3 + 2]).map((x, a) => x - o[a]), l = Math.hypot(...v) || 1; part.nrm.set(v.map(x => x / l), k * 3); } }
           if (T) { part.uv = new Float32Array(cnt * 2); for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k; part.uv[k * 2] = T[j * 2]; part.uv[k * 2 + 1] = T[j * 2 + 1]; } }
-          part.look = { map: image(pbr?.baseColorTexture), normal: image(mat?.normalTexture), rough: pbr?.roughnessFactor ?? 1, metal: pbr?.metallicFactor ?? 1 };
+          part.look = { map: image(pbr?.baseColorTexture), normal: image(mat?.normalTexture), rough: pbr?.roughnessFactor ?? 1, metal: pbr?.metallicFactor ?? 1, alpha: mat?.alphaMode === 'BLEND' ? f?.[3] ?? 1 : 1 };
         }
         parts.push(part);
       }
@@ -122,7 +122,7 @@
     vec3 T=fa*C+fb*S,B=fb*C-fa*S;P=fo+fa*(S/k)+fb*((1.-C)/k)+T*(s-t)+B*dot(q,fb)+c3*dot(q,c3);N=T*dot(n,fa)+B*dot(n,fb)+c3*dot(n,c3);}
     vn=(rot*vec4(N,0.)).xyz;vc=c;vt=t;vp=(rot*vec4(P,0.)).xyz;gl_Position=mvp*vec4(P,1.);}`;
   // look: x = Oberfläche mit Glanz (Modelle mit Texturen), y = Bild, z = Normalenbild; gloss: Stärke und Schärfe des Glanzes
-  const FS = deriv => `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;varying vec3 vn;varying vec3 vc;varying vec3 vp;varying vec2 vt;uniform vec2 lum;uniform vec3 look;uniform vec2 gloss;uniform sampler2D tc,tn;
+  const FS = deriv => `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;varying vec3 vn;varying vec3 vc;varying vec3 vp;varying vec2 vt;uniform vec2 lum;uniform vec3 look;uniform vec2 gloss;uniform float opa;uniform sampler2D tc,tn;
     void main(){vec3 n=normalize(vn);if(look.x<.5&&!gl_FrontFacing)n=-n;vec3 c=vc;
     if(look.y>.5)c*=texture2D(tc,vt).rgb;
     ${deriv ? `if(look.z>.5){vec3 dx=dFdx(vp),dy=dFdy(vp);vec2 u=dFdx(vt),v=dFdy(vt);vec3 a=cross(dy,n),b=cross(n,dx),T=a*u.x+b*v.x,B=a*u.y+b*v.y;
@@ -130,7 +130,7 @@
     vec3 k1=normalize(vec3(.35,.6,.75)),k2=normalize(vec3(-.6,-.2,.5));
     float d=.38*lum.x+lum.y*(.55*max(dot(n,k1),0.)+.22*max(dot(n,k2),0.));
     if(look.x>.5){d=.4*lum.x*(.8+.2*n.y)+lum.y*(1.05*max(dot(n,k1),0.)+.45*max(dot(n,k2),0.));vec3 e=vec3(0.,0.,1.);c+=(c*.6+.4)*lum.y*gloss.x*(pow(max(dot(n,normalize(k1+e)),0.),gloss.y)+.4*pow(max(dot(n,normalize(k2+e)),0.),gloss.y));}
-    gl_FragColor=vec4(c*d,1.);}`;
+    gl_FragColor=vec4(c*d,1.)*opa;}`;
 
   function build(parts, upZ, scale) {
     let tri = 0; for (const p of parts) tri += p.pos.length / 9;
@@ -231,7 +231,7 @@
     const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum'), uF = ['fo', 'fa', 'fb', 'fl'].map(n => gl.getUniformLocation(prog, n));
     gl.enable(gl.DEPTH_TEST);
     // Texturen: Kantenlängen sind Zweierpotenzen, damit Kacheln und Verkleinern auch in WebGL 1 gehen
-    const uLook = gl.getUniformLocation(prog, 'look'), uGloss = gl.getUniformLocation(prog, 'gloss'), aniso = gl.getExtension('EXT_texture_filter_anisotropic'), textures = new Map();
+    const uLook = gl.getUniformLocation(prog, 'look'), uGloss = gl.getUniformLocation(prog, 'gloss'), uOpa = gl.getUniformLocation(prog, 'opa'), aniso = gl.getExtension('EXT_texture_filter_anisotropic'), textures = new Map();
     const texture = (img, unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit); if (textures.has(img)) return gl.bindTexture(gl.TEXTURE_2D, textures.get(img));
       const t = gl.createTexture(); textures.set(img, t); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -287,7 +287,7 @@
       const dpr = Math.min(window.devicePixelRatio || 1, 2), w = el.clientWidth, h = el.clientHeight;
       if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const asp = canvas.width / Math.max(canvas.height, 1);
       const rot = mul(rotX(st.pitch), rotY(st.yaw));
       base = Math.max(base, need(rot, asp));   // beim Drehen nur weiter weg, damit das Bild nicht pumpt
@@ -296,7 +296,7 @@
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
       const vp = mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv);
       gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
-      for (const q of g.ranges) {
+      for (const q of [...g.ranges].sort((a, b) => (b.look?.alpha ?? 1) - (a.look?.alpha ?? 1))) {   // Durchsichtiges zuletzt
         // Ketten aus der Ferne verbreitern, sonst sind sie schmaler als ein Bildpunkt und reißen auf
         const wide = q.strand ? Math.max(1, 1.0 * px / q.strand.d) : 1, m = wide > 1 ? q.m.map((v, i) => i < 4 || (i > 7 && i < 12) ? v * wide : v) : q.m;
         gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
@@ -304,6 +304,7 @@
         gl.uniform2f(uF[3], q.bend ? q.bend.l : 0, q.bend ? q.bend.w : 0);
         const L = q.look; gl.uniform3f(uLook, L ? 1 : 0, L?.map ? 1 : 0, L?.normal ? 1 : 0); texture(L?.map || null, 0); texture(L?.normal || null, 1);
         if (L) { const s = Math.max(1 - L.rough, 0); gl.uniform2f(uGloss, .5 * s * s + .5 * L.metal, 6 + 70 * s * s); }
+        const o = L?.alpha ?? 1; gl.uniform1f(uOpa, o); gl.depthMask(o === 1); if (o < 1) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); } else gl.disable(gl.BLEND);
         gl.drawArrays(gl.TRIANGLES, q.first, q.count);
       }
     };
