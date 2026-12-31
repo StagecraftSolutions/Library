@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "chainmaster_d8plus_500_18",
+  "name": "ChainMaster Kettenzug D8 Plus 500 kg, 18 m",
+  "shortName": "ChainMaster D8+ 500",
+  "category": "rigging/hebezeuge",
+  "kind": "hoist",
+  "manufacturer": "ChainMaster",
+  "partNumber": "CM-960505",
+  "description": "Elektrokettenzug 500 kg nach D8 Plus, 4 m/min, einsträngig, 18 m Kette, Schützsteuerung im Gehäuse.",
+  "url": "https://chainmaster.de/wp-content/uploads/2024/10/DS_CH_D8PLUS_SK_030-76_500kg_4m_1f_400V-50Hz_CCAC-24.pdf",
+  "dimensions": {
+    "w": 505,
+    "h": null,
+    "d": 258
+  },
+  "weightKg": 33.9,
+  "specs": {
+    "loadKg": 500,
+    "hoistClass": "D8 Plus",
+    "speedMMin": 4,
+    "chainLengthM": 18,
+    "falls": 1,
+    "chain": "5,4 × 15 mm Profilstahl, EN 818-7",
+    "chainGM": 550,
+    "bodyKg": 24,
+    "powerW": 370,
+    "control": "Schützsteuerung",
+    "plug": "Harting 6-polig oder 2 × CEE 16 A 4-polig",
+    "ip": "IP55"
+  },
+  "sources": [
+    {
+      "for": [
+        "specs.loadKg",
+        "specs.hoistClass",
+        "specs.speedMMin",
+        "specs.falls",
+        "specs.chain",
+        "specs.chainGM",
+        "specs.bodyKg",
+        "specs.powerW",
+        "specs.control",
+        "specs.ip",
+        "weightKg",
+        "dimensions",
+        "partNumber",
+        "specs.plug"
+      ],
+      "ref": "ChainMaster, Produktdatenblatt SK030/76 500 kg D8Plus, Abschnitte 2.1 und 3.1",
+      "url": "https://chainmaster.de/wp-content/uploads/2024/10/DS_CH_D8PLUS_SK_030-76_500kg_4m_1f_400V-50Hz_CCAC-24.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "chainmaster_d8plus_500_18.glb",
+      "schematic": true,
+      "note": "Eigenes Modell als Kletterzug, wie im Maßblatt. Hauptmaße nach Datenblatt, Haken, Griffe und kleinster Hakenabstand vereinfacht."
+    }
+  },
+  "motion": [
+    {
+      "id": "koerper",
+      "name": "Abstand Haken bis Öse",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "min": 0,
+      "max": 17550,
+      "step": 10,
+      "zero": 450,
+      "note": "Kleinster Abstand 450 mm aus dem Maßblatt geschätzt, größter gleich Kettenlänge"
+    }
+  ],
+  "hang": [
+    {"id": "haken", "role": "up", "origin": [0,0,0]},
+    {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-450,0]}
+  ],
+  "strands": [
+    {
+      "id": "kette",
+      "kind": "chain",
+      "d": 5.4,
+      "pitch": 15,
+      "length": 18000,
+      "from": {"origin": [0,-206,0]},
+      "to": {"part": "koerper", "origin": [0,-239.5,0]}
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Gewicht mit 18 m Kette, gerechnet aus 24 kg Körper und 0,55 kg/m Kette. Die Artikelnummer gilt im Datenblatt für den Grundzug und ist bei der Ausführung Ultra dieselbe. Die Ausführung mit Direktsteuerung heißt Ultra und ist ein eigener Artikel."
+}

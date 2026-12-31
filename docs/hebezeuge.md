@@ -38,6 +38,9 @@ Maßblättern der Hersteller: Der Haken der Kette hängt oben am Festpunkt, der 
 - **`strands`:** Kette zwischen zwei Punkten, `d` Drahtstärke, `pitch` Teilung, `length` ganze Länge. Sie steht nicht in der
   GLB-Datei. Wer das Modell zeigt, zeichnet Glieder von `from` nach `to` in der aktuellen Länge, jedes zweite um 90° gedreht.
 - **Körper oben (Stationärzug):** dasselbe Gerät um 180° gedreht, im Plan eine Einstellung (`flip`), kein zweiter Artikel.
+- **Handkettenzug:** Der Körper bleibt oben, der Lasthaken fährt (`part: lasthaken`). Die Bedienkette besteht aus zwei weiteren
+  `strands` und ist vereinfacht so lang wie der Hakenabstand.
+- **ChainMaster:** „Ultra“ im Namen ist die leichte Ausführung mit Direktsteuerung, ohne Zusatz die mit Schützsteuerung im Gehäuse.
 - `loadKg` und `hoistClass` sind sicherheitsrelevant und nur mit Quelle zulässig.
 - `weightKg` ist das Gewicht mit Kette, `bodyKg` ohne, `chainGM` das der Kette je Meter.
 - Gabellift und Kurbelstativ brauchen nur `rest` oder `dock` mit `part`. Bewegung und Regler haben sie schon.
@@ -99,6 +102,5 @@ einer Zahl. Das ist eine Planungshilfe und **kein Standsicherheitsnachweis**, dy
 
 ## Offen
 
-- Kettenzüge mit Schützsteuerung und anderen Kettenlängen als eigene Artikel oder Varianten?
-- Handkettenzüge haben zusätzlich eine Bedienkette. Sie braucht ein eigenes `strands` mit freiem Ende.
+- Andere Kettenlängen als 18 m: eigene Artikel oder Varianten?
 - Kleinster Hakenabstand: steht in keinem der Datenblätter, 380 mm sind aus dem Maßblatt geschätzt.
