@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 3.9,
   "price": {
     "eur": 359
   },

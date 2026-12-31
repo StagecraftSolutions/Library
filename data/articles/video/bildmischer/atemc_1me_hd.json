@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["bmd-urs","tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 1.87,
   "io": {
     "front": [
       {"type": "btn", "count": 1, "label": "Control panel"},

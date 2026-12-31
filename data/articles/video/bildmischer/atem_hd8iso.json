@@ -17,7 +17,7 @@
   "mount": {
     "fits": ["desk"]
   },
-  "weightKg": null,
+  "weightKg": 6.76,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "LCD"},

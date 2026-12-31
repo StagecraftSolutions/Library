@@ -18,7 +18,7 @@
   "mount": {
     "fits": ["kit-shure","tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 0.91,
   "price": {
     "eur": 650
   },

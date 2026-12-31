@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 8.3,
   "io": {
     "front": [
       {"type": "btn", "count": 6, "label": "Power, Mute 1–4, Select"}

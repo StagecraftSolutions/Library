@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 15,
   "io": {
     "front": [
       {"type": "btn", "count": 5, "label": "Tasten"},
