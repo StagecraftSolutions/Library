@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "fos_handkettenzug_1000_9",
+  "name": "F-O-S Handkettenzug 1 t, 9 m",
+  "shortName": "F-O-S Handzug 1 t",
+  "category": "rigging/hebezeuge",
+  "kind": "hoist",
+  "manufacturer": "F-O-S",
+  "description": "Handkettenzug 1000 kg, einsträngig, 9 m Kette. Verkauft wurde er paarweise als FOS Red Box (L005373).",
+  "url": "https://www.fos-lighting.eu/fos-red-box-p-508.html",
+  "dimensions": {
+    "w": 152,
+    "h": null,
+    "d": 145
+  },
+  "weightKg": null,
+  "specs": {
+    "loadKg": 1000,
+    "chainLengthM": 9,
+    "falls": 1,
+    "chain": "6 × 18 mm",
+    "control": "Handkette"
+  },
+  "sources": [
+    {
+      "for": ["specs.loadKg","specs.chainLengthM"],
+      "ref": "FOS, Produktseite Red Box L005373",
+      "url": "https://www.fos-lighting.eu/fos-red-box-p-508.html"
+    },
+    {
+      "for": ["specs.falls","specs.chain","dimensions"],
+      "ref": "F-O-S Red Box, User’s Manual, Seite 13, Spalte DF-10 (1000 kg)",
+      "url": "https://www.fos-lighting.eu/uploads/products_0_2_1_508.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "fos_handkettenzug_1000_9.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach der Zeichnung im Handbuch, vereinfacht. Die Bedienkette ist so lang gezeichnet wie der Hakenabstand."
+    }
+  },
+  "motion": [
+    {
+      "id": "lasthaken",
+      "name": "Abstand Haken bis Haken",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "min": 0,
+      "max": 8639,
+      "step": 10,
+      "zero": 361,
+      "note": "Kleinster Abstand nach Handbuch, größter gleich Kettenlänge"
+    }
+  ],
+  "hang": [
+    {"id": "haken", "role": "up", "origin": [0,0,0]},
+    {"id": "last", "role": "down", "part": "lasthaken", "origin": [0,-361,0]}
+  ],
+  "strands": [
+    {
+      "id": "kette",
+      "kind": "chain",
+      "d": 6,
+      "pitch": 18,
+      "length": 9000,
+      "from": {"origin": [0,-236,0]},
+      "to": {"part": "lasthaken", "origin": [0,-248,0]}
+    },
+    {
+      "id": "hand1",
+      "kind": "chain",
+      "d": 5,
+      "pitch": 24,
+      "length": 9000,
+      "from": {"origin": [-26,-236,55]},
+      "to": {"part": "lasthaken", "origin": [-26,-301,55]}
+    },
+    {
+      "id": "hand2",
+      "kind": "chain",
+      "d": 5,
+      "pitch": 24,
+      "length": 9000,
+      "from": {"origin": [67,-236,55]},
+      "to": {"part": "lasthaken", "origin": [67,-301,55]}
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Das Handbuch nennt 11 kg mit 3 m Kette. Das Gewicht mit 9 m steht dort nicht."
+}

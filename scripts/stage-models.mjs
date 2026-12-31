@@ -242,30 +242,56 @@ const forklift = a => {
   for (const x of [-1, 1]) M.box('black', x * 155 - 30, F - 60, zf + 85, x * 155 + 30, F, zf + 85 + 745);
   return M;
 };
+// Haken mit Auflage im Ursprung (dir 1: Aufhängehaken, -1: Lasthaken nach unten), s Größe
+const hook = (M, s, y0 = 0, dir = 1) => {
+  const n = 20, R = 23 * s, d = 7.5 * s, P = (x, y) => [x, y0 + dir * y, 0], at = k => { const w = (-60 + k / n * 270) * Math.PI / 180; return P(R * Math.cos(w), -16 * s + R * Math.sin(w)); };
+  for (let i = 0; i < n; i++) M.rod('steel', at(i), at(i + 1), d, 10);
+  M.rod('steel', P(R * Math.cos(-Math.PI / 3), -16 * s - R * Math.sin(Math.PI / 3)), P(0, -62 * s), d, 10); M.rod('zinc', P(-20 * s, -26 * s), P(-3 * s, -52 * s), 3 * s, 8);
+};
 // Kettenzug als Kletterzug: Haken oben am Festpunkt (Ursprung = Auflage im Haken), Körper hängt an der Kette, unten die Öse für die Last.
-// l/r Körper links und rechts der Kette, v/h davor und dahinter, bag Kettenspeicher [Breite, Tiefe, Höhe]
-const hoist = ({ l, r, v, h, bag }) => a => {
-  const M = new Mesh(), Z = a.motion[0].zero, top = -Z + 162, n = 20, R = 23;
-  for (let i = 0; i < n; i++) {   // Lasthaken, Öffnung zur Seite
-    const at = k => { const w = (-60 + k / n * 270) * Math.PI / 180; return [R * Math.cos(w), -16 + R * Math.sin(w), 0]; };
-    M.rod('steel', at(i), at(i + 1), 7.5, 10);
-  }
-  M.rod('steel', [R * Math.cos(-Math.PI / 3), -16 - R * Math.sin(Math.PI / 3), 0], [0, -62, 0], 7.5, 10); M.rod('zinc', [-20, -26, 0], [-3, -52, 0], 3, 8);
-  M.cyl('steel', 'y', [0, 0], -84, -58, 11); M.cyl('black', 'y', [0, 0], -140, -84, 27.5); M.cyl('black', 'y', [0, 0], -188, -140, 23);
+// l/r Körper links und rechts der Kette, cl/cr davon Hauben, v/h davor und dahinter, g/m Kettenführung und Gehäuse, e Oberkante bis Mitte Öse,
+// eye [Lochradius, Außenradius, Dicke], T Länge des Hakengeschirrs, s Hakengröße, o Überstand des Kettenspeichers, bag [Breite, Tiefe, Höhe]
+const hoist = ({ l, r, cl = 124, cr = 25, v, h, g = 20, m = 127, e = 171.5, eye = [18.5, 36, 16], T = 204, s = 1, o = 50, bag }) => a => {
+  const M = new Mesh(), Z = a.motion[0].zero, top = -Z + e, end = 14.5 * s - T, mid = -84 * s + (end + 84 * s) * .54, k = s > 1.3 ? 33 : 27.5;
+  hook(M, s); M.cyl('steel', 'y', [0, 0], -84 * s, -58 * s, 11 * s); M.cyl('black', 'y', [0, 0], mid, -84 * s, k); M.cyl('black', 'y', [0, 0], end, mid, k - 4.5);
   M.part('koerper');
-  M.box('black', -40, top - 20, -40, 40, top, 40); M.cyl('hole', 'y', [0, 0], top, top + .5, 11);
-  M.box('black', -l + 124, top - 147, -h + 8, r - 25, top - 20, v); M.box('aluDark', -l + 120, top - 143, -h + 12, -l + 124, top - 24, v - 4);
-  M.box('black', -l, top - 140, -h + 14, -l + 120, top - 27, v - 6); M.box('black', r - 25, top - 140, -h + 14, r, top - 27, v - 6);   // Motorhaube und Deckel
-  for (const x of [-l + 60, r - 12]) { M.rod('black', [x, top - 30, v - 20], [x, top + 18, v - 20], 6); M.rod('black', [x, top + 18, v - 20], [x, top + 18, -h + 30], 6); M.rod('black', [x, top + 18, -h + 30], [x, top - 30, -h + 30], 6); }
-  M.box('steel', -8, top - 158, -40, 8, top - 140, 40);   // Einlochöse: Ring um die Lastachse
-  for (let i = 0; i < 24; i++) { const at = (k, q) => { const w = k / 24 * 2 * Math.PI; return [0, -Z + q * Math.sin(w), q * Math.cos(w)]; }; for (const x of [-8, 8]) { const P = (k, q) => { const p = at(k, q); return [x, p[1], p[2]]; }; M.quad('steel', P(i, 18.5), P(i + 1, 18.5), P(i + 1, 36), P(i, 36)); } for (const q of [18.5, 36]) { const p = at(i, q), o = at(i + 1, q); M.quad('steel', [-8, p[1], p[2]], [-8, o[1], o[2]], [8, o[1], o[2]], [8, p[1], p[2]]); } }
-  const [bw, bd, bh] = bag, bz = -h - 50 + bd / 2, by = -Z - 6;
+  const b = top - g - m;
+  M.box('black', -40, top - g, -40, 40, top, 40); M.cyl('hole', 'y', [0, 0], top, top + .5, 11);
+  M.box('black', -l + cl, b, -h + 8, r - cr, top - g, v); M.box('aluDark', -l + cl - 4, b + 4, -h + 12, -l + cl, top - g - 4, v - 4);
+  if (cr > 25) M.box('aluDark', r - cr, b + 4, -h + 12, r - cr + 4, top - g - 4, v - 4);
+  M.box('black', -l, b + 7, -h + 14, -l + cl - 4, top - g - 7, v - 6); M.box('black', r - cr + (cr > 25 ? 4 : 0), b + 7, -h + 14, r, top - g - 7, v - 6);   // Hauben: Motor links, Bremse oder Schützsteuerung rechts
+  for (const x of [-l + 60, cr > 25 ? r - 60 : r - 12]) { M.rod('black', [x, top - g - 10, v - 20], [x, top + 18, v - 20], 6); M.rod('black', [x, top + 18, v - 20], [x, top + 18, -h + 30], 6); M.rod('black', [x, top + 18, -h + 30], [x, top - g - 10, -h + 30], 6); }
+  const [ri, ra, t] = eye;
+  M.box('steel', -t / 2, -Z + ri, -40, t / 2, b + 8, 40);   // Einlochöse: Lasche und Ring um die Lastachse
+  for (let i = 0; i < 24; i++) { const at = (k, q) => { const w = k / 24 * 2 * Math.PI; return [0, -Z + q * Math.sin(w), q * Math.cos(w)]; }; for (const x of [-t / 2, t / 2]) { const P = (k, q) => { const p = at(k, q); return [x, p[1], p[2]]; }; M.quad('steel', P(i, ri), P(i + 1, ri), P(i + 1, ra), P(i, ra)); } for (const q of [ri, ra]) { const p = at(i, q), c = at(i + 1, q); M.quad('steel', [-t / 2, p[1], p[2]], [-t / 2, c[1], c[2]], [t / 2, c[1], c[2]], [t / 2, p[1], p[2]]); } }
+  const [bw, bd, bh] = bag, bz = -h - o + bd / 2, by = Math.min(-Z - 6, b - 20);
   M.box('hole', -bw / 2, by - bh, bz - bd / 2, bw / 2, by, bz + bd / 2); M.box('black', -bw / 2 - 1, by - 34, bz - bd / 2 - 1, bw / 2 + 1, by - 8, bz + bd / 2 + 1);
-  for (const x of [-60, 60]) M.rod('steel', [x, by, bz], [x, top - 140, -h + 30], 4);
+  for (const x of [-60, 60]) M.rod('steel', [x, by, bz], [x, b + 7, -h + 30], 4);
   return M;
 };
+// Handkettenzug: Gehäuse fest am oberen Haken, der Lasthaken fährt. Vorn das Rad mit der Bedienkette.
+const handhoist = ({ l, r, c, f, back, y, x: [x0, x1], z }) => a => {
+  const M = new Mesh(), Z = a.motion[0].zero, cx = (r - l) / 2, cy = -y - c / 2;
+  hook(M, 1.3); M.cyl('steel', 'y', [0, 0], -y, -70, 13);
+  M.box('black', -l + 6, -y - c, -24, r - 6, -y, 24); M.cyl('aluDark', 'z', [cx, cy], 24, f, c / 2 - 4); M.cyl('black', 'z', [cx, cy], f, f + .6, c / 2 - 28); M.cyl('aluDark', 'z', [cx, cy], -back, -24, c / 2 - 16);
+  for (const X of [-l + 16, r - 16]) for (const Y of [-y - 10, -y - c + 10]) M.cyl('zinc', 'z', [X, Y], -28, 28, 6);
+  for (const X of [x0, x1]) M.box('black', X - 12, -y - c + 2, z - 12, X + 12, -y - c + 40, z + 12);   // Führung der Bedienkette
+  M.part('lasthaken');
+  hook(M, 1.3, -Z, -1); M.cyl('steel', 'y', [0, 0], -Z + 70, -Z + 92, 13); M.cyl('black', 'y', [0, 0], -Z + 88, -Z + 117, 21);
+  const R = (x1 - x0) / 2, n = 12, at = i => { const w = Math.PI + i / n * Math.PI; return [(x0 + x1) / 2 + R * Math.cos(w), -Z + 60 + R * Math.sin(w), z]; };
+  for (let i = 0; i < n; i++) M.rod('zinc', at(i), at(i + 1), 4, 8);   // unterer Bogen der Bedienkette
+  return M;
+};
+const HOIST = {   // Maßblätter der Hersteller, mm
+  cm250: { l: 208, r: 101, v: 116, h: 104, bag: [170, 130, 480] }, mk250: { l: 205, r: 101, v: 117, h: 103, bag: [168, 143, 480] },
+  sk500: { l: 228, r: 127, v: 127, h: 131, g: 28, m: 132, e: 218.5, eye: [18.5, 42.5, 18], T: 227, s: 1.2, o: 79, bag: [190, 190, 500] },
+  sk1000: { l: 250, r: 167, cl: 132, cr: 35, v: 164, h: 153, g: 30, m: 165, e: 260.5, eye: [23.5, 47.5, 22], T: 240, s: 1.43, o: 73, bag: [190, 190, 600] },
+};
 const ARTICLE = {
-  chainmaster_d8plus_250_18: hoist({ l: 208, r: 101, v: 116, h: 104, bag: [170, 130, 480] }), moveket_plusx_250_18: hoist({ l: 205, r: 101, v: 117, h: 103, bag: [168, 143, 480] }),
+  chainmaster_d8plus_ultra_250_18: hoist(HOIST.cm250), chainmaster_d8plus_250_18: hoist({ ...HOIST.cm250, r: 235, cr: 124 }), moveket_plusx_250_18: hoist(HOIST.mk250),
+  chainmaster_d8plus_ultra_500_18: hoist(HOIST.sk500), chainmaster_d8plus_500_18: hoist({ ...HOIST.sk500, l: 251, cl: 147, r: 254, cr: 115 }), moveket_prostage_500_18: hoist({ ...HOIST.sk500, l: 225, r: 126 }),
+  chainmaster_d8plus_ultra_1000_18: hoist(HOIST.sk1000), chainmaster_d8plus_1000_18: hoist({ ...HOIST.sk1000, r: 310, cr: 132 }), moveket_prostage_1000_18: hoist({ ...HOIST.sk1000, l: 249, v: 162, h: 154 }),
+  fos_handkettenzug_1000_9: handhoist({ l: 58, r: 94, c: 152, f: 79, back: 66, y: 90, x: [-26, 67], z: 55 }),
   km_260: plate({ d: 250, h: 34 }), km_260_1: plate({ d: 250, h: 18 }), km_26085: plate({ d: 250, h: 18 }), km_26020: plate({ d: 250, h: 34 }), km_26050: plate({ d: 275, h: 20 }), km_26125: plate({ d: 275, h: 20 }), km_26735: plate({ d: 450, h: 24, tube: 35 }),
   km_21436: tripod({ d: 1150, tubes: [40, 35], leg: 25 }), km_213: tripod({ d: 1320, tubes: [40, 35], leg: 25, crank: true }), km_24640: tripod({ d: 1300, tubes: [40, 35, 30], leg: 25 }), km_24740: tripod({ d: 2000, tubes: [45, 40, 35], leg: 30, crank: true }),
   manfrotto_126bsu: tripod({ d: 1200, tubes: [40, 35, 30], leg: 22, stud: true }), manfrotto_087nwb: tripod({ d: 1500, tubes: [55, 45, 38], leg: 30, stud: true, crank: true }),

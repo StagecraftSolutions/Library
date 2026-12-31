@@ -1,8 +1,8 @@
 {
   "$schema": "../../../../schema/article.schema.json",
   "id": "moveket_plusx_250_18",
-  "name": "Moveket PLUS-X 250-4 Kettenzug D8 Plus 250 kg, 18 m",
-  "shortName": "Moveket PLUS-X 250",
+  "name": "Movecat PLUS-X 250-4 Kettenzug D8 Plus 250 kg, 18 m",
+  "shortName": "Movecat PLUS-X 250",
   "category": "rigging/hebezeuge",
   "kind": "hoist",
   "manufacturer": "Moveket",
@@ -83,11 +83,11 @@
       "pitch": 12,
       "length": 18000,
       "from": {"origin": [0,-186,0]},
-      "to": {"part": "koerper", "origin": [0,-226,0]}
+      "to": {"part": "koerper", "origin": [0,-216.5,0]}
     }
   ],
   "status": {
     "unchecked": true
   },
-  "notes": "Gewicht mit 18 m Kette, gerechnet aus 13 kg Körper und 0,35 kg/m Kette."
+  "notes": "Gewicht mit 18 m Kette, gerechnet aus 13 kg Körper und 0,35 kg/m Kette. Movecat heißt heute Moveket."
 }
