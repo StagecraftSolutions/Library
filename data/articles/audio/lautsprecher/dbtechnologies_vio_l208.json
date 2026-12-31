@@ -40,6 +40,11 @@
       "for": ["motion"],
       "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 36 bis 38 (Mechanics)",
       "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
+    },
+    {
+      "for": ["sound"],
+      "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 47, 48 und 59 (Directivity 100° × 10°, einzelnes Element)",
+      "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
     }
   ],
   "media": {
@@ -62,6 +67,30 @@
       "note": "0 bis 10° in 1°-Schritten nach Handbuch. Drehachse sind die beiden vorderen Bolzen unten, Lage nach Maßzeichnung. Hinten hält der Arm in der Lochreihe."
     }
   ],
+  "sound": {
+    "coverage": [100,10],
+    "crossover": 1000,
+    "range": [75,20000],
+    "height": 240,
+    "coupling": [
+      [6, "A"],
+      [8, "B"],
+      [10, "C"],
+      [12, "D"],
+      [14, "E"],
+      [null, "F"]
+    ],
+    "compensation": [
+      [10, "2"],
+      [20, "3"],
+      [30, "4"],
+      [40, "5"],
+      [50, "6"],
+      [60, "7"],
+      [null, "8"]
+    ],
+    "assumed": ["height"]
+  },
   "dock": [
     {"id": "oben", "system": "rig-vio-l208", "origin": [0,130,0], "axis": [0,1,0], "up": [0,0,1], "turns": 1},
     {

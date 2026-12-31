@@ -22,6 +22,7 @@ verläuft und wie weit er kommt.
 | `step` | Raster, wenn es nur feste Stufen gibt (z. B. Lochraster 50 mm) |
 | `drive` | Gelenke mit gleichem Namen fahren gemeinsam: Teleskope mit mehreren Auszügen, Gabellifte. Nur `slide` mit `min` 0 |
 | `zero` | angezeigter Wert in der gezeichneten Lage, z. B. Höhe 900 mm. Der Regler zeigt dann echte Höhen statt des Wegs |
+| `label` | Bezeichnung der Rasten, wenn sie nummeriert sind: `Loch` ergibt Loch 1 bei `min`, Loch 2 einen `step` weiter |
 | `length`, `minRadius` | nur `flex`: freie Länge und kleinster Biegeradius in mm |
 | `note` | woher der Weg stammt oder was angenommen ist |
 

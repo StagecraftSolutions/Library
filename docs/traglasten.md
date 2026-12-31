@@ -18,7 +18,7 @@ Nachweis: Wind, Schrägzug, Schwingungen und Sicherungsseile sind nicht enthalte
 | `kg` | größte Last. `null` heißt offen: Es ist kein Wert bekannt, nicht dass das Teil beliebig viel trägt |
 | `overPeopleKg` | kleinere Last über Personen (BGV C1), wenn der Hersteller sie nennt |
 | `minKg` | Mindestlast |
-| `curve` | Last nach Höhe (`height`) oder Ausladung (`reach`) |
+| `curve` | Last nach Höhe (`height`), Ausladung (`reach`) oder Stellung eines Gelenks (`joint`) |
 | `note` | Bedingungen |
 
 ## Kurve lesen
@@ -33,6 +33,14 @@ Bei Stativen liegt der Anschluss etwas tiefer als die Höhe im Datenblatt (Einst
 - Bei `reach` ist alles hinter dem letzten Punkt nicht zulässig.
 
 Beispiel Manfrotto 126BSU: `kg` 40, Punkt `[3330, 3]`. Ein Lautsprecher mit 17 kg ist bei vollem Auszug Überlast, darunter nicht belegt.
+
+## Last je Stellung (`joint`)
+
+`"curve": { "by": "joint", "joint": "flugpunkt", "points": [[101,430],[321,680],[475,450],[585,260]] }`
+
+`points` sind Paare `[bis, kg]`, aufsteigend. „bis“ ist die Stellung des Gelenks samt `zero`, also wie am Regler angezeigt. Es gilt der
+erste Punkt, dessen „bis“ nicht überschritten ist. Die Last darf dabei auch wieder steigen. Beispiel Flugrahmen DRK-208: Loch 1 bis 4
+430 kg, 5 bis 14 680 kg, 15 bis 21 450 kg, 22 bis 26 260 kg.
 
 ## Kette der Lasten
 

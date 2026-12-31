@@ -7,7 +7,7 @@
   "kind": "speaker_mount",
   "manufacturer": "dBTechnologies",
   "partNumber": "DRK-208",
-  "description": "Flugrahmen für VIO L208: Querträger mit zwei Steckbolzen vorn, dahinter ein Ausleger mit 26 Löchern. Über das gewählte Loch stellt sich die Neigung des Arrays ein.",
+  "description": "Flugrahmen für VIO L208: Querträger mit zwei Steckbolzen vorn, dahinter ein Ausleger mit 26 Löchern. Über das gewählte Loch stellt sich die Neigung des Arrays ein. Der Winkel zum ersten Element ist von 0 bis 4° steckbar.",
   "url": "https://www.dbtechnologies.com/us/products/vio-l/vio-l208",
   "dimensions": {
     "w": 604,
@@ -36,8 +36,8 @@
       "url": "https://www.dbtechnologies.com"
     },
     {
-      "for": ["specs.loadKg","loads"],
-      "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 53: bis 260 kg. Zulässig je Aufbau nur nach Prüfung mit dem dBTechnologies Composer",
+      "for": ["specs.loadKg","loads","motion"],
+      "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 46 (Traglast je Loch, Winkel) und S. 53 (bis 260 kg). Zulässig je Aufbau nur nach Prüfung mit dem dBTechnologies Composer",
       "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
     },
     {
@@ -64,20 +64,57 @@
       "max": 418,
       "step": 22,
       "zero": 167,
-      "note": "26 Löcher im Abstand 22 mm, nach Maßzeichnung. Das Loch bestimmt die Neigung des Arrays."
+      "label": "Loch",
+      "note": "26 Löcher im Abstand 22 mm, nach Maßzeichnung. Loch 1 ist vorn, Loch 26 hinten (Handbuch VIO L208 Rev. 1.1, S. 46). Das Loch bestimmt die Neigung des Arrays."
+    },
+    {
+      "id": "winkel",
+      "name": "Winkel zum ersten Element",
+      "type": "hinge",
+      "origin": [0,16.5,180],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "note": "0 bis 4° in 1°-Schritten nach Handbuch VIO L208 Rev. 1.1, S. 46. Drehachse sind die vorderen Bolzen des Elements. Mit dem Rechenbeispiel derselben Seite verglichen (8 Elemente, Neigung 14,6°): Lasten vorn und hinten auf 1,5 kg, Loch auf 0,5 genau."
     }
   ],
   "dock": [
-    {"id": "unten", "system": "rig-vio-l208", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 1}
+    {
+      "id": "unten",
+      "system": "rig-vio-l208",
+      "part": "winkel",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
   ],
   "hang": [
     {"id": "mitte", "role": "up", "part": "flugpunkt", "origin": [0,48,-7]},
     {"id": "vorn_links", "role": "up", "origin": [-219,48,160]},
     {"id": "vorn_rechts", "role": "up", "origin": [219,48,160]},
-    {"id": "hinten", "role": "up", "origin": [0,48,-403]}
+    {"id": "hinten", "role": "up", "origin": [0,48,-403]},
+    {"id": "loch_1", "role": "up", "origin": [0,48,125]},
+    {"id": "loch_26", "role": "up", "origin": [0,48,-425]}
   ],
   "loads": [
-    {"at": ["unten"], "use": "hang", "kg": 260}
+    {
+      "at": ["unten"],
+      "use": "hang",
+      "kg": 680,
+      "curve": {
+        "by": "joint",
+        "joint": "flugpunkt",
+        "points": [
+          [101,430],
+          [321,680],
+          [475,450],
+          [585,260]
+        ]
+      },
+      "note": "An einem Haken je nach Loch. An zwei Motoren (Loch 1 und 26) zusammen 260 kg"
+    }
   ],
   "status": {
     "unchecked": true

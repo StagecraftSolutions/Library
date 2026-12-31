@@ -32,6 +32,11 @@
       "for": ["dimensions","weightKg","specs"],
       "ref": "dBTechnologies, Produktseite VIO X206, Technical Data",
       "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206"
+    },
+    {
+      "for": ["sound"],
+      "ref": "dBTechnologies, Produktseite VIO X206, Technical Data (die Ausführung X206-100 hat 100° × 15°)",
+      "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206"
     }
   ],
   "media": {
@@ -40,6 +45,11 @@
       "file": "dbtechnologies_vio_x206.glb",
       "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo."
     }
+  },
+  "sound": {
+    "coverage": [60,90],
+    "rotatable": true,
+    "range": [70,18000]
   },
   "dock": [
     {"id": "unten", "system": "m10-vio-x206", "origin": [0,0,9], "axis": [0,-1,0], "up": [0,0,1], "turns": 2},

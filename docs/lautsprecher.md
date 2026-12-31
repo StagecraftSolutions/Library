@@ -63,6 +63,25 @@ das steht als `turns` 24 am Andockpunkt `rohr` und braucht kein eigenes Gelenk.
 
 Aufnahme an drei Punkten wie im Handbuch (Rev. 1.1, S. 36 bis 38): vorn zwei Bolzen, um die das nächste Element kippt, hinten der Bügel mit den
 Winkeln 0 bis 10° in Schritten von 1°. In den Daten der L208 ist das die Bewegung `winkel` um die vordere Bolzenachse, der Verbindungspunkt `unten`
-hängt daran. Der Flugrahmen hat die Bewegung `flugpunkt`: das Loch für den Schäkel im Raster von 22 mm, gezählt ab den vorderen Bolzen. Welche
-Neigung sich daraus ergibt, rechnet Vision aus dem Schwerpunkt. `specs.loadKg` (260 kg) steht im Handbuch auf S. 53. Was ein Aufbau wirklich
-tragen darf, prüft der dBTechnologies Composer. Das Gewicht des Flugrahmens steht nicht im Handbuch und bleibt offen.
+hängt daran. Der Flugrahmen hat zwei Bewegungen: `flugpunkt` ist das Loch für den Schäkel im Raster von 22 mm (`label` Loch, 1 vorn, 26 hinten),
+`winkel` der Winkel zum ersten Element, 0 bis 4° (S. 46). Welche Neigung sich ergibt, rechnet Vision aus dem Schwerpunkt. Die Traglast hängt vom Loch
+ab ([traglasten.md](traglasten.md)), an zwei Motoren (`loch_1` und `loch_26`) sind es 260 kg. Was ein Aufbau wirklich tragen darf, prüft der
+dBTechnologies Composer.
+
+## Abstrahlung: `sound`
+
+```json
+"sound": { "coverage": [100,10], "crossover": 1000, "range": [75,20000], "height": 240,
+  "coupling": [[6,"A"],[8,"B"],[null,"F"]], "compensation": [[10,"2"],[20,"3"],[null,"8"]], "assumed": ["height"] }
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `coverage` | Öffnungswinkel waagerecht × senkrecht bei −6 dB. Beim Line-Array gilt er für ein einzelnes Element |
+| `rotatable` | Horn drehbar, dann tauschen die beiden Winkel |
+| `crossover`, `range` | Trennfrequenz und Übertragungsbereich (−6 dB) in Hz |
+| `height` | nur Line-Array: Höhe der abstrahlenden Linie eines Elements. Bei der L208 angenommen: Eine 240 mm hohe Linie öffnet bei 10 kHz auf die 10° aus dem Datenblatt |
+| `coupling` | Schalter „Speaker Coupling“: `[bis Zahl der Elemente, Stellung]` |
+| `compensation` | Schalter „High Frequency Compensation“: `[bis Entfernung in m, Stellung]` |
+
+Der höchste Pegel steht in `specs.splMax`. Gemessene Richtdaten (GLL, CLF) sind nicht enthalten.

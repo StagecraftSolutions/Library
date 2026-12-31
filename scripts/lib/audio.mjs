@@ -58,13 +58,14 @@ function drk(a, M) {
   M.box('black', -256, 1.5, F - 10.5, 256, 71.5, F + 10.5);
   for (const s of [-1, 1]) {
     const x = (p, q) => s < 0 ? [-q, -p] : [p, q], [b0, b1] = x(255.5, 275.5); M.box('black', b0, 0, F - 25, b1, 73, F + 25);
-    M.cyl('steel', 'x', [15, F], ...x(275.5, 294), 6); M.cyl('steel', 'x', [15, F], ...x(290, 302), 11);
+    
     for (const z of [F - 10.6, F + 10.5]) M.cyl('hole', 'z', [s * 219, h], z, z + .1, 7.5, { n: 16 });
     const [p0, p1] = x(2.5, 9.5); M.box('black', p0, 1.5, F + 25 - 646, p1, 71.5, F - 10);   // Ausleger: zwei Bleche mit Schlitz
     for (const z of holes) M.cyl('hole', 'x', [h, z], ...x(9.5, 9.6), 7.5, { n: 16 });
   }
   M.box('black', -2.5, 1.5, F + 25 - 646, 2.5, 71.5, F - 415); M.box('black', -2.5, 1.5, F - 325, 2.5, 71.5, F - 10);
   M.cyl('steel', 'x', [17, F - 401], -14, 26, 6); M.cyl('steel', 'x', [17, F - 401], 20, 38, 10);
+  M.part('winkel'); for (const s of [-1, 1]) for (const [p, q, r] of [[275.5, 294, 6], [290, 302, 11]]) M.cyl('steel', 'x', [15, F], ...(s < 0 ? [-q, -p] : [p, q]), r);   // Steckbolzen vorn, daran hängt das erste Element
   M.part('flugpunkt'); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], -17, 22, 7); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], 14, 22, 12);   // Bolzen im gewählten Loch
   return M;
 }

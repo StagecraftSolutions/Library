@@ -728,6 +728,7 @@
           "step": { "type": "number", "exclusiveMinimum": 0 },
           "drive": { "type": "string", "description": "Gelenke mit gleichem Antrieb fahren gemeinsam, jedes anteilig zu seinem max; der Regler zeigt die Summe" },
           "zero": { "type": "number", "description": "angezeigter Wert in der gezeichneten Lage, z. B. Höhe 900" },
+          "label": { "type": "string", "description": "Bezeichnung der Rasten: Label und laufende Nummer ab 1 bei min, z. B. Loch 7. Braucht step" },
           "length": { "type": "number", "exclusiveMinimum": 0 },
           "minRadius": { "type": "number", "exclusiveMinimum": 0 },
           "note": { "type": "string" }
@@ -783,6 +784,7 @@
         "assumed": { "type": "array", "items": { "type": "string" }, "description": "Felder ohne Beleg" }
       }
     },
+    "sound": {"type": "object", "additionalProperties": false, "required": ["coverage"], "description": "Abstrahlung eines Lautsprechers (docs/lautsprecher.md)", "properties": {"coverage": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0, "maximum": 360}, "description": "Öffnungswinkel [waagerecht, senkrecht] in Grad (−6 dB), beim Line-Array das einzelne Element"}, "rotatable": {"const": true, "description": "Horn drehbar, dann tauschen die beiden Winkel"}, "crossover": {"type": "number", "exclusiveMinimum": 0, "description": "Trennfrequenz in Hz"}, "range": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "exclusiveMinimum": 0}, "description": "Übertragungsbereich (−6 dB) in Hz"}, "height": {"type": "number", "exclusiveMinimum": 0, "description": "nur Line-Array: Höhe der abstrahlenden Linie eines Elements in mm"}, "coupling": {"type": "array", "minItems": 1, "description": "Schalter für die Kopplung: [bis Zahl der Elemente, Stellung]", "items": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": ["number", "null"], "exclusiveMinimum": 0}, {"type": "string"}]}}, "compensation": {"type": "array", "minItems": 1, "description": "Schalter für die Höhenanhebung: [bis Entfernung in m, Stellung]", "items": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"type": ["number", "null"], "exclusiveMinimum": 0}, {"type": "string"}]}}, "assumed": {"type": "array", "items": {"type": "string"}, "description": "Felder ohne Herstellerangabe"}}},
     "dock": {
       "type": "array",
       "minItems": 1,
@@ -869,13 +871,14 @@
           "curve": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["by", "origin", "axis", "points"],
-            "description": "Traglast nach Höhe oder Ausladung",
+            "required": ["by", "points"],
+            "description": "Traglast nach Höhe, Ausladung oder Stellung eines Gelenks",
             "properties": {
-              "by": { "enum": ["height", "reach"] },
+              "by": { "enum": ["height", "reach", "joint"] },
+              "joint": { "type": "string", "description": "nur bei joint: id aus motion" },
               "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
               "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
-              "points": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }, "description": "[Abstand in mm entlang axis ab origin, kg]" }
+              "points": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }, "description": "[Abstand in mm entlang axis ab origin, kg], bei joint [bis Stellung samt zero, kg]" }
             }
           },
           "note": { "type": "string" }

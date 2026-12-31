@@ -18,16 +18,17 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'beam', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'beam', 'sound', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
   media: ['image', 'front', 'rear', 'model'],
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
-  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
+  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'label', 'length', 'minRadius', 'note'],
   dock: ['id', 'system', 'gender', 'part', 'origin', 'axis', 'up', 'turns'],
   beam: ['part', 'lens', 'edge', 'angle', 'lumens', 'kelvin', 'source', 'doors', 'assumed'],
+  sound: ['coverage', 'rotatable', 'crossover', 'range', 'height', 'coupling', 'compensation', 'assumed'],
   beamLens: ['origin', 'axis', 'd'],
   beamDoors: ['part', 'offset', 'leaves'],
   beamLeaf: ['side', 'part', 'length'],
@@ -35,7 +36,7 @@ const ORDER = {
   rail: ['id', 'system', 'from', 'to'],
   hang: ['id', 'role', 'part', 'origin'],
   load: ['at', 'use', 'kg', 'overPeopleKg', 'minKg', 'curve', 'note'],
-  loadCurve: ['by', 'origin', 'axis', 'points'],
+  loadCurve: ['by', 'joint', 'origin', 'axis', 'points'],
   strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
   strandEnd: ['part', 'origin'],
   hitch: ['id', 'name', 'loadKg', 'note', 'clamps', 'hang'],
@@ -83,6 +84,7 @@ export function canon(a) {
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
   if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
   if (x.beam) { x.beam = ordered(x.beam, ORDER.beam); x.beam.lens = ordered(x.beam.lens, ORDER.beamLens); if (x.beam.doors) { x.beam.doors = ordered(x.beam.doors, ORDER.beamDoors); x.beam.doors.leaves = x.beam.doors.leaves?.map(l => ordered(l, ORDER.beamLeaf)); } }
+  if (x.sound) x.sound = ordered(x.sound, ORDER.sound);
   if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
   if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
@@ -374,6 +376,7 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
           if (j.drive !== undefined && (typeof j.drive !== 'string' || j.type !== 'slide' || j.min !== 0)) e(`${p}.drive nur bei slide mit min 0`);
           if (j.zero !== undefined && !Number.isFinite(j.zero)) e(`${p}.zero muss eine Zahl sein`);
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
+          if (j.label !== undefined && (typeof j.label !== 'string' || !j.label || !(j.step > 0))) e(`${p}.label: Bezeichnung der Rasten, braucht step`);
         }
       });
     }
@@ -396,6 +399,17 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         L.forEach((l, i) => { only(l, ORDER.beamLeaf, `beam.doors.leaves[${i}]`); joint(l.part, `beam.doors.leaves[${i}].part`); pos(l.length, `beam.doors.leaves[${i}].length (mm)`); });
       }
       if (b.assumed !== undefined && (!Array.isArray(b.assumed) || b.assumed.some(k => typeof k !== 'string'))) e('beam.assumed: Liste der angenommenen Felder');
+    }
+    if (a.sound !== undefined) {   // Abstrahlung eines Lautsprechers (docs/lautsprecher.md)
+      const s = a.sound || {}, pos = v => Number.isFinite(v) && v > 0, two = v => Array.isArray(v) && v.length === 2 && v.every(pos);
+      for (const k of Object.keys(s)) if (!ORDER.sound.includes(k)) e(`sound.${k} ist unbekannt (${ORDER.sound.join(', ')})`);
+      if (!two(s.coverage) || s.coverage.some(v => v > 360)) e('sound.coverage: Öffnungswinkel [waagerecht, senkrecht] in Grad');
+      if (s.rotatable !== undefined && s.rotatable !== true) e('sound.rotatable muss true sein oder fehlen');
+      if (s.range !== undefined && (!two(s.range) || s.range[0] >= s.range[1])) e('sound.range: untere und obere Grenze in Hz');
+      for (const k of ['crossover', 'height']) if (s[k] !== undefined && !pos(s[k])) e(`sound.${k} muss größer als 0 sein`);
+      for (const k of ['coupling', 'compensation']) if (s[k] !== undefined && (!Array.isArray(s[k]) || !s[k].length || s[k].some((q, i) => !Array.isArray(q) || q.length !== 2 || typeof q[1] !== 'string' || (q[0] === null ? i !== s[k].length - 1 : !pos(q[0]) || (i && q[0] <= s[k][i - 1][0]))))) e(`sound.${k}: aufsteigend [bis, Stellung], nur der letzte Eintrag darf null (ohne Grenze) haben`);
+      if (s.assumed !== undefined && (!Array.isArray(s.assumed) || s.assumed.some(k => !ORDER.sound.includes(k)))) e('sound.assumed: Liste der angenommenen Felder');
+      if (!(a.sources || []).some(q => q.for?.includes('sound'))) e('sound braucht eine Quelle in sources');
     }
     // Verbindungspunkte und Gurtrohre (docs/verbindungspunkte.md)
     for (const [f, order] of [['dock', ORDER.dock], ['rails', ORDER.rail], ['clamps', ORDER.clamp]]) if (a[f] !== undefined) {
@@ -450,7 +464,16 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (l.curve !== undefined) {
           const c = l.curve || {};
           for (const k of Object.keys(c)) if (!ORDER.loadCurve.includes(k)) e(`${p}.curve.${k} ist unbekannt (${ORDER.loadCurve.join(', ')})`);
-          if (!['height', 'reach'].includes(c.by)) e(`${p}.curve.by muss height oder reach sein`);
+          if (c.by === 'joint') {   // je Stellung eines Gelenks, zum Beispiel das Loch eines Flugrahmens
+            const j = a.motion?.find(q => q.id === c.joint), end = j && j.max + (j.zero || 0);
+            if (!j) e(`${p}.curve.joint "${c.joint}" muss eine id aus motion sein`);
+            if (c.origin !== undefined || c.axis !== undefined) e(`${p}.curve: origin und axis gibt es bei joint nicht`);
+            if (!Array.isArray(c.points) || !c.points.length || c.points.some((q, k) => !Array.isArray(q) || q.length !== 2 || !Number.isFinite(q[0]) || !pos(q[1]) || q[1] > l.kg || (k && q[0] <= c.points[k - 1][0]))) e(`${p}.curve.points: [bis, kg] mit aufsteigender Stellung, höchstens kg`);
+            else { all.push(...c.points.map(q => q[1])); if (j && c.points.at(-1)[0] < end) e(`${p}.curve.points enden vor der letzten Stellung ${end}`); }
+            if (l.kg !== null) all.push(l.kg); return;
+          }
+          if (c.joint !== undefined) e(`${p}.curve.joint gibt es nur bei by joint`);
+          if (!['height', 'reach'].includes(c.by)) e(`${p}.curve.by muss height, reach oder joint sein`);
           if (!vec(c.origin) || !vec(c.axis) || Math.abs(Math.hypot(...c.axis) - 1) > .001) e(`${p}.curve braucht origin [x, y, z] und axis der Länge 1`);
           if (!Array.isArray(c.points) || !c.points.length || c.points.some((q, k) => !Array.isArray(q) || q.length !== 2 || !pos(q[0]) || !pos(q[1]) || q[1] > l.kg || (k && (q[0] <= c.points[k - 1][0] || q[1] > c.points[k - 1][1])))) e(`${p}.curve.points: [mm, kg] mit wachsendem Abstand und nicht steigender Last, höchstens kg`);
           else all.push(...c.points.map(q => q[1]));
