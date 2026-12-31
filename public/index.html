@@ -653,7 +653,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/light3d.js?v=1"></script>
-<script src="assets/model3d.js?v=7"></script>
+<script src="assets/model3d.js?v=8"></script>
 <script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
 <script>
@@ -1021,7 +1021,7 @@ async function loadModel(a) {
   const box = document.getElementById('m3d'), m = a.media?.model, alive = () => S.id === a.id && document.getElementById('m3d') === box;
   try {
     let v;
-    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion });
+    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion, strands: a.strands });
     else {
       const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
       const [view, parts, cons, rp] = await Promise.all([a.view && getView(a.id), ['box', 'part'].includes(a.model3d) ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors')), a.part3d && (rackParts ??= await rmJSON('parts'))]);

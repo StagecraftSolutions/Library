@@ -75,6 +75,21 @@
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num" },
       { "k": "flange", "n": "Aufnahme", "t": "text" }
     ] },
+  "hoist": { "n": "Kettenzug", "d": "Elektrische und handbetriebene Kettenzüge zum Heben von Traversen und Lasten.", "dims": true,
+    "props": [
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true },
+      { "k": "hoistClass", "n": "Klasse", "t": "text", "safety": true },
+      { "k": "speedMMin", "n": "Hubgeschwindigkeit", "u": "m/min", "t": "num" },
+      { "k": "chainLengthM", "n": "Kettenlänge", "u": "m", "t": "num" },
+      { "k": "falls", "n": "Laststränge", "t": "num" },
+      { "k": "chain", "n": "Kette", "t": "text" },
+      { "k": "chainGM", "n": "Kettengewicht", "u": "g/m", "t": "num" },
+      { "k": "bodyKg", "n": "Gewicht ohne Kette", "u": "kg", "t": "num" },
+      { "k": "powerW", "n": "Motorleistung", "u": "W", "t": "num" },
+      { "k": "control", "n": "Steuerung", "t": "text" },
+      { "k": "plug", "n": "Anschluss", "t": "text" },
+      { "k": "ip", "n": "Schutzart", "t": "text" }
+    ] },
   "display": { "n": "Bildschirm", "d": "Monitore, TVs, Produktionsmonitore.", "sides": true, "io": true, "dims": true,
     "props": [
       { "k": "diagonal", "n": "Diagonale", "u": "″", "t": "num" },

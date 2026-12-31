@@ -1,6 +1,7 @@
 # Konzept: Motoren und angehängte Objekte
 
-Stand: Vorschlag, noch nicht gebaut. Gilt für Library (Daten) und Vision (Plan). Ergänzt [bewegung.md](bewegung.md) und
+Stand: Konzept freigegeben. In der Library gebaut sind Kettenzüge mit `hang` und `strands`, alles andere folgt (siehe Reihenfolge).
+Gilt für Library (Daten) und Vision (Plan). Ergänzt [bewegung.md](bewegung.md) und
 die Verbindungspunkte (`dock`, `rails`, `clamps`) aus dem Zweig `feat/traversen`.
 
 **Ziel:** Ein Motor hängt an einem Punkt, eine Traverse hängt am Motor, Lampen hängen an der Traverse. Fährt der Motor,
@@ -20,29 +21,25 @@ Drei Arten von Verbindung reichen:
 
 ## In der Library
 
-Neuer Elementtyp `hoist` (Hebezeug) in einer neuen Kategorie `rigging/hebezeuge`: Kettenzug, Handkettenzug, später
-Seilwinde.
+Elementtyp `hoist` (Kettenzug) in der Kategorie `rigging/hebezeuge`. Gezeichnet ist jeder Zug als **Kletterzug**, wie in den
+Maßblättern der Hersteller: Der Haken der Kette hängt oben am Festpunkt, der Körper fährt mit der Last.
 
 ```json
-"kind": "hoist",
-"specs": { "loadKg": 500, "class": "D8+", "speedMMin": 4, "liftM": 18, "minGap": 450, "chainKgM": 1.0, "power": "CEE 16 A 4-polig" },
-"motion": [{ "id": "haken", "name": "Hub", "type": "slide", "origin": [0,0,0], "axis": [0,-1,0], "min": 0, "max": 17550, "zero": 450 }],
-"hang": [
-  { "id": "oben",  "role": "up",   "origin": [0,0,0] },
-  { "id": "unten", "role": "down", "origin": [0,-450,0], "part": "haken" }
-],
-"strand": [{ "from": "koerper", "to": "haken", "kind": "chain", "d": 5 }]
+"motion":  [{ "id": "koerper", "name": "Abstand Haken bis Öse", "type": "slide", "origin": [0,0,0], "axis": [0,-1,0], "min": 0, "max": 17620, "zero": 380 }],
+"hang":    [{ "id": "haken", "role": "up", "origin": [0,0,0] },
+            { "id": "oese", "role": "down", "part": "koerper", "origin": [0,-380,0] }],
+"strands": [{ "id": "kette", "kind": "chain", "d": 4, "pitch": 12, "length": 18000,
+              "from": { "origin": [0,-186,0] }, "to": { "part": "koerper", "origin": [0,-226,0] } }]
 ```
 
-Die Zahlen sind Platzhalter, kein echtes Gerät.
-
-- `hang`: Aufhängepunkte. `up` = daran wird das Teil aufgehängt, `down` = daran hängt die Last. Auch Traversen, Lautsprecher
-  mit Flugrahmen und Schlaufen bekommen `up`.
-- `strand`: Kette oder Seil zwischen zwei Teilen. Die Datei enthält kein Kettenmodell, die Ansicht zeichnet sie in der
-  aktuellen Länge.
-- **Körper unten oder oben:** Bei Veranstaltungen klettert der Motor meist mit der Last, der Haken der Kette hängt am Dach.
-  Das ist dasselbe Gerät um 180° gedreht und damit eine Einstellung im Plan (`flip`), kein zweiter Artikel.
-- `loadKg`, `class` und `chainKgM` sind sicherheitsrelevant und nur mit Quelle zulässig.
+- **Ursprung:** Auflagepunkt im oberen Haken. Alle Punkte gelten für die gezeichnete Lage, wie bei `motion`.
+- **`hang`:** Aufhängepunkte. `up` = daran wird das Teil aufgehängt, `down` = daran hängt die Last. Mit `part` fährt der Punkt
+  mit. Auch Traversen, Lautsprecher mit Flugrahmen und Schlaufen sollen `up` bekommen.
+- **`strands`:** Kette zwischen zwei Punkten, `d` Drahtstärke, `pitch` Teilung, `length` ganze Länge. Sie steht nicht in der
+  GLB-Datei. Wer das Modell zeigt, zeichnet Glieder von `from` nach `to` in der aktuellen Länge, jedes zweite um 90° gedreht.
+- **Körper oben (Stationärzug):** dasselbe Gerät um 180° gedreht, im Plan eine Einstellung (`flip`), kein zweiter Artikel.
+- `loadKg` und `hoistClass` sind sicherheitsrelevant und nur mit Quelle zulässig.
+- `weightKg` ist das Gewicht mit Kette, `bodyKg` ohne, `chainGM` das der Kette je Meter.
 - Gabellift und Kurbelstativ brauchen nur `rest` oder `dock` mit `part`. Bewegung und Regler haben sie schon.
 
 ## In Vision
@@ -50,7 +47,7 @@ Die Zahlen sind Platzhalter, kein echtes Gerät.
 Der Plan bekommt zwei neue Listen. Alte Pläne bleiben lesbar.
 
 ```json
-"links":  [{ "id": "l1", "from": ["motor1", "unten"], "to": ["traverse1", "gurt1", 1200], "via": "schlaufe" }],
+"links":  [{ "id": "l1", "from": ["motor1", "oese"], "to": ["traverse1", "gurt1", 1200], "via": "schlaufe" }],
 "groups": [{ "id": "g1", "name": "Front-Truss", "hoists": ["motor1", "motor2"], "height": 6000, "marks": { "Einhängen": 1200, "Show": 6000 } }]
 ```
 
@@ -93,7 +90,8 @@ einer Zahl. Das ist eine Planungshilfe und **kein Standsicherheitsnachweis**, dy
 
 ## Reihenfolge
 
-1. Library: `hoist`, `hang`, `rest`, `strand`, dazu ein erster echter Kettenzug und die Punkte an Traversen, Gabellift und Stativen.
+1. Library: `hoist`, `hang`, `strands` und die ersten Kettenzüge (gebaut). Danach `up`-Punkte an Traversen und `rest` an Gabellift
+   und Stativen, sobald die Traversen auf `main` sind.
 2. Vision: Bewegung aus der Library übernehmen, Regler je Teil. Gabellift trägt eine Traverse.
 3. Vision: `links` und Motorgruppen mit Höhenregler, Kette, Warnungen.
 4. Vision: Gewicht je Gruppe, Material, benannte Höhen.
@@ -101,5 +99,6 @@ einer Zahl. Das ist eine Planungshilfe und **kein Standsicherheitsnachweis**, dy
 
 ## Offen
 
-- Welche Kettenzüge sind im Bestand (Hersteller, Traglast, Hub, Klasse)?
-- Hängen die Motoren normalerweise mit dem Körper unten an der Last oder oben?
+- Kettenzüge mit Schützsteuerung und anderen Kettenlängen als eigene Artikel oder Varianten?
+- Handkettenzüge haben zusätzlich eine Bedienkette. Sie braucht ein eigenes `strands` mit freiem Ende.
+- Kleinster Hakenabstand: steht in keinem der Datenblätter, 380 mm sind aus dem Maßblatt geschätzt.

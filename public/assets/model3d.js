@@ -134,8 +134,8 @@
           o += 3;
         }
       }
-      for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lo[a]); max[a] = Math.max(max[a], hi[a]); }
-      ranges.push({ first, count: o / 3 - first, node: part.node, min: lo, max: hi });
+      if (!part.strand) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lo[a]); max[a] = Math.max(max[a], hi[a]); }
+      ranges.push({ first, count: o / 3 - first, node: part.node, strand: part.strand, min: lo, max: hi });
     }
     return { P, N, C, count: tri * 3, min, max, ranges };
   }
@@ -162,13 +162,34 @@
     return mul(trans(...end.map((x, i) => x - a[i] * l)), turn(top, cross(a, b), w / RAD));
   }
 
-  async function mount(el, { url, format, up, motion = [] } = {}) {
+  // ---------- Ketten (Feld strands, siehe docs/hebezeuge.md): ganze Länge entlang y, gezeichnet wird nur das freie Stück ----------
+  const LINK = 36;   // Ecken je Kettenglied (Quader)
+  function chain(s, scale, up) {
+    const n = Math.ceil(s.length / s.pitch), pos = new Float32Array(n * LINK * 3), l = s.pitch / 2 + s.d / 2, w = s.d * 1.6, t = s.d / 2; let o = 0;
+    for (let i = 0; i < n; i++) {
+      const y = (i + .5) * s.pitch, [hx, hz] = i % 2 ? [w, t] : [t, w];   // Glieder abwechselnd um 90° gedreht
+      for (let a = 0; a < 3; a++) for (const e of [-1, 1]) for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
+        const q = []; q[a] = e; q[(a + 1) % 3] = u * e; q[(a + 2) % 3] = v;
+        const p = [q[0] * hx, y + q[1] * l, q[2] * hz]; pos.set((up ? [p[0], -p[2], p[1]] : p).map(x => x / scale), o); o += 3;
+      }
+    }
+    return { pos, color: [.55, .57, .6], strand: s };
+  }
+  // Lage der y-Achse von A nach B
+  function along(A, B) {
+    const d = B.map((v, i) => v - A[i]), l = Math.hypot(...d) || 1, y = d.map(v => v / l), h = Math.abs(y[0]) < .9 ? [1, 0, 0] : [0, 0, 1], z0 = cross(h, y), zl = Math.hypot(...z0), z = z0.map(v => v / zl), x = cross(y, z);
+    return { l, m: [...x, 0, ...y, 0, ...z, 0, ...A, 1] };
+  }
+
+  async function mount(el, { url, format, up, motion = [], strands = [] } = {}) {
     const fmt = format || formatOf(url);
     if (!VIEWABLE.includes(fmt)) throw Object.assign(new Error(`Keine Vorschau für ${fmt.toUpperCase()}`), { code: 'format' });
     const buf = await fetch(url).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); });
     const parts = fmt === 'stl' ? parseSTL(buf) : fmt === 'obj' ? parseOBJ(buf) : await parseGLTF(buf, fmt === 'glb', new URL(url, location.href));
     const isGL = fmt === 'glb' || fmt === 'gltf';
-    const g = build(parts, (up || (fmt === 'stl' ? 'z' : 'y')) === 'z', isGL ? 1000 : 1);   // glTF in Metern → mm
+    const upZ = (up || (fmt === 'stl' ? 'z' : 'y')) === 'z', unit = isGL ? 1000 : 1;
+    for (const s of strands || []) parts.push(chain(s, unit, upZ));
+    const g = build(parts, upZ, unit);   // glTF in Metern → mm
     if (!g.count) throw new Error('Modell enthält keine Dreiecke');
 
     const canvas = document.createElement('canvas');
@@ -198,7 +219,13 @@
     let center, half, radius;
     const measure = () => {   // Hüllquader in der aktuellen Stellung
       const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-      for (const q of g.ranges) { 
+      for (const q of g.ranges) {
+        if (q.strand) {
+          const [A, B] = ['from', 'to'].map(k => apply(place(q.strand[k].part), ...q.strand[k].origin)), { l, m } = along(A, B);
+          q.m = m; q.bend = null; q.count = Math.min(Math.ceil(l / q.strand.pitch), Math.ceil(q.strand.length / q.strand.pitch)) * LINK;
+          for (const P of [A, B]) P.forEach((v, k) => { lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); });
+          continue;
+        }
         q.m = place(q.node, true); const j = joints[q.node]; q.bend = j?.type === 'flex' ? bendOf(j, pose[j.id] ?? [0, 0]) : null;
         const add = p => apply(q.m, ...p).forEach((v, k) => { lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); });
         if (q.bend) for (let n = 0; n <= 12; n++) {   // Stützpunkte entlang des Halses, 15 mm Rand
@@ -232,11 +259,14 @@
       const rot = mul(rotX(st.pitch), rotY(st.yaw));
       base = Math.max(base, need(rot, asp));   // beim Drehen nur weiter weg, damit das Bild nicht pumpt
       const dist = base * st.zoom;
+      const px = 2 * dist * tan / Math.max(canvas.height, 1);   // mm je Bildpunkt
       const mv = mul(trans(0, 0, -dist), mul(rot, trans(-center[0], -center[1], -center[2])));
       const vp = mul(persp(FOV, asp, Math.max(dist - radius * 1.1, dist / 50), dist + radius * 1.1), mv);
       gl.uniform2f(uLum, window.Light3D.ambient, window.Light3D.direct);
       for (const q of g.ranges) {
-        gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, q.m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
+        // Ketten aus der Ferne verbreitern, sonst sind sie schmaler als ein Bildpunkt und reißen auf
+        const wide = q.strand ? Math.max(1, 1.0 * px / q.strand.d) : 1, m = wide > 1 ? q.m.map((v, i) => i < 4 || (i > 7 && i < 12) ? v * wide : v) : q.m;
+        gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
         if (q.bend) { gl.uniform3fv(uF[0], q.bend.o); gl.uniform3fv(uF[1], q.bend.a); gl.uniform3fv(uF[2], q.bend.b); }
         gl.uniform2f(uF[3], q.bend ? q.bend.l : 0, q.bend ? q.bend.w : 0);
         gl.drawArrays(gl.TRIANGLES, q.first, q.count);

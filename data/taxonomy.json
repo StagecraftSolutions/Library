@@ -71,6 +71,7 @@
     ] },
   { "id": "rigging", "name": "Rigging & Stative", "icon": "rigging", "description": "Motorsteuerungen, Stative, Traversen und Halterungen.",
     "children": [
+      { "id": "hebezeuge", "name": "Kettenzüge", "description": "Elektrische und handbetriebene Kettenzüge." },
       { "id": "motorsteuerung", "name": "Motorsteuerungen", "description": "Kettenzug-Steuerungen." },
       { "id": "stative", "name": "Stative", "description": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative." },
       { "id": "traversen", "name": "Traversen", "description": "Traversen und Verbinder." },

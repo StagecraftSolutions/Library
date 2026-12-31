@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder), Mikrofonstative und Gelenkarme aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder), Stative, Gelenkarme und Kettenzüge aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -242,7 +242,30 @@ const forklift = a => {
   for (const x of [-1, 1]) M.box('black', x * 155 - 30, F - 60, zf + 85, x * 155 + 30, F, zf + 85 + 745);
   return M;
 };
+// Kettenzug als Kletterzug: Haken oben am Festpunkt (Ursprung = Auflage im Haken), Körper hängt an der Kette, unten die Öse für die Last.
+// l/r Körper links und rechts der Kette, v/h davor und dahinter, bag Kettenspeicher [Breite, Tiefe, Höhe]
+const hoist = ({ l, r, v, h, bag }) => a => {
+  const M = new Mesh(), Z = a.motion[0].zero, top = -Z + 162, n = 20, R = 23;
+  for (let i = 0; i < n; i++) {   // Lasthaken, Öffnung zur Seite
+    const at = k => { const w = (-60 + k / n * 270) * Math.PI / 180; return [R * Math.cos(w), -16 + R * Math.sin(w), 0]; };
+    M.rod('steel', at(i), at(i + 1), 7.5, 10);
+  }
+  M.rod('steel', [R * Math.cos(-Math.PI / 3), -16 - R * Math.sin(Math.PI / 3), 0], [0, -62, 0], 7.5, 10); M.rod('zinc', [-20, -26, 0], [-3, -52, 0], 3, 8);
+  M.cyl('steel', 'y', [0, 0], -84, -58, 11); M.cyl('black', 'y', [0, 0], -140, -84, 27.5); M.cyl('black', 'y', [0, 0], -188, -140, 23);
+  M.part('koerper');
+  M.box('black', -40, top - 20, -40, 40, top, 40); M.cyl('hole', 'y', [0, 0], top, top + .5, 11);
+  M.box('black', -l + 124, top - 147, -h + 8, r - 25, top - 20, v); M.box('aluDark', -l + 120, top - 143, -h + 12, -l + 124, top - 24, v - 4);
+  M.box('black', -l, top - 140, -h + 14, -l + 120, top - 27, v - 6); M.box('black', r - 25, top - 140, -h + 14, r, top - 27, v - 6);   // Motorhaube und Deckel
+  for (const x of [-l + 60, r - 12]) { M.rod('black', [x, top - 30, v - 20], [x, top + 18, v - 20], 6); M.rod('black', [x, top + 18, v - 20], [x, top + 18, -h + 30], 6); M.rod('black', [x, top + 18, -h + 30], [x, top - 30, -h + 30], 6); }
+  M.box('steel', -8, top - 158, -40, 8, top - 140, 40);   // Einlochöse: Ring um die Lastachse
+  for (let i = 0; i < 24; i++) { const at = (k, q) => { const w = k / 24 * 2 * Math.PI; return [0, -Z + q * Math.sin(w), q * Math.cos(w)]; }; for (const x of [-8, 8]) { const P = (k, q) => { const p = at(k, q); return [x, p[1], p[2]]; }; M.quad('steel', P(i, 18.5), P(i + 1, 18.5), P(i + 1, 36), P(i, 36)); } for (const q of [18.5, 36]) { const p = at(i, q), o = at(i + 1, q); M.quad('steel', [-8, p[1], p[2]], [-8, o[1], o[2]], [8, o[1], o[2]], [8, p[1], p[2]]); } }
+  const [bw, bd, bh] = bag, bz = -h - 50 + bd / 2, by = -Z - 6;
+  M.box('hole', -bw / 2, by - bh, bz - bd / 2, bw / 2, by, bz + bd / 2); M.box('black', -bw / 2 - 1, by - 34, bz - bd / 2 - 1, bw / 2 + 1, by - 8, bz + bd / 2 + 1);
+  for (const x of [-60, 60]) M.rod('steel', [x, by, bz], [x, top - 140, -h + 30], 4);
+  return M;
+};
 const ARTICLE = {
+  chainmaster_d8plus_250_18: hoist({ l: 208, r: 101, v: 116, h: 104, bag: [170, 130, 480] }), moveket_plusx_250_18: hoist({ l: 205, r: 101, v: 117, h: 103, bag: [168, 143, 480] }),
   km_260: plate({ d: 250, h: 34 }), km_260_1: plate({ d: 250, h: 18 }), km_26085: plate({ d: 250, h: 18 }), km_26020: plate({ d: 250, h: 34 }), km_26050: plate({ d: 275, h: 20 }), km_26125: plate({ d: 275, h: 20 }), km_26735: plate({ d: 450, h: 24, tube: 35 }),
   km_21436: tripod({ d: 1150, tubes: [40, 35], leg: 25 }), km_213: tripod({ d: 1320, tubes: [40, 35], leg: 25, crank: true }), km_24640: tripod({ d: 1300, tubes: [40, 35, 30], leg: 25 }), km_24740: tripod({ d: 2000, tubes: [45, 40, 35], leg: 30, crank: true }),
   manfrotto_126bsu: tripod({ d: 1200, tubes: [40, 35, 30], leg: 22, stud: true }), manfrotto_087nwb: tripod({ d: 1500, tubes: [55, 45, 38], leg: 30, stud: true, crank: true }),
