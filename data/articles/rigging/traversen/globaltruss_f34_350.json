@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_f34_350",
+  "name": "Global Truss F34 Traverse 3,50 m",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "F34350",
+  "description": "4-Punkt-Traverse mit Konusverbindung, 3,50 m lang.",
+  "url": "https://globaltruss.de/F34-350cm/F34350",
+  "dimensions": {
+    "w": 3500,
+    "h": 290,
+    "d": 290
+  },
+  "mount": {
+    "fits": ["truss-f34"],
+    "provides": [
+      {"system": "truss-f34"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 19,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Gerade",
+    "length": 3500,
+    "ways": 2,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","length","weightKg"],
+      "ref": "Global Truss Katalog Trussing 2023, S. 44–47",
+      "url": "https://globaltruss.de/marketing/website/GT-Trussing-2023.pdf"
+    },
+    {
+      "for": ["dimensions","tube","wall","brace","material"],
+      "ref": "Global Truss Katalog Trussing 2023, S. 44",
+      "url": "https://globaltruss.de/marketing/website/GT-Trussing-2023.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_f34_350.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-f34", "origin": [-1750,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 4},
+    {"id": "b", "system": "truss-f34", "origin": [1750,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4}
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [1700,-120,120], "to": [-1700,-120,120]},
+    {"id": "gurt2", "system": "tube-50", "from": [1700,120,120], "to": [-1700,120,120]},
+    {"id": "gurt3", "system": "tube-50", "from": [1700,120,-120], "to": [-1700,120,-120]},
+    {"id": "gurt4", "system": "tube-50", "from": [1700,-120,-120], "to": [-1700,-120,-120]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

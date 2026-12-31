@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder) aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder) und Traversen aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAll, DATA } from './lib/articles.mjs';
+import { trussModel, trussRails } from './lib/truss.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
@@ -162,16 +163,18 @@ function connector(a) {
   return M;
 }
 
-const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector };
+const { articles, mountSystems } = loadAll(), trussSys = a => mountSystems[a.specs.system].truss;
+const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector, truss: a => trussModel(a, trussSys(a), new Mesh()) };
 const check = process.argv.includes('--check'), errs = [];
 let n = 0, bytes = 0;
-for (const { data: a } of loadAll().articles) {
+for (const { data: a } of articles) {
   if (!BUILD[a.kind]) continue;
+  if (a.kind === 'truss' && JSON.stringify(a.rails || []) !== JSON.stringify(trussRails(a, trussSys(a)))) { errs.push(`${a.id}: rails passt nicht zu dock (soll: ${JSON.stringify(trussRails(a, trussSys(a)))})`); continue; }
   const M = a.kind === 'stage_leg' && a.specs.profileSize ? leg(a) : a.kind === 'stage_leg' ? null : BUILD[a.kind](a);
   if (!M) { errs.push(`${a.id}: keine Form in scripts/stage-models.mjs`); continue; }
   if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }
   const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen
-  if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > .5) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
+  if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > (a.kind === 'truss' ? 1.2 : .5)) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
   const moved = Object.keys(M.parts).slice(1);
   if (moved.length !== (a.motion?.length || 0) || a.motion?.some(j => !moved.includes(j.id))) { errs.push(`${a.id}: motion im Artikel (${a.motion?.map(j => j.id) || '–'}) passt nicht zu den beweglichen Teilen im Modell (${moved.join() || '–'})`); continue; }
   const buf = M.glb(a.id, a.motion), file = join(DATA, 'media', `${a.id}.glb`);

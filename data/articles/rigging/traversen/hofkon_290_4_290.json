@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_290",
+  "name": "HOFKON 290-4 Traverse 0,29 m",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "ST29040290",
+  "description": "4-Punkt-Traverse mit Konusverbindung, 0,29 m lang. Unter 50 cm Länge ohne Diagonalen.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/15/traversenstrecke-hofkon-290-4",
+  "dimensions": {
+    "w": 290,
+    "h": 290,
+    "d": 290
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Gerade",
+    "length": 290,
+    "ways": 2,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "included": "4 Konusverbinder, 8 Bolzen, 8 Federstecker",
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","length"],
+      "ref": "Herstellerseite Traversenstrecke HOFKON 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/15/traversenstrecke-hofkon-290-4"
+    },
+    {
+      "for": ["dimensions","tube","wall","brace","material"],
+      "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/d6/05/53/data_hofkon_290-4.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_290.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-hofkon-290-4", "origin": [-145,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 4},
+    {"id": "b", "system": "truss-hofkon-290-4", "origin": [145,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4}
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [95,-120,120], "to": [-95,-120,120]},
+    {"id": "gurt2", "system": "tube-50", "from": [95,120,120], "to": [-95,120,120]},
+    {"id": "gurt3", "system": "tube-50", "from": [95,120,-120], "to": [-95,120,-120]},
+    {"id": "gurt4", "system": "tube-50", "from": [95,-120,-120], "to": [-95,-120,-120]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

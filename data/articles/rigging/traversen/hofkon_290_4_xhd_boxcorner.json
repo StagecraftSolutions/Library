@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_xhd_boxcorner",
+  "name": "HOFKON 290-4 XHD Box Corner",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "H12290404",
+  "description": "Würfelecke für bis zu sechs Abgänge, verstärkt: Gurtrohr 50 × 4 mm und gekreuzte Streben auf allen sechs Seiten, Stahlgewinde M10. Die vier Gurte frei1 bis frei4 haben keine Strebe, dort passen Haken und Schellen über die ganze Länge.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4-hd/2895/hofkon-290-4-xhd-box-corner",
+  "dimensions": {
+    "w": 290,
+    "h": 290,
+    "d": 290
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 9,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Boxcorner",
+    "ways": 6,
+    "angle": 90,
+    "tube": 50,
+    "wall": 4,
+    "brace": 25,
+    "bracing": "gekreuzt",
+    "thread": "M10 (Stahl)",
+    "included": "8 Halbkonen, 16 Schrauben M10, 16 Bolzen, 16 Federstecker",
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","tube","wall","brace","thread","included","material"],
+      "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4 XHD Box Corner",
+      "url": "https://shop.h-of.de/media/pdf/14/6f/c0/hofkon_290-4XHD_BC_datenblatt_de-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_xhd_boxcorner.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch. Konen nicht dargestellt."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [145,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 4
+    },
+    {
+      "id": "b",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [-145,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 4
+    },
+    {
+      "id": "c",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [0,145,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    },
+    {
+      "id": "d",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [0,-145,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 4
+    },
+    {
+      "id": "e",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [0,0,145],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 4
+    },
+    {
+      "id": "f",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [0,0,-145],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 4
+    }
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [-95,-120,-120], "to": [95,-120,-120]},
+    {"id": "gurt2", "system": "tube-50", "from": [-95,-120,120], "to": [95,-120,120]},
+    {"id": "gurt3", "system": "tube-50", "from": [-95,120,-120], "to": [95,120,-120]},
+    {"id": "gurt4", "system": "tube-50", "from": [-95,120,120], "to": [95,120,120]},
+    {"id": "frei1", "system": "tube-50", "from": [-120,-95,-120], "to": [-120,95,-120]},
+    {"id": "frei2", "system": "tube-50", "from": [120,-95,-120], "to": [120,95,-120]},
+    {"id": "frei3", "system": "tube-50", "from": [-120,-95,120], "to": [-120,95,120]},
+    {"id": "frei4", "system": "tube-50", "from": [120,-95,120], "to": [120,95,120]},
+    {"id": "gurt5", "system": "tube-50", "from": [-120,-120,-95], "to": [-120,-120,95]},
+    {"id": "gurt6", "system": "tube-50", "from": [-120,120,-95], "to": [-120,120,95]},
+    {"id": "gurt7", "system": "tube-50", "from": [120,-120,-95], "to": [120,-120,95]},
+    {"id": "gurt8", "system": "tube-50", "from": [120,120,-95], "to": [120,120,95]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

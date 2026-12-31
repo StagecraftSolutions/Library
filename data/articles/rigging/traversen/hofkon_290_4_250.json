@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_250",
+  "name": "HOFKON 290-4 Traverse 0,25 m",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "11129040250",
+  "description": "4-Punkt-Traverse mit Konusverbindung, 0,25 m lang. Unter 50 cm Länge ohne Diagonalen.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/15/traversenstrecke-hofkon-290-4",
+  "dimensions": {
+    "w": 250,
+    "h": 290,
+    "d": 290
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 2,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Gerade",
+    "length": 250,
+    "ways": 2,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "included": "4 Konusverbinder, 8 Bolzen, 8 Federstecker",
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","length"],
+      "ref": "Herstellerseite Traversenstrecke HOFKON 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/15/traversenstrecke-hofkon-290-4"
+    },
+    {
+      "for": ["dimensions","tube","wall","brace","material"],
+      "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/d6/05/53/data_hofkon_290-4.pdf"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "H.O.F. Alutec, HOFKON 290-4 Anwenderstatik V. 7.3, S. 5",
+      "url": "https://shop.h-of.de/media/pdf/e6/26/2d/HOFKon-290-4-Anwenderstatik.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_250.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-hofkon-290-4", "origin": [-125,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 4},
+    {"id": "b", "system": "truss-hofkon-290-4", "origin": [125,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4}
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [75,-120,120], "to": [-75,-120,120]},
+    {"id": "gurt2", "system": "tube-50", "from": [75,120,120], "to": [-75,120,120]},
+    {"id": "gurt3", "system": "tube-50", "from": [75,120,-120], "to": [-75,120,-120]},
+    {"id": "gurt4", "system": "tube-50", "from": [75,-120,-120], "to": [-75,-120,-120]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

@@ -723,6 +723,41 @@
         }
       }
     },
+    "dock": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Verbindungspunkte, an denen Teile einrasten, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "origin", "axis", "up", "turns"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json; nur gleiche Systeme passen zusammen" },
+          "gender": { "enum": ["m", "f"], "description": "m = Konen fest am Teil, f = Hülsen; m an m passt nicht" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "up": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "turns": { "type": "integer", "minimum": 1, "description": "Anzahl gleichmäßig verteilter Drehlagen" }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Rohre, an denen Klammern an beliebiger Stelle sitzen, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "from", "to"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json, z. B. tube-50" },
+          "from": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "to": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
     "media": {
       "type": "object",
       "additionalProperties": false,

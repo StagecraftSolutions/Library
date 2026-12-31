@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -26,6 +26,8 @@ const ORDER = {
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
   joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'length', 'minRadius', 'note'],
+  dock: ['id', 'system', 'gender', 'origin', 'axis', 'up', 'turns'],
+  rail: ['id', 'system', 'from', 'to'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -69,6 +71,8 @@ export function canon(a) {
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
   if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
+  if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
+  if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -324,6 +328,23 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
           if (!Number.isFinite(j.min) || !Number.isFinite(j.max) || j.min >= j.max || j.min > 0 || j.max < 0) e(`${p}: min und max nötig, min < max, und 0 (Lage im 3D-Modell) dazwischen`);
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
         }
+      });
+    }
+    // Verbindungspunkte und Gurtrohre (docs/verbindungspunkte.md)
+    for (const [f, order] of [['dock', ORDER.dock], ['rails', ORDER.rail]]) if (a[f] !== undefined) {
+      if (!Array.isArray(a[f]) || !a[f].length) { e(`${f} muss eine Liste mit mindestens einem Eintrag sein`); continue; }
+      a[f].forEach((j, i) => {
+        const p = `${f}[${i}]`, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), one = v => vec(v) && Math.abs(Math.hypot(...v) - 1) < .001;
+        for (const k of Object.keys(j)) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`);
+        str(j.id, `${p}.id`, true);
+        if (a[f].findIndex(q => q.id === j.id) !== i) e(`${p}.id "${j.id}" gibt es doppelt`);
+        if (!mountSystems[j.system]) e(`${p}.system "${j.system}" ist nicht in data/meta/mount-systems.json`);
+        if (f === 'rails') { if (!vec(j.from) || !vec(j.to) || Math.hypot(...j.from.map((v, k) => v - j.to[k])) < 1) e(`${p}: from und to müssen zwei verschiedene Punkte [x, y, z] in mm sein`); return; }
+        if (!vec(j.origin)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (!one(j.axis) || !one(j.up)) e(`${p}: axis und up müssen Richtungsvektoren [x, y, z] der Länge 1 sein`);
+        else if (Math.abs(j.axis.reduce((s, v, k) => s + v * j.up[k], 0)) > .001) e(`${p}: up muss senkrecht auf axis stehen`);
+        if (!Number.isInteger(j.turns) || j.turns < 1) e(`${p}.turns muss eine ganze Zahl ab 1 sein`);
+        if (j.gender !== undefined && !['m', 'f'].includes(j.gender)) e(`${p}.gender muss m oder f sein`);
       });
     }
     if (a.media !== undefined) {

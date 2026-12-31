@@ -154,5 +154,23 @@
       { "k": "torqueNm", "n": "Anzugsmoment", "u": "Nm", "t": "num" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
+  "truss": { "n": "Traverse", "d": "Traversenstücke, Ecken, Bodenplatten und Verbinder. Verbindungspunkte stehen in dock.", "dims": true,
+    "props": [
+      { "k": "system", "n": "Traversensystem", "t": "enum", "o": ["truss-hofkon-290-4", "truss-f34"] },
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Gerade", "Ecke", "T-Stück", "X-Stück", "Boxcorner", "Bodenplatte", "Verbinder"] },
+      { "k": "length", "n": "Länge", "u": "mm", "t": "num" },
+      { "k": "ways", "n": "Abgänge", "t": "num" },
+      { "k": "angle", "n": "Winkel", "u": "°", "t": "num" },
+      { "k": "legLength", "n": "Schenkellänge außen", "u": "mm", "t": "num" },
+      { "k": "tube", "n": "Gurtrohr", "u": "mm", "t": "num" },
+      { "k": "wall", "n": "Wandstärke Gurtrohr", "u": "mm", "t": "num" },
+      { "k": "brace", "n": "Strebe", "u": "mm", "t": "num" },
+      { "k": "bracing", "n": "Streben je Fläche", "t": "enum", "o": ["einfach", "gekreuzt"] },
+      { "k": "gender", "n": "Konen", "t": "enum", "o": ["doppelt", "halb"] },
+      { "k": "thread", "n": "Gewinde", "t": "text" },
+      { "k": "included", "n": "Im Lieferumfang", "t": "text" },
+      { "k": "material", "n": "Material", "t": "text" },
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
+    ] },
   "other": { "n": "Sonstiges", "d": "Alles andere.", "dims": true, "props": [] }
 }
