@@ -11,7 +11,7 @@
   "rack": {
     "mount": "rack",
     "units": 2,
-    "depth": 495
+    "depth": 450
   },
   "mount": {
     "fits": ["rail19"]
@@ -19,14 +19,14 @@
   "weightKg": 24,
   "io": {
     "front": [
-      {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "btn", "count": 9, "label": "Tasten"},
+      {"type": "usba", "count": 1, "label": "USB"}
     ],
     "rear": [
-      {"type": "xlr", "count": 12, "label": "8× Analog In, 4× AES3"},
-      {"type": "rj45", "count": 2, "label": "Ethernet/Dante"},
-      {"type": "nl8", "count": 2, "label": "Outputs"},
-      {"type": "powercon", "count": 1, "label": "Power 32 A"}
+      {"type": "xlrf", "count": 12, "label": "8× Analog In, 4× AES3 In"},
+      {"type": "nl4", "count": 4, "label": "Outputs"},
+      {"type": "ethercon", "count": 2, "label": "Dante/Ethernet"},
+      {"type": "euroblock", "count": 2, "label": "Netz (Phoenix PC 5), Remote"}
     ]
   },
   "specs": {
@@ -39,6 +39,7 @@
     "front": null,
     "rear": null
   },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:ps_x8",
     "order": 194

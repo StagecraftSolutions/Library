@@ -77,16 +77,18 @@ Alle Steckertypen (auch Han, PowerLock, CEE, Multipin) und Sicherungsautomaten h
 
 ### Ablauf eines täglichen Laufs
 
-1. Offene Geräte bestimmen: Artikel mit `rackmanufaktur.key` `dev:…` ohne `data/views/<id>.json`, abzüglich der Liste
-   unten. Die nächsten 12 nehmen.
-2. Je Gerät Front und Rückseite nach Datenblatt, Handbuch oder Produktfotos zeichnen (`"real": 1`, `mm`, keine
-   Herstellerbilder ins Repository). Lässt sich nichts Belastbares finden, das Gerät unten mit Grund eintragen,
-   statt zu raten.
-3. `node scripts/build.mjs --format && node scripts/build.mjs --check`, die neuen Ansichten per Screenshot **neben der
-   Vorlage** prüfen und in einer zweiten Runde nacharbeiten: Blechfarbe, Langlöcher, Griffe, Lochbleche, Beschriftungen,
-   Displayinhalt, Status-LEDs, Steckerform und Einbau von hinten.
-4. Stand unten fortschreiben, auf `main` bringen (Rackmanufaktur zuerst, falls sie sich ändert).
-5. Ist nichts mehr offen, die tägliche Aufgabe abschalten.
+Je Lauf 12 Geräte: etwa 8 vorhandene Artikel verbessern (Platzhalter, fehlende Ansicht, fehlende Angaben) und etwa 4
+neue anlegen. Vorrang haben in der Veranstaltungsbranche typische 19-Zoll-Geräte, Bühnenteile und Zubehör nur nebenbei.
+Vor neuen Artikeln prüfen, was auf `main` schon da ist.
+
+1. Je Gerät Front und Rückseite nach Datenblatt, Handbuch oder Produktfotos zeichnen (`"real": 1`, `mm`, keine
+   Herstellerbilder oder Logos ins Repository). Lässt sich nichts Belastbares finden, das Gerät unten mit Grund
+   eintragen, statt zu raten.
+2. `node scripts/build.mjs --format && node scripts/build.mjs --check`, die Ansichten **neben der Vorlage** prüfen und
+   in einer zweiten Runde nacharbeiten: Blechfarbe, Langlöcher, Griffe, Lochbleche, Beschriftungen, Displayinhalt,
+   Status-LEDs, Steckerform und Einbau von hinten.
+3. Eine Vorschau mit Name, neu oder verbessert, Vorlage neben Zeichnung (vorn und hinten) zum Bestätigen vorlegen.
+4. Nur Bestätigtes auf `main` bringen (Rackmanufaktur zuerst, falls sie sich ändert). `release` braucht ein eigenes Ja.
 
 ### Ohne belastbare Vorlage zurückgestellt
 
