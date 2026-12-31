@@ -19,14 +19,14 @@
   "weightKg": null,
   "io": {
     "front": [
-      {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "btn", "count": 5, "label": "Tasten"},
+      {"type": "usba", "count": 1, "label": "USB"}
     ],
     "rear": [
-      {"type": "xlr", "count": 6, "label": "4× Analog In, 2× AES3"},
-      {"type": "rj45", "count": 2, "label": "Ethernet/Dante"},
+      {"type": "xlrf", "count": 6, "label": "4× Analog In, 2× AES3 In"},
+      {"type": "ethercon", "count": 2, "label": "Dante/Ethernet"},
       {"type": "nl4", "count": 2, "label": "Outputs"},
-      {"type": "powercon", "count": 1, "label": "Power"}
+      {"type": "euroblock", "count": 2, "label": "Netz (Phoenix PC 5), Remote"}
     ]
   },
   "specs": {
@@ -40,10 +40,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:ps_x4",
     "order": 195

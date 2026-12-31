@@ -11,27 +11,27 @@
   "rack": {
     "mount": "rack",
     "units": 1,
-    "depth": 250
+    "depth": 216
   },
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 3,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"},
-      {"type": "knob", "count": 1, "label": "Encoder"}
+      {"type": "btn", "count": 1, "label": "Tasten, Datenrad"}
     ],
     "rear": [
-      {"type": "xlrf", "count": 3, "label": "In"},
-      {"type": "xlr", "count": 6, "label": "Out"},
-      {"type": "din", "count": 3, "label": "MIDI"},
+      {"type": "xlrf", "count": 3, "label": "In A/B/C"},
+      {"type": "xlr", "count": 6, "label": "Out 1–6"},
+      {"type": "db9", "count": 1, "label": "RS232"},
+      {"type": "rj45", "count": 2, "label": "Link A/B (RS485)"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
   },
   "specs": {
-    "powerW": null,
+    "powerW": 12,
     "airflow": null,
     "rearSupport": null
   },
@@ -41,10 +41,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:beh_dcx2496",
     "order": 128
