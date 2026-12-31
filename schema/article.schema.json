@@ -753,7 +753,7 @@
         },
         "edge": { "enum": ["soft", "hard"], "description": "weicher Rand (Stufenlinse, Wash) oder scharf abbildend (Spot)" },
         "angle": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "kleinster und größter Öffnungswinkel in Grad" },
-        "lumens": { "type": "number", "exclusiveMinimum": 0 },
+        "lumens": { "type": ["number", "array"], "exclusiveMinimum": 0, "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "Lichtstrom bei voller Leistung, oder zwei Werte: beim kleinsten und beim größten Winkel" },
         "kelvin": { "type": "number", "exclusiveMinimum": 0 },
         "source": { "enum": ["halogen", "led", "discharge"] },
         "doors": {

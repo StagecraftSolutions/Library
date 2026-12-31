@@ -360,7 +360,8 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
       if (!vec(b.lens?.axis) || Math.abs(Math.hypot(...b.lens.axis) - 1) > .001) e('beam.lens.axis muss ein Richtungsvektor [x, y, z] der Länge 1 sein');
       pos(b.lens?.d, 'beam.lens.d (mm)');
       if (!Array.isArray(b.angle) || b.angle.length !== 2 || !(b.angle[0] > 0) || !(b.angle[1] >= b.angle[0]) || !(b.angle[1] < 180)) e('beam.angle: kleinster und größter Öffnungswinkel in Grad');
-      for (const k of ['lumens', 'kelvin']) if (b[k] !== undefined) pos(b[k], `beam.${k}`);
+      if (Array.isArray(b.lumens)) { if (b.lumens.length !== 2) e('beam.lumens: eine Zahl oder zwei, beim kleinsten und beim größten Winkel'); b.lumens.forEach(v => pos(v, 'beam.lumens')); } else if (b.lumens !== undefined) pos(b.lumens, 'beam.lumens');
+      if (b.kelvin !== undefined) pos(b.kelvin, 'beam.kelvin');
       if (!['soft', 'hard'].includes(b.edge)) e('beam.edge muss soft oder hard sein');
       if (b.source !== undefined && !['halogen', 'led', 'discharge'].includes(b.source)) e('beam.source muss halogen, led oder discharge sein');
       if (b.doors) {

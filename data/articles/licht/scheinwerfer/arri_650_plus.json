@@ -9,16 +9,16 @@
   "group": "Licht · ARRI",
   "manufacturer": "ARRI",
   "description": "Stufenlinsen-Scheinwerfer mit 650-W-Halogenlampe, zoombar von Spot bis Flood, mit vier drehbaren Torblenden. Hier in Schwarz und hängend mit C-Klammer.",
-  "url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior",
+  "url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus",
   "dimensions": {
-    "w": null,
-    "h": null,
-    "d": null
+    "w": 220,
+    "h": 300,
+    "d": 190
   },
   "mount": {
     "fits": ["tube-50"]
   },
-  "weightKg": null,
+  "weightKg": 3,
   "io": {
     "front": null,
     "rear": null
@@ -28,14 +28,14 @@
     "dmxChannels": null,
     "lamp": "Halogen",
     "lens": "Stufenlinse (Fresnel)",
-    "ip": null
+    "ip": "IP20"
   },
   "media": {
     "image": null,
     "model": {
       "file": "arri_650_plus.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Maße, Klammer und Torblenden sind angenommen."
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße und Linse nach Datenblatt, Aufbau nach Produktfotos. C-Klammer und Größe der Torblenden sind angenommen."
     }
   },
   "motion": [
@@ -55,16 +55,16 @@
       "parent": "drehung",
       "origin": [0,-252,0],
       "axis": [1,0,0],
-      "min": -90,
-      "max": 90,
-      "note": "Grenzen angenommen"
+      "min": -80,
+      "max": 80,
+      "note": "Laut Anleitung höchstens 80° nach oben und unten"
     },
     {
       "id": "torblenden",
       "name": "Torblenden drehen",
       "type": "hinge",
       "parent": "neigung",
-      "origin": [0,-252,96],
+      "origin": [0,-252,60],
       "axis": [0,0,1],
       "min": -180,
       "max": 180
@@ -74,7 +74,7 @@
       "name": "Torblende oben",
       "type": "hinge",
       "parent": "torblenden",
-      "origin": [0,-160,118],
+      "origin": [0,-162,82],
       "axis": [-1,0,0],
       "min": -135,
       "max": 45,
@@ -86,7 +86,7 @@
       "name": "Torblende unten",
       "type": "hinge",
       "parent": "torblenden",
-      "origin": [0,-344,121],
+      "origin": [0,-342,85],
       "axis": [1,0,0],
       "min": -135,
       "max": 45,
@@ -97,7 +97,7 @@
       "name": "Torblende links",
       "type": "hinge",
       "parent": "torblenden",
-      "origin": [92,-252,124],
+      "origin": [90,-252,88],
       "axis": [0,1,0],
       "min": -135,
       "max": 45,
@@ -109,7 +109,7 @@
       "name": "Torblende rechts",
       "type": "hinge",
       "parent": "torblenden",
-      "origin": [-92,-252,124],
+      "origin": [-90,-252,88],
       "axis": [0,-1,0],
       "min": -135,
       "max": 45,
@@ -118,15 +118,15 @@
   ],
   "beam": {
     "part": "neigung",
-    "lens": {"origin": [0,-252,96], "axis": [0,0,1], "d": 112},
+    "lens": {"origin": [0,-252,60], "axis": [0,0,1], "d": 112},
     "edge": "soft",
-    "angle": [14,53],
-    "lumens": 3500,
+    "angle": [12,52],
+    "lumens": [4580,8060],
     "kelvin": 3200,
     "source": "halogen",
     "doors": {
       "part": "torblenden",
-      "offset": 92,
+      "offset": 90,
       "leaves": [
         {"side": "oben", "part": "blende_oben", "length": 103},
         {"side": "unten", "part": "blende_unten", "length": 103},
@@ -134,7 +134,7 @@
         {"side": "rechts", "part": "blende_rechts", "length": 103}
       ]
     },
-    "assumed": ["lens.d","angle","lumens","doors"]
+    "assumed": ["doors"]
   },
   "clamps": [
     {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
@@ -142,5 +142,5 @@
   "status": {
     "unchecked": true
   },
-  "notes": "Datenblatt noch nicht gelesen. Öffnungswinkel, Linsendurchmesser und Lichtstrom sind angenommen, Maße und Gewicht offen."
+  "notes": "Maße mit Zapfenhülse, ohne Klammer und Torblenden. Gewicht laut Produktseite rund 3 kg, laut Anleitung 2,6 kg, jeweils ohne Zubehör. Lichtstrom aus den Messdaten von ARRI (CP89, 230 V)."
 }

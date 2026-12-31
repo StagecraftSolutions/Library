@@ -6,10 +6,10 @@ Grad, immer in der gezeichneten Lage: hängend, waagerecht nach vorn (z) leuchte
 ```json
 "beam": {
   "part": "neigung",
-  "lens": { "origin": [0,-252,96], "axis": [0,0,1], "d": 112 },
-  "edge": "soft", "angle": [14,53], "lumens": 3500, "kelvin": 3200, "source": "halogen",
-  "doors": { "part": "torblenden", "offset": 92, "leaves": [{ "side": "oben", "part": "blende_oben", "length": 103 }] },
-  "assumed": ["angle", "lumens"]
+  "lens": { "origin": [0,-252,60], "axis": [0,0,1], "d": 112 },
+  "edge": "soft", "angle": [12,52], "lumens": [4580,8060], "kelvin": 3200, "source": "halogen",
+  "doors": { "part": "torblenden", "offset": 90, "leaves": [{ "side": "oben", "part": "blende_oben", "length": 103 }] },
+  "assumed": ["doors"]
 }
 ```
 
@@ -19,7 +19,7 @@ Grad, immer in der gezeichneten Lage: hängend, waagerecht nach vorn (z) leuchte
 | `lens` | Mitte und Durchmesser der Linse, `axis` zeigt in Lichtrichtung |
 | `edge` | `soft` weicher Rand (Stufenlinse, Wash), `hard` scharf abbildend (Spot) |
 | `angle` | kleinster und größter Öffnungswinkel. Ohne Zoom steht zweimal derselbe Wert |
-| `lumens`, `kelvin` | Lichtstrom aus der Linse und Farbtemperatur bei voller Leistung |
+| `lumens`, `kelvin` | Lichtstrom aus der Linse und Farbtemperatur bei voller Leistung. Ändert der Zoom den Lichtstrom: zwei Werte, beim kleinsten und beim größten Winkel |
 | `source` | `halogen`, `led`, `discharge`. Halogenlicht wird beim Dimmen wärmer |
 | `doors` | Torblenden: `part` drehbarer Rahmen, `offset` Abstand der Scharniere von der Strahlmitte, je Flügel `side`, `part` und `length` |
 | `assumed` | Felder ohne Beleg |
@@ -33,5 +33,7 @@ Grad, immer in der gezeichneten Lage: hängend, waagerecht nach vorn (z) leuchte
 `scripts/lib/lamps.mjs` baut die Form, `node scripts/stage-models.mjs` schreibt sie. Es gelten die Regeln der
 [Lautsprecher](lautsprecher.md): keine Herstellerdateien, keine Logos.
 
-Die **ARRI 650 Plus** ist nach dem allgemeinen Aufbau der Lampe gezeichnet. Maße, Öffnungswinkel, Linsendurchmesser, Lichtstrom und
-Torblenden sind angenommen und noch mit dem Datenblatt abzugleichen.
+Die **ARRI 650 Plus** ist nach Produktfotos gezeichnet. Außenmaße, Gewicht, Linse, Winkel und Farbtemperatur stehen auf der
+[Produktseite](https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior/arri-650-plus), die Neigung in der Anleitung.
+Der Lichtstrom folgt aus den Messdaten (LDT, 2011): Lampe 16.250 lm, Wirkungsgrad 28,2 % bei Spot und 49,6 % bei Flood.
+Länge der Torblenden und C-Klammer sind angenommen.
