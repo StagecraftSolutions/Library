@@ -46,3 +46,14 @@ schwächste Teil. Fehlt ein Gewicht oder eine Traglast, ist das Ergebnis offen u
   (Mitte, 1/3-, 1/4-, 1/5-Punkte), `…Deflection` Durchbiegung in `deflectionUnit`.
 - Schäkel: Last in Längsrichtung zwischen Bügel und Bolzen.
 - Pflicht ist `loads` bei `stand`, `adapter`, `speaker_mount` und `hoist`, sobald sie Verbindungspunkte haben.
+
+## Noch offen
+
+- **Traglast unbekannt:** VB-2X6, SA-VIOX205, Adapter M12 auf 35 mm, Global Truss 472, SLSTV28M10, Gravity-Adapter, K&M 19683, 26700 und 26736,
+  Manfrotto 013, Mini-TV-Zapfen, Half Coupler mit TV-Zapfen, Ringöse M12. Alle stehen mit `kg` `null` in den Artikeln.
+- **Gewicht unbekannt:** `offen` in der Library zeigt es je Artikel, vor allem VB-2X6, Haken, Schellen, Zapfen und Steelflex 1 m.
+- **Schwerpunkt** der Lautsprecher VIO L208, X205 und X206: steht nicht in den Handbüchern, deshalb gibt es noch kein Feld.
+- **Fangseile:** eigene Artikel mit Länge, zulässigem Gerätegewicht und Fallweg. Das ist keine Dauerlast und gehört nicht in `loads`.
+  Dazu eigene Sicherungspunkte an Geräten, damit ein Fangseil nicht am Tragpunkt landet.
+- **Traversen:** Werte für Ecken, Kragarme und Stützen, ein Andockpunkt je Gurt für den Halbkonus 5034-B.
+- **Schrägzug:** Abminderung bei Schlingen und Schäkeln für beliebige Winkel.

@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'beam', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -27,6 +27,10 @@ const ORDER = {
   source: ['for', 'ref', 'url'],
   joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
   dock: ['id', 'system', 'gender', 'part', 'origin', 'axis', 'up', 'turns'],
+  beam: ['part', 'lens', 'edge', 'angle', 'lumens', 'kelvin', 'source', 'doors', 'assumed'],
+  beamLens: ['origin', 'axis', 'd'],
+  beamDoors: ['part', 'offset', 'leaves'],
+  beamLeaf: ['side', 'part', 'length'],
   clamp: ['id', 'system', 'part', 'origin', 'along'],
   rail: ['id', 'system', 'from', 'to'],
   hang: ['id', 'role', 'part', 'origin'],
@@ -78,6 +82,7 @@ export function canon(a) {
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
   if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
+  if (x.beam) { x.beam = ordered(x.beam, ORDER.beam); x.beam.lens = ordered(x.beam.lens, ORDER.beamLens); if (x.beam.doors) { x.beam.doors = ordered(x.beam.doors, ORDER.beamDoors); x.beam.doors.leaves = x.beam.doors.leaves?.map(l => ordered(l, ORDER.beamLeaf)); } }
   if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
   if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
@@ -348,6 +353,26 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
         }
       });
+    }
+    if (a.beam !== undefined) {   // Lichtaustritt eines Scheinwerfers (docs/scheinwerfer.md)
+      const b = a.beam || {}, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), pos = (v, p) => { if (!(v > 0)) e(`${p} fehlt oder ist nicht größer als 0`); }, joint = (id, p) => { if (!a.motion?.some(q => q.id === id)) e(`${p} "${id}" muss eine id aus motion sein`); };
+      const only = (o, order, p) => { for (const k of Object.keys(o || {})) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`); };
+      only(b, ORDER.beam, 'beam'); only(b.lens, ORDER.beamLens, 'beam.lens'); only(b.doors, ORDER.beamDoors, 'beam.doors');
+      if (b.part !== undefined) joint(b.part, 'beam.part');
+      if (!vec(b.lens?.origin)) e('beam.lens.origin muss [x, y, z] in mm sein');
+      if (!vec(b.lens?.axis) || Math.abs(Math.hypot(...b.lens.axis) - 1) > .001) e('beam.lens.axis muss ein Richtungsvektor [x, y, z] der Länge 1 sein');
+      pos(b.lens?.d, 'beam.lens.d (mm)');
+      if (!Array.isArray(b.angle) || b.angle.length !== 2 || !(b.angle[0] > 0) || !(b.angle[1] >= b.angle[0]) || !(b.angle[1] < 180)) e('beam.angle: kleinster und größter Öffnungswinkel in Grad');
+      if (Array.isArray(b.lumens)) { if (b.lumens.length !== 2) e('beam.lumens: eine Zahl oder zwei, beim kleinsten und beim größten Winkel'); b.lumens.forEach(v => pos(v, 'beam.lumens')); } else if (b.lumens !== undefined) pos(b.lumens, 'beam.lumens');
+      if (b.kelvin !== undefined) pos(b.kelvin, 'beam.kelvin');
+      if (!['soft', 'hard'].includes(b.edge)) e('beam.edge muss soft oder hard sein');
+      if (b.source !== undefined && !['halogen', 'led', 'discharge'].includes(b.source)) e('beam.source muss halogen, led oder discharge sein');
+      if (b.doors) {
+        pos(b.doors.offset, 'beam.doors.offset (mm)'); if (b.doors.part !== undefined) joint(b.doors.part, 'beam.doors.part');
+        const L = b.doors.leaves || []; if (L.length !== 4 || ['oben', 'unten', 'links', 'rechts'].some(s => !L.some(l => l.side === s))) e('beam.doors.leaves: je ein Flügel für oben, unten, links und rechts');
+        L.forEach((l, i) => { only(l, ORDER.beamLeaf, `beam.doors.leaves[${i}]`); joint(l.part, `beam.doors.leaves[${i}].part`); pos(l.length, `beam.doors.leaves[${i}].length (mm)`); });
+      }
+      if (b.assumed !== undefined && (!Array.isArray(b.assumed) || b.assumed.some(k => typeof k !== 'string'))) e('beam.assumed: Liste der angenommenen Felder');
     }
     // Verbindungspunkte und Gurtrohre (docs/verbindungspunkte.md)
     for (const [f, order] of [['dock', ORDER.dock], ['rails', ORDER.rail], ['clamps', ORDER.clamp]]) if (a[f] !== undefined) {

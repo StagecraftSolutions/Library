@@ -142,6 +142,8 @@
     "props": [
       { "k": "powerW", "n": "Leistungsaufnahme", "u": "W", "t": "num" },
       { "k": "dmxChannels", "n": "DMX-Kanäle", "t": "text" },
+      { "k": "lamp", "n": "Leuchtmittel", "t": "text" },
+      { "k": "lens", "n": "Optik", "t": "text" },
       { "k": "ip", "n": "Schutzart", "t": "text" }
     ] },
   "accessory": { "n": "Zubehör", "d": "Kleinteile, Einlagen, Kits.", "props": [] },

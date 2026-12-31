@@ -1,5 +1,5 @@
 // Körper mit runden Kanten, Normalen und Texturlage für Modelle, die echt aussehen sollen (Lautsprecher). Maße in mm.
-// Schreibt in ein Mesh aus stage-models.mjs: Dreiecke nach M.p, dazu Normalen und Texturlage nach M.x.
+// Schreibt in ein Mesh aus stage-models.mjs: Dreiecke nach M.p, dazu Normalen und Texturlage nach M.x, je Material und beweglichem Teil.
 const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
 const AXIS = { x: (u, v, t) => [t, v, u], y: (u, v, t) => [u, t, v], z: (u, v, t) => [u, v, t] };   // Fläche [u, v], ausgezogen entlang der Achse
@@ -52,7 +52,7 @@ export class Solid {
     if (dot(g, [0, 1, 2].map(k => N[0][k] + N[1][k] + N[2][k])) < 0) { P = [P[0], P[2], P[1]]; N = [N[0], N[2], N[1]]; uv &&= [uv[0], uv[2], uv[1]]; g = g.map(v => -v); }
     const a = g.map(Math.abs), k = a[1] >= a[0] && a[1] >= a[2] ? 1 : a[0] >= a[2] ? 0 : 2, s = this.tiles[m] || 100;
     uv ??= P.map(p => k === 1 ? [p[0] / s, p[2] / s] : k === 0 ? [p[2] / s, -p[1] / s] : [p[0] / s, -p[1] / s]);
-    const x = this.M.x[m] ??= { n: [], t: [] }; (this.M.p[m] ??= []).push(...P.flat()); x.n.push(...N.map(unit).flat()); x.t.push(...uv.flat());
+    const all = this.M.x[m] ??= new Map(), x = all.get(this.M.p) ?? { n: [], t: [] }; all.set(this.M.p, x); (this.M.p[m] ??= []).push(...P.flat()); x.n.push(...N.map(unit).flat()); x.t.push(...uv.flat());
   }
   quad(m, P, N, uv) { const q = N.length === 4 ? N : [N, N, N, N]; this.tri(m, [P[0], P[1], P[2]], [q[0], q[1], q[2]], uv && [uv[0], uv[1], uv[2]]); this.tri(m, [P[0], P[2], P[3]], [q[0], q[2], q[3]], uv && [uv[0], uv[2], uv[3]]); }
   // Umriss ausziehen. e = Kantenradius [bei t0, bei t1], holes = Löcher, warp verschiebt fertige Punkte, caps = welche Deckflächen
