@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'optics', 'dmx', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -326,6 +326,15 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
     }
     // Sicherheitsrelevante Werte nur mit Quelle
     for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
+    if (a.optics !== undefined) {   // Licht, siehe docs/licht.md
+      const o = a.optics || {}, pair = (v, p) => { if (v !== undefined && !(Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= v[1])) e(`${p} muss [kleinster, größter Wert] sein`); };
+      for (const k of ['lm', 'zoom', 'edge', 'pan', 'tilt']) if (o[k] === undefined) e(`optics.${k} fehlt`);
+      for (const k of ['lm', 'beam', 'field', 'pan', 'tilt', 'kelvin', 'cri']) num(o[k], `optics.${k}`);
+      pair(o.zoom, 'optics.zoom'); pair(o.cct, 'optics.cct');
+      if (o.edge !== undefined && !['hart', 'weich'].includes(o.edge)) e('optics.edge muss hart oder weich sein');
+      (o.beams || []).forEach((b, i) => { if (b.part !== undefined && !a.motion?.some(j => j.id === b.part)) e(`optics.beams[${i}].part "${b.part}" gibt es nicht in motion`); });
+    }
+    if (a.dmx !== undefined && !(Array.isArray(a.dmx?.modes) && a.dmx.modes.every(m => m.name && Number.isInteger(m.footprint)))) e('dmx.modes: Liste mit name und footprint nötig');
     if (a.motion !== undefined) {
       if (!Array.isArray(a.motion) || !a.motion.length) e('motion muss eine Liste mit mindestens einem Gelenk sein');
       else a.motion.forEach((j, i) => {

@@ -489,7 +489,17 @@ dd.open{color:var(--faint)!important;font-style:italic}
 .gform label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 .gform input{height:42px;background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:0 10px;color:var(--text)}
 .gform .btn{justify-self:start}
-.gdmx{max-height:360px;overflow:auto;margin-top:10px}
+.gbar + .gbar{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gbar progress{display:block;width:100%;height:6px;margin-top:6px;accent-color:var(--accent-solid)}
+.gdmx{max-height:420px;overflow:auto;margin-top:10px}
+.gdmx summary{cursor:pointer}
+.gdmx .fn,.gdmx .fn ul{list-style:none;margin:4px 0;padding:0}
+.gdmx .fn li{display:grid;grid-template-columns:62px 1fr;gap:6px;padding:2px 0}
+.gdmx .fn b{font:12px var(--mono);color:var(--muted)}
+.slots{list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 12px;padding:0;font-size:13px}
+.slots li{display:flex;align-items:center;gap:6px}
+.slots i,.slots img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);object-fit:cover} /* look-ok: runde Farb- und Gobofelder */
+.slots img{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -667,7 +677,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <script src="assets/model3d.js?v=10"></script>
 <script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
-<script src="assets/gdtf.js?v=4"></script>
+<script src="assets/gdtf.js?v=5"></script>
 <script>
 const REPO = 'https://github.com/StagecraftSolutions/Library';
 const PAGE = 120;
@@ -720,7 +730,7 @@ const sysName = k => DB.systems[k]?.n || k;
 const kindName = k => DB.kinds[k]?.n || k;
 const catName = p => DB.cat[p]?.name || p;
 const catPath = p => DB.cat[p]?.names?.join(' › ') || p;
-const mountShort = a => a.gdtf ? a.specs.dmxChannels && `DMX: ${a.specs.dmxChannels} Kanäle` : a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
+const mountShort = a => a.gdtf ? a.specs?.dmxChannels && `DMX: ${a.specs.dmxChannels} Kanäle` : a.mount?.provides?.length ? 'nimmt auf: ' + [...new Set(a.mount.provides.map(p => sysName(p.system)))].join(', ')
   : (a.mount?.fits || []).map(sysName).join(' · ');
 // echte 3D-Ansicht (Datei oder aus den Daten gezeichnet), nicht nur der graue Hüllkörper
 const has3d = a => !!a.model3d && a.model3d !== 'box';
@@ -1105,7 +1115,7 @@ function loadSection(a) {
 
 function detail(id, push = true) {
   const a = DB.articles.find(x => x.id === id); if (!a) return;
-  if (a.gdtf) { window.GDTF.open(a, push); return; }
+  if (window.GDTF.prepare(a, push)) return;
   const kv = [
     ['Kategorie', catPath(a.category)], ['Elementtyp', kindName(a.kind)], ['Bereich', a.area], ['Gruppe', a.group], ['Hersteller', a.manufacturer], ['Artikel-Nr.', a.partNumber],
     ['Bauform', a.rack && MOUNT[a.rack.mount]], ['Höhe', a.rack?.units != null && fmtHE(a.rack.units)],
@@ -1149,14 +1159,14 @@ function detail(id, push = true) {
       ${specsSection(a)}
       ${loadSection(a)}
       ${sourcesSection(a)}
-      ${window.GDTF.articleSection(a)}
+      ${window.GDTF.sections(a)}
       ${io}${variants}
       ${a.open?.length ? `<p class="sub">Offen (${a.open.length}): ${esc(a.open.map(openName).join(', '))} – in der Artikeldatei steht dafür <code>null</code>.</p>` : ''}
       <div class="actions">
         ${a.url ? `<a class="btn primary" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Herstellerseite ↗</a>` : ''}
         <a class="btn" href="api/v1/articles/${encodeURIComponent(a.id)}.json" target="_blank">JSON</a>
-        <a class="btn" href="${REPO}/blob/main/${file}" target="_blank" rel="noopener">In Git ansehen</a>
-        <a class="btn" href="${REPO}/edit/main/${file}" target="_blank" rel="noopener">In Git bearbeiten</a>
+        ${a.gdtf ? '' : `<a class="btn" href="${REPO}/blob/main/${file}" target="_blank" rel="noopener">In Git ansehen</a>
+        <a class="btn" href="${REPO}/edit/main/${file}" target="_blank" rel="noopener">In Git bearbeiten</a>`}
         <button class="btn" type="button" data-copy="${esc(a.id)}">ID kopieren</button>
       </div>
       <details><summary>Rohdaten</summary><pre>${esc(JSON.stringify(a, (k, v) => k === '_h' ? undefined : v, 2))}</pre></details>
@@ -1164,7 +1174,7 @@ function detail(id, push = true) {
   const dlg = $('#dlg');
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
-  window.GDTF.close(); S.id = id; if (push) syncURL();
+  S.id = id; if (push) syncURL();
   if (a.view) loadView(a);
   window.Device3D.dispose(); m3d = null; if (document.getElementById('m3d')) loadModel(a);
   if (document.getElementById('c3dbox')) loadCase(a);
@@ -1266,14 +1276,9 @@ function resetFilters() { Object.assign(S, F0); if (S.sort === 'rel') S.sort = '
 
 const setH = () => { const t = document.querySelector('.tools'); if (t && !t.closest('[hidden]')) document.documentElement.style.setProperty('--tools-h', (60 + t.offsetHeight) + 'px'); };
 
-async function init() {
-  try {
-    const [arts, cats, io, ct, cf, tm, kinds, ms] = await Promise.all(['articles', 'categories', 'io-types', 'connector-types', 'connector-faces', 'terminations', 'kinds', 'mount-systems'].map(n => fetch(`api/v1/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
-    DB = { articles: arts.articles, categories: cats.categories, taxonomy: cats.taxonomy, ioTypes: io.ioTypes, connectorTypes: ct.connectorTypes, connectorFaces: cf.connectorFaces, terminations: tm.terminations, kinds: kinds.kinds, systems: ms.mountSystems, meta: arts };
-  } catch (e) {
-    $('#stats').textContent = 'Daten konnten nicht geladen werden. Wurde „node scripts/build.mjs“ ausgeführt?';
-    return;
-  }
+async function loadDB() {
+  const [arts, cats, io, ct, cf, tm, kinds, ms] = await Promise.all(['articles', 'categories', 'io-types', 'connector-types', 'connector-faces', 'terminations', 'kinds', 'mount-systems'].map(n => fetch(`api/v1/${n}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+  DB = { articles: arts.articles, categories: cats.categories, taxonomy: cats.taxonomy, ioTypes: io.ioTypes, connectorTypes: ct.connectorTypes, connectorFaces: cf.connectorFaces, terminations: tm.terminations, kinds: kinds.kinds, systems: ms.mountSystems, meta: arts };
   DB.cat = Object.fromEntries(DB.categories.map(c => [c.path, c]));
   Object.defineProperty(DB.kinds, '_props', { value: Object.fromEntries(Object.values(DB.kinds).flatMap(k => k.props.map(p => [p.k, p.n]))) });
   DB.articles.forEach(a => { a._h = haystack(a); });
@@ -1285,6 +1290,12 @@ async function init() {
     b.href = `${REPO}/commit/${m.commitFull || m.commit}`;
     b.textContent = `Version ${m.commit} · ${when.toLocaleDateString('de-DE')}`;
     b.hidden = false;
+  }
+}
+async function init() {
+  try { await loadDB(); } catch (e) {
+    $('#stats').textContent = 'Daten konnten nicht geladen werden. Wurde „node scripts/build.mjs“ ausgeführt?';
+    return;
   }
   if (matchMedia('(max-width:980px)').matches) $('#side').open = false;
   renderHome();
@@ -1346,7 +1357,7 @@ dlg.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c) navigator.clipboard?.writeText(c.dataset.copy).then(() => { c.textContent = 'Kopiert'; setTimeout(() => { c.textContent = 'ID kopieren'; }, 1200); });
 });
-dlg.addEventListener('close', () => { window.GDTF.close(); S.id = ''; syncURL(); });
+dlg.addEventListener('close', () => { S.id = ''; syncURL(); });
 addEventListener('keydown', e => {
   if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) && !dlg.open) { e.preventDefault(); (S.browse ? $('#q') : $('#hq')).focus(); }
 });
