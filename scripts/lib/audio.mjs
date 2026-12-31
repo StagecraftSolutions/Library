@@ -62,6 +62,7 @@ function drk(a, M) {
   }
   M.box('black', -2.5, 1.5, F + 25 - 646, 2.5, 71.5, F - 415); M.box('black', -2.5, 1.5, F - 325, 2.5, 71.5, F - 10);
   M.cyl('steel', 'x', [17, F - 401], -14, 26, 6); M.cyl('steel', 'x', [17, F - 401], 20, 38, 10);
+  M.part('flugpunkt'); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], -17, 22, 7); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], 14, 22, 12);   // Bolzen im gewählten Loch
   return M;
 }
 export const AUDIO = {

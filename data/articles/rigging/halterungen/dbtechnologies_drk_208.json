@@ -27,13 +27,18 @@
     "mounting": "zwei Bolzen vorn, ein Bolzen hinten",
     "tilt": "über die Lochreihe",
     "holePitch": 22,
-    "loadKg": null
+    "loadKg": 260
   },
   "sources": [
     {
       "for": ["dimensions","specs.holePitch"],
       "ref": "dBTechnologies, Maßzeichnung DRK-208 (DWG aus dem Download-Bereich)",
       "url": "https://www.dbtechnologies.com"
+    },
+    {
+      "for": ["specs.loadKg"],
+      "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 53: bis 260 kg. Zulässig je Aufbau nur nach Prüfung mit dem dBTechnologies Composer",
+      "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
     }
   ],
   "media": {
@@ -43,11 +48,25 @@
       "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung. Lochabstand und Lage der Bolzen abgemessen. Lage über dem Lautsprecher aus dem Bolzenabstand abgeleitet."
     }
   },
+  "motion": [
+    {
+      "id": "flugpunkt",
+      "name": "Flugpunkt hinter den vorderen Bolzen",
+      "type": "slide",
+      "origin": [0,48,-7],
+      "axis": [0,0,-1],
+      "min": -132,
+      "max": 418,
+      "step": 22,
+      "zero": 167,
+      "note": "26 Löcher im Abstand 22 mm, nach Maßzeichnung. Das Loch bestimmt die Neigung des Arrays."
+    }
+  ],
   "dock": [
     {"id": "unten", "system": "rig-vio-l208", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 1}
   ],
   "hang": [
-    {"id": "mitte", "role": "up", "origin": [0,48,-7]},
+    {"id": "mitte", "role": "up", "part": "flugpunkt", "origin": [0,48,-7]},
     {"id": "vorn_links", "role": "up", "origin": [-219,48,160]},
     {"id": "vorn_rechts", "role": "up", "origin": [219,48,160]},
     {"id": "hinten", "role": "up", "origin": [0,48,-403]}
