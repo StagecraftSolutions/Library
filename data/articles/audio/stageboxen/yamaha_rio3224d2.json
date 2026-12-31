@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "yamaha_rio3224d2",
+  "name": "Yamaha Rio3224-D2 Stagebox 32/16 Dante",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox",
+  "manufacturer": "Yamaha",
+  "url": "https://usa.yamaha.com/products/proaudio/interfaces/r_series_adda_2/specs.html",
+  "rack": {
+    "mount": "rack",
+    "units": 5,
+    "depth": 368
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 13.5,
+  "io": {
+    "front": [
+      {"type": "xlrf", "count": 32, "label": "Mic/Line In"},
+      {"type": "xlr", "count": 20, "label": "16× Out, 4× AES/EBU Out"},
+      {"type": "lcd", "count": 1, "label": "Display"}
+    ],
+    "rear": [
+      {"type": "ethercon", "count": 2, "label": "Dante Primary/Secondary"},
+      {"type": "iec", "count": 2, "label": "Netzteile redundant"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
+  "rackmanufaktur": {
+    "key": "dev:yamaha_rio3224d2",
+    "order": 256
+  }
+}

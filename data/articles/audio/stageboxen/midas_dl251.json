@@ -11,21 +11,21 @@
   "rack": {
     "mount": "rack",
     "units": 5,
-    "depth": 250
+    "depth": 410
   },
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 10,
   "io": {
     "front": [
-      {"type": "xlrf", "count": 48, "label": "Mic In (Midas PRO)"},
-      {"type": "lcd", "count": 1, "label": "Status"}
+      {"type": "btn", "count": 4, "label": "ID, Control Mode, Clock, Sample Rate"}
     ],
     "rear": [
+      {"type": "xlrf", "count": 48, "label": "Mic/Line In"},
       {"type": "xlr", "count": 16, "label": "Line Out"},
-      {"type": "ethercon", "count": 3, "label": "AES50"},
-      {"type": "rj45", "count": 1, "label": "Ethernet"},
+      {"type": "ethercon", "count": 4, "label": "3× AES50, Ethernet Control"},
+      {"type": "db9", "count": 1, "label": "Diagnose"},
       {"type": "din", "count": 3, "label": "MIDI In/Out/Thru"},
       {"type": "iec", "count": 2, "label": "Netzteile redundant"}
     ]
@@ -41,10 +41,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft. Die Anschlüsse sitzen beim DL251 hinten, die Front zeigt nur Anzeigen",
   "rackmanufaktur": {
     "key": "dev:midas_dl251",
     "order": 133

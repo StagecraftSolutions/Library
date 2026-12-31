@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "yamaha_tio1608d",
+  "name": "Yamaha Tio1608-D Stagebox 16/8 Dante",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox",
+  "manufacturer": "Yamaha",
+  "url": "https://usa.yamaha.com/products/proaudio/interfaces/tio1608-d/index.html",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 364
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 5.7,
+  "io": {
+    "front": [
+      {"type": "combo", "count": 16, "label": "Mic/Line In"},
+      {"type": "xlr", "count": 8, "label": "Line Out"}
+    ],
+    "rear": [
+      {"type": "ethercon", "count": 2, "label": "Dante Primary/Secondary"},
+      {"type": "iec", "count": 1, "label": "Power"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
+  "rackmanufaktur": {
+    "key": "dev:yamaha_tio1608d",
+    "order": 257
+  }
+}

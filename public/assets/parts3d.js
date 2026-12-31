@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit a64ae29) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit d195c70) – nicht von Hand ändern.
 // Parts3D(THREE, PARTS) liefert die Zeichenfunktionen der Einbauteile; PARTS = api/v1/rackmanufaktur/parts.json.
 window.Parts3D = (THREE, PARTS) => {
 const W3 = { THREE }, devOf = () => null;   // Wannen werden hier ohne Geräte gezeigt

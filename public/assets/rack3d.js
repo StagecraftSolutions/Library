@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit a64ae29) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit d195c70) – nicht von Hand ändern.
 // 3D-Körper der Anschlüsse und Bedienteile (Maße in mm, x rechts, y oben, z aus der Fläche heraus). Braucht three.js.
 window.Rack3D = (() => {
 const WIRE = { models3d: null }, W3 = {};
@@ -7,7 +7,8 @@ const HE = 44.45, W19 = 482.6, EAR = 16, CW = 18;
 
 const FINISH = {   // Blechfarbe einer Ansicht (plate.c): Verlauf oben/Mitte/unten, Gehäusefarbe in 3D
   anth: { g: ['#4b4d52', '#3d3f44', '#313337'], body: 0x3a3c40 }, slate: { g: ['#3d4451', '#323945', '#282e38'], body: 0x303641 },
-  silver: { g: ['#dadee2', '#c7ccd1', '#b2b8be'], body: 0xc3c8cd }, black: { g: ['#2c2e31', '#222427', '#17181a'], body: 0x24262a } };
+  silver: { g: ['#dadee2', '#c7ccd1', '#b2b8be'], body: 0xc3c8cd }, black: { g: ['#2c2e31', '#222427', '#17181a'], body: 0x24262a },
+  blue: { g: ['#34449c', '#2b3a8f', '#222f78'], body: 0x2b3a8f }, red: { g: ['#7d3335', '#6b282b', '#551e21'], body: 0x6b282b } };
 
 const D_FP = { w: 26, h: 31, cut: [{ t: 'c', d: 24 }, { t: 'h', x: 9.5, y: -12, d: 3.2 }, { t: 'h', x: -9.5, y: 12, d: 3.2 }] };
 
@@ -119,16 +120,18 @@ function w3Part(THREE, e) {
       cyl(Math.min(a * .42, T2 * .14), .6, 'metal', cx + (v ? T2 * .24 : 0), cy - (v ? 0 : T2 * .24), 6.3); }
   }
   else if (e.t === 'sw') { box(e.w + 2, e.h + 2, 0, 1.6, 'shell'); box(e.w - 1.6, e.h - 1.6, 1.6, 3.4, 'black').rotation.x = -.14; }
-  else if (e.t === 'bar') {   // Griffbügel: Stange auf zwei Stegen
-    const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14;
-    const hm = e.c === 'chrome' ? 'metal' : 'shell', rod = cyl(t / 2, len, hm, 0, 0, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
-    [-1, 1].forEach(s => cyl(t / 2.4, d, hm, v ? 0 : s * (len / 2 - t / 2), v ? s * (len / 2 - t / 2) : 0, d / 2));
+  else if (e.t === 'bar') {   // Griffbügel: Stange auf zwei Stegen; x/y = linke obere Ecke wie in der Zeichnung
+    const v = e.h > e.w, len = v ? e.h : e.w, t = v ? e.w : e.h, d = e.d || 14, mx = e.w / 2, my = -e.h / 2;
+    const hm = e.c === 'chrome' ? 'metal' : 'shell', rod = cyl(t / 2, len, hm, mx, my, d); if (v) rod.rotation.x = Math.PI / 2; else rod.rotation.y = Math.PI / 2;
+    [-1, 1].forEach(s => cyl(t / 2.4, d, hm, mx + (v ? 0 : s * (len / 2 - t / 2)), my + (v ? s * (len / 2 - t / 2) : 0), d / 2));
   } else if (e.t === 'mcb' || e.t === 'rcd') {   // Reiheneinbaugeräte: x/y = linke obere Ecke, Teile je Teilungseinheit
     const h = e.h, at = (w, bh, cx, cy, z0, z1, m) => box(w, bh, z0, z1, m).position.set(cx, -cy, (z0 + z1) / 2);
     const lever = (cx, w) => { at(w * 1.3, h * .3, cx, h * .47, 3.5, 4.2, 'dark'); at(w, h * .13, cx, h * .41, 4.2, 13, e.t === 'rcd' ? 'blue' : 'black'); };
     if (e.t === 'mcb') {
-      for (let k = 0; k < e.n; k++) { const cx = k * 17.5 + 8.75; at(16.9, h, cx, h / 2, 0, 2, 'grey'); at(16.9, h * .58, cx, h * .5, 2, 4, 'white'); lever(cx, 7); }
-      if (e.n > 1) at(e.n * 17.5 - 10.4, 2.4, e.n * 8.75, h * .41, 11, 13.4, 'black');   // Verbindungssteg der Hebel
+      const m = e.p || 17.5;
+      for (let k = 0; k < e.n; k++) { const cx = k * m + m / 2; at(m - .6, h, cx, h / 2, 0, 2, 'grey'); at(m - .6, h * .9, cx, h * .5, 2, 3, 'white');
+        at(m * .75, h * .41, cx, h * .435, 3, 4.5, 'grey'); at(m * .44, h * .24, cx, h * .39, 4.5, 11, 'metal'); at(m * .75, h * .08, cx, h * .6, 4.5, 12, 'black');
+        if (e.test) at(m * .5, h * .15, cx, h * .11, 3, 4.6, 'yellow'); }
     } else {
       at(e.w, h, e.w / 2, h / 2, 0, 2, 'grey'); at(e.w - .8, h * .58, e.w / 2, h * .5, 2, 4, 'white');
       lever(e.w * .5, e.w * .22); cyl(2.6, 2.4, 'yellow', e.w * .78, -h * .3, 5);
