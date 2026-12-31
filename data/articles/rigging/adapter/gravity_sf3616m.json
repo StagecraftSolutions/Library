@@ -51,6 +51,9 @@
     },
     {"id": "oben", "system": "tv16", "gender": "m", "origin": [0,14,0], "axis": [0,1,0], "up": [0,0,1], "turns": 24}
   ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": null}
+  ],
   "status": {
     "unchecked": true
   },

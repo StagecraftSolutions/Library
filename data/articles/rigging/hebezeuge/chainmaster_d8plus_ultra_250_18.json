@@ -45,7 +45,8 @@
         "weightKg",
         "dimensions",
         "partNumber",
-        "specs.plug"
+        "specs.plug",
+        "loads"
       ],
       "ref": "ChainMaster, Produktdatenblatt SB1.1/81U 250 kg D8Plus, Rev. 1.2, Abschnitte 2.1 und 3.1",
       "url": "https://ltb.no/media/multicase/documents/chainmaster/ds_ch_d8plus_lk_sb1.1-81u_250kg_4m_1f_400v-50hz_dc.pdf"
@@ -76,6 +77,9 @@
   "hang": [
     {"id": "haken", "role": "up", "origin": [0,0,0]},
     {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-380,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 250}
   ],
   "strands": [
     {

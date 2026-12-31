@@ -59,6 +59,9 @@
       "turns": 24
     }
   ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": null}
+  ],
   "status": {
     "unchecked": true
   },

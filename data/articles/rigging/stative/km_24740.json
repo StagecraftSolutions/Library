@@ -24,7 +24,16 @@
   },
   "sources": [
     {
-      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.minHeight",
+        "specs.maxHeight",
+        "specs.flange",
+        "motion",
+        "specs.loadKg",
+        "loads"
+      ],
       "ref": "K&M, Produktseite 24740-000-55, Technische Daten",
       "url": "https://www.k-m.de/leuchtenstative/24740-wind-up-stativ-4000-schwarz"
     }
@@ -72,6 +81,9 @@
       "up": [0,0,1],
       "turns": 24
     }
+  ],
+  "loads": [
+    {"at": ["rohr"], "use": "top", "kg": 40, "note": "Bei mittiger Last."}
   ],
   "status": {
     "unchecked": true

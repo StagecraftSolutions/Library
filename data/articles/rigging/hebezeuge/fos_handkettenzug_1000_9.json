@@ -23,7 +23,7 @@
   },
   "sources": [
     {
-      "for": ["specs.loadKg","specs.chainLengthM"],
+      "for": ["specs.loadKg","specs.chainLengthM","loads"],
       "ref": "FOS, Produktseite Red Box L005373",
       "url": "https://www.fos-lighting.eu/fos-red-box-p-508.html"
     },
@@ -58,6 +58,9 @@
   "hang": [
     {"id": "haken", "role": "up", "origin": [0,0,0]},
     {"id": "last", "role": "down", "part": "lasthaken", "origin": [0,-361,0]}
+  ],
+  "loads": [
+    {"at": ["last"], "use": "hang", "kg": 1000}
   ],
   "strands": [
     {

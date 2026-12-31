@@ -22,7 +22,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","weightKg","specs.loadKg","specs.clampRange"],
+      "for": ["partNumber","weightKg","specs.loadKg","specs.clampRange","loads"],
       "ref": "Manfrotto, Produktseite 035, Specifications",
       "url": "https://www.manfrotto.com/global-en/super-photo-clamp-without-stud-aluminium-035/"
     }
@@ -48,6 +48,9 @@
   ],
   "clamps": [
     {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["zapfen"], "use": "any", "kg": 15}
   ],
   "status": {
     "unchecked": true

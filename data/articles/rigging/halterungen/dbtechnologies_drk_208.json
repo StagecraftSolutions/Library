@@ -20,7 +20,7 @@
       {"system": "rig-vio-l208"}
     ]
   },
-  "weightKg": null,
+  "weightKg": 4.6,
   "specs": {
     "form": "Flugrahmen",
     "forModels": "VIO L208",
@@ -36,9 +36,14 @@
       "url": "https://www.dbtechnologies.com"
     },
     {
-      "for": ["specs.loadKg"],
+      "for": ["specs.loadKg","loads"],
       "ref": "dBTechnologies, Handbuch VIO L208 Rev. 1.1, S. 53: bis 260 kg. Zulässig je Aufbau nur nach Prüfung mit dem dBTechnologies Composer",
       "url": "https://www.dbtechnologies.com/docs/299/4266/ViO_L208_MAN_REV1.1.pdf"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "dBTechnologies, Produktseite DRK-208",
+      "url": "https://www.dbtechnologies.com/us/products/accessories/installation/drk-208"
     }
   ],
   "media": {
@@ -70,6 +75,9 @@
     {"id": "vorn_links", "role": "up", "origin": [-219,48,160]},
     {"id": "vorn_rechts", "role": "up", "origin": [219,48,160]},
     {"id": "hinten", "role": "up", "origin": [0,48,-403]}
+  ],
+  "loads": [
+    {"at": ["unten"], "use": "hang", "kg": 260}
   ],
   "status": {
     "unchecked": true

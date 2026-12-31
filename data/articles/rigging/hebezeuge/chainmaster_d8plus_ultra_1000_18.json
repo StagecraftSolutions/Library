@@ -45,7 +45,8 @@
         "weightKg",
         "dimensions",
         "partNumber",
-        "specs.plug"
+        "specs.plug",
+        "loads"
       ],
       "ref": "ChainMaster, Produktdatenblatt SK070/76U 1000 kg D8Plus, Rev. 1.1, Abschnitte 2.1 und 3.1",
       "url": "https://ltb.no/media/multicase/documents/chainmaster/ds_ch_d8plus_sk_070-76u_1000kg_4m_1f_400v-50hz_dc.pdf"
@@ -76,6 +77,9 @@
   "hang": [
     {"id": "haken", "role": "up", "origin": [0,0,0]},
     {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-500,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 1000}
   ],
   "strands": [
     {

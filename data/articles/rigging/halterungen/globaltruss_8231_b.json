@@ -26,7 +26,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","dimensions","clampRange","material","finish","specs.loadKg"],
+      "for": ["partNumber","dimensions","clampRange","material","finish","specs.loadKg","loads"],
       "ref": "Global Truss Datenblatt 8231 / 8231-B",
       "url": "https://globaltruss.de/NetiMedia/download?mediaId=dd2a721e67f44b8395a3d45db565e3eb"
     },
@@ -46,6 +46,9 @@
   "clamps": [
     {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
     {"id": "b", "system": "tube-50", "origin": [0,80,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["a", "b"], "use": "any", "kg": 500}
   ],
   "status": {
     "unchecked": true

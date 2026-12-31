@@ -25,7 +25,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","specs.loadKg","specs.loadNote","specs.clampRange","specs.material"],
+      "for": ["partNumber","specs.loadKg","specs.loadNote","specs.clampRange","specs.material","loads"],
       "ref": "Global Truss, Datenblatt 5033",
       "url": "https://img.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5033_db.pdf"
     }
@@ -43,6 +43,9 @@
   ],
   "hang": [
     {"id": "oese", "role": "down", "origin": [0,-77.5,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 200, "overPeopleKg": 100}
   ],
   "status": {
     "unchecked": true

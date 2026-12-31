@@ -39,6 +39,9 @@
   "clamps": [
     {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
   ],
+  "loads": [
+    {"at": ["zapfen"], "use": "hang", "kg": null}
+  ],
   "status": {
     "unchecked": true
   },
