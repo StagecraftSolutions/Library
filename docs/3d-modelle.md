@@ -16,7 +16,7 @@ Die Katalogseite zeigt jeden Artikel mit Daten in 3D (Feld `model3d` der API):
 
 | `model3d` | Quelle |
 |---|---|
-| `file` | eigene Datei in `media.model` (`public/assets/model3d.js`) |
+| `file` | eigene Datei in `media.model` (`public/assets/model3d.js`). glTF mit Texturen zeigt sie mit Normalen, Bildern und Glanz, siehe [lautsprecher.md](lautsprecher.md) |
 | `view` | Ansicht und Einbautiefe wie oben (`public/assets/device3d.js`) |
 | `connector` | Einbaustecker aus `body3d`, eingesetzt in ein Stück Blech |
 | `case` | ProCase-Case aus `rackmanufaktur.extra.body` (`public/assets/caseview.js`), siehe [Cases](#cases) |

@@ -1,7 +1,20 @@
 # Lautsprecher und Halterungen
 
-Modelle baut `scripts/lib/audio.mjs` aus den Hauptmaßen und der Lage der Befestigungspunkte. Dateien der Hersteller
-liegen nicht im Repo: Ihre Nutzungsbedingungen erlauben keine Weitergabe. Logos werden nicht gezeichnet.
+Halterungen baut `scripts/lib/audio.mjs`, die Lautsprecher `scripts/lib/speakers.mjs`. Dateien und Fotos der Hersteller
+liegen nicht im Repo: Ihre Nutzungsbedingungen erlauben keine Weitergabe. Logos werden nicht gezeichnet, Schriftzüge stehen als Text.
+
+## Aufbau der Lautsprecher
+
+- **Maße:** Außenmaße aus dem Artikel, `stage-models.mjs` prüft sie auf 0,5 mm. Lage von Griffen, Schrauben, Schildern und
+  Anschlüssen nach Maßzeichnung. Beim S118R sind Deckel und Rückseite aus Produktfotos abgelesen.
+- **Form:** `scripts/lib/solid.mjs` zieht Umrisse mit runden Kanten und Löchern aus und schreibt Normalen und Texturlage dazu.
+- **Texturen:** `scripts/textures/speakers.html` zeichnet Strukturlack, Lochblech, Schilder und Anschlussfelder.
+  `node scripts/textures/make.mjs` schreibt sie mit Chrome nach `data/textures/`, danach `node scripts/stage-models.mjs`.
+  Die Bilder stecken in den GLB-Dateien, die Seite braucht `data/textures/` nicht.
+- **Material:** Farbe, Glanz und Kachelgröße stehen in `MATERIALS` (`speakers.mjs`), Farbwerte linear wie in glTF.
+- **Lochblech:** Jede Lochspalte ist ein Streifen mit gekachelter Lochzelle, Teilung 8,2 mm (X205), 9,2 mm (X206, S118R) und
+  9,6 mm (L208), aus Fotos gemessen. Aus der Ferne wird die Fläche geschlossen dunkel, statt zu flimmern oder zu verschwinden.
+- **Nicht gezeichnet:** Seriennummern, Prüfzeichen, Herstelleranschrift, Sicherungsseile der Bolzen, Teile hinter dem Schaumstoff.
 
 ## Ursprung
 

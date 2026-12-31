@@ -1,5 +1,6 @@
 // 3D-Vorschau für die Katalogseite – ohne fremde Bibliotheken, nur WebGL.
-// Liest STL (binär/ASCII), OBJ und glTF/GLB (Dreiecke, Knoten-Transformationen, Grundfarbe).
+// Liest STL (binär/ASCII), OBJ und glTF/GLB (Dreiecke, Knoten-Transformationen, Grundfarbe; mit Texturen auch Normalen,
+// Bilder, Normalenbild, Glanz). Modelle ohne Texturen sehen aus wie bisher.
 // Nutzung: const info = await Model3D.mount(element, { url, format, up }); info.dims = [B, H, T] in mm
 (() => {
   'use strict';
@@ -77,6 +78,13 @@
       for (let k = 0; k < a.count; k++) out.set(new T(b.slice(off + k * stride, off + k * stride + C * es)), k * C);
       return out;
     };
+    // Modelle mit Texturen: Farben sind nach glTF linear, Bilder kommen aus der Datei
+    const rich = !!json.textures?.length, srgb = v => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055;
+    const images = rich ? await Promise.all(json.images.map(async im => {
+      const v = json.bufferViews[im.bufferView], url = im.uri ? new URL(im.uri, base).href : URL.createObjectURL(new Blob([buffers[v.buffer].slice(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength)], { type: im.mimeType }));
+      const i = new Image(); i.src = url; await i.decode(); if (!im.uri) URL.revokeObjectURL(url); return i;
+    })) : [];
+    const image = t => t && json.textures[t.index] ? images[json.textures[t.index].source] : null;
     const parts = [];
     const visit = (ni, parent, up) => {
       const n = json.nodes[ni], m = mul(parent, trs(n)), node = n.extras?.motion ? n.name : up;   // beweglicher Knoten: gilt auch für seine Kinder
@@ -85,8 +93,16 @@
         const P = acc(pr.attributes.POSITION), idx = pr.indices !== undefined ? acc(pr.indices) : null;
         const cnt = idx ? idx.length : P.length / 3, pos = new Float32Array(cnt * 3);
         for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k; pos.set(apply(m, P[j * 3], P[j * 3 + 1], P[j * 3 + 2]), k * 3); }
-        const f = json.materials?.[pr.material]?.pbrMetallicRoughness?.baseColorFactor;
-        parts.push({ pos, color: f ? f.slice(0, 3) : null, node });
+        const mat = json.materials?.[pr.material], pbr = mat?.pbrMetallicRoughness, f = pbr?.baseColorFactor;
+        const part = { pos, color: f ? f.slice(0, 3) : null, node };
+        if (rich) {
+          const N = pr.attributes.NORMAL !== undefined && acc(pr.attributes.NORMAL), T = pr.attributes.TEXCOORD_0 !== undefined && acc(pr.attributes.TEXCOORD_0);
+          part.color = (f || [1, 1, 1]).slice(0, 3).map(srgb);
+          if (N) { const o = apply(m, 0, 0, 0); part.nrm = new Float32Array(cnt * 3); for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k, v = apply(m, N[j * 3], N[j * 3 + 1], N[j * 3 + 2]).map((x, a) => x - o[a]), l = Math.hypot(...v) || 1; part.nrm.set(v.map(x => x / l), k * 3); } }
+          if (T) { part.uv = new Float32Array(cnt * 2); for (let k = 0; k < cnt; k++) { const j = idx ? idx[k] : k; part.uv[k * 2] = T[j * 2]; part.uv[k * 2 + 1] = T[j * 2 + 1]; } }
+          part.look = { map: image(pbr?.baseColorTexture), normal: image(mat?.normalTexture), rough: pbr?.roughnessFactor ?? 1, metal: pbr?.metallicFactor ?? 1 };
+        }
+        parts.push(part);
       }
       for (const c of n.children || []) visit(c, m, node);
     };
@@ -99,20 +115,26 @@
   const VIEWABLE = ['stl', 'obj', 'glb', 'gltf'];
 
   // ---------- WebGL ----------
-  const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 c;uniform mat4 mvp;uniform mat4 rot;varying vec3 vn;varying vec3 vc;
+  const VS = `attribute vec3 p;attribute vec3 n;attribute vec3 c;attribute vec2 t;uniform mat4 mvp;uniform mat4 rot;varying vec3 vn;varying vec3 vc;varying vec3 vp;varying vec2 vt;
     uniform vec3 fo,fa,fb;uniform vec2 fl;   // Schwanenhals: Fuß, Achse, Biegerichtung, [Länge, Winkel]
     void main(){vec3 P=p,N=n;
     if(fl.x>0.&&fl.y>.001){vec3 q=p-fo,c3=cross(fa,fb);float s=dot(q,fa),t=clamp(s,0.,fl.x),k=fl.y/fl.x,f=k*t,S=sin(f),C=cos(f);
     vec3 T=fa*C+fb*S,B=fb*C-fa*S;P=fo+fa*(S/k)+fb*((1.-C)/k)+T*(s-t)+B*dot(q,fb)+c3*dot(q,c3);N=T*dot(n,fa)+B*dot(n,fb)+c3*dot(n,c3);}
-    vn=(rot*vec4(N,0.)).xyz;vc=c;gl_Position=mvp*vec4(P,1.);}`;
-  const FS = `precision mediump float;varying vec3 vn;varying vec3 vc;uniform vec2 lum;
-    void main(){vec3 n=normalize(vn);if(!gl_FrontFacing)n=-n;
-    float d=.38*lum.x+lum.y*(.55*max(dot(n,normalize(vec3(.35,.6,.75))),0.)+.22*max(dot(n,normalize(vec3(-.6,-.2,.5))),0.));
-    gl_FragColor=vec4(vc*d,1.);}`;
+    vn=(rot*vec4(N,0.)).xyz;vc=c;vt=t;vp=(rot*vec4(P,0.)).xyz;gl_Position=mvp*vec4(P,1.);}`;
+  // look: x = Oberfläche mit Glanz (Modelle mit Texturen), y = Bild, z = Normalenbild; gloss: Stärke und Schärfe des Glanzes
+  const FS = deriv => `${deriv ? '#extension GL_OES_standard_derivatives : enable\n' : ''}precision highp float;varying vec3 vn;varying vec3 vc;varying vec3 vp;varying vec2 vt;uniform vec2 lum;uniform vec3 look;uniform vec2 gloss;uniform sampler2D tc,tn;
+    void main(){vec3 n=normalize(vn);if(look.x<.5&&!gl_FrontFacing)n=-n;vec3 c=vc;
+    if(look.y>.5)c*=texture2D(tc,vt).rgb;
+    ${deriv ? `if(look.z>.5){vec3 dx=dFdx(vp),dy=dFdy(vp);vec2 u=dFdx(vt),v=dFdy(vt);vec3 a=cross(dy,n),b=cross(n,dx),T=a*u.x+b*v.x,B=a*u.y+b*v.y;
+    float s=inversesqrt(max(max(dot(T,T),dot(B,B)),1e-12));vec3 q=texture2D(tn,vt).xyz*2.-1.;n=normalize(T*s*q.x-B*s*q.y+n*q.z);}` : ''}
+    vec3 k1=normalize(vec3(.35,.6,.75)),k2=normalize(vec3(-.6,-.2,.5));
+    float d=.38*lum.x+lum.y*(.55*max(dot(n,k1),0.)+.22*max(dot(n,k2),0.));
+    if(look.x>.5){d=.4*lum.x*(.8+.2*n.y)+lum.y*(1.05*max(dot(n,k1),0.)+.45*max(dot(n,k2),0.));vec3 e=vec3(0.,0.,1.);c+=(c*.6+.4)*lum.y*gloss.x*(pow(max(dot(n,normalize(k1+e)),0.),gloss.y)+.4*pow(max(dot(n,normalize(k2+e)),0.),gloss.y));}
+    gl_FragColor=vec4(c*d,1.);}`;
 
   function build(parts, upZ, scale) {
     let tri = 0; for (const p of parts) tri += p.pos.length / 9;
-    const P = new Float32Array(tri * 9), N = new Float32Array(tri * 9), C = new Float32Array(tri * 9);
+    const P = new Float32Array(tri * 9), N = new Float32Array(tri * 9), C = new Float32Array(tri * 9), T = new Float32Array(tri * 6);
     const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
     let o = 0; const ranges = [];
     for (const part of parts) {
@@ -128,16 +150,17 @@
         const l = Math.hypot(...n) || 1; n = n.map(x => x / l);
         for (let k = 0; k < 3; k++) {
           for (let a = 0; a < 3; a++) {
-            const x = v[k][a]; P[o + a] = x; N[o + a] = n[a]; C[o + a] = col[a];
+            const x = v[k][a]; P[o + a] = x; N[o + a] = part.nrm ? part.nrm[i + k * 3 + a] : n[a]; C[o + a] = col[a];
             if (x < lo[a]) lo[a] = x; if (x > hi[a]) hi[a] = x;
           }
+          if (part.uv) { T[o / 3 * 2] = part.uv[(i / 3 + k) * 2]; T[o / 3 * 2 + 1] = part.uv[(i / 3 + k) * 2 + 1]; }
           o += 3;
         }
       }
       if (!part.strand) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], lo[a]); max[a] = Math.max(max[a], hi[a]); }
-      ranges.push({ first, count: o / 3 - first, node: part.node, strand: part.strand, min: lo, max: hi });
+      ranges.push({ first, count: o / 3 - first, node: part.node, strand: part.strand, look: part.look, min: lo, max: hi });
     }
-    return { P, N, C, count: tri * 3, min, max, ranges };
+    return { P, N, C, T, count: tri * 3, min, max, ranges };
   }
 
   // ---------- Gelenke (Feld motion, siehe docs/bewegung.md) ----------
@@ -200,13 +223,23 @@
     if (!gl) throw Object.assign(new Error('WebGL nicht verfügbar'), { code: 'webgl' });
     const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
-    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
-    for (const [name, data] of [['p', g.P], ['n', g.N], ['c', g.C]]) {
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS(gl.getExtension('OES_standard_derivatives')))); gl.linkProgram(prog); gl.useProgram(prog);
+    for (const [name, data, size] of [['p', g.P, 3], ['n', g.N, 3], ['c', g.C, 3], ['t', g.T, 2]]) {
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-      const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+      const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
     }
     const uMVP = gl.getUniformLocation(prog, 'mvp'), uRot = gl.getUniformLocation(prog, 'rot'), uLum = gl.getUniformLocation(prog, 'lum'), uF = ['fo', 'fa', 'fb', 'fl'].map(n => gl.getUniformLocation(prog, n));
     gl.enable(gl.DEPTH_TEST);
+    // Texturen: Kantenlängen sind Zweierpotenzen, damit Kacheln und Verkleinern auch in WebGL 1 gehen
+    const uLook = gl.getUniformLocation(prog, 'look'), uGloss = gl.getUniformLocation(prog, 'gloss'), aniso = gl.getExtension('EXT_texture_filter_anisotropic'), textures = new Map();
+    const texture = (img, unit) => {
+      gl.activeTexture(gl.TEXTURE0 + unit); if (textures.has(img)) return gl.bindTexture(gl.TEXTURE_2D, textures.get(img));
+      const t = gl.createTexture(); textures.set(img, t); gl.bindTexture(gl.TEXTURE_2D, t);
+      if (!img) return gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    };
+    gl.uniform1i(gl.getUniformLocation(prog, 'tc'), 0); gl.uniform1i(gl.getUniformLocation(prog, 'tn'), 1);
 
     // Gelenke (motion im Artikel): Lage eines Teils = Gelenk seines Elternteils mal eigenes Gelenk, alles in mm
     const pose = {}, joints = Object.fromEntries(motion.map(j => [j.id, j]));
@@ -269,6 +302,8 @@
         gl.uniformMatrix4fv(uMVP, false, new Float32Array(mul(vp, m))); gl.uniformMatrix4fv(uRot, false, new Float32Array(mul(rot, q.m)));
         if (q.bend) { gl.uniform3fv(uF[0], q.bend.o); gl.uniform3fv(uF[1], q.bend.a); gl.uniform3fv(uF[2], q.bend.b); }
         gl.uniform2f(uF[3], q.bend ? q.bend.l : 0, q.bend ? q.bend.w : 0);
+        const L = q.look; gl.uniform3f(uLook, L ? 1 : 0, L?.map ? 1 : 0, L?.normal ? 1 : 0); texture(L?.map || null, 0); texture(L?.normal || null, 1);
+        if (L) { const s = Math.max(1 - L.rough, 0); gl.uniform2f(uGloss, .5 * s * s + .5 * L.metal, 6 + 70 * s * s); }
         gl.drawArrays(gl.TRIANGLES, q.first, q.count);
       }
     };

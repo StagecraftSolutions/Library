@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8">
+<!-- Texturen der Lautsprecher, selbst gezeichnet nach Produktfotos. Kein Foto und kein Logo: Schriftzüge stehen als Text in IBM Plex Sans.
+     Erzeugen: node scripts/textures/make.mjs (braucht Chrome). Maße der Felder in mm, Ansicht von hinten. -->
+<style>@font-face{font-family:P;font-weight:400;src:url(../../public/assets/fonts/ibm-plex-sans-400-latin.woff2)}@font-face{font-family:P;font-weight:600;src:url(../../public/assets/fonts/ibm-plex-sans-600-latin.woff2)}</style>
+<script>
+const out = {}, cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+// Strukturlack: kachelbare Höhe aus weichen Tropfen, daraus Farbe und Normalen
+function paint(name, n, drops, rad, amp, base, spread, spark) {
+  const H = new Float32Array(n * n);
+  for (let i = 0; i < drops; i++) {
+    const x = rnd() * n, y = rnd() * n, r = rad * (.5 + rnd()), a = .4 + rnd();
+    for (let v = Math.floor(y - r); v <= y + r; v++) for (let u = Math.floor(x - r); u <= x + r; u++) { const d = Math.hypot(u - x, v - y) / r; if (d < 1) H[((v + n) % n) * n + (u + n) % n] = Math.max(H[((v + n) % n) * n + (u + n) % n], a * (1 - d * d)); }
+  }
+  const [c, g] = cv(n, n), I = g.createImageData(n, n), [c2, g2] = cv(n, n), J = g2.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const h = (a, b) => H[((b + n) % n) * n + (a + n) % n], k = (y * n + x) * 4, dx = (h(x + 1, y) - h(x - 1, y)) * amp, dy = (h(x, y + 1) - h(x, y - 1)) * amp, l = Math.hypot(dx, dy, 1);
+    const v = base + (h(x, y) - .7) * spread + (rnd() < spark ? 40 * rnd() : 0) + (rnd() - .5) * 6; I.data.set([v, v * 1.01, v * 1.04, 255], k); J.data.set([(-dx / l * .5 + .5) * 255, (dy / l * .5 + .5) * 255, (1 / l * .5 + .5) * 255, 255], k);
+  }
+  g.putImageData(I, 0, 0); g2.putImageData(J, 0, 0); out[name + '.jpg'] = c.toDataURL('image/jpeg', .82); out[name + '_n.jpg'] = c2.toDataURL('image/jpeg', .85);
+}
+// Gewebe der Abdeckungen: Leinwandbindung
+function cloth() {
+  const n = 128, [c, g] = cv(n, n), I = g.createImageData(n, n);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const o = (Math.floor(x / 4) + Math.floor(y / 4)) % 2, w = Math.sin(((o ? x : y) % 4 + .5) / 4 * Math.PI), v = 27 + w * 22 + (rnd() - .5) * 10; I.data.set([v * 1.03, v, v, 255], (y * n + x) * 4); }
+  g.putImageData(I, 0, 0); out['stoff.jpg'] = c.toDataURL('image/jpeg', .8);
+}
+// Eine Zelle des Lochblechs: Spalte breit 0,866 × Teilung, hoch 1 × Teilung. Das Loch hat 45 % Deckung statt 0:
+// nah schneidet alphaCutoff .5 es aus, aus der Ferne mittelt sich das Blech zu einer geschlossenen dunklen Fläche statt zu verschwinden.
+function mesh(name, open, web, rim) {
+  const n = 128, S = 4, [c, g] = cv(n * S, n * S), P = s => { g.beginPath(); for (let i = 0; i < 6; i++) { const w = i * Math.PI / 3, r = open * s / Math.sqrt(3); g.lineTo((.5 + r * Math.cos(w) / .866) * n * S, (.5 + r * Math.sin(w)) * n * S); } g.closePath(); };
+  g.fillStyle = web; g.fillRect(0, 0, n * S, n * S);
+  const L = g.createLinearGradient(0, 0, 0, n * S); L.addColorStop(.1, 'rgb(8,8,9)'); L.addColorStop(.55, web); L.addColorStop(.9, rim); P(1.09); g.fillStyle = L; g.fill();   // Kante der Stanzung: oben Schatten, unten Licht
+  P(1); g.fillStyle = 'rgb(9,9,10)'; g.fill();
+  const [d, k] = cv(n, n); k.drawImage(c, 0, 0, n, n); const I = k.getImageData(0, 0, n, n);
+  const [e, q] = cv(n * S, n * S); q.fillStyle = 'black'; q.fillRect(0, 0, n * S, n * S); const G = g; q.fillStyle = 'white'; q.beginPath(); for (let i = 0; i < 6; i++) { const w = i * Math.PI / 3, r = open / Math.sqrt(3); q.lineTo((.5 + r * Math.cos(w) / .866) * n * S, (.5 + r * Math.sin(w)) * n * S); } q.fill();
+  const [f, z] = cv(n, n); z.drawImage(e, 0, 0, n, n); const A = z.getImageData(0, 0, n, n); for (let i = 0; i < n * n; i++) I.data[i * 4 + 3] = 255 - A.data[i * 4] * .55;
+  k.putImageData(I, 0, 0); out[name] = d.toDataURL('image/png');
+}
+const T = (g, s, x, y, h, { a = 'left', w = 400, c = '#c9cbcd', i = 0, sp = 0 } = {}) => { g.font = `${i ? 'italic ' : ''}${w} ${h}px P`; g.textAlign = a; g.fillStyle = c; g.letterSpacing = sp + 'px'; s.split('\n').forEach((t, k) => g.fillText(t, x, y + k * h * 1.12)); };
+// Firmenname als Text: „dB“ halbfett, „Technologies“ normal
+const brand = (g, x, y, h, c, c2 = c) => { g.letterSpacing = '0px'; g.font = `600 ${h}px P`; const a = g.measureText('dB').width; g.font = `400 ${h}px P`; const b = g.measureText('Technologies').width, l = x - (a + b) / 2; T(g, 'dB', l, y, h, { w: 600, c }); T(g, 'Technologies', l + a, y, h, { c: c2 }); };
+// Schilder: vier Streifen zu je 85 × 24 mm – Marke, Serie, Marke geprägt, frei
+function badge(name, { bg, fg, dim = fg, series }) {
+  const [c, g] = cv(512, 512); g.fillStyle = 'rgb(30,31,33)'; g.fillRect(0, 0, 512, 512);
+  for (const k of [0, 1]) { const y = k * 128, L = g.createLinearGradient(0, y, 0, y + 128); L.addColorStop(0, bg[0]); L.addColorStop(1, bg[1]); g.fillStyle = L; g.fillRect(0, y, 512, 128); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 5; g.strokeRect(2, y + 2, 508, 124); }
+  brand(g, 256, 81, 62, fg, dim); if (series) { g.font = '600 74px P'; const a = g.measureText('VIO').width; T(g, 'VIO', 105, 218, 74, { w: 600, c: fg }); T(g, 'SERIES', 105 + a + 14, 218, 40, { w: 600, c: fg, sp: 5 }); g.fillRect(105 + a + 14, 226, 170, 6); }
+  g.fillStyle = 'rgb(36,37,39)'; g.fillRect(0, 256, 512, 256); brand(g, 256, 257 + 86, 72, 'rgb(74,76,79)'); brand(g, 256, 256 + 86, 72, 'rgb(13,14,15)');
+  out[name] = c.toDataURL('image/png');
+}
+// Anschlussfeld, x 0 = Mitte, y von oben, alles in mm
+function field(name, px, py, w, h, draw) { const [c, g] = cv(px, py); g.fillStyle = 'rgb(47,48,51)'; g.fillRect(0, 0, px, py); for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .035})`; g.fillRect(rnd() * px, rnd() * py, 3, 3); } g.scale(px / w, py / h); g.translate(w / 2, 0); g.strokeStyle = '#c9cbcd'; g.lineWidth = .35; draw(g, (...p) => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.stroke(); }); out[name] = c.toDataURL('image/png'); }
+const dial = (g, x, y, r, L) => L.forEach(([s, w]) => T(g, s, x + r * Math.sin(w * Math.PI / 180), y - r * Math.cos(w * Math.PI / 180) + .8, 2.1, { a: 'center' }));
+const warn = (g, x, y, w) => { g.strokeRect(x - w / 2, y, w, 9.6); T(g, 'CAUTION', x, y + 2.6, 2, { a: 'center' }); T(g, 'RISK OF ELECTRICAL SHOCK\nDO NOT OPEN', x, y + 5.4, 1.9, { a: 'center' }); if (w > 40) for (const s of [-1, 1]) { const u = x + s * (w / 2 - 4); g.beginPath(); g.moveTo(u - 2.6, y + 7); g.lineTo(u + 2.6, y + 7); g.lineTo(u, y + 2.4); g.closePath(); g.stroke(); T(g, '!', u, y + 6.4, 3, { a: 'center', w: 600 }); } };
+const turn = (g, x, y) => { T(g, 'OFF', x - 2, y, 1.9, { a: 'center', w: 600 }); T(g, 'ON', x + 6, y + 3, 1.9, { a: 'center', w: 600 }); g.beginPath(); g.arc(x - 6, y + 12, 12, -1.35, -.35); g.stroke(); };
+
+async function run() {
+  await Promise.all([document.fonts.load('400 20px P'), document.fonts.load('600 20px P')]);
+  paint('lack', 256, 4200, 4.2, .8, 50, 30, .03); cloth();
+  mesh('gitter.png', .82, 'rgb(46,47,49)', 'rgb(168,170,174)');
+  badge('schild_dunkel.png', { bg: ['rgb(52,54,56)', 'rgb(40,41,43)'], fg: 'rgb(176,179,182)', dim: 'rgb(140,143,147)' });
+  badge('schild_schiefer.png', { bg: ['rgb(98,103,111)', 'rgb(74,79,87)'], fg: 'rgb(12,13,15)', dim: 'rgb(28,30,34)', series: 1 });
+  badge('schild_silber.png', { bg: ['rgb(222,223,225)', 'rgb(186,188,191)'], fg: 'rgb(16,17,19)', dim: 'rgb(48,50,53)', series: 1 });
+  // VIO X205: 102 × 394 mm, Oberkante y = 440
+  field('feld_x205.png', 512, 2048, 102, 394, (g, line) => {
+    const Y = y => 440 - y; line([-40, Y(431)], [-3, Y(431)], [-3, Y(342)]); line([-1, Y(431)], [42, Y(431)], [42, Y(380)]); line([-1, Y(379)], [42, Y(379)], [42, Y(312)]); line([-46, Y(341)], [-3, Y(341)], [-3, Y(306)]); for (const y of [303, 133]) line([-49, Y(y)], [49, Y(y)]);
+    T(g, 'RDNet', -39, Y(428.6), 2.5, { w: 600 }); T(g, 'Balanced Audio', 1, Y(428.6), 2.5, { w: 600 }); T(g, 'Data\nIn', -42, Y(422), 2.4); T(g, 'Data\nOut', -42, Y(396), 2.4); T(g, 'Input', 3, Y(422), 2.4); T(g, 'Output\nLink', 3, Y(396), 2.4);
+    T(g, 'Link', -28, Y(368.8), 2.3); T(g, 'Active', -28, Y(363.8), 2.3); T(g, 'Remote\nPreset\nActive', -28, Y(354.5), 2.3); T(g, 'Main', 1, Y(375.6), 2.5, { w: 600 }); T(g, 'Status', 1, Y(371), 2.5, { w: 600 }); ['Limiter', 'Signal', 'Status', 'ON'].forEach((s, i) => T(g, s, 25.5, Y(367.2 - i * 5), 2.3));
+    T(g, 'Attenuation', 1, Y(348), 2.4, { w: 600 }); T(g, 'DSP Preset', 1, Y(329), 2.4, { w: 600 }); dial(g, 28, Y(341), 7.4, [['–6dB', -75], ['–3dB', 0], ['–2dB', 45], ['–1dB', 90], ['0dB', 130], ['mute', 180], ['–12dB', -130], ['–9dB', -100]]); dial(g, 28, Y(322), 7.4, [['120', -60], ['110', -100], ['100', -140], ['95', 180], ['90', 140], ['85', 100], ['Fullrange', 58]]);
+    T(g, 'USB Data Service', -44, Y(337), 2.5, { w: 600 }); T(g, 'VIO', -26, Y(252), 21, { w: 600, c: '#d9dadc' }); T(g, 'X205', 11, Y(252), 9, { w: 600, c: '#d9dadc' }); line([-32, Y(230)], [32, Y(230)]); brand(g, 0, Y(233), 11, '#d9dadc'); T(g, 'Designed & developed in Italy', 0, Y(225), 3, { a: 'center', i: 1, w: 600 });
+    warn(g, 12, Y(121), 46); T(g, 'MAINS\nFUSE', -45, Y(94), 2.4, { w: 600 }); T(g, 'AUTO-RANGE\nMAINS INPUT', -4, Y(95), 2.3, { a: 'center', w: 600 }); T(g, 'MAINS LINK', 24, Y(95), 2.3, { a: 'center', w: 600 }); T(g, '220–240 V~  50–60 Hz\n100–120 V~  50–60 Hz', -4, Y(57), 1.9, { a: 'center' }); T(g, '220–240 V~  50–60 Hz\n100–120 V~  50–60 Hz', 24, Y(57), 1.9, { a: 'center' });
+  });
+  // VIO X206: 140 × 420 mm, Oberkante y = 535
+  field('feld_x206.png', 1024, 2048, 140, 420, (g, line) => {
+    const Y = y => 535 - y; line([-55, Y(522)], [32, Y(522)]); line([-55, Y(487)], [-4, Y(487)]); line([2, Y(487)], [28, Y(487)]); line([32, Y(487)], [52, Y(487)]); line([33, Y(511)], [54, Y(511)]);
+    T(g, 'RDNet', -56, Y(518), 2.7, { w: 600 }); T(g, 'Data In', -33, Y(518), 2.4); T(g, 'Data Out', -8, Y(518), 2.4); T(g, 'USB\nData\nService', 33, Y(507.5), 2.4, { w: 600 }); T(g, 'Link', 0, Y(499), 2.2, { a: 'center' }); T(g, 'Active', 8, Y(499), 2.2, { a: 'center' }); T(g, 'Remote\nPreset\nActive', 18, Y(504.5), 2.2, { a: 'center' });
+    T(g, 'Balanced\nAudio', -56, Y(483.5), 2.7, { w: 600 }); T(g, 'Input', -33, Y(483), 2.4); T(g, 'Link\noutput', -8, Y(484), 2.4); T(g, 'Attenuation', 3, Y(483.5), 2.5, { w: 600 }); T(g, 'Status', 34, Y(483.5), 2.5, { w: 600 }); ['Limiter', 'Signal', 'Status', 'ON'].forEach((s, i) => T(g, s, 44, Y(477.2 - i * 5), 2.3)); dial(g, 24, Y(468), 8.6, [['–6dB', -28], ['–3dB', 28], ['–2dB', 62], ['–1dB', 95], ['0dB', 130], ['mute', 180], ['–12dB', -95], ['–9dB', -62]]);
+    T(g, 'HORN\nmodel', -56, Y(447.6), 2.3, { w: 600 }); T(g, '60–90   WAVEGUIDE', -41, Y(439), 1.9, { a: 'center' }); T(g, 'HF correction', -9, Y(447), 2.3, { w: 600 }); T(g, 'HF1   HF2', -16, Y(439), 1.9, { a: 'center' }); brand(g, -28, Y(412), 8.4, '#d9dadc'); T(g, 'VIO', 22, Y(412), 14, { w: 600, c: '#d9dadc' }); T(g, 'X206', 46, Y(412), 5, { w: 600, c: '#d9dadc' });
+    warn(g, -25, Y(180), 62); T(g, 'AUTO-RANGE\nMAINS INPUT', -40, Y(167), 2.3, { a: 'center', w: 600 }); T(g, 'MAINS LINK', -12, Y(165), 2.3, { a: 'center', w: 600 }); T(g, 'MAINS FUSE', 24, Y(152), 2.3, { a: 'center', w: 600 }); for (const x of [-42, -10]) T(g, '220–240 V~  50–60 Hz\n100–120 V~  50–60 Hz', x, Y(128), 2, { a: 'center' }); line([38, Y(180)], [38, Y(118)]); T(g, 'VIO X206', 41, Y(172), 3, { w: 600 });
+  });
+  // VIO S118R: 190 × 400 mm, Oberkante y = 410
+  field('feld_s118r.png', 1024, 2048, 190, 400, (g, line) => {
+    const Y = y => 410 - y; g.fillStyle = 'rgba(0,0,0,.42)'; g.fillRect(-95, 0, 190, 400); g.save(); g.translate(-80, Y(230)); g.rotate(-Math.PI / 2); g.strokeRect(-25, -4, 50, 8); T(g, 'WARNING  HOT SURFACE', 0, 1.3, 3.3, { a: 'center', w: 600 }); g.restore();
+    warn(g, 75.5, Y(116), 37); T(g, 'VIO S118R', 62, Y(168), 4.6, { w: 600 }); T(g, 'MAINS\nFUSE', 4, Y(66), 2.7, { a: 'center', w: 600 }); T(g, 'MAINS INPUT', 32, Y(82), 2.7, { a: 'center', w: 600 }); T(g, 'MAINS LINK', 64, Y(82), 2.7, { a: 'center', w: 600 }); T(g, '220–240 V~ 50–60 Hz\n100–120 V~ 50–60 Hz', 32, Y(77.5), 2, { a: 'center' }); T(g, '220–240 V~ 50–60 Hz\n100–120 V~ 50–60 Hz', 64, Y(77.5), 2, { a: 'center' });
+  });
+  const pre = document.createElement('pre'); pre.id = 'out'; pre.textContent = JSON.stringify(out); document.body.replaceChildren(pre);
+}
+addEventListener('load', run);
+</script>

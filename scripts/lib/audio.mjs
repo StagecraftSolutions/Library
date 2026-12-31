@@ -1,5 +1,7 @@
-// Lautsprecher und ihre Halterungen. Eigene, vereinfachte Formen nach den Hauptmaßen, keine Herstellerdateien und keine Logos.
+// Halterungen für Lautsprecher, die Lautsprecher selbst stehen in speakers.mjs. Eigene, vereinfachte Formen nach den Hauptmaßen, keine Herstellerdateien und keine Logos.
 // Maße in mm, x nach rechts, y nach oben, z nach vorn (Abstrahlrichtung). Ursprung siehe docs/lautsprecher.md.
+import { SPEAKERS } from './speakers.mjs';
+
 const swap = ([a, b, c], along) => along === 'y' ? [a, c, b] : along === 'x' ? [c, b, a] : [a, b, c];
 // Körper mit Grundriss poly, ausgezogen von t0 bis t1. along y: Punkte [x, z], along x: Punkte [z, y], along z: Punkte [x, y]
 function prism(M, m, along, poly, t0, t1) {
@@ -7,50 +9,6 @@ function prism(M, m, along, poly, t0, t1) {
   for (let i = 0; i < poly.length; i++) M.quad(m, P(i, t0), P(i + 1, t0), P(i + 1, t1), P(i, t1));
   for (const t of [t0, t1]) for (let i = 1; i < poly.length - 1; i++) M.tri(m, P(0, t), P(i, t), P(i + 1, t));
 }
-// Topteil mit trapezförmigem Grundriss: vorn w, hinten back breit, m10 = Lage des Gewindes ab Mitte, disc = Radius der Rastplatte
-function top(a, M, { back, cap, m10, disc, side, rear, slots }) {
-  const { w, h, d } = a.dimensions, D = d / 2, half = (z, o = 0) => back / 2 + (w - back) / 2 * (z + D) / d - o, trap = (z0, z1, o = 0) => [[-half(z0, o), z0], [half(z0, o), z0], [half(z1, o), z1], [-half(z1, o), z1]];
-  prism(M, 'black', 'y', trap(-D, D), .6, cap); prism(M, 'black', 'y', trap(-D, D), h - cap, h - .6);
-  prism(M, 'black', 'y', trap(-D + 9, D - 14, 1.5), cap, h - cap);
-  prism(M, 'hole', 'y', trap(D - 14, D - 3, 1), cap + 1, h - cap - 1);   // Frontgitter
-  for (const [y0, y1] of [[cap, rear], [h - rear, h - cap]]) prism(M, 'black', 'y', trap(-D, -D + 10, 8), y0, y1);
-  M.box('hole', -back / 2 + 9, rear + 4, -D + 7, back / 2 - 9, h - rear - 4, -D + 9.5);   // Verstärkerplatte
-  for (const x of [-back * .2, back * .2]) { for (const y of [h - rear - 34, h - rear - 60]) M.cyl('aluDark', 'z', [x, y], -D + 5, -D + 7.5, 10, { n: 18 }); M.cyl('aluDark', 'z', [x, rear + 34], -D + 5, -D + 7.5, 11, { n: 18 }); }
-  for (const [y0, y1] of [[0, .7], [h - .7, h]]) { M.cyl('hole', 'y', [0, m10], y0 + .1, y1 - .1, disc, { n: 36 }); M.cyl('steel', 'y', [0, m10], y0, y1, 6, { n: 18 }); }
-  for (const s of [-1, 1]) for (const y of [side, h - side]) {
-    const x = half(0, 1.5); M.cyl('steel', 'x', [y, 0], Math.min(s * (x - 4), s * (x + .8)), Math.max(s * (x - 4), s * (x + .8)), 7, { n: 18 });
-    for (const [z0, z1] of slots) { const y0 = y < h / 2 ? y + 14 : y - 32, Q = (z, yy) => [s * (half(z, 1.5) + .4), yy, z]; M.quad('hole', Q(z0, y0), Q(z1, y0), Q(z1, y0 + 18), Q(z0, y0 + 18)); }
-  }
-  return M;
-}
-function l208(a, M) {
-  const { w, h, d } = a.dimensions, X = w / 2, H = h / 2, D = d / 2, Y = z => 88 + 30 * (z + D) / (d - 20);
-  const body = (z0, z1, x0, x1, m = 'black') => prism(M, m, 'x', [[z0, -Y(z0)], [z1, -Y(z1)], [z1, Y(z1)], [z0, Y(z0)]], x0, x1);
-  body(-134, D - 14, -X + 8, X - 8);
-  for (const s of [-1, 1]) {   // Kammern neben der Verstärkerplatte, zur Mitte hin schräg
-    const o = [[s * (X - 8), -D], [s * 134, -D], [s * 79, -134], [s * (X - 8), -134]], P = (i, t) => [o[i][0], t * Y(o[i][1]), o[i][1]];
-    for (let i = 0; i < 4; i++) M.quad('black', P(i, -1), P((i + 1) % 4, -1), P((i + 1) % 4, 1), P(i, 1));
-    for (const t of [-1, 1]) M.quad('black', P(0, t), P(1, t), P(2, t), P(3, t));
-    body(-D + 4, D - 24, s < 0 ? -X + 1 : X - 8, s < 0 ? -X + 8 : X - 1);   // Seitenteile mit Griff und Rigging
-    M.box('hole', s < 0 ? -X : X - .6, -58, -D + 24, s < 0 ? -X + .6 : X, 58, -D + 62);
-    for (const t of [-1, 1]) { M.box('black', s < 0 ? -X : X - 26, t < 0 ? -H : H - 34, D - 60, s < 0 ? -X + 26 : X, t < 0 ? -H + 34 : H, D - 16); M.cyl('steel', 'x', [t * (H - 15), D - 35], s < 0 ? -X : X - 34, s < 0 ? -X + 34 : X, 6, { n: 16 }); }
-  }
-  M.box('hole', -78, -72, -136, 78, 72, -133.5); for (const x of [-50, 50]) for (const y of [-40, 40]) M.cyl('aluDark', 'z', [x, y], -139, -135, 11, { n: 18 });
-  for (const x of [-9, 9]) M.box('steel', x - 2.5, -H, -188, x + 2.5, H, -140);   // hinterer Rigging-Strang für die Winkel
-  for (let i = 0; i < 6; i++) for (const k of [0, 1]) M.cyl('hole', 'x', [Y(-160) - 22 - i * 19 - k * 9, -178 + k * 23], -11.7, 11.7, 5, { n: 12 });
-  M.box('black', -X + 4, -H + 6, D - 16, X - 4, H - 6, D - 12); M.box('hole', -X + 7, -H + 9, D - 12, X - 7, H - 9, D);   // Frontgitter
-  return M;
-}
-function s118(a, M) {
-  const { w, h, d } = a.dimensions, X = w / 2, D = d / 2, n = 34;
-  M.box('black', -X + 1, n, -D + 12, X - 1, h - n, D - 16); M.box('black', -X + n, 2, -D + 12, X - n, h - 2, D - 16);
-  for (const x of [-X, X - n]) for (const y of [0, h - n]) for (const z of [-D + 12, D - 60]) M.box('black', x + 2, y, z, x + n - 2, y + n, z + 44);
-  M.box('hole', -X + 3, n, D - 16, X - 3, h - n, D); M.box('hole', -X + n, 5, D - 16, X - n, h - 5, D);   // Frontgitter
-  M.box('hole', -190, 90, -D + 2, 190, h - 90, -D + 12); for (const x of [-120, -60, 60, 120]) M.cyl('aluDark', 'z', [x, h - 150], -D, -D + 2, 12, { n: 18 });
-  for (const s of [-1, 1]) for (const z of [-150, 150]) { const x = s < 0 ? -X : X - .8; M.box('hole', x, 150, z - 78, x + .8, 270, z + 78); M.box('hole', x, 305, z - 70, x + .8, 385, z + 70); }   // je zwei Griffe
-  return M;
-}
-
 // ---------- Halterungen ----------
 // SA-VIOX205: Hülse für Stativrohr 35 mm, y 0 = Rohrende. Schraube M10 auf dem um 10° geneigten Arm
 function sa205(a, M) {
@@ -107,8 +65,6 @@ function drk(a, M) {
   return M;
 }
 export const AUDIO = {
-  dbtechnologies_vio_x205: (a, M) => top(a, M, { back: 111, cap: 12, m10: 1, disc: 54, side: 26, rear: 43, slots: [] }),
-  dbtechnologies_vio_x206: (a, M) => top(a, M, { back: 145, cap: 18, m10: 9, disc: 38, side: 36, rear: 88, slots: [[-103, -22], [27, 107]] }),
-  dbtechnologies_vio_l208: l208, dbtechnologies_vio_s118r: s118,
+  ...SPEAKERS,
   dbtechnologies_sa_viox205: sa205, dbtechnologies_vb_2x6: vb, dbtechnologies_vb_2x6_haengend: vbHung, dbtechnologies_drk_208: drk,
 };

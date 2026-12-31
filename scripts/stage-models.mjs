@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { loadAll, DATA } from './lib/articles.mjs';
 import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
 import { AUDIO } from './lib/audio.mjs';
+import { MATERIALS } from './lib/speakers.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
@@ -58,20 +59,36 @@ class Mesh {
     this.box(m, x - h, y0, z - h + w, x - h + w, y1, z + h - w); this.box(m, x + h - w, y0, z - h + w, x + h, y1, z + h - w);
   }
   size() { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const v of Object.values(this.parts).flatMap(Object.values)) for (let i = 0; i < v.length; i++) { a[i % 3] = Math.min(a[i % 3], v[i]); b[i % 3] = Math.max(b[i % 3], v[i]); } return b.map((x, i) => x - a[i]); }
+  // Dreiecke mit Normalen und Texturlage (lib/solid.mjs): gleiche Ecken nur einmal, dazu Indizes
+  indexed(m, id, view, acc) {
+    const p = this.parts[id][m], { n, t } = this.x[m], seen = new Map(), idx = [], P = [], N = [], T = [], r = (v, k) => Math.round(v * k) / k + 0;
+    for (let i = 0; i < p.length / 3; i++) {
+      const v = [0, 1, 2].map(k => r(p[i * 3 + k], 100) / 1000), q = [0, 1, 2].map(k => r(n[i * 3 + k], 1000)), u = [r(t[i * 2], 1e4), r(t[i * 2 + 1], 1e4)], key = [v, q, u].join();
+      if (!seen.has(key)) { seen.set(key, P.length / 3); P.push(...v); N.push(...q); T.push(...u); } idx.push(seen.get(key));
+    }
+    const add = (data, type, more) => { acc.push({ bufferView: view(data), componentType: data instanceof Float32Array ? 5126 : data instanceof Uint16Array ? 5123 : 5125, count: data.length / { SCALAR: 1, VEC2: 2, VEC3: 3 }[type], type, ...more }); return acc.length - 1; };
+    const F = new Float32Array(P), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; F.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
+    return { attributes: { POSITION: add(F, 'VEC3', { min: lo, max: hi }), NORMAL: add(new Float32Array(N), 'VEC3'), TEXCOORD_0: add(new Float32Array(T), 'VEC2') }, indices: add(P.length / 3 < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 'SCALAR') };
+  }
   glb(name, motion) {
     const ids = Object.keys(this.parts), mats = [...new Set(ids.flatMap(k => Object.keys(this.parts[k])))], prims = ids.map(() => []), bufs = [], views = [], acc = []; let off = 0;
     for (const [k, id] of ids.entries()) for (const m of Object.keys(this.parts[id])) {
+      if (this.x?.[m]) { prims[k].push({ ...this.indexed(m, id, d => { const pad = (4 - d.byteLength % 4) % 4; bufs.push(Buffer.from(d.buffer), Buffer.alloc(pad)); views.push({ buffer: 0, byteOffset: off, byteLength: d.byteLength, target: d.BYTES_PER_ELEMENT < 4 || d instanceof Uint32Array ? 34963 : 34962 }); off += d.byteLength + pad; return views.length - 1; }, acc), material: mats.indexOf(m) }); continue; }
       prims[k].push({ attributes: { POSITION: acc.length }, material: mats.indexOf(m) });
       const f = new Float32Array(this.parts[id][m].map(v => Math.round(v * 100) / 100 / 1000)), lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
       f.forEach((v, i) => { lo[i % 3] = Math.min(lo[i % 3], v); hi[i % 3] = Math.max(hi[i % 3], v); });
       bufs.push(Buffer.from(f.buffer)); views.push({ buffer: 0, byteOffset: off, byteLength: f.byteLength, target: 34962 });
       acc.push({ bufferView: views.length - 1, componentType: 5126, count: f.length / 3, type: 'VEC3', min: lo, max: hi }); off += f.byteLength;
     }
+    // Texturen aus data/textures, jede Datei einmal
+    const files = [], tex = f => { if (!files.includes(f)) files.push(f); return { index: files.indexOf(f) }; }, rich = m => { const x = MATERIALS[m]; return { name: m, doubleSided: true, pbrMetallicRoughness: { ...(x.color && { baseColorFactor: [...x.color, 1] }), ...(x.map && { baseColorTexture: tex(x.map) }), metallicFactor: x.metal || 0, roughnessFactor: x.rough }, ...(x.normal && { normalTexture: tex(x.normal) }), ...(x.mask && { alphaMode: 'MASK', alphaCutoff: .5 }) }; };
+    const materials = mats.map(m => this.x?.[m] ? rich(m) : { name: m, doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...COLOR[m], 1], metallicFactor: 0, roughnessFactor: .7 } });
+    const images = files.map(f => { const b = readFileSync(join(DATA, 'textures', f)), pad = (4 - b.length % 4) % 4; bufs.push(b, Buffer.alloc(pad)); views.push({ buffer: 0, byteOffset: off, byteLength: b.length }); off += b.length + pad; return { name: f, mimeType: f.endsWith('.png') ? 'image/png' : 'image/jpeg', bufferView: views.length - 1 }; });
     const kids = id => { const c = ids.flatMap((x, k) => motion?.find(j => j.id === x)?.parent === id ? [k + 1] : []); return c.length ? { children: c } : {}; };
     const doc = { asset: { version: '2.0', generator: 'StageCraft Library stage-models' }, scene: 0, scenes: [{ nodes: [0] }], nodes: ids.length < 2 ? [{ mesh: 0, name }]   // bewegliche Teile hängen als Kinder an ihrem Elternteil
       : [{ name, children: ids.flatMap((id, k) => motion?.find(j => j.id === id)?.parent ? [] : [k + 1]) }, ...ids.map((id, k) => ({ mesh: k, name: id, ...kids(id), ...(motion?.find(j => j.id === id) && { extras: { motion: motion.find(j => j.id === id) } }) }))],
       meshes: ids.map((id, k) => ({ name: ids.length < 2 ? name : id, primitives: prims[k] })),
-      materials: mats.map(m => ({ name: m, doubleSided: true, pbrMetallicRoughness: { baseColorFactor: [...COLOR[m], 1], metallicFactor: 0, roughnessFactor: .7 } })),
+      materials, ...(images.length && { images, samplers: [{ magFilter: 9729, minFilter: 9987, wrapS: 10497, wrapT: 10497 }], textures: images.map((_, i) => ({ source: i, sampler: 0 })) }),
       accessors: acc, bufferViews: views, buffers: [{ byteLength: off }] };
     let j = Buffer.from(JSON.stringify(doc)); j = Buffer.concat([j, Buffer.alloc((4 - j.length % 4) % 4, 32)]);
     const bin = Buffer.concat(bufs), h = Buffer.alloc(12), c = (len, t) => { const x = Buffer.alloc(8); x.writeUInt32LE(len, 0); x.writeUInt32LE(t, 4); return x; };

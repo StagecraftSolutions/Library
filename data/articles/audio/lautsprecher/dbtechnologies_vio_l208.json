@@ -41,7 +41,7 @@
     "image": null,
     "model": {
       "file": "dbtechnologies_vio_l208.glb",
-      "note": "Eigenes, vereinfachtes Modell nach Hauptmaßen und Lage der Befestigungspunkte, keine Herstellerdatei. Das Gehäuse läuft nach hinten zusammen."
+      "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo. Das Gehäuse läuft nach hinten zusammen."
     }
   },
   "dock": [
