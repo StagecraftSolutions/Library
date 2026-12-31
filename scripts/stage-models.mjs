@@ -271,6 +271,7 @@ const forklift = a => {
   for (let k = 1; k < 5; k++) { M.part(`profil${k + 1}`); profile(k); }
   M.part('gabel'); const zf = Z(5); M.box('black', -W - 6, F - 760, zf, W + 6, F - 20, zf + 55); M.box('black', -185, F - 75, zf + 20, 185, F, zf + 85);
   for (const x of [-1, 1]) M.box('black', x * 155 - 30, F - 60, zf + 85, x * 155 + 30, F, zf + 85 + 745);
+  M.part('auflage'); for (const x of [-1, 1]) for (const z of [-1, 1]) M.box('zinc', x * 155 - 28, F, 437 + z * 32 - 4, x * 155 + 28, F + 22, 437 + z * 32 + 4);   // Anschläge vor und hinter dem Rohr
   return M;
 };
 // Haken mit Auflage im Ursprung (dir 1: Aufhängehaken, -1: Lasthaken nach unten), s Größe

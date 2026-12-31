@@ -89,7 +89,7 @@
       "at": ["huelse","zapfen"],
       "use": "top",
       "kg": 40,
-      "curve": {"by": "height", "origin": [0,0,0], "axis": [0,1,0], "points": [[3330,3]]},
+      "curve": {"by": "height", "origin": [0,-42,0], "axis": [0,1,0], "points": [[3330,3]]},
       "note": "3 kg gelten bei vollem Auszug, auch bei 5° Neigung. Für Höhen darunter nennt Manfrotto keinen Wert."
     }
   ],

@@ -45,7 +45,7 @@ Maßblättern der Hersteller: Der Haken der Kette hängt oben am Festpunkt, der 
 - **ChainMaster:** „Ultra“ im Namen ist die leichte Ausführung mit Direktsteuerung, ohne Zusatz die mit Schützsteuerung im Gehäuse.
 - `loadKg` und `hoistClass` sind sicherheitsrelevant und nur mit Quelle zulässig.
 - `weightKg` ist das Gewicht mit Kette, `bodyKg` ohne, `chainGM` das der Kette je Meter.
-- Gabellift: je Gabel ein Eintrag in `clamps` für das Gurtrohr und mittig ein Flugpunkt in `hang`, beides mit `part` `gabel`.
+- Gabellift: je Gabel ein Eintrag in `clamps` für das Gurtrohr und mittig ein Flugpunkt in `hang`, beides mit `part` `auflage`. Die Auflage lässt sich auf der Gabel nach vorn und hinten schieben, davon hängt die Traglast ab (`loads.curve` nach `reach`).
   Stative: `dock` mit `part` am obersten Auszug.
 
 ## In Vision
