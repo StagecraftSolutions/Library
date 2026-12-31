@@ -33,7 +33,7 @@ const ORDER = {
   beamLeaf: ['side', 'part', 'length'],
   clamp: ['id', 'system', 'part', 'origin', 'along'],
   rail: ['id', 'system', 'from', 'to'],
-  hang: ['id', 'role', 'part', 'origin'],
+  hang: ['id', 'role', 'part', 'origin', 'along'],
   load: ['at', 'use', 'kg', 'overPeopleKg', 'minKg', 'curve', 'note'],
   loadCurve: ['by', 'origin', 'axis', 'points'],
   strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
@@ -427,7 +427,7 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         for (const k of Object.keys(q)) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`);
         str(q.id, `${p}.id`, true);
         if (a[f].findIndex(z => z.id === q.id) !== i) e(`${p}.id "${q.id}" gibt es doppelt`);
-        if (f === 'hang') { if (!['up', 'down'].includes(q.role)) e(`${p}.role muss up oder down sein`); point(q, p); return; }
+        if (f === 'hang') { if (!['up', 'down'].includes(q.role)) e(`${p}.role muss up oder down sein`); point(q, p); if (q.along !== undefined && !(Array.isArray(q.along) && q.along.length === 3 && Math.abs(Math.hypot(...q.along) - 1) < .001)) e(`${p}.along muss ein Richtungsvektor [x, y, z] der Länge 1 sein`); return; }
         if (q.kind !== 'chain') e(`${p}.kind muss chain sein`);
         for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
         for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }

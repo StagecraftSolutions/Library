@@ -797,6 +797,7 @@
           "gender": { "enum": ["m", "f"], "description": "m = Konen fest am Teil, f = Hülsen; m an m passt nicht" },
           "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
           "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "along": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Richtung des Bügels, Bolzens oder Rings an der Auflage, Länge 1. Zwei Glieder passen ineinander, wenn sie quer zueinander stehen" },
           "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "up": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "turns": { "type": "integer", "minimum": 1, "description": "Anzahl gleichmäßig verteilter Drehlagen" }

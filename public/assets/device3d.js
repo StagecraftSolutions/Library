@@ -131,8 +131,9 @@
     }
     if (p.kind === 'drawer') {
       P.drawer(THREE, K, g, it, h);
-      const kasten = g.children.find(o => o.userData.travel), j = motion?.find(q => q.id === 'kasten');   // startet offen
-      const move = j && ((id, v) => { if (id === j.id) kasten.position.set(...j.axis.map(x => x * v)); });
+      const slides = g.children.filter(o => o.userData.travel), j = motion?.find(q => q.id === 'kasten');   // startet offen
+      const far = Math.max(...slides.map(o => o.userData.travel));   // Mittelschienen fahren nur einen Teil des Wegs mit
+      const move = j && ((id, v) => { if (id === j.id) slides.forEach(o => o.position.set(...j.axis.map(x => x * v * o.userData.travel / far))); });
       move?.('kasten', j.max);
       return { group: g, dims: [P.W19, h, P.drawerDepth(it)], move, start: j && { kasten: j.max } };
     }

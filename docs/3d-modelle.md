@@ -98,7 +98,12 @@ Vor neuen Artikeln prüfen, was auf `main` schon da ist.
 
 Die Rackmanufaktur zeichnet Rackblenden, Lüftungs- und Bürstenblenden, Rackwannen und Schubladen als eigene Körper aus
 Code (`w3Parts`). Schubladen fahren per Klick aus. Maße innen stehen in `data/meta/rackmanufaktur-drawers.json` (`inner`,
-[B, H, T] in mm je Höhe; die Höhen der 1-, 3- und 4-HE-Schubladen von Adam Hall sind geschätzt).
+[B, H, T] in mm je Höhe; nur die Höhe der 4-HE-Schublade von Adam Hall ist geschätzt, der Hersteller nennt dort die Außenhöhe).
+`body` `u`: Gehäuse als umgedrehtes U, unten und hinten offen, die Wanne hängt frei in Kugelauszügen. `travel` ist der Auszugsweg
+je Höhe, `front` der Griff (`latch` Falle mit Schloss, `lip` Griffkante). Ab `travel` = Innentiefe fährt eine Mittelschiene den
+halben Weg mit. Im 3D-Code hat jede bewegte Gruppe `userData.travel`; bei Auszug `v` steht sie auf `v × travel / größtes travel`.
+
+Schubladen für die Thomann-Inlays (405 × 375 mm) brauchen mindestens 373 mm Innentiefe. In die Adam Hall ERGO (358 mm) passen sie nicht.
 
 Ein **Inlay** ist ein Artikel mit `rackmanufaktur.key` = `inlay:<id>` und der Form unter `rackmanufaktur.extra.inlay`
 (mm, Ursprung hinten links, y nach vorn): `w`, `d`, `h`; `pockets` mit Tiefe `d` und entweder Rechteck `r` [x, y, b, t]

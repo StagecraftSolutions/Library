@@ -1,7 +1,7 @@
 // Halterungen für Lautsprecher, die Lautsprecher selbst stehen in speakers.mjs. Eigene, vereinfachte Formen nach den Hauptmaßen, keine Herstellerdateien und keine Logos.
 // Maße in mm, x nach rechts, y nach oben, z nach vorn (Abstrahlrichtung). Ursprung siehe docs/lautsprecher.md.
 import { SPEAKERS } from './speakers.mjs';
-import { cHook } from './adapter.mjs';
+import { cHook, loadBow, LOADBOW } from './adapter.mjs';
 
 const swap = ([a, b, c], along) => along === 'y' ? [a, c, b] : along === 'x' ? [c, b, a] : [a, b, c];
 // Körper mit Grundriss poly, ausgezogen von t0 bis t1. along y: Punkte [x, z], along x: Punkte [z, y], along z: Punkte [x, y]
@@ -65,7 +65,7 @@ function drk(a, M) {
   }
   M.box('black', -2.5, 1.5, F + 25 - 646, 2.5, 71.5, F - 415); M.box('black', -2.5, 1.5, F - 325, 2.5, 71.5, F - 10);
   M.cyl('steel', 'x', [17, F - 401], -14, 26, 6); M.cyl('steel', 'x', [17, F - 401], 20, 38, 10);
-  M.part('flugpunkt'); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], -17, 22, 7); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], 14, 22, 12);   // Bolzen im gewählten Loch
+  M.part('flugpunkt'); loadBow(M, h + LOADBOW.h, a.motion[0].origin[2]);   // Lastbügel im gewählten Loch
   return M;
 }
 export const AUDIO = {

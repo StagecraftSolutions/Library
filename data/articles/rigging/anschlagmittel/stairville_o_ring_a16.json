@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "stairville_o_ring_a16",
+  "name": "Stairville O-Ring A16, 110 × 60 mm, 2,5 t, schwarz",
+  "shortName": "O-Ring A16",
+  "category": "rigging/anschlagmittel",
+  "kind": "adapter",
+  "manufacturer": "Stairville",
+  "description": "Ovaler Aufhängering, innen 110 × 60 mm, 16 mm stark. Verbindet zwei Schäkel oder Schlingen, deren Bügel sonst nicht quer zueinander stehen.",
+  "url": "https://www.thomann.de/de/stairville_o_ring_a16_black_edition.htm",
+  "dimensions": {
+    "w": 92,
+    "h": 142,
+    "d": 16
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Ring",
+    "sideA": "Ring",
+    "sideB": "Ring",
+    "finish": "schwarz",
+    "loadKg": 2500,
+    "loadNote": "DIN 5688 / EN 818-4, Zug in Längsrichtung"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","specs.loadKg","specs.loadNote","loads"],
+      "ref": "Thomann, Produktseite Stairville O Ring A16 Black Edition",
+      "url": "https://www.thomann.de/de/stairville_o_ring_a16_black_edition.htm"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "stairville_o_ring_a16.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Nennmaßen."
+    }
+  },
+  "hang": [
+    {"id": "oben", "role": "up", "origin": [0,0,0], "along": [1,0,0]},
+    {"id": "unten", "role": "down", "origin": [0,-110,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["unten"], "use": "hang", "kg": 2500}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

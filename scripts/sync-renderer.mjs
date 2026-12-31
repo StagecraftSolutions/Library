@@ -150,6 +150,8 @@ ${[
   between('const DRAWERS = Object', 'const slotCount'),
   line('const capOf ='),
   line('const drawerOf ='),
+  line('const drawerTravel ='),
+  line('const drawerFront ='),
   line('const drawerDepth ='),
   line('const SHELVES = PARTS'),
   line('const shelfOf ='),
@@ -157,7 +159,7 @@ ${[
   'const inlayOf = () => null;   // Inlays haben eigene Artikel',
   between('function w3PartKit(', '// Alle Blenden, Wannen und Schubladen des Racks'),
 ].join('\n')}
-return { W19, HE, DRAWERS, INLAYS, HANDHELDS, BODYPACKS, CAPSULES, kit: () => w3PartKit(THREE, null), earHoles, cover: w3Cover, shelf: w3Shelf, shelfDepth, drawer: w3Drawer, drawerDepth, inlay: w3Inlay, mic: w3Mic, pack: w3Pack };
+return { W19, HE, DRAWERS, INLAYS, HANDHELDS, BODYPACKS, CAPSULES, kit: () => w3PartKit(THREE, null), earHoles, cover: w3Cover, shelf: w3Shelf, shelfDepth, drawer: w3Drawer, drawerDepth, drawerTravel, inlay: w3Inlay, mic: w3Mic, pack: w3Pack };
 };
 `;
 writeFileSync(join(ROOT, 'public', 'assets', 'parts3d.js'), parts3d);

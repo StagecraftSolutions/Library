@@ -80,7 +80,7 @@
     ] },
   "adapter": { "n": "Adapter und Haken", "d": "Adapter, Zapfen, Haken und Schellen zwischen zwei Teilen. Anschlüsse stehen in dock, gegriffene Rohre in clamps, Lastpunkte in hang.", "dims": true,
     "props": [
-      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Adapter", "Zapfen", "Haken", "Schelle", "Klemme", "Ringöse", "Schäkel"] },
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Adapter", "Zapfen", "Haken", "Schelle", "Klemme", "Ringöse", "Schäkel", "Ring"] },
       { "k": "sideA", "n": "Anschluss unten", "t": "text" },
       { "k": "sideB", "n": "Anschluss oben", "t": "text" },
       { "k": "clampRange", "n": "Klemmbereich", "t": "text" },

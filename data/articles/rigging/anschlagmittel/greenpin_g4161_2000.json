@@ -48,8 +48,8 @@
     }
   },
   "hang": [
-    {"id": "buegel", "role": "up", "origin": [0,0,0]},
-    {"id": "bolzen", "role": "down", "origin": [0,-51,0]}
+    {"id": "buegel", "role": "up", "origin": [0,0,0], "along": [1,0,0]},
+    {"id": "bolzen", "role": "down", "origin": [0,-51,0], "along": [1,0,0]}
   ],
   "loads": [
     {"at": ["bolzen"], "use": "hang", "kg": 2000}

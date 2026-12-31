@@ -51,7 +51,9 @@ schwächste Teil. Fehlt ein Gewicht oder eine Traglast, ist das Ergebnis offen u
 
 - **Traglast unbekannt:** VB-2X6, SA-VIOX205, Adapter M12 auf 35 mm, Global Truss 472, SLSTV28M10, Gravity-Adapter, K&M 19683, 26700 und 26736,
   Manfrotto 013, Mini-TV-Zapfen, Half Coupler mit TV-Zapfen, Ringöse M12. Alle stehen mit `kg` `null` in den Artikeln.
-- **Gewicht unbekannt:** `offen` in der Library zeigt es je Artikel, vor allem VB-2X6, Haken, Schellen, Zapfen und Steelflex 1 m.
+- **Gewicht unbekannt:** `offen` in der Library zeigt es je Artikel, vor allem VB-2X6, Haken, Schellen, Zapfen, Steelflex 1 m, O-Ring A16 und der
+  Lastbügel zum DRK-208.
+- **Flugrahmen DRK-208:** Die Last hängt vom Loch ab (260 bis 680 kg). `loads` nennt den kleinsten Wert, die Stufen stehen in `note`.
 - **Schwerpunkt** der Lautsprecher VIO L208, X205 und X206: steht nicht in den Handbüchern, deshalb gibt es noch kein Feld.
 - **Fangseile:** eigene Artikel mit Länge, zulässigem Gerätegewicht und Fallweg. Das ist keine Dauerlast und gehört nicht in `loads`.
   Dazu eigene Sicherungspunkte an Geräten, damit ein Fangseil nicht am Tragpunkt landet.

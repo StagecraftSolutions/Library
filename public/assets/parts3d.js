@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit d195c70) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit a7bfc56) – nicht von Hand ändern.
 // Parts3D(THREE, PARTS) liefert die Zeichenfunktionen der Einbauteile; PARTS = api/v1/rackmanufaktur/parts.json.
 window.Parts3D = (THREE, PARTS) => {
 const W3 = { THREE }, devOf = () => null;   // Wannen werden hier ohne Geräte gezeigt
@@ -15,6 +15,8 @@ const SLOTS = { handheld: { list: HANDHELDS, ids: 'mics', buy: 'micBuy', def: 'm
 const slotOf = (it, I, t, n) => { const S = SLOTS[t], v = it[S.ids] && it[S.ids][n]; return v == null ? I[S.def] || '' : v; };
 const capOf = (it, H, n) => { const v = it.caps && it.caps[n], C = CAPSULES[v]; return C && C.capsule.family === H.handheld.family ? v : H.handheld.capsule; };
 const drawerOf = it => DRAWERS[it.dw] || DRAWERS.ah;
+const drawerTravel = it => { const D = drawerOf(it); return (D.travel && D.travel[it.he]) || drawerInner(it).d - 6; };
+const drawerFront = it => { const f = drawerOf(it).front; return f && f[it.he] || 'slot'; };
 const drawerDepth = it => { const D = drawerOf(it); return D.depth[it.he] ?? D.depth[D.hes[0]]; };
 const SHELVES = PARTS.shelves;
 const shelfOf = it => it.kind === 'drawer' ? { mode: 'free', innerW: drawerInner(it).w, depth: drawerInner(it).d, short: 'Schublade', acc: ['free', 'bmd'] } : SHELVES[it.shelf] || SHELVES.ah_1u;
@@ -88,27 +90,44 @@ function w3Shelf(THREE, K, G, it, h) {
   K.box(G, -half + 1.5, half - 1.5, 0, 13, depth - 1.5, depth, steel);
 }
 /* Schublade: Korpus mit Rackohren fest, Frontklappe + Kasten als eigene Gruppe (userData.tray) – die fährt beim Öffnen aus.
-   Inlay und Inhalt liegen in dieser Gruppe und fahren mit. */
+   Inlay und Inhalt liegen in dieser Gruppe und fahren mit. body 'u': Gehäuse als umgedrehtes U, unten und hinten offen, die Wanne
+   hängt frei in Auszugschienen. Beim Vollauszug (travel mindestens Innentiefe) fährt eine Mittelschiene den halben Weg mit. */
 const drawerInner = it => { const D = drawerOf(it), i = D.inner && D.inner[it.he]; return i ? { w: i[0], h: i[1], d: i[2] } : { w: 401, h: it.he * HE - 14, d: drawerDepth(it) - 19 }; };
 function w3Drawer(THREE, K, G, it, h) {
   const D = drawerOf(it), I = drawerInner(it), inlay = inlayOf(it), depth = drawerDepth(it);
-  const steel = K.mat(0x1c1d20), inside = K.mat(0x26282c), rail = K.mat(0x9ba1a8, 60, 0x70747a), half = W19 / 2;
-  const iw = Math.max(I.w, inlay ? inlay.w + .5 : 0) / 2, hw = Math.min(half - 21.5, iw + 8);
+  const steel = K.mat(0x1c1d20), inside = K.mat(0x26282c), rail = K.mat(D.body === 'u' ? 0x7f858c : 0x9ba1a8, 60, 0x70747a), half = W19 / 2;
+  const iw = Math.max(I.w, inlay ? inlay.w + .5 : 0) / 2, U = D.body === 'u', hw = Math.min(half - 21.5, iw + (U ? 14 : 8));
   [-1, 1].forEach(s => { K.plate(G, s < 0 ? -half : hw + 1.5, s < 0 ? -hw - 1.5 : half, 0, h, -3, 0, steel, earHoles(h, s)); K.box(G, s * (hw + .2), s * (hw + 1.5), .5, h - .5, 0, depth, steel); });
-  K.box(G, -hw, hw, h - 1.5, h - .5, 0, depth, steel); K.box(G, -hw, hw, .5, 1.5, 0, depth, steel); K.box(G, -hw, hw, 1.5, h - 1.5, depth - 1.2, depth, steel);
+  K.box(G, -hw, hw, h - 1.5, h - .5, 0, depth, steel);
+  if (U) [-1, 1].forEach(s => K.box(G, s < 0 ? -hw : hw - 12, s < 0 ? 12 - hw : hw, .5, h - 1.5, depth - 1.2, depth, steel));   // hinten nur zwei schmale Kanten
+  else { K.box(G, -hw, hw, .5, 1.5, 0, depth, steel); K.box(G, -hw, hw, 1.5, h - 1.5, depth - 1.2, depth, steel); }
   w3Screws(K, G, h);
-  const T = new THREE.Group(); G.add(T); T.userData = { tray: it.id, travel: I.d - 6 };
+  const T = new THREE.Group(); G.add(T); T.userData = { tray: it.id, travel: drawerTravel(it) };
   const floor = 3, wall = floor + Math.min(I.h, h - 8), end = Math.min(I.d + 4, depth - 3);
   K.box(T, -iw - 1.2, iw + 1.2, floor - 1.2, floor, 0, end, inside);
-  [-1, 1].forEach(s => { K.box(T, s < 0 ? -iw - 1.2 : iw, s < 0 ? -iw : iw + 1.2, floor, wall, 0, end, inside); K.box(T, s * (iw + 1.3), s * (iw + 4.5), h / 2 - 7, h / 2 + 7, 4, end - 4, rail); });
+  [-1, 1].forEach(s => { K.box(T, s < 0 ? -iw - 1.2 : iw, s < 0 ? -iw : iw + 1.2, floor, wall, 0, end, inside); if (!U) K.box(T, s * (iw + 1.3), s * (iw + 4.5), h / 2 - 7, h / 2 + 7, 4, end - 4, rail); });
+  if (U) {   // Kugelauszug: Profil außen am Gehäuse, Mitte (nur Vollauszug), innen an der Wanne
+    const rh = Math.min(45, h - 12) / 2, ry = Math.max(rh + 5, Math.min(h * .45, 38)), full = drawerTravel(it) >= I.d, M = full ? new THREE.Group() : null;
+    const track = (p, s, x, r, lip, d0, d1) => { const X = (a, b) => s < 0 ? [-b, -a] : [a, b]; K.box(p, ...X(x, x + 1.2), ry - r, ry + r, d0, d1, rail); [-1, 1].forEach(t => K.box(p, ...X(x - Math.max(0, lip), x + Math.max(1.2, -lip)), ry + t * r - (t > 0 ? 1.2 : 0), ry + t * r + (t > 0 ? 0 : 1.2), d0, d1, rail, false)); };
+    if (M) { G.add(M); M.userData = { tray: it.id, travel: drawerTravel(it) / 2 }; }
+    [-1, 1].forEach(s => {
+      track(G, s, hw - 1.3, rh, 9, 6, end - 12);
+      if (M) { track(M, s, hw - 6, rh - 2.5, 4, 8, end - 12); K.box(M, s < 0 ? 2 - hw : hw - 6.6, s < 0 ? 6.6 - hw : hw - 2, ry - rh + 6, ry + rh - 6, 8, 20, K.mat(0x1a1b1d), false); }
+      track(T, s, iw + 1.3, rh - 6, -5, 10, end - 12);
+      [34, 74].forEach(d => K.box(T, s < 0 ? -iw - 3 : iw + 2.4, s < 0 ? -iw - 2.4 : iw + 3, ry - 3, ry + 3, d, d + 12, K.mat(0x3b3e43), false));
+    });
+  }
   K.box(T, -iw, iw, floor, wall, end - 1.2, end, inside);
   // Frontklappe mit Griffmulde (und Schloss)
   const fw = hw + 1, gw = 130, gh = Math.min(20, h * .34), gy = h / 2;
-  K.plate(T, -fw, fw, .8, h - .8, -5, -2, steel, [[0, gy, gw, gh, gh / 2]]);
+  const front = drawerFront(it), latch = front === 'latch';
+  K.plate(T, -fw, fw, .8, h - .8, -5, -2, steel, front === 'lip' ? [] : latch ? [[0, gy, 40, 27, 2.5]] : [[0, gy, gw, gh, gh / 2]]);
   K.box(T, -fw + 2, fw - 2, 1.5, h - 1.5, -2, 0, steel, false);
-  K.box(T, -gw / 2 + 4, gw / 2 - 4, gy - gh / 2 + .5, gy - gh / 2 + 3.5, -5, -2.5, rail);
-  if (D.lock) { const x = fw - 24; K.cylZ(T, 8.5, 2.4, rail, x, gy, -5.6); K.cylZ(T, 5.5, 1, K.mat(0x55595f, 40), x, gy, -7); K.box(T, x - .8, x + .8, gy - 3.6, gy + 3.6, -7.8, -7.4, K.mat(0x070708), false); }
-  const room = wall - floor, lead = Math.max(2, (end - (inlay ? inlay.d : 0)) / 2);
+  if (latch) { const m = K.mat(0x0c0c0d, 30); [[-22, 22, 13.5, 16.5], [-22, 22, -16.5, -13.5], [-22, -20, -13.5, 13.5], [20, 22, -13.5, 13.5]].forEach(([p, q, u, v]) => K.box(T, p, q, gy + u, gy + v, -6.2, -5, m, false)); K.box(T, -18, 18, gy + 4, gy + 12, -4.2, -2, m); }   // Rahmen und Falle
+  else if (front === 'lip') { K.box(T, -fw + 4, fw - 4, h - 4.2, h - 1.2, -16, -5, steel); K.box(T, -fw + 4, fw - 4, h - 9, h - 4.2, -16, -14.4, steel); }
+  else K.box(T, -gw / 2 + 4, gw / 2 - 4, gy - gh / 2 + .5, gy - gh / 2 + 3.5, -5, -2.5, rail);
+  if (D.lock && front !== 'lip') { const x = latch ? 48 : fw - 24; K.cylZ(T, 8.5, 2.4, rail, x, gy, -5.6); K.cylZ(T, 5.5, 1, K.mat(0x55595f, 40), x, gy, -7); K.box(T, x - .8, x + .8, gy - 3.6, gy + 3.6, -7.8, -7.4, K.mat(0x070708), false); }
+  const room = wall - floor, lead = Math.max(.3, (end - 1.2 - (inlay ? inlay.d : 0)) / 2);
   if (inlay) w3Inlay(THREE, K, T, it, inlay, floor, lead);
   else if (it.foam && D.foam) {   // Rasterschaum
     const fh = Math.min(room - 4, 55), m = K.mat(0x17181a, 2);
@@ -358,5 +377,5 @@ const W3GEAR = {
     const q = new THREE.Mesh(new THREE.PlaneGeometry(20, 5), flat(THREE, printTex(THREE, 'Li-ion', 20, 5, '#8d949c', '600'))); q.position.set(0, 2, 7.8); g.add(q);
   },
 };
-return { W19, HE, DRAWERS, INLAYS, HANDHELDS, BODYPACKS, CAPSULES, kit: () => w3PartKit(THREE, null), earHoles, cover: w3Cover, shelf: w3Shelf, shelfDepth, drawer: w3Drawer, drawerDepth, inlay: w3Inlay, mic: w3Mic, pack: w3Pack };
+return { W19, HE, DRAWERS, INLAYS, HANDHELDS, BODYPACKS, CAPSULES, kit: () => w3PartKit(THREE, null), earHoles, cover: w3Cover, shelf: w3Shelf, shelfDepth, drawer: w3Drawer, drawerDepth, drawerTravel, inlay: w3Inlay, mic: w3Mic, pack: w3Pack };
 };
