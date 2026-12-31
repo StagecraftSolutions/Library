@@ -17,7 +17,7 @@
   "mount": {
     "fits": ["tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 0.46,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "0,96″-Display"}

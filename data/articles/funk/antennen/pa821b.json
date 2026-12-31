@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 4.8,
   "io": {
     "front": [
       {"type": "bnc", "count": 1, "label": "Antenna Out (front)"}

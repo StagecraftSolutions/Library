@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 3.96,
   "io": {
     "front": [
       {"type": "rj45", "count": 4, "label": "DP48 (PoE)"},
