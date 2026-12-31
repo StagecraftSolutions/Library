@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "cjs_doppelschelle_500_50",
+  "name": "CJS Doppelschelle 500 kg, 50 mm, drehbar",
+  "category": "rigging/halterungen",
+  "kind": "truss",
+  "manufacturer": "CJS",
+  "partNumber": "15150500ST",
+  "description": "Zwei drehbar verbundene Schellen für Rohr Ø 48–51 mm, zum Beispiel um zwei Traversen aufeinander zu befestigen.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversenzubehoer/schellen-klemmen/doppelschellen/1011/doppelschelle-500-kg-50mm-rohr-drehbar",
+  "dimensions": {
+    "w": 108,
+    "h": 204,
+    "d": 108
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 1.07,
+  "specs": {
+    "form": "Schelle",
+    "clampRange": "48–51 mm",
+    "material": "Aluminium 6061 T6",
+    "finish": "silber, schwarz (15150500STBK)",
+    "loadKg": 500
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","clampRange","material","finish","specs.loadKg"],
+      "ref": "CJS Datenblatt Swivelcoupler 500 kg / 50 mm",
+      "url": "https://shop.h-of.de/media/pdf/68/d5/13/cjs_datasheet_15150500st_de-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "cjs_doppelschelle_500_50.glb",
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße laut Datenblatt, Abstand der Rohrmitten (82 mm) aus der Zeichnung abgemessen."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "origin": [0,82,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

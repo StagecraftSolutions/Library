@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vio_l208",
+  "name": "dBTechnologies VIO L208",
+  "shortName": "VIO L208",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "1030102650",
+  "description": "Aktives Zweiwege-Line-Array-Element mit zwei 8″-Tieftönern und eingebautem Dreipunkt-Rigging. Der Winkel zum nächsten Element wird hinten gesteckt.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-l/vio-l208",
+  "dimensions": {
+    "w": 600,
+    "h": 260,
+    "d": 390
+  },
+  "mount": {
+    "fits": ["rig-vio-l208"],
+    "provides": [
+      {"system": "rig-vio-l208"}
+    ]
+  },
+  "weightKg": 18.1,
+  "specs": {
+    "active": true,
+    "powerW": 900,
+    "splMax": 133.5,
+    "freqRange": "75 Hz – 20 kHz (−6 dB)",
+    "drivers": "2 × 8″, 1 × 1,4″",
+    "flange": "Flugrahmen DRK-208"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs"],
+      "ref": "dBTechnologies, Produktseite VIO L208, Technical Data",
+      "url": "https://www.dbtechnologies.com/us/products/vio-l/vio-l208"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vio_l208.glb",
+      "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo. Das Gehäuse läuft nach hinten zusammen. Anschlüsse hinter der durchsichtigen Regenklappe nach Handbuch."
+    }
+  },
+  "dock": [
+    {"id": "oben", "system": "rig-vio-l208", "origin": [0,130,0], "axis": [0,1,0], "up": [0,0,1], "turns": 1},
+    {"id": "unten", "system": "rig-vio-l208", "origin": [0,-130,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 1}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

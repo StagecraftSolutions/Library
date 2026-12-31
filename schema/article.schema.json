@@ -12,6 +12,15 @@
     "kind"
   ],
   "$defs": {
+    "strandEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "part": { "type": "string", "description": "Bewegliches Teil (id aus motion)" },
+        "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+      }
+    },
     "price": {
       "type": "object",
       "additionalProperties": false,
@@ -185,7 +194,7 @@
     },
     "kind": {
       "type": "string",
-      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, stand, display, computer, light, accessory, other"
+      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, speaker_mount, sling, stand, display, computer, light, accessory, other"
     },
     "area": {
       "type": "string",
@@ -696,6 +705,138 @@
           "for": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "belegte Felder, z. B. specs.loadKnM2" },
           "ref": { "type": "string", "description": "Dokument und Seite" },
           "url": { "type": "string", "pattern": "^https?://" }
+        }
+      }
+    },
+    "motion": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Bewegliche Teile: Gelenke in der Lage des 3D-Modells, Maße in mm, Winkel in Grad (docs/bewegung.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "type", "origin", "axis"],
+        "properties": {
+          "id": { "type": "string", "description": "Name des bewegten Knotens im glTF-Modell" },
+          "name": { "type": "string" },
+          "type": { "enum": ["slide", "hinge", "ball", "flex"], "description": "schieben, drehen, Kugelgelenk, Schwanenhals" },
+          "parent": { "type": "string", "description": "id des Gelenks, an dem dieses hängt; ohne = am festen Teil" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "min": { "type": "number", "maximum": 0 },
+          "max": { "type": "number", "minimum": 0 },
+          "step": { "type": "number", "exclusiveMinimum": 0 },
+          "drive": { "type": "string", "description": "Gelenke mit gleichem Antrieb fahren gemeinsam, jedes anteilig zu seinem max; der Regler zeigt die Summe" },
+          "zero": { "type": "number", "description": "angezeigter Wert in der gezeichneten Lage, z. B. Höhe 900" },
+          "length": { "type": "number", "exclusiveMinimum": 0 },
+          "minRadius": { "type": "number", "exclusiveMinimum": 0 },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "dock": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Verbindungspunkte, an denen Teile einrasten, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "origin", "axis", "up", "turns"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json; nur gleiche Systeme passen zusammen" },
+          "gender": { "enum": ["m", "f"], "description": "m = Konen fest am Teil, f = Hülsen; m an m passt nicht" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "up": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "turns": { "type": "integer", "minimum": 1, "description": "Anzahl gleichmäßig verteilter Drehlagen" }
+        }
+      }
+    },
+    "clamps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Klammern und Haken am Teil: Mitte des Rohrs, das sie greifen, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "origin", "along"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Rohr, auf das die Klammer passt, z. B. tube-50" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem die Klammer mitfährt" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "along": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
+    "rails": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Rohre, an denen Klammern an beliebiger Stelle sitzen, Maße in mm (docs/verbindungspunkte.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "system", "from", "to"],
+        "properties": {
+          "id": { "type": "string" },
+          "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json, z. B. tube-50" },
+          "from": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "to": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
+    "hang": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Aufhängepunkte in mm: hängende Teile übernehmen nur die Position, nicht die Drehung (docs/hebezeuge.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "origin"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "enum": ["up", "down"], "description": "up = daran wird das Teil aufgehängt, down = daran hängt die Last" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
+    "strands": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ketten zwischen zwei Punkten. Sie stehen nicht im 3D-Modell, die Ansicht zeichnet sie in der aktuellen Länge (docs/hebezeuge.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "d", "pitch", "length", "from", "to"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["chain"] },
+          "d": { "type": "number", "exclusiveMinimum": 0, "description": "Drahtstärke der Kettenglieder" },
+          "pitch": { "type": "number", "exclusiveMinimum": 0, "description": "Teilung: Abstand der Kettenglieder" },
+          "length": { "type": "number", "exclusiveMinimum": 0, "description": "ganze Kettenlänge" },
+          "from": { "$ref": "#/$defs/strandEnd" },
+          "to": { "$ref": "#/$defs/strandEnd" }
+        }
+      }
+    },
+    "hitches": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Anschlagarten einer Schlinge. Die erste ist die Voreinstellung, clamps und hang des Artikels gelten für sie (docs/anschlagmittel.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "hang"],
+        "properties": {
+          "id": { "type": "string", "description": "Name des Knotens im glTF-Modell, sichtbar ist immer nur einer" },
+          "name": { "type": "string" },
+          "loadKg": { "type": "number", "exclusiveMinimum": 0, "description": "Traglast in dieser Anschlagart, nur mit Quelle (hitches.loadKg)" },
+          "note": { "type": "string" },
+          "clamps": { "$ref": "#/properties/clamps" },
+          "hang": { "$ref": "#/properties/hang" }
         }
       }
     },

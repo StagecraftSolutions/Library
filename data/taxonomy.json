@@ -71,9 +71,11 @@
     ] },
   { "id": "rigging", "name": "Rigging & Stative", "icon": "rigging", "description": "Motorsteuerungen, Stative, Traversen und Halterungen.",
     "children": [
+      { "id": "anschlagmittel", "name": "Anschlagmittel", "description": "Rundschlingen und andere Anschlagmittel zum Befestigen von Lasten an Traversen." },
+      { "id": "hebezeuge", "name": "Kettenzüge", "description": "Elektrische und handbetriebene Kettenzüge." },
       { "id": "motorsteuerung", "name": "Motorsteuerungen", "description": "Kettenzug-Steuerungen." },
       { "id": "stative", "name": "Stative", "description": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative." },
-      { "id": "traversen", "name": "Traversen", "description": "Traversen und Verbinder." },
+      { "id": "traversen", "name": "Traversen", "description": "Traversen, Ecken, Bodenplatten, Verbinder und Zubehör." },
       { "id": "halterungen", "name": "Halterungen & Klammern", "description": "VESA-Halter, Klammern, Flansche." }
     ] },
   { "id": "kabel", "name": "Kabel & Stecker", "icon": "kabel", "description": "Einbau- und Kabelstecker, konfektionierte Kabel, Meterware und Adapter.",
@@ -90,6 +92,7 @@
       { "id": "podeste", "name": "Bühnenplatten", "description": "Podestplatten mit Alurahmen, Traglast und Beinaufnahme." },
       { "id": "fuesse", "name": "Füße & Beine", "description": "Steckfüße fest, mit Nivellierung und teleskopierbar, je Bühnenhöhe." },
       { "id": "verbinder", "name": "Klammern & Verbinder", "description": "Podestklammern, Beinklammern, Klemmsteine, Adapter und Kupplungen." },
-      { "id": "aussteifung", "name": "Aussteifung & Unterbau", "description": "Diagonalrohre, Spindeln, Rosetten und Bodenschoner." }
+      { "id": "aussteifung", "name": "Aussteifung & Unterbau", "description": "Diagonalrohre, Spindeln, Rosetten und Bodenschoner." },
+      { "id": "gelaender-treppen", "name": "Geländer, Treppen & Stoff", "description": "Geländer, Treppen, Handläufe und Stoffblenden für Podeste." }
     ] }
 ]

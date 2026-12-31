@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vio_x206",
+  "name": "dBTechnologies VIO X206",
+  "shortName": "VIO X206",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "1030103970",
+  "description": "Aktives Zweiwege-Topteil mit zwei 6,5″-Tieftönern. Gewinde M10 oben und unten für Bügel, Verbindungsplatten und Flugrahmen.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206",
+  "dimensions": {
+    "w": 210,
+    "h": 650,
+    "d": 270
+  },
+  "mount": {
+    "fits": ["m10-vio-x206"]
+  },
+  "weightKg": 17.3,
+  "specs": {
+    "active": true,
+    "powerW": 900,
+    "splMax": 131,
+    "freqRange": "70 Hz – 18 kHz (−6 dB)",
+    "drivers": "2 × 6,5″, 1 × 1″ (1,75″ Schwingspule)",
+    "flange": "M10, 35 mm mit VB-2X6 oder SA-2X6"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs"],
+      "ref": "dBTechnologies, Produktseite VIO X206, Technical Data",
+      "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vio_x206.glb",
+      "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "m10-vio-x206", "origin": [0,0,9], "axis": [0,-1,0], "up": [0,0,1], "turns": 2},
+    {"id": "oben", "system": "m10-vio-x206", "origin": [0,650,9], "axis": [0,1,0], "up": [0,0,1], "turns": 2}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

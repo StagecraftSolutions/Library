@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "unterlegholz_300_300_30",
+  "name": "Unterlegholz 300 × 300 × 30 mm für Layher-Spindel",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "description": "Unterlegplatte aus Holz für die Fußplatte einer Gerüstspindel.",
+  "dimensions": {
+    "w": 300,
+    "h": 30,
+    "d": 300
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Unterlage"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "unterlegholz_300_300_30.glb",
+      "note": "Eigenes Modell als glatte Platte, eine mögliche Ausfräsung fehlt."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße nach Angabe eines Anwenders, Hersteller nicht bekannt."
+}

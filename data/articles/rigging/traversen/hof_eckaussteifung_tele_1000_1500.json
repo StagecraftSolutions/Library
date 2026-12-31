@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hof_eckaussteifung_tele_1000_1500",
+  "name": "HOF Eckaussteifung 1,00–1,50 m teleskopierbar",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "HOF0000013",
+  "description": "Ausziehbares Aluminiumrohr, vier Längen: 1000, 1170, 1340 und 1500 mm. An beiden Enden eine Halbschelle (Half Coupler) auf einem Gelenk: Beide greifen je ein Gurtrohr und drehen sich passend, so lässt sich die Aussteifung zwischen zwei Traversen spannen.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/2013/eckaussteifung-1m-1-5m-teleskopierbar",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Eckaussteifung",
+    "lengthMin": 1000,
+    "lengthMax": 1500,
+    "tube": 50,
+    "wall": 2,
+    "material": "Aluminium, Rohre 50 × 2 und 45 × 3 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","lengthMin","lengthMax","tube","wall","material"],
+      "ref": "Herstellerseite Eckaussteifung teleskopierbar",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/towersysteme-ground-support/hofkon-290400-tower/2013/eckaussteifung-1m-1-5m-teleskopierbar"
+    },
+    {
+      "for": ["description"],
+      "ref": "CJS Zeichnung und Datenblatt Stabiliser Coupler 151505024H (Halbschelle der Aussteifung)",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversenzubehoer/schellen-klemmen/halbschellen/1013/cjs-halbschelle-stabiliser-anschluss-41-5mm-50mm-rohr"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hof_eckaussteifung_tele_1000_1500.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Halbschelle nach der Zeichnung von CJS: Rohrmitte bis Gelenk 62 mm, Gelenk bis Rohrende 32 mm (aus der Zeichnung gemessen). Gezeichnet für 45°."
+    }
+  },
+  "motion": [
+    {
+      "id": "auszug",
+      "name": "Auszug",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 500,
+      "note": "Rasten laut Hersteller bei 0, 170, 340 und 500 mm."
+    },
+    {
+      "id": "schelle_a",
+      "name": "Half Coupler links",
+      "type": "hinge",
+      "origin": [43.84,-43.84,0],
+      "axis": [0,0,1],
+      "min": -30,
+      "max": 120,
+      "zero": 45,
+      "note": "Winkel zwischen Gurtrohr und Aussteifung. Grenzen angenommen."
+    },
+    {
+      "id": "schelle_b",
+      "name": "Half Coupler rechts",
+      "type": "hinge",
+      "parent": "auszug",
+      "origin": [1107.84,-43.84,0],
+      "axis": [0,0,-1],
+      "min": -30,
+      "max": 120,
+      "zero": 45,
+      "note": "Winkel zwischen Gurtrohr und Aussteifung. Grenzen angenommen."
+    }
+  ],
+  "clamps": [
+    {"id": "a", "system": "tube-50", "part": "schelle_a", "origin": [0,0,0], "along": [0.707107,0.707107,0]},
+    {
+      "id": "b",
+      "system": "tube-50",
+      "part": "schelle_b",
+      "origin": [1151.68,0,0],
+      "along": [0.707107,-0.707107,0]
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

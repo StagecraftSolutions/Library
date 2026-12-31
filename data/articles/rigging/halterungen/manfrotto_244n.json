@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "manfrotto_244n",
+  "name": "Manfrotto 244N Magic Arm",
+  "shortName": "Magic Arm 244N",
+  "category": "rigging/halterungen",
+  "kind": "accessory",
+  "manufacturer": "Manfrotto",
+  "partNumber": "244N",
+  "description": "Gelenkarm mit einstellbarer Reibung, 53 cm lang, bis 3 kg laut Hersteller. Zapfen 5/8″ (16 mm) an beiden Enden, Innengewinde 3/8″ oben und 1/4″ unten.",
+  "url": "https://www.manfrotto.com/global-uk/photo-variable-friction-arm-italian-craftsmanship-244n/",
+  "weightKg": 1.09,
+  "sources": [
+    {
+      "for": ["weightKg","description"],
+      "ref": "Manfrotto, Produktseite 244N (Weight, Payload, Arm Length, Attachments)",
+      "url": "https://www.manfrotto.com/global-uk/photo-variable-friction-arm-italian-craftsmanship-244n/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "manfrotto_244n.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Gesamtlänge nach Hersteller, Lage der Gelenke und Winkel angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "kugel_unten",
+      "name": "Kugel unten",
+      "type": "ball",
+      "origin": [0,38,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 90,
+      "note": "Winkel angenommen"
+    },
+    {
+      "id": "ellenbogen",
+      "name": "Ellenbogen",
+      "type": "hinge",
+      "parent": "kugel_unten",
+      "origin": [0,265,0],
+      "axis": [0,0,1],
+      "min": -150,
+      "max": 150,
+      "note": "Winkel angenommen"
+    },
+    {
+      "id": "kugel_oben",
+      "name": "Kugel oben",
+      "type": "ball",
+      "parent": "ellenbogen",
+      "origin": [0,492,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 90,
+      "note": "Winkel angenommen"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_f34_base",
+  "name": "Global Truss F34 Bodenplatte",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "F34BASE",
+  "description": "Bodenplatte mit vier Halbkonen für eine stehende Traverse F34.",
+  "url": "https://globaltruss.de/F34-Bodenplatte/F34BASE",
+  "dimensions": {
+    "w": 300,
+    "h": 50,
+    "d": 300
+  },
+  "mount": {
+    "fits": ["truss-f34"],
+    "provides": [
+      {"system": "truss-f34"}
+    ]
+  },
+  "weightKg": 1.85,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Bodenplatte",
+    "ways": 1,
+    "included": "4 Halbkonen mit Bolzen und Federsteckern"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","included"],
+      "ref": "Herstellerseite F34BASE",
+      "url": "https://globaltruss.de/F34-Bodenplatte/F34BASE"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_f34_base.glb",
+      "note": "Eigenes, vereinfachtes Modell. Plattendicke angenommen, Konen vereinfacht."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-f34", "gender": "m", "origin": [0,5,0], "axis": [0,1,0], "up": [0,0,1], "turns": 4}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Plattendicke nicht angegeben, im Modell 5 mm wie bei der Ausführung female. Gewicht: Herstellerseite 1,85 kg, Katalog 1,0 kg."
+}

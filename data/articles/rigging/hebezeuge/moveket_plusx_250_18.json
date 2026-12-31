@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "moveket_plusx_250_18",
+  "name": "Movecat PLUS-X 250-4 Kettenzug D8 Plus 250 kg, 18 m",
+  "shortName": "Movecat PLUS-X 250",
+  "category": "rigging/hebezeuge",
+  "kind": "hoist",
+  "manufacturer": "Moveket",
+  "partNumber": "PLUS-X 250-4-HE-C-18b",
+  "description": "Elektrokettenzug 250 kg nach D8 Plus, 4 m/min, einsträngig, 18 m Kette, Direktsteuerung.",
+  "url": "https://moveket.de/wp-content/uploads/2025/04/MK-DS_DE_PLUS-X-250-4-HE-HH-C-XXb.pdf",
+  "dimensions": {
+    "w": 306,
+    "h": 176,
+    "d": 220
+  },
+  "weightKg": 19.3,
+  "specs": {
+    "loadKg": 250,
+    "hoistClass": "D8 Plus",
+    "speedMMin": 4,
+    "chainLengthM": 18,
+    "falls": 1,
+    "chain": "4 × 12 mm, EN 818-7",
+    "chainGM": 350,
+    "bodyKg": 13,
+    "powerW": 180,
+    "control": "Direktsteuerung",
+    "plug": null,
+    "ip": "IP55"
+  },
+  "sources": [
+    {
+      "for": [
+        "specs.loadKg",
+        "specs.hoistClass",
+        "specs.speedMMin",
+        "specs.falls",
+        "specs.chain",
+        "specs.chainGM",
+        "specs.bodyKg",
+        "specs.powerW",
+        "specs.control",
+        "specs.ip",
+        "weightKg",
+        "dimensions"
+      ],
+      "ref": "Moveket, Produktdatenblatt PLUS-X 250-4-HE-C-XXb (11/2024), Technische Daten und Maßblatt",
+      "url": "https://moveket.de/wp-content/uploads/2025/04/MK-DS_DE_PLUS-X-250-4-HE-HH-C-XXb.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "moveket_plusx_250_18.glb",
+      "schematic": true,
+      "note": "Eigenes Modell als Kletterzug, wie im Maßblatt. Hauptmaße nach Datenblatt, Haken, Griffe und kleinster Hakenabstand vereinfacht."
+    }
+  },
+  "motion": [
+    {
+      "id": "koerper",
+      "name": "Abstand Haken bis Öse",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "min": 0,
+      "max": 17620,
+      "step": 10,
+      "zero": 380,
+      "note": "Kleinster Abstand 380 mm aus dem Maßblatt geschätzt, größter gleich Kettenlänge"
+    }
+  ],
+  "hang": [
+    {"id": "haken", "role": "up", "origin": [0,0,0]},
+    {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-380,0]}
+  ],
+  "strands": [
+    {
+      "id": "kette",
+      "kind": "chain",
+      "d": 4,
+      "pitch": 12,
+      "length": 18000,
+      "from": {"origin": [0,-186,0]},
+      "to": {"part": "koerper", "origin": [0,-216.5,0]}
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Gewicht mit 18 m Kette, gerechnet aus 13 kg Körper und 0,35 kg/m Kette. Movecat heißt heute Moveket."
+}

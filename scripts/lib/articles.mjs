@@ -18,13 +18,21 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
   media: ['image', 'front', 'rear', 'model'],
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
+  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
+  dock: ['id', 'system', 'gender', 'part', 'origin', 'axis', 'up', 'turns'],
+  clamp: ['id', 'system', 'part', 'origin', 'along'],
+  rail: ['id', 'system', 'from', 'to'],
+  hang: ['id', 'role', 'part', 'origin'],
+  strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
+  strandEnd: ['part', 'origin'],
+  hitch: ['id', 'name', 'loadKg', 'note', 'clamps', 'hang'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -67,6 +75,13 @@ export function canon(a) {
   if (x.media) { x.media = ordered(x.media, ORDER.media); for (const k of ORDER.media) if (x.media[k]) x.media[k] = ordered(x.media[k], ORDER.mediaRef); }
   if (x.specs && x.kind && KIND_PROPS[x.kind]) x.specs = ordered(x.specs, KIND_PROPS[x.kind]);
   if (x.sources) x.sources = x.sources.map(q => ordered(q, ORDER.source));
+  if (Array.isArray(x.motion)) x.motion = x.motion.map(j => ordered(j, ORDER.joint));
+  if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
+  if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
+  if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
+  if (Array.isArray(x.hang)) x.hang = x.hang.map(h => ordered(h, ORDER.hang));
+  if (Array.isArray(x.strands)) x.strands = x.strands.map(s => { const o = ordered(s, ORDER.strand); for (const k of ['from', 'to']) if (o[k]) o[k] = ordered(o[k], ORDER.strandEnd); return o; });
+  if (Array.isArray(x.hitches)) x.hitches = x.hitches.map(h => { const o = ordered(h, ORDER.hitch); if (Array.isArray(o.clamps)) o.clamps = o.clamps.map(j => ordered(j, ORDER.clamp)); if (Array.isArray(o.hang)) o.hang = o.hang.map(j => ordered(j, ORDER.hang)); return o; });
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -169,7 +184,12 @@ export function loadAll() {
     try { views.push({ file: rel, id: basename(name, '.json'), data: readJSON(join(VIEWS, name)) }); }
     catch (e) { errors.push(`${rel}: kein gültiges JSON (${e.message})`); }
   }
-  return { models3d, taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors };
+  const templates = [], TPL = join(DATA, 'templates');
+  if (existsSync(TPL)) for (const name of readdirSync(TPL).sort()) if (name.endsWith('.json')) {
+    try { templates.push({ file: `data/templates/${name}`, id: basename(name, '.json'), data: readJSON(join(TPL, name)) }); }
+    catch (e) { errors.push(`data/templates/${name}: kein gültiges JSON (${e.message})`); }
+  }
+  return { models3d, taxonomy, categories, kinds, mountSystems, ioTypes, connectorTypes, connectorFaces, terminations, ioFaces, articles, views, errors, templates };
 }
 
 // Ansicht: ein Zeichenelement pro Zeile, damit Diffs lesbar bleiben
@@ -220,7 +240,7 @@ export function validateMeta({ ioTypes = {}, connectorFaces = {}, ioFaces = {}, 
   return errs;
 }
 
-export function validate({ models3d, categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], errors = [] }) {
+export function validate({ models3d, categories, kinds = {}, mountSystems = {}, ioTypes, connectorTypes, connectorFaces = {}, terminations = {}, ioFaces = {}, articles, views = [], templates = [], errors = [] }) {
   const errs = [...errors, ...validateMeta({ ioTypes, connectorFaces, ioFaces, models3d })];
   const catIds = new Set(categories.filter(c => c.leaf).map(c => c.path));
   const ioSet = new Set(Object.keys(ioTypes));
@@ -306,6 +326,79 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
     }
     // Sicherheitsrelevante Werte nur mit Quelle
     for (const p of K?.props || []) if (p.safety && a.specs?.[p.k] != null && !(a.sources || []).some(q => q.for?.includes(`specs.${p.k}`))) e(`specs.${p.k} (${p.n}) braucht eine Quelle in sources`);
+    if (a.motion !== undefined) {
+      if (!Array.isArray(a.motion) || !a.motion.length) e('motion muss eine Liste mit mindestens einem Gelenk sein');
+      else a.motion.forEach((j, i) => {
+        const p = `motion[${i}]`, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+        for (const k of Object.keys(j)) if (!ORDER.joint.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.joint.join(', ')})`);
+        str(j.id, `${p}.id`, true); str(j.name, `${p}.name`, true);
+        if (a.motion.findIndex(q => q.id === j.id) !== i) e(`${p}.id "${j.id}" gibt es doppelt`);
+        if (!['slide', 'hinge', 'ball', 'flex'].includes(j.type)) e(`${p}.type muss slide, hinge, ball oder flex sein`);
+        if (j.parent !== undefined && !a.motion.slice(0, i).some(q => q.id === j.parent)) e(`${p}.parent "${j.parent}" muss ein weiter oben stehendes Gelenk sein`);
+        if (!vec(j.origin)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (!vec(j.axis) || Math.abs(Math.hypot(...j.axis) - 1) > .001) e(`${p}.axis muss ein Richtungsvektor [x, y, z] der Länge 1 sein`);
+        if (j.type === 'flex') { for (const k of ['length', 'minRadius']) if (!(j[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`); }
+        else {
+          if (!Number.isFinite(j.min) || !Number.isFinite(j.max) || j.min >= j.max || j.min > 0 || j.max < 0) e(`${p}: min und max nötig, min < max, und 0 (Lage im 3D-Modell) dazwischen`);
+          if (j.drive !== undefined && (typeof j.drive !== 'string' || j.type !== 'slide' || j.min !== 0)) e(`${p}.drive nur bei slide mit min 0`);
+          if (j.zero !== undefined && !Number.isFinite(j.zero)) e(`${p}.zero muss eine Zahl sein`);
+          if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
+        }
+      });
+    }
+    // Verbindungspunkte und Gurtrohre (docs/verbindungspunkte.md)
+    for (const [f, order] of [['dock', ORDER.dock], ['rails', ORDER.rail], ['clamps', ORDER.clamp]]) if (a[f] !== undefined) {
+      if (!Array.isArray(a[f]) || !a[f].length) { e(`${f} muss eine Liste mit mindestens einem Eintrag sein`); continue; }
+      a[f].forEach((j, i) => {
+        const p = `${f}[${i}]`, vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), one = v => vec(v) && Math.abs(Math.hypot(...v) - 1) < .001;
+        for (const k of Object.keys(j)) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`);
+        str(j.id, `${p}.id`, true);
+        if (a[f].findIndex(q => q.id === j.id) !== i) e(`${p}.id "${j.id}" gibt es doppelt`);
+        if (!mountSystems[j.system]) e(`${p}.system "${j.system}" ist nicht in data/meta/mount-systems.json`);
+        if (f === 'rails') { if (!vec(j.from) || !vec(j.to) || Math.hypot(...j.from.map((v, k) => v - j.to[k])) < 1) e(`${p}: from und to müssen zwei verschiedene Punkte [x, y, z] in mm sein`); return; }
+        if (j.part !== undefined && !a.motion?.some(q => q.id === j.part)) e(`${p}.part "${j.part}" muss eine id aus motion sein`);
+        if (!vec(j.origin)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (f === 'clamps') { if (!one(j.along)) e(`${p}.along muss ein Richtungsvektor [x, y, z] der Länge 1 sein`); return; }
+        if (!one(j.axis) || !one(j.up)) e(`${p}: axis und up müssen Richtungsvektoren [x, y, z] der Länge 1 sein`);
+        else if (Math.abs(j.axis.reduce((s, v, k) => s + v * j.up[k], 0)) > .001) e(`${p}: up muss senkrecht auf axis stehen`);
+        if (!Number.isInteger(j.turns) || j.turns < 1) e(`${p}.turns muss eine ganze Zahl ab 1 sein`);
+        if (j.gender !== undefined && !['m', 'f'].includes(j.gender)) e(`${p}.gender muss m oder f sein`);
+      });
+    }
+    for (const [f, order] of [['hang', ORDER.hang], ['strands', ORDER.strand]]) if (a[f] !== undefined) {   // Aufhängepunkte und Ketten (docs/hebezeuge.md)
+      if (!Array.isArray(a[f]) || !a[f].length) { e(`${f} muss eine Liste mit mindestens einem Eintrag sein`); continue; }
+      const point = (q, p) => {
+        if (!Array.isArray(q?.origin) || q.origin.length !== 3 || !q.origin.every(Number.isFinite)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (q?.part !== undefined && !(Array.isArray(a.motion) && a.motion.some(j => j.id === q.part))) e(`${p}.part "${q.part}" gibt es nicht in motion`);
+      };
+      a[f].forEach((q, i) => {
+        const p = `${f}[${i}]`;
+        for (const k of Object.keys(q)) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`);
+        str(q.id, `${p}.id`, true);
+        if (a[f].findIndex(z => z.id === q.id) !== i) e(`${p}.id "${q.id}" gibt es doppelt`);
+        if (f === 'hang') { if (!['up', 'down'].includes(q.role)) e(`${p}.role muss up oder down sein`); point(q, p); return; }
+        if (q.kind !== 'chain') e(`${p}.kind muss chain sein`);
+        for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
+        for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }
+      });
+    }
+    if (a.hitches !== undefined) {   // Anschlagarten einer Schlinge (docs/anschlagmittel.md)
+      if (!Array.isArray(a.hitches) || a.hitches.length < 2) e('hitches muss eine Liste mit mindestens zwei Anschlagarten sein');
+      else {
+        const same = (x, y) => JSON.stringify(x ?? null) === JSON.stringify(y ?? null), vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+        a.hitches.forEach((h, i) => {
+          const p = `hitches[${i}]`;
+          for (const k of Object.keys(h)) if (!ORDER.hitch.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.hitch.join(', ')})`);
+          str(h.id, `${p}.id`, true); str(h.name, `${p}.name`, true);
+          if (a.hitches.findIndex(q => q.id === h.id) !== i) e(`${p}.id "${h.id}" gibt es doppelt`);
+          if (!Array.isArray(h.hang) || !h.hang.some(q => q.role === 'down') || h.hang.some(q => !vec(q.origin))) e(`${p}.hang braucht einen Lastpunkt (role down)`);
+          if (h.clamps !== undefined && (!Array.isArray(h.clamps) || h.clamps.some(q => !mountSystems[q.system] || !vec(q.origin) || !vec(q.along)))) e(`${p}.clamps: system, origin und along nötig`);
+          if (h.loadKg !== undefined && !(h.loadKg > 0)) e(`${p}.loadKg muss größer als 0 sein`);
+        });
+        if (a.hitches.some(h => h.loadKg !== undefined) && !(a.sources || []).some(q => q.for?.includes('hitches.loadKg'))) e('hitches.loadKg (Traglast) braucht eine Quelle in sources');
+        if (!same(a.clamps, a.hitches[0].clamps) || !same(a.hang, a.hitches[0].hang)) e('clamps und hang müssen der ersten Anschlagart in hitches entsprechen');
+      }
+    }
     if (a.media !== undefined) {
       for (const [k, v] of Object.entries(a.media)) {
         if (!ORDER.media.includes(k)) { e(`media.${k} ist unbekannt (image, front, rear, model)`); continue; }
@@ -487,6 +580,18 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (el.l !== undefined && typeof el.l !== 'string') e(`${s}[${i}].l muss Text sein`);
       });
     }
+  }
+  // Vorlagen: ganze Aufbauten aus Artikeln (docs/verbindungspunkte.md)
+  for (const { file, id, data: t } of templates) {
+    const e = m => errs.push(`${file}: ${m}`), vec = (v, n) => Array.isArray(v) && v.length === n && v.every(Number.isFinite);
+    if (t.id !== id) e('id muss dem Dateinamen entsprechen');
+    if (typeof t.name !== 'string' || !Array.isArray(t.parts) || !t.parts.length) { e('name und parts sind Pflicht'); continue; }
+    t.parts.forEach((p, i) => {
+      if (!ids.has(p.article)) e(`parts[${i}].article "${p.article}" gibt es nicht`);
+      if (!vec(p.pos, 3)) e(`parts[${i}].pos muss [x, y, z] in mm sein`);
+      if (!vec(p.rot, 4) || Math.abs(Math.hypot(...p.rot) - 1) > .001) e(`parts[${i}].rot muss ein Quaternion [x, y, z, w] der Länge 1 sein`);
+    });
+    (t.open || []).forEach((o, i) => { if (typeof o.name !== 'string' || !vec(o.from, 3) || !vec(o.to, 3)) e(`open[${i}] braucht name, from und to`); if (o.article !== undefined && !ids.has(o.article)) e(`open[${i}].article "${o.article}" gibt es nicht`); });
   }
   return errs;
 }

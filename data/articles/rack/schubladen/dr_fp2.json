@@ -33,6 +33,18 @@
     "front": null,
     "rear": null
   },
+  "motion": [
+    {
+      "id": "kasten",
+      "name": "Auszug",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,0,1],
+      "min": 0,
+      "max": 264,
+      "note": "Weg aus der Innentiefe abgeleitet"
+    }
+  ],
   "rackmanufaktur": {
     "key": "art:dr_fp2",
     "order": 29

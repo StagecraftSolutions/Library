@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_gelaender_1m",
+  "name": "Global Truss Sicherheitsgeländer 1 m für GT Stage Deck",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "115208",
+  "description": "Schwarzes Geländer mit senkrechten Stäben, auch für Flächen mit Publikum. Verbinder zum Podest liegen bei.",
+  "url": "https://globaltruss.de/Sicherheitsgelaender-1m-fuer-GT-Stage-Deck/115208",
+  "dimensions": {
+    "w": 1000,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Geländer",
+    "length": 1000,
+    "height": null,
+    "deckWidth": 1000,
+    "fill": "Senkrechte Stäbe"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","length","deckWidth"],
+      "ref": "Herstellerseite 115208",
+      "url": "https://globaltruss.de/Sicherheitsgelaender-1m-fuer-GT-Stage-Deck/115208"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_gelaender_1m.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Höhe 1,10 m angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

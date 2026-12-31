@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_22290",
+  "name": "K&M 22290 Schwanenhals 600 mm",
+  "shortName": "K&M 22290",
+  "category": "rigging/stative",
+  "kind": "accessory",
+  "manufacturer": "König & Meyer",
+  "partNumber": "22290-300-55",
+  "description": "Biegsamer Schwanenhals aus Stahl, 600 mm lang, Ø 15 mm, Gewinde 3/8″ innen und außen.",
+  "url": "https://www.k-m.de/schwanenhaelse/22290-schwanenhals-schwarz",
+  "dimensions": {
+    "w": 15,
+    "h": 600,
+    "d": 15
+  },
+  "weightKg": 0.51,
+  "price": {
+    "eur": 16,
+    "source": "web",
+    "note": "UVP k-m.de 12/2026"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","partNumber"],
+      "ref": "K&M, Produktseite 22290, Technische Daten",
+      "url": "https://www.k-m.de/schwanenhaelse/22290-schwanenhals-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_22290.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Länge und Durchmesser nach Hersteller, Biegeradius angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hals",
+      "name": "Biegung",
+      "type": "flex",
+      "origin": [0,22,0],
+      "axis": [0,1,0],
+      "length": 556,
+      "minRadius": 80,
+      "note": "Biegeradius und starre Enden angenommen"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

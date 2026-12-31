@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_spindelaufnahme",
+  "name": "HOF Trusspole für HOFKON 290-4 (Spindelaufnahme)",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "H122905TPECO",
+  "description": "Fußplatte unter einer stehenden Traverse HOFKON 290-4 mit Rohr für eine Layher-Gerüstspindel. Die Spindel gehört nicht zum Lieferumfang.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/towersysteme-ground-support/hofkon-290400-tower/2239/trusspole-fuer-290-4",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Spindelfuß",
+    "spindle": 500
+  },
+  "sources": [
+    {
+      "for": ["partNumber","description"],
+      "ref": "Herstellerseite Trusspole für 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/towersysteme-ground-support/hofkon-290400-tower/2239/trusspole-fuer-290-4"
+    },
+    {
+      "for": ["model"],
+      "ref": "H.O.F. Alutec, Zeichnung Trusspole Eco HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/12/aa/85/Trusspole-Eco.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_spindelaufnahme.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach der Zeichnung des Herstellers, mit 50 cm Spindel gezeichnet. Fußplatte und Mutter der Spindel sind angenommen."
+    }
+  },
+  "motion": [
+    {"id": "oberteil", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 144}
+  ],
+  "dock": [
+    {
+      "id": "a",
+      "system": "truss-hofkon-290-4",
+      "gender": "f",
+      "part": "oberteil",
+      "origin": [0,222,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Der Hersteller nennt 305 × 305 × 130 mm, seine Zeichnung zeigt mit dem Rohr nach unten etwa 166 mm Höhe. Seine Berechnung geht bis 200 mm Ausspindelung."
+}

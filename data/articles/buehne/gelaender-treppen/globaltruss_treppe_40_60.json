@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_treppe_40_60",
+  "name": "Global Truss Treppe variabel 40–60 cm, 2 Stufen",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "117330",
+  "description": "Treppe mit 2 mitdrehenden Stufen für 40 bis 60 cm hohe Podeste, wird an der Bühnenkante eingehängt.",
+  "url": "https://globaltruss.de/Treppe-variabel-40-60cm-zwei-Stufen-fuer-GT-Stage-Deck/117330",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Treppe",
+    "steps": 2,
+    "stageHeightMin": 400,
+    "stageHeightMax": 600,
+    "material": "Stahl"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","steps","stageHeightMin","stageHeightMax","material"],
+      "ref": "Herstellerseite 117330",
+      "url": "https://globaltruss.de/Treppe-variabel-40-60cm-zwei-Stufen-fuer-GT-Stage-Deck/117330"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_treppe_40_60.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Gezeichnet für die größte Bühnenhöhe, Breite 1 m und Stufentiefe 25 cm angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

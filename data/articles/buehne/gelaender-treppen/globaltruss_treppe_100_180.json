@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_treppe_100_180",
+  "name": "Global Truss Treppe variabel 100–180 cm, 7 Stufen",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "117333",
+  "description": "Treppe mit 7 mitdrehenden Stufen für 100 bis 180 cm hohe Podeste, wird an der Bühnenkante eingehängt.",
+  "url": "https://globaltruss.de/Treppe-variabel-100-180cm-sieben-Stufen-fuer-GT-Stage-Deck/117333",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Treppe",
+    "steps": 7,
+    "stageHeightMin": 1000,
+    "stageHeightMax": 1800,
+    "material": "Stahl"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","steps","stageHeightMin","stageHeightMax","material"],
+      "ref": "Herstellerseite 117333",
+      "url": "https://globaltruss.de/Treppe-variabel-100-180cm-sieben-Stufen-fuer-GT-Stage-Deck/117333"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_treppe_100_180.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung. Gezeichnet für die größte Bühnenhöhe, Breite 1 m und Stufentiefe 25 cm angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

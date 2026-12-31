@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vio_x205",
+  "name": "dBTechnologies VIO X205",
+  "shortName": "VIO X205",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "103010330",
+  "description": "Aktives Zweiwege-Topteil mit zwei 5″-Tieftönern. Gewinde M10 oben und unten für Bügel und Stativadapter, auch als Monitor liegend (5°).",
+  "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x205",
+  "dimensions": {
+    "w": 150,
+    "h": 485,
+    "d": 240
+  },
+  "mount": {
+    "fits": ["m10-vio-x205"]
+  },
+  "weightKg": 7.8,
+  "specs": {
+    "active": true,
+    "powerW": 400,
+    "splMax": 126,
+    "freqRange": "80 Hz – 20 kHz (−6 dB)",
+    "drivers": "2 × 5″, 1 × 1″ (1,4″ Schwingspule)",
+    "flange": "M10, 35 mm mit SA-VIOX205"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs"],
+      "ref": "dBTechnologies, Produktseite VIO X205, Technical Data",
+      "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x205"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vio_x205.glb",
+      "note": "Eigenes Modell: Hauptmaße und Lage von Griffen, Anschlüssen und Befestigungspunkten nach Maßzeichnung, Lack, Lochblech und Beschriftung selbst gezeichnet nach Produktfotos. Keine Herstellerdatei, Schriftzüge als Text statt Logo."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "m10-vio-x205", "origin": [0,0,1], "axis": [0,-1,0], "up": [0,0,1], "turns": 2},
+    {"id": "oben", "system": "m10-vio-x205", "origin": [0,485,1], "axis": [0,1,0], "up": [0,0,1], "turns": 2}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

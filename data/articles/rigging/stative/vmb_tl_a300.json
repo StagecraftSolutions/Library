@@ -1,0 +1,96 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "vmb_tl_a300",
+  "name": "VMB TL-A300 Gabellift",
+  "shortName": "TL-A300",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "VMB",
+  "partNumber": "TL-A300",
+  "description": "Traversen- und Line-Array-Lift mit Seilwinde und Gabeln, bis 5,80 m. 300 kg bei höchstens 50 cm Abstand der Last zur Mastachse, darüber weniger.",
+  "url": "https://prolifts.es/portfolio/tl-a300/",
+  "weightKg": 165,
+  "specs": {
+    "minHeight": 1580,
+    "maxHeight": 5800,
+    "loadKg": 300,
+    "flange": "Gabeln 745 mm"
+  },
+  "sources": [
+    {
+      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.loadKg","specs.flange","motion"],
+      "ref": "VMB, Bedienungsanleitung TL-A300 (V.08.19), Abschnitt 2, und Produktseite",
+      "url": "https://prolifts.es/portfolio/tl-a300/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "vmb_tl_a300.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe, Standfläche, Gabellänge und Zahl der Profile nach Handbuch, Querschnitte und unterste Gabelhöhe angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "profil2",
+      "name": "Gabelhöhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 960,
+      "drive": "hoehe",
+      "zero": 1000,
+      "note": "Größte Höhe nach Handbuch, unterste Gabelhöhe 1.000 mm angenommen"
+    },
+    {
+      "id": "profil3",
+      "name": "Profil 3",
+      "type": "slide",
+      "parent": "profil2",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 960,
+      "drive": "hoehe"
+    },
+    {
+      "id": "profil4",
+      "name": "Profil 4",
+      "type": "slide",
+      "parent": "profil3",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 960,
+      "drive": "hoehe"
+    },
+    {
+      "id": "profil5",
+      "name": "Profil 5",
+      "type": "slide",
+      "parent": "profil4",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 960,
+      "drive": "hoehe"
+    },
+    {
+      "id": "gabel",
+      "name": "Gabelschlitten",
+      "type": "slide",
+      "parent": "profil5",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 960,
+      "drive": "hoehe"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Mindestlast 25 kg. Standfläche 1,9 × 2,1 m. Die Webseite nennt 6 m, das Handbuch 5,80 m; eingetragen ist das Handbuch."
+}

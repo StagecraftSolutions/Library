@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_210_9",
+  "name": "K&M 210/9 Mikrofonstativ mit Schwenkarm",
+  "shortName": "K&M 210/9",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "21090-300-55",
+  "description": "Mikrofonstativ mit Klappfüßen, Höhe 900 bis 1.605 mm, ausziehbarer Schwenkarm 435 bis 745 mm, Anschluss 3/8″.",
+  "url": "https://www.k-m.de/stative-mit-schwenkarm/210-9-mikrofonstativ-schwarz",
+  "weightKg": 3.1,
+  "price": {
+    "eur": 77.9,
+    "source": "web",
+    "note": "UVP k-m.de 12/2026"
+  },
+  "specs": {
+    "minHeight": 900,
+    "maxHeight": 1605,
+    "loadKg": null,
+    "flange": "3/8″"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "ref": "K&M, Produktseite 21090-300-55, Technische Daten",
+      "url": "https://www.k-m.de/stative-mit-schwenkarm/210-9-mikrofonstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_210_9.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe und Schwenkarmlänge nach Datenblatt, Rohrdurchmesser, Fußlänge und Neigungswinkel angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 705,
+      "zero": 900
+    },
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "parent": "hoehe",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,900,0],
+      "axis": [0,0,1],
+      "min": -60,
+      "max": 80,
+      "note": "Winkel angenommen"
+    },
+    {
+      "id": "ausleger",
+      "name": "Schwenkarm",
+      "type": "slide",
+      "parent": "neigung",
+      "origin": [0,900,0],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 310,
+      "zero": 435
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

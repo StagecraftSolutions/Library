@@ -14,6 +14,7 @@ ausschließlich von hier.
 | `data/articles/<bereich>/<unterkategorie>/<id>.json` | **ein Artikel pro Datei** – das ist die Datenbank |
 | `data/taxonomy.json` | Kategoriebaum (Bereich › Unterkategorie, Reihenfolge = Anzeige) |
 | `data/meta/kinds.json` | Elementtypen (19″-Gerät, Case, Rackwanne, Lautsprecher, Stativ, Kabel …) mit ihren Eigenschaften |
+| `data/templates/*.json` | Vorlagen: ganze Aufbauten aus Artikeln, z. B. ein Bühnendach |
 | `data/meta/mount-systems.json` | Einbausysteme: was passt worin (Case › 19″-Schiene › Rackwanne/Systemrahmen › Gerät) |
 | `data/media/` | eigene Bilder, Grafiken und 3D-Modelle (`media.*.file`) |
 | `data/views/<id>.json` | maßstäbliche Front-/Rückansicht eines Artikels (Zeichenelemente in mm) |
@@ -28,7 +29,7 @@ ausschließlich von hier.
 | `schema/article.schema.json` | JSON-Schema – Editoren wie VS Code schlagen damit Felder vor und markieren Fehler |
 | `scripts/build.mjs` | prüft alle Artikel und erzeugt `public/api/v1/` |
 | `scripts/sync-renderer.mjs` | übernimmt den Zeichencode der Ansichten und Stecker aus Rackmanufaktur nach `public/assets/rackview.*` und den 3D-Code nach `public/assets/rack3d.js` |
-| `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile aus den Artikeldaten nach `data/media/` (`--check` prüft) |
+| `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile, Stative und Gelenkarme aus den Artikeldaten nach `data/media/` (`--check` prüft) |
 | `scripts/lib/cutout.mjs` | Einbauausschnitt der Steckverbinder (D-Norm oder eigener) und DXF-Erzeugung |
 | `scripts/look.mjs`, `look.json` | prüft das einheitliche Aussehen, siehe unten |
 | `public/index.html` | Katalogseite (ohne Build-Schritt, keine externen Quellen) |
@@ -77,6 +78,7 @@ Statische JSON-Dateien unter `/api/v1/`, CORS offen, jede Antwort mit `commit` u
 | `dxf/{id}.dxf` | Einbauausschnitt eines Steckverbinders als DXF (R12, mm, Ursprung = Steckermitte; Ebenen AUSSCHNITT, BOHRUNG, FLANSCH, MITTE, ggf. BLINDPLATTE). Im Artikel: `panelCutout` mit Geometrie, Text und Pfad |
 | `articles.csv` | Tabelle (Semikolon, UTF-8 mit BOM, Dezimalkomma) |
 | `categories.json` (Baum + flache Liste mit Anzahl), `kinds.json`, `mount-systems.json`, `io-types.json`, `connector-types.json`, `connector-faces.json`, `terminations.json`, `io-faces.json`, `article.schema.json` | Stammdaten |
+| `templates.json` | Vorlagen: ganze Aufbauten mit Lage jedes Teils und Stückliste ([docs/verbindungspunkte.md](docs/verbindungspunkte.md)) |
 | `rackmanufaktur/devices.json`, `connectors.json`, `sysboxx.json`, `weights.json`, `views.json`, `parts.json`, `wiring.json`, `catalog.json` | Datenquelle von Rackmanufaktur (rack.stagecraft.solutions), Format wie früher `Rackmanufactur/data/*.json`; `parts.json` = Anschlussfelder, Blenden, Wannen, Schubladen, Cases, Zubehör – siehe unten |
 
 ## Zusammenspiel mit Rackmanufaktur

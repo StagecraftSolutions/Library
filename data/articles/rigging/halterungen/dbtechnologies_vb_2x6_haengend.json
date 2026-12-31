@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vb_2x6_haengend",
+  "name": "dBTechnologies VB-2X6, hängend mit C-Klammer",
+  "shortName": "VB-2X6, hängend mit C-Klammer",
+  "category": "rigging/halterungen",
+  "kind": "speaker_mount",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "VB-2X6",
+  "description": "Derselbe Schwenkbügel auf den Kopf gestellt: Statt der Stativhülse sitzt eine C-Klammer für Traversenrohr Ø 48–51 mm. Der Lautsprecher hängt mit der Oberseite am inneren Bügel. Klammer und Sicherung gehören nicht zum Lieferumfang.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206",
+  "dimensions": {
+    "w": 305.6,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"],
+    "provides": [
+      {"system": "m10-vio-x206"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schwenkbügel",
+    "forModels": "VIO X206",
+    "mounting": "M10 in der Oberseite",
+    "tilt": "stufenweise über Rosetten",
+    "flange": "C-Klammer Ø 48–51 mm",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["dimensions"],
+      "ref": "dBTechnologies, Maßzeichnung VB-2X6 (DWG aus dem Download-Bereich)",
+      "url": "https://www.dbtechnologies.com"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vb_2x6_haengend.glb",
+      "note": "Eigenes, vereinfachtes Modell: Bügel nach Maßzeichnung, C-Klammer und Abstand zum Rohr (45 mm) angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "origin": [0,-419,0],
+      "axis": [1,0,0],
+      "min": -30,
+      "max": 30,
+      "note": "Drehpunkt nach Maßzeichnung. Grenzen angenommen, der Hersteller nennt keine."
+    }
+  ],
+  "dock": [
+    {
+      "id": "box",
+      "system": "m10-vio-x206",
+      "part": "neigung",
+      "origin": [0,-95,11],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 2
+    }
+  ],
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

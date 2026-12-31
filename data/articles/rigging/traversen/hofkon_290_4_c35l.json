@@ -1,0 +1,78 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_c35l",
+  "name": "HOFKON 290-4 T-Stück C35L 3-Weg flach, 710 mm",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "112290435L",
+  "description": "T-Stück mit 3 Abgängen für Traversen HOFKON 290-4.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/3085/t-stueck-3-wege-c35l-710mm-hofkon-290-4",
+  "dimensions": {
+    "w": 710,
+    "h": 290,
+    "d": 500
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 7,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "T-Stück",
+    "ways": 3,
+    "angle": 90,
+    "legLength": null,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg"],
+      "ref": "Herstellerseite C35L HOFKON 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/3085/t-stueck-3-wege-c35l-710mm-hofkon-290-4"
+    },
+    {
+      "for": ["dimensions"],
+      "ref": "Herstellerseite C35L HOFKON 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/3085/t-stueck-3-wege-c35l-710mm-hofkon-290-4"
+    },
+    {
+      "for": ["tube","wall","brace","material"],
+      "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/d6/05/53/data_hofkon_290-4.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_c35l.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-hofkon-290-4", "origin": [355,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4},
+    {"id": "b", "system": "truss-hofkon-290-4", "origin": [-355,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 4},
+    {"id": "c", "system": "truss-hofkon-290-4", "origin": [0,0,355], "axis": [0,0,1], "up": [0,1,0], "turns": 4}
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [-305,-120,-120], "to": [305,-120,-120]},
+    {"id": "gurt2", "system": "tube-50", "from": [-305,120,-120], "to": [305,120,-120]},
+    {"id": "gurt3", "system": "tube-50", "from": [-305,120,120], "to": [305,120,120]},
+    {"id": "gurt4", "system": "tube-50", "from": [-305,-120,120], "to": [305,-120,120]},
+    {"id": "gurt5", "system": "tube-50", "from": [120,-120,120], "to": [120,-120,305]},
+    {"id": "gurt6", "system": "tube-50", "from": [120,120,120], "to": [120,120,305]},
+    {"id": "gurt7", "system": "tube-50", "from": [-120,120,120], "to": [-120,120,305]},
+    {"id": "gurt8", "system": "tube-50", "from": [-120,-120,120], "to": [-120,-120,305]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

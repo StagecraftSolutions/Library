@@ -1,0 +1,63 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_bodenplatte_male",
+  "name": "HOFKON 290-4 Bodenplatte male",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "112290400",
+  "description": "Bodenplatte 307 × 307 × 5 mm mit vier festen Konen für eine stehende Traverse HOFKON 290-4.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4-hd/40/bodenplatte-hofkon-290-4",
+  "dimensions": {
+    "w": 307,
+    "h": 45,
+    "d": 307
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"}
+    ]
+  },
+  "weightKg": 2,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Bodenplatte",
+    "ways": 1,
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
+  },
+  "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite Bodenplatte male HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2795/bodenplatte-male-hofkon-290-4-black-line"
+    },
+    {
+      "for": ["partNumber","dimensions","weightKg","material"],
+      "ref": "H.O.F. Alutec, Zeichnung Bodenplatte HOFKON 290-4 male",
+      "url": "https://shop.h-of.de/media/pdf/46/7f/ef/Baseplate-HOFKON-290-4-male.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_bodenplatte_male.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen der Herstellerzeichnung. Konen vereinfacht."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "truss-hofkon-290-4",
+      "gender": "m",
+      "origin": [0,5,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

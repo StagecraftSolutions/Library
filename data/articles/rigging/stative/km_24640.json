@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_24640",
+  "name": "K&M 24640 Leuchtenstativ",
+  "shortName": "K&M 24640",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "24640-009-55",
+  "description": "Lichtstativ aus Stahl, zweifach ausziehbar, Höhe 1.590 bis 4.025 mm, Rohr 30 mm mit M10, bis 20 kg bei mittiger Last.",
+  "url": "https://www.k-m.de/leuchtenstative/24640-leuchtenstativ-schwarz",
+  "weightKg": 12.68,
+  "specs": {
+    "minHeight": 1590,
+    "maxHeight": 4025,
+    "loadKg": 20,
+    "flange": "Rohr 30 mm, M10"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "ref": "K&M, Produktseite 24640-009-55, Technische Daten",
+      "url": "https://www.k-m.de/leuchtenstative/24640-leuchtenstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_24640.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe, Standfläche und Rohrende nach Datenblatt, übrige Rohre und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "auszug1",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1217.5,
+      "drive": "hoehe",
+      "zero": 1590
+    },
+    {
+      "id": "auszug2",
+      "name": "Auszug 2",
+      "type": "slide",
+      "parent": "auszug1",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1217.5,
+      "drive": "hoehe"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

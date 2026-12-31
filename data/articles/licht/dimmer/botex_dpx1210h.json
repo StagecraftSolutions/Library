@@ -22,15 +22,16 @@
   },
   "io": {
     "front": [
-      {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Menu buttons"},
-      {"type": "xlr", "count": 2, "label": "DMX In/Out (3-pin)"},
-      {"type": "xlr5", "count": 2, "label": "DMX In/Out (5-pin)"},
+      {"type": "btn", "count": 6, "label": "Menü"},
       {"type": "rj45", "count": 1, "label": "Art-Net"}
     ],
     "rear": [
-      {"type": "han16f", "count": 2, "label": "Dimmer Out ch 1–6, 7–12 (16-pin multipin)"},
-      {"type": "gland", "count": 1, "label": "Mains In (screw terminals, 3-phase 400 V)"}
+      {"type": "xlr5f", "count": 1, "label": "DMX Out 5-pol"},
+      {"type": "xlrf", "count": 1, "label": "DMX Out 3-pol"},
+      {"type": "xlr5", "count": 1, "label": "DMX In 5-pol"},
+      {"type": "xlr", "count": 1, "label": "DMX In 3-pol"},
+      {"type": "han16f", "count": 2, "label": "Dimmer Out 1–6, 7–12 (16-pol. Multipin)"},
+      {"type": "gland", "count": 1, "label": "Netz (Schraubklemmen, 3-phasig)"}
     ]
   },
   "specs": {
@@ -46,7 +47,7 @@
   "status": {
     "unchecked": true
   },
-  "notes": "Thomann: „2x 16-pin multipin“, Hersteller der Multipins nicht angegeben (Harting-kompatibel angenommen); 12 × 10 A.",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (31.12.2026); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:botex_dpx1210h",
     "order": 227

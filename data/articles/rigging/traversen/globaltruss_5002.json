@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_5002",
+  "name": "Global Truss Konusverbinder-Set für F31–F45",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "5002",
+  "description": "Konusverbinder mit zwei Bolzen und zwei Federsteckern. Je Stoß zweier F34-Teile werden vier Sets gebraucht.",
+  "url": "https://globaltruss.de/Konusverbinder-Set-fuer-F31-F45/5002",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["truss-f34"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Verbinder",
+    "gender": "doppelt",
+    "included": "1 Konus, 2 Bolzen, 2 Federstecker"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","included"],
+      "ref": "Herstellerseite 5002",
+      "url": "https://globaltruss.de/Konusverbinder-Set-fuer-F31-F45/5002"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_5002.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

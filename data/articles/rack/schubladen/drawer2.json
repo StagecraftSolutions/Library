@@ -33,6 +33,18 @@
     "front": null,
     "rear": null
   },
+  "motion": [
+    {
+      "id": "kasten",
+      "name": "Auszug",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,0,1],
+      "min": 0,
+      "max": 367,
+      "note": "Weg aus der Innentiefe abgeleitet"
+    }
+  ],
   "rackmanufaktur": {
     "key": "art:drawer2",
     "order": 15

@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "manfrotto_087nwb",
+  "name": "Manfrotto 087NWB Wind Up Kurbelstativ",
+  "shortName": "087NWB",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "Manfrotto",
+  "partNumber": "087NWB",
+  "description": "Kurbelstativ aus Stahl, zweifach ausziehbar, Höhe 1.670 bis 3.700 mm, bis 30 kg, ein Nivellierfuß, Hülse 28 mm und Zapfen 16 mm.",
+  "url": "https://www.manfrotto.com/global-en/black-zinc-three-section-wind-up-stand-087nwb/",
+  "weightKg": 21.7,
+  "specs": {
+    "minHeight": 1670,
+    "maxHeight": 3700,
+    "loadKg": 30,
+    "flange": "Hülse 28 mm, Zapfen 16 mm, 3/8″"
+  },
+  "sources": [
+    {
+      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "ref": "Manfrotto, Produktseite 087NWB, Specifications",
+      "url": "https://www.manfrotto.com/global-en/black-zinc-three-section-wind-up-stand-087nwb/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "manfrotto_087nwb.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe und Rohrdurchmesser nach Hersteller, Standfläche und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "auszug1",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1015,
+      "drive": "hoehe",
+      "zero": 1670
+    },
+    {
+      "id": "auszug2",
+      "name": "Auszug 2",
+      "type": "slide",
+      "parent": "auszug1",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1015,
+      "drive": "hoehe"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

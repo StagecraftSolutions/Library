@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_gelaenderverbinder_150",
+  "name": "Nivtec Geländerverbinder 150 mm, verstärkt",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "310 10 5",
+  "description": "Verbindet zwei Geländer in einer Flucht oben an den Pfosten. Ein verstärkter Verbinder ersetzt zwei einfache (310 10 0).",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 1.12,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Geländer",
+    "connects": "zwei Geländerpfosten Ø 33,7 mm",
+    "length": 150,
+    "profileSize": 33.7,
+    "requiredWhen": "an jedem Stoß zweier Geländer",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Nivtec Catalogue 2019, S. 25 und 41",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_gelaenderverbinder_150.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

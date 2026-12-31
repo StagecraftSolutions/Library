@@ -664,8 +664,8 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/light3d.js?v=1"></script>
-<script src="assets/model3d.js?v=6"></script>
-<script src="assets/device3d.js?v=3"></script>
+<script src="assets/model3d.js?v=10"></script>
+<script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
 <script src="assets/gdtf.js?v=4"></script>
 <script>
@@ -1034,7 +1034,7 @@ async function loadModel(a) {
   const box = document.getElementById('m3d'), m = a.media?.model, alive = () => S.id === a.id && document.getElementById('m3d') === box;
   try {
     let v;
-    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up });
+    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion, strands: a.strands, hitches: a.hitches });
     else {
       const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
       const [view, parts, cons, rp] = await Promise.all([a.view && getView(a.id), ['box', 'part'].includes(a.model3d) ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors')), a.part3d && (rackParts ??= await rmJSON('parts'))]);
@@ -1042,6 +1042,26 @@ async function loadModel(a) {
     }
     if (!v || !alive()) return;
     m3d = v;
+    if (v.hitch) {   // Anschlagart einer Schlinge, darunter Höhe und Traglast
+      const l = document.createElement('label'), info = h => [`Last ${nf(-h.hang.find(q => q.role === 'down').origin[1])} mm unter ${h.clamps ? 'der Rohrmitte' : 'dem Haken'}`, h.loadKg && `bis ${nf(h.loadKg)} kg`].filter(Boolean).join(', ');
+      l.className = 'light3d'; l.innerHTML = `Anschlagart <select>${a.hitches.map(h => `<option value="${esc(h.id)}">${esc(h.name)}</option>`).join('')}</select> <output>${esc(info(a.hitches[0]))}</output>`;
+      l.querySelector('select').onchange = e => { const h = a.hitches.find(q => q.id === e.target.value); v.hitch(h.id); l.querySelector('output').textContent = info(h); };
+      document.querySelector('#m3d + .m3dbar > .light3d:has([data-light3d])').before(l);
+    }
+    if (v.move) for (const j of a.motion) {   // Regler je Gelenk; Kugelgelenk und Schwanenhals: Winkel und Richtung
+      const set = j.drive ? a.motion.filter(q => q.drive === j.drive) : [j]; if (set[0] !== j) continue;   // gemeinsamer Antrieb: ein Regler
+      const two = j.type === 'ball' || j.type === 'flex', at = v.start?.[j.id] ?? 0, val = [0, 0], unit = j.type === 'slide' ? ' mm' : '°', zero = j.zero || 0;
+      const max = set.reduce((n, q) => n + q.max, 0), bend = j.type === 'flex' ? Math.min(180, Math.round(j.length / j.minRadius * 180 / Math.PI)) : j.max;
+      for (const [i, [name, lo, hi]] of (two ? [[j.name, 0, bend], [j.name + ', Richtung', 0, 360]] : [[j.name, j.min + zero, max + zero]]).entries()) {
+        const l = document.createElement('label'), now = two ? 0 : at + zero;
+        l.className = 'light3d'; l.innerHTML = `${esc(name)} <input type="range" data-joint="${esc(j.id)}" min="${lo}" max="${hi}" step="${two ? 1 : j.step || 1}" value="${now}"> <output>${nf(now)}${unit}</output>`;
+        l.querySelector('input').oninput = e => {
+          const n = +e.target.value; l.querySelector('output').textContent = nf(n) + unit;
+          if (two) { val[i] = n; v.move(j.id, [...val]); } else for (const q of set) v.move(q.id, set.length > 1 ? (n - zero) * q.max / max : n - zero);
+        };
+        document.querySelector('#m3d + .m3dbar > .light3d:has([data-light3d])').before(l);
+      }
+    }
     if (v.toggle) {
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: v.toggle.label });
       b.setAttribute('aria-pressed', 'true'); b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); v.toggle.set(on); };
@@ -1071,8 +1091,16 @@ function mountSection(a) {
 }
 function specsSection(a) {
   const K = DB.kinds[a.kind]; if (!a.specs || !K?.props?.length) return '';
-  const f = (p, v) => v === true ? 'ja' : v === false ? 'nein' : typeof v === 'number' ? nf(v, v % 1 ? 1 : 0) + (p.u ? ' ' + p.u : '') : v;
+  const f = (p, v) => v === true ? 'ja' : v === false ? 'nein' : typeof v === 'number' ? nf(v, v % 1 ? 1 : 0) + (p.u ? ' ' + p.u : '') : DB.systems[v]?.n || v;
   return `<section><h3>Eigenschaften · ${esc(K.n)}</h3><dl class="kv">${K.props.filter(p => p.k in a.specs).map(p => `<div><dt>${esc(p.n)}</dt><dd class="${a.specs[p.k] === null ? 'open' : ''}">${esc(a.specs[p.k] === null ? OPENTXT : f(p, a.specs[p.k]))}</dd></div>`).join('')}</dl></section>`;
+}
+
+// Belastungstabelle des Herstellers, steht einmal am Traversensystem
+function loadSection(a) {
+  const t = a.specs?.form === 'Gerade' && DB.systems[a.specs.system]?.loadTable; if (!t) return '';
+  return `<section><h3>Belastung laut Hersteller</h3><div style="overflow-x:auto"><table class="vt"><thead><tr>${t.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map(r => `<tr>${r.map((v, i) => `<td>${nf(v, (String(v).split('.')[1] || '').length)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="sub">${esc(t.note)} Quelle: <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.ref)} ↗</a></p></section>`;
 }
 
 function detail(id, push = true) {
@@ -1119,6 +1147,7 @@ function detail(id, push = true) {
       ${mountSection(a)}
       <section><h3>Daten</h3><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v === null ? 'open' : ''}">${esc(v === null ? OPENTXT : v)}</dd></div>`).join('')}</dl></section>
       ${specsSection(a)}
+      ${loadSection(a)}
       ${sourcesSection(a)}
       ${window.GDTF.articleSection(a)}
       ${io}${variants}

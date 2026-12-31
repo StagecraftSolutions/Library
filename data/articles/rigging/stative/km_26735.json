@@ -1,0 +1,67 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_26735",
+  "name": "K&M 26735 Boxenstativ mit Rundsockel",
+  "shortName": "K&M 26735",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "26735-000-55",
+  "description": "Lautsprecherstativ mit Gusssockel Ø 450 mm, Höhe 1.100 bis 1.810 mm, Rohr 35 mm, bis 30 kg bei mittiger Last.",
+  "url": "https://www.k-m.de/boxenstative/26735-boxenstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "stand35"}
+    ]
+  },
+  "weightKg": 9.5,
+  "specs": {
+    "minHeight": 1100,
+    "maxHeight": 1810,
+    "loadKg": 30,
+    "flange": "Rohr 35 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "ref": "K&M, Produktseite 26735-000-55, Technische Daten",
+      "url": "https://www.k-m.de/boxenstative/26735-boxenstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_26735.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe, Standfläche und Rohrende nach Datenblatt, übrige Rohre und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 710,
+      "zero": 1100
+    }
+  ],
+  "dock": [
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "m",
+      "part": "hoehe",
+      "origin": [0,1100,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

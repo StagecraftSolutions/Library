@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_f34_c23",
+  "name": "Global Truss F34 Ecke C23 135° 2-Weg",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "F34C23",
+  "description": "Ecke mit 2 Abgängen, Winkel 135° für Traversen F34.",
+  "url": "https://globaltruss.de/F34-2-Weg-Ecke-C23-1350/F34C23",
+  "dimensions": {
+    "w": 853,
+    "h": 290,
+    "d": 558
+  },
+  "mount": {
+    "fits": ["truss-f34"],
+    "provides": [
+      {"system": "truss-f34"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 6,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Ecke",
+    "ways": 2,
+    "angle": 135,
+    "legLength": 500,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "material": "Aluminium EN AW-6082 T6"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","legLength","angle","weightKg"],
+      "ref": "Global Truss Katalog Trussing 2023, S. 44–47",
+      "url": "https://globaltruss.de/marketing/website/GT-Trussing-2023.pdf"
+    },
+    {
+      "for": ["tube","wall"],
+      "ref": "Herstellerseite F34C23",
+      "url": "https://globaltruss.de/F34-2-Weg-Ecke-C23-1350/F34C23"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_f34_c23.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-f34", "origin": [439.94,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4},
+    {
+      "id": "b",
+      "system": "truss-f34",
+      "origin": [-311.08,0,311.08],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 4
+    }
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [-49.71,-120,-120], "to": [389.94,-120,-120]},
+    {"id": "gurt2", "system": "tube-50", "from": [-49.71,120,-120], "to": [389.94,120,-120]},
+    {"id": "gurt3", "system": "tube-50", "from": [49.71,120,120], "to": [389.94,120,120]},
+    {"id": "gurt4", "system": "tube-50", "from": [49.71,-120,120], "to": [389.94,-120,120]},
+    {"id": "gurt5", "system": "tube-50", "from": [-49.71,-120,-120], "to": [-360.58,-120,190.87]},
+    {"id": "gurt6", "system": "tube-50", "from": [-49.71,120,-120], "to": [-360.58,120,190.87]},
+    {"id": "gurt7", "system": "tube-50", "from": [49.71,120,120], "to": [-190.87,120,360.58]},
+    {"id": "gurt8", "system": "tube-50", "from": [49.71,-120,120], "to": [-190.87,-120,360.58]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

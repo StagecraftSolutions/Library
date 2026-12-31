@@ -1,0 +1,90 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hofkon_290_4_c20",
+  "name": "HOFKON 290-4 Ecke C20 60° 2-Weg",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "112290420",
+  "description": "Ecke mit 2 Abgängen, Winkel 60° für Traversen HOFKON 290-4.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/21/600-ecke-2-wege-c20-hofkon-290-4",
+  "dimensions": {
+    "w": null,
+    "h": 290,
+    "d": 866
+  },
+  "mount": {
+    "fits": ["truss-hofkon-290-4"],
+    "provides": [
+      {"system": "truss-hofkon-290-4"},
+      {"system": "tube-50"},
+      {"system": "truss"}
+    ]
+  },
+  "weightKg": 7.4,
+  "specs": {
+    "system": "truss-hofkon-290-4",
+    "form": "Ecke",
+    "ways": 2,
+    "angle": 60,
+    "legLength": 1000,
+    "tube": 50,
+    "wall": 2,
+    "brace": 20,
+    "material": "Aluminium EN AW-6082 T6",
+    "finish": "Aluminium natur, schwarz (Black Line)"
+  },
+  "sources": [
+    {
+      "for": ["finish"],
+      "ref": "Herstellerseite C20 HOFKON 290-4 Black Line",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-black-line-truss-konusverbinder/hofkon-290-4-black-line/2800/600-ecke-2-wege-c20-hofkon-290-4-black-line"
+    },
+    {
+      "for": ["partNumber","weightKg"],
+      "ref": "Herstellerseite C20 HOFKON 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/hofkon-truss-konusverbinder/hofkon-290-4/21/600-ecke-2-wege-c20-hofkon-290-4"
+    },
+    {
+      "for": ["dimensions","legLength","angle"],
+      "ref": "H.O.F. Alutec, Zeichnung C20 HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/15/6f/ee/Corner-HOFKON-290-4-C20.pdf"
+    },
+    {
+      "for": ["tube","wall","brace","material"],
+      "ref": "H.O.F. Alutec, Datenblatt HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/d6/05/53/data_hofkon_290-4.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hofkon_290_4_c20.glb",
+      "note": "Eigenes, vereinfachtes Modell aus den Hauptmaßen des Herstellers. Lage der Streben schematisch."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-hofkon-290-4", "origin": [748.85,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 4},
+    {
+      "id": "b",
+      "system": "truss-hofkon-290-4",
+      "origin": [374.43,0,648.52],
+      "axis": [0.5,0,0.866025],
+      "up": [0,1,0],
+      "turns": 4
+    }
+  ],
+  "rails": [
+    {"id": "gurt1", "system": "tube-50", "from": [-207.85,-120,-120], "to": [698.85,-120,-120]},
+    {"id": "gurt2", "system": "tube-50", "from": [-207.85,120,-120], "to": [698.85,120,-120]},
+    {"id": "gurt3", "system": "tube-50", "from": [207.85,120,120], "to": [698.85,120,120]},
+    {"id": "gurt4", "system": "tube-50", "from": [207.85,-120,120], "to": [698.85,-120,120]},
+    {"id": "gurt5", "system": "tube-50", "from": [-207.85,-120,-120], "to": [245.5,-120,665.22]},
+    {"id": "gurt6", "system": "tube-50", "from": [-207.85,120,-120], "to": [245.5,120,665.22]},
+    {"id": "gurt7", "system": "tube-50", "from": [207.85,120,120], "to": [453.35,120,545.22]},
+    {"id": "gurt8", "system": "tube-50", "from": [207.85,-120,120], "to": [453.35,-120,545.22]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

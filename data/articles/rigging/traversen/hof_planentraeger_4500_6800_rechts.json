@@ -1,0 +1,42 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hof_planentraeger_4500_6800_rechts",
+  "name": "HOF Planenträger 4,50–6,80 m teleskopierbar, rechts",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "description": "Ausziehbares Rohr, das eine Dachplane trägt, Ausführung rechts. Wird mit Haken an beiden Enden auf Gurtrohre gelegt.",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Planenträger",
+    "lengthMin": 4500,
+    "lengthMax": 6800
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hof_planentraeger_4500_6800_rechts.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell in Anlehnung an die kürzeren Planenträger des Herstellers. Links, Mitte und rechts sind gleich gezeichnet, Rohr 60 mm über der Mitte des Gurtrohrs."
+    }
+  },
+  "motion": [
+    {"id": "auszug", "name": "Auszug", "type": "slide", "origin": [0,60,0], "axis": [1,0,0], "min": 0, "max": 2300}
+  ],
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "part": "auszug", "origin": [4500,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Längen nach Angabe eines Anwenders, kein Datenblatt des Herstellers gefunden."
+}

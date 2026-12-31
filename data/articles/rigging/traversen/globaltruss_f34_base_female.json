@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_f34_base_female",
+  "name": "Global Truss F34 Bodenplatte female",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "F34BASEF",
+  "description": "Bodenplatte mit vier Hülsen. Die Traverse wird mit Konusverbindern aufgesetzt.",
+  "url": "https://globaltruss.de/F34-Bodenplatte-Female/F34BASEF",
+  "dimensions": {
+    "w": 308,
+    "h": 50,
+    "d": 308
+  },
+  "mount": {
+    "fits": ["truss-f34"],
+    "provides": [
+      {"system": "truss-f34"}
+    ]
+  },
+  "weightKg": 1.9,
+  "specs": {
+    "system": "truss-f34",
+    "form": "Bodenplatte",
+    "ways": 1
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg"],
+      "ref": "Herstellerseite F34BASEF mit Zeichnung",
+      "url": "https://globaltruss.de/F34-Bodenplatte-Female/F34BASEF"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_f34_base_female.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen der Herstellerzeichnung."
+    }
+  },
+  "dock": [
+    {"id": "a", "system": "truss-f34", "gender": "f", "origin": [0,50,0], "axis": [0,1,0], "up": [0,0,1], "turns": 4}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

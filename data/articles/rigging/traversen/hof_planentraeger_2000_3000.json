@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "hof_planentraeger_2000_3000",
+  "name": "HOF Planenträger 2,00–3,00 m teleskopierbar",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "HOF30072",
+  "description": "Ausziehbares Rohr, das eine Dachplane trägt. Wird mit Haken an beiden Enden auf Gurtrohre gelegt.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/zubehoer/zubehoer/3039/planentraeger-2000-3000mm-teleskopierbar",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 4.2,
+  "specs": {
+    "form": "Planenträger",
+    "lengthMin": 2000,
+    "lengthMax": 3000,
+    "material": "Aluminium, Rohre 50 × 4, 48 × 3 und 40 × 3 mm",
+    "finish": "unbehandelt"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","lengthMin","lengthMax","material","finish"],
+      "ref": "Herstellerseite Planenträger 2000–3000 mm",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/zubehoer/zubehoer/3039/planentraeger-2000-3000mm-teleskopierbar"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "hof_planentraeger_2000_3000.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, nicht angegebene Maße angenommen. Abstand der Haken wie die Länge angenommen, Rohr 60 mm über der Mitte des Gurtrohrs."
+    }
+  },
+  "motion": [
+    {"id": "auszug", "name": "Auszug", "type": "slide", "origin": [0,60,0], "axis": [1,0,0], "min": 0, "max": 1000}
+  ],
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "part": "auszug", "origin": [2000,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

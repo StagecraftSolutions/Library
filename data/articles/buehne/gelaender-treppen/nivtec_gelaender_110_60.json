@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_gelaender_110_60",
+  "name": "Nivtec Geländer 110 cm hoch, 60 cm, Kinderschutz",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Nivtec",
+  "partNumber": "303 03 5",
+  "description": "Geländer aus verzinktem Stahlrohr für eine 75 cm lange Podestseite, senkrechte Stäbe mit weniger als 12 cm Abstand.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": 633.7,
+    "h": 1100,
+    "d": 33.7
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 9.8,
+  "specs": {
+    "system": "Nivtec",
+    "form": "Geländer",
+    "length": 600,
+    "height": 1100,
+    "deckWidth": 750,
+    "fill": "Senkrechte Stäbe",
+    "tube": 33.7,
+    "material": "Stahl, verzinkt"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","weightKg","length","height","deckWidth","fill","tube","material"],
+      "ref": "Nivtec Catalogue 2019, S. 24 und Preisliste",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_gelaender_110_60.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen. Das Katalogmaß der Länge ist hier der Abstand der Pfosten: So passen sie auf die Öffnungen 75 mm ab Podestkante. Lage der Stäbe nach Abbildung."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

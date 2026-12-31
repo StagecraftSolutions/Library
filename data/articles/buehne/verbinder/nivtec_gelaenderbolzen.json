@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_gelaenderbolzen",
+  "name": "Nivtec Geländerbolzen Ø 26 mm",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "310 01 0",
+  "description": "Bolzen mit rundem Teller. Wird nach Abnehmen der Kappe in das Gewinde des Fußes geschraubt (SW 19), darauf steckt der Pfosten des Geländers. Steht unter der Ecke kein Fuß, gehört der Adapter Ø 48,3 mm darunter.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["leg-nivtec"]
+  },
+  "weightKg": 1.4,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Geländer",
+    "connects": "Fuß oder Adapter mit Geländerpfosten",
+    "profileSize": 26,
+    "requiredWhen": "je Geländerpfosten, außer beim Pfosten neben der hinteren Ecke",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.profileSize"],
+      "ref": "Nivtec Catalogue 2019, S. 24, 25 und 41",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_gelaenderbolzen.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

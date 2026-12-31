@@ -6,7 +6,7 @@
   "kind": "stage_connector",
   "manufacturer": "Nivtec",
   "partNumber": "310 20 0",
-  "description": "Ersetzt für Geländer den Fuß an Stellen, wo durch die reduzierte Fußzahl keiner steht.",
+  "description": "Sitzt anstelle eines Fußes in der Beinaufnahme, wo durch die Regel 4-2-2-1 kein Fuß steht. Trägt das Gewinde für den Geländerbolzen.",
   "url": "https://nivtec.com",
   "dimensions": {
     "w": null,
@@ -22,7 +22,7 @@
   "weightKg": 0.8,
   "specs": {
     "system": "Nivtec",
-    "function": "Zubehörträger",
+    "function": "Geländer",
     "connects": "Platte mit Geländer",
     "profileSize": 48.3,
     "requiredWhen": "Geländer an Stellen ohne Fuß",

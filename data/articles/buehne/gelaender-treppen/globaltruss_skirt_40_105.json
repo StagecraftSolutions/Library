@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_skirt_40_105",
+  "name": "Global Truss Skirting 40 × 105 cm, samtschwarz",
+  "category": "buehne/gelaender-treppen",
+  "kind": "stage_extra",
+  "manufacturer": "Global Truss",
+  "partNumber": "115520",
+  "description": "Schwarze Stoffblende für die Vorderseite von 40 cm hohen Podesten.",
+  "url": "https://globaltruss.de/GT-Stage-Deck-Skirt-40x105cm-samtschwarz/115520",
+  "dimensions": {
+    "w": 1050,
+    "h": 400,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stage"]
+  },
+  "weightKg": null,
+  "specs": {
+    "system": "GT Stage Deck",
+    "form": "Stoffblende",
+    "length": 1050,
+    "fireClass": "B1 nach DIN 4102, EN 13773 Klasse 1"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","length","fireClass"],
+      "ref": "Herstellerseite 115520",
+      "url": "https://globaltruss.de/GT-Stage-Deck-Skirt-40x105cm-samtschwarz/115520"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_skirt_40_105.glb",
+      "note": "Eigenes, vereinfachtes Modell als glatte Fläche."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

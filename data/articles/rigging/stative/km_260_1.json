@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_260_1",
+  "name": "K&M 260/1 Mikrofonstativ mit Rundsockel",
+  "shortName": "K&M 260/1",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "26010-300-55",
+  "description": "Tellerstativ mit flachem Gusssockel Ø 250 mm, Höhe 870 bis 1.575 mm, Anschluss 3/8″.",
+  "url": "https://www.k-m.de/solostative/260-1-mikrofonstativ-schwarz",
+  "weightKg": 3.44,
+  "price": {
+    "eur": 46.9,
+    "source": "web",
+    "note": "UVP k-m.de 12/2026"
+  },
+  "specs": {
+    "minHeight": 870,
+    "maxHeight": 1575,
+    "loadKg": null,
+    "flange": "3/8″"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "ref": "K&M, Produktseite 26010-300-55, Technische Daten",
+      "url": "https://www.k-m.de/solostative/260-1-mikrofonstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_260_1.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe und Sockeldurchmesser nach Datenblatt, Rohrdurchmesser und Sockelhöhe angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 705,
+      "zero": 870
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}
