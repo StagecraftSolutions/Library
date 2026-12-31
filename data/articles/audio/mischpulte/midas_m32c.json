@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 3.5,
   "io": {
     "front": [
       {"type": "usba", "count": 1, "label": "USB"},

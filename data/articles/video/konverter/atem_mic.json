@@ -17,7 +17,7 @@
   "mount": {
     "fits": ["tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 0.85,
   "price": {
     "eur": 419
   },

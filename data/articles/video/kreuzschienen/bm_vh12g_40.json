@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 5.6,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "LCD"},

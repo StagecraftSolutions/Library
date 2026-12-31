@@ -18,7 +18,7 @@
   "mount": {
     "fits": ["kit-shure","tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 0.82,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},

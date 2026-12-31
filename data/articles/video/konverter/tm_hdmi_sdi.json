@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["bmd-urs","tray19","desk"]
   },
-  "weightKg": null,
+  "weightKg": 0.59,
   "price": {
     "eur": 655
   },

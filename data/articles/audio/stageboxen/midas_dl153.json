@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 6.7,
   "io": {
     "front": [
       {"type": "xlrf", "count": 8, "label": "Mic In"},
