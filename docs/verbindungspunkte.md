@@ -46,5 +46,6 @@ dort genannten Bedingungen und ersetzt keinen Nachweis.
 ## Vorlagen
 
 `data/templates/<id>.json` beschreibt einen ganzen Aufbau: `parts` mit `article`, `pos` (mm) und `rot` (Quaternion
-x, y, z, w), dazu `open` für Teile ohne passenden Artikel. y 0 ist der Boden, z zeigt zum Publikum, die Mitte der Steher
+x, y, z, w), dazu `open` für ausziehbare Teile zwischen zwei Punkten: `from` und `to` sind die Mitten der gegriffenen Rohre,
+`length` ihr Abstand, `article` der passende Artikel (fehlt, wenn es keinen gibt). y 0 ist der Boden, z zeigt zum Publikum, die Mitte der Steher
 liegt bei x 0, z 0. In der API: `templates.json`. Eine Vorlage zeigt die Anordnung und sagt nichts über die Standsicherheit.

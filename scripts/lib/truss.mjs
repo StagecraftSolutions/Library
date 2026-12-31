@@ -86,29 +86,44 @@ const PARTS = {
     return M;
   },
   Spindelfuß(a, M) {   // y 0 = Boden, gezeichnet ganz eingefahren
+    if (a.specs.system === 'truss-hofkon-290-4') return trusspole(a, M);
     const top = a.dock[0].origin[1], H = 120, c = [[-H, -H], [H, -H], [H, H], [-H, H]], id = a.motion[0].id;
     M.box('steel', -75, 0, -75, 75, 8, 75); tube(M, 'steel', [0, 8, 0], [0, 500, 0], 19); 
     M.part(id); tube(M, 'steel', [-80, 40, 0], [80, 40, 0], 9, { n: 12 }); tube(M, 'steel', [0, 28, 0], [0, 56, 0], 28); tube(M, 'alu', [0, 56, 0], [0, 110, 0], 25);
     c.forEach(([x, z], i) => { const n = c[(i + 1) % 4]; tube(M, 'alu', [0, 85, 0], [x, top - 140, z], 25); ball(M, 'alu', [x, top - 140, z], 25); tube(M, 'alu', [x, top - 140, z], [x, top - 50, z], 25); tube(M, 'aluDark', [x, top - 50, z], [x, top, z], 25, { ri: 19 }); tube(M, 'alu', [x, top - 75, z], [n[0], top - 75, n[1]], 10, { n: 10 }); });
     return M;
   },
-  Unterlage(a, M) {   // Holzplatte mit runder Ausfräsung oben
+  Unterlage(a, M) {   // Holzplatte, mit recess und recessDepth rund ausgefräst
     const { w, h, d } = a.dimensions, { recess: r, recessDepth: t } = a.specs, n = 32, R = r / 2, at = (q, i, y) => { const v = i / n * 2 * Math.PI; return [q * Math.cos(v), y, q * Math.sin(v)]; };
+    if (!r) { M.box('birch', -w / 2, 0, -d / 2, w / 2, h, d / 2); return M; }
     M.box('birch', -w / 2, 0, -d / 2, w / 2, h - t, d / 2);
     const edge = i => { const v = i / n * 2 * Math.PI, k = 1 / Math.max(Math.abs(Math.cos(v)), Math.abs(Math.sin(v))); return [w / 2 * k * Math.cos(v), h, d / 2 * k * Math.sin(v)]; }, low = p => [p[0], h - t, p[2]];
     for (let i = 0; i < n; i++) { M.quad('film', at(R, i, h), edge(i), edge(i + 1), at(R, i + 1, h)); M.quad('birch', at(R, i, h - t), at(R, i, h), at(R, i + 1, h), at(R, i + 1, h - t)); M.quad('birch', low(edge(i)), edge(i), edge(i + 1), low(edge(i + 1))); M.tri('birch', [0, h - t + .05, 0], at(R, i + 1, h - t + .05), at(R, i, h - t + .05)); }
     return M;
   },
   Schelle(a, M) {   // zwei Schellen übereinander, die obere um 90° gedreht; Breite 50, Öffnung für Rohr 48–51
-    const D = a.clamps[1].origin[1], one = (y, s, w) => {
-      const P = (u, v, k) => w ? [k, y + v * s, u] : [u, y + v * s, k], bar = (u0, v0, u1, v1, r, m = 'aluDark', k0 = 0, k1 = 0) => tube(M, m, P(u0, v0, k0), P(u1, v1, k1), r, { n: 14 });
-      tube(M, 'aluDark', P(0, 0, -25), P(0, 0, 25), 37, { ri: 25.5 }); tube(M, 'aluDark', P(-37.5, -15, -25), P(-37.5, -15, 25), 11.5, { n: 14 }); tube(M, 'aluDark', P(37.5, -15, -25), P(37.5, -15, 25), 11.5, { n: 14 });
-      tube(M, 'aluDark', P(47, 25, -25), P(47, 25, 25), 12, { n: 14 }); bar(39, -10, 39, 50, 6, 'steel'); bar(39, 38, 39, 45, 11, 'steel'); bar(26, 55.2, 52, 55.2, 6, 'steel');
+    const D = a.clamps[1].origin[1], E = (a.dimensions.h - D) / 2, X = a.dimensions.w - 61, dark = a.specs.finish === 'schwarz', body = dark ? 'black' : 'aluDark', bolt = dark ? 'black' : 'steel', one = (y, s, w) => {
+      const P = (u, v, k) => w ? [k, y + v * s, u] : [u, y + v * s, k], bar = (u0, v0, u1, v1, r, m = body, k0 = 0, k1 = 0) => tube(M, m, P(u0, v0, k0), P(u1, v1, k1), r, { n: 14 });
+      tube(M, body, P(0, 0, -25), P(0, 0, 25), 37, { ri: 25.5 }); tube(M, body, P(-37.5, -15, -25), P(-37.5, -15, 25), 11.5, { n: 14 }); tube(M, body, P(37.5, -15, -25), P(37.5, -15, 25), 11.5, { n: 14 });
+      tube(M, body, P(X, 25, -25), P(X, 25, 25), 12, { n: 14 }); bar(39, -10, 39, E - 11, 6, bolt); bar(39, E - 23, 39, E - 16, 11, bolt); bar(26, E - 6, 52, E - 6, 6, bolt);
     };
-    one(0, -1, 0); one(D, 1, 1); tube(M, 'aluDark', [0, 30, 0], [0, D - 30, 0], 25);
+    one(0, -1, 0); one(D, 1, 1); tube(M, body, [0, 30, 0], [0, D - 30, 0], 25);
     return M;
   },
 };
+// Fußplatte für vier Konushülsen mit Rohr für eine Gerüstspindel; Maße aus der Zeichnung des Herstellers
+function trusspole(a, M) {
+  const id = a.motion[0].id, top = a.dock[0].origin[1], y = top - 166, W = 152.5, q = Math.SQRT1_2, H = 120;
+  M.box('steel', -75, 0, -75, 75, 8, 75); tube(M, 'steel', [0, 8, 0], [0, a.specs.spindle, 0], 19);
+  M.part(id); tube(M, 'steel', [0, y - 28, 0], [0, y, 0], 28); tube(M, 'steel', [-80, y - 16, 0], [80, y - 16, 0], 9, { n: 12 });
+  tube(M, 'alu', [0, y, 0], [0, y + 140, 0], 25, { ri: 22 }); M.box('alu', -W, y + 110, -W, W, y + 116, W);
+  for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const p = (r, t, h) => [x * q * r + z * q * t, h, z * q * r - x * q * t], c = (h, t) => [p(24, t, h), p(208, t, h)], [A, B] = c(y + 30, -2), [C, E] = c(y + 110, -2), [F, G] = c(y + 30, 2), [I, J] = c(y + 110, 2);
+    M.quad('alu', A, B, E, C); M.quad('alu', G, F, I, J); M.quad('alu', B, G, J, E); M.quad('alu', F, G, B, A);
+    tube(M, 'aluDark', [x * H, y + 116, z * H], [x * H, top, z * H], 25, { ri: 15 });
+  }
+  return M;
+}
 // ---------- Podestzubehör: Ursprung Mitte unten; Geländer y 0 = Oberkante Podest, Treppe y 0 = Boden und z 0 = Bühnenkante ----------
 export function stageExtra(a, M) {
   const s = a.specs, gt = s.system === 'GT Stage Deck', m = gt ? 'black' : 'steel', bar = (p, q, r, n = 14) => tube(M, m, p, q, r, { n });

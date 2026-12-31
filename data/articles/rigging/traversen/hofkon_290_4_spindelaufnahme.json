@@ -1,10 +1,13 @@
 {
   "$schema": "../../../../schema/article.schema.json",
   "id": "hofkon_290_4_spindelaufnahme",
-  "name": "Spindelaufnahme für HOFKON 290-4 (Platzhalter)",
+  "name": "HOF Trusspole für HOFKON 290-4 (Spindelaufnahme)",
   "category": "rigging/traversen",
   "kind": "truss",
-  "description": "Höhenverstellbarer Fuß mit 50 cm Gerüstspindel unter einer stehenden Traverse HOFKON 290-4.",
+  "manufacturer": "H.O.F. Alutec",
+  "partNumber": "H122905TPECO",
+  "description": "Fußplatte unter einer stehenden Traverse HOFKON 290-4 mit Rohr für eine Layher-Gerüstspindel. Die Spindel gehört nicht zum Lieferumfang.",
+  "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/towersysteme-ground-support/hofkon-290400-tower/2239/trusspole-fuer-290-4",
   "dimensions": {
     "w": null,
     "h": null,
@@ -20,20 +23,30 @@
   "specs": {
     "system": "truss-hofkon-290-4",
     "form": "Spindelfuß",
-    "lengthMin": null,
-    "lengthMax": null,
     "spindle": 500
   },
+  "sources": [
+    {
+      "for": ["partNumber","description"],
+      "ref": "Herstellerseite Trusspole für 290-4",
+      "url": "https://shop.h-of.de/de/veranstaltungstechnik/traversensysteme/towersysteme-ground-support/hofkon-290400-tower/2239/trusspole-fuer-290-4"
+    },
+    {
+      "for": ["model"],
+      "ref": "H.O.F. Alutec, Zeichnung Trusspole Eco HOFKON 290-4",
+      "url": "https://shop.h-of.de/media/pdf/12/aa/85/Trusspole-Eco.pdf"
+    }
+  ],
   "media": {
     "image": null,
     "model": {
       "file": "hofkon_290_4_spindelaufnahme.glb",
       "schematic": true,
-      "note": "Platzhalter: Form und Höhe an ein ähnliches Bauteil angelehnt, Maße nicht belegt."
+      "note": "Eigenes Modell nach der Zeichnung des Herstellers, mit 50 cm Spindel gezeichnet. Fußplatte und Mutter der Spindel sind angenommen."
     }
   },
   "motion": [
-    {"id": "oberteil", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 350}
+    {"id": "oberteil", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 144}
   ],
   "dock": [
     {
@@ -41,15 +54,14 @@
       "system": "truss-hofkon-290-4",
       "gender": "f",
       "part": "oberteil",
-      "origin": [0,350,0],
+      "origin": [0,222,0],
       "axis": [0,1,0],
       "up": [0,0,1],
       "turns": 4
     }
   ],
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Beim Hersteller war kein einzelnes Bauteil mit Maßen zu finden. Höhe 350 bis 700 mm ist angenommen."
+  "notes": "Der Hersteller nennt 305 × 305 × 130 mm, seine Zeichnung zeigt mit dem Rohr nach unten etwa 166 mm Höhe. Seine Berechnung geht bis 200 mm Ausspindelung."
 }

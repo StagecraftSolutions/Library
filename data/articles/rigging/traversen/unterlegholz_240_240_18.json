@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "unterlegholz_240_240_18",
+  "name": "Unterlegholz 240 × 240 × 18 mm für Layher-Spindel",
+  "category": "rigging/traversen",
+  "kind": "truss",
+  "description": "Unterlegplatte aus Holz für die Fußplatte einer Gerüstspindel.",
+  "dimensions": {
+    "w": 240,
+    "h": 18,
+    "d": 240
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Unterlage"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "unterlegholz_240_240_18.glb",
+      "note": "Eigenes Modell als glatte Platte, eine mögliche Ausfräsung fehlt."
+    }
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Maße nach Angabe eines Anwenders, Hersteller nicht bekannt."
+}

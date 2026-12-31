@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "globaltruss_8231_b",
+  "name": "Global Truss Doppelschelle 8231-B, 500 kg, schwarz",
+  "category": "rigging/halterungen",
+  "kind": "truss",
+  "manufacturer": "Global Truss",
+  "partNumber": "8231-B",
+  "description": "Zwei drehbar verbundene Schellen für Rohr Ø 48–51 mm, zum Beispiel um zwei Traversen aufeinander zu befestigen.",
+  "url": "https://globaltruss.de/Swivel-Coupler-48-51-50-500kg-stage-black/8231-B",
+  "dimensions": {
+    "w": 110,
+    "h": 188,
+    "d": 110
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 1.03,
+  "specs": {
+    "form": "Schelle",
+    "clampRange": "48–51 mm",
+    "material": "Aluminium 6061 T6",
+    "finish": "schwarz",
+    "loadKg": 500
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","clampRange","material","finish","specs.loadKg"],
+      "ref": "Global Truss Datenblatt 8231 / 8231-B",
+      "url": "https://globaltruss.de/NetiMedia/download?mediaId=dd2a721e67f44b8395a3d45db565e3eb"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "Herstellerseite 8231-B, Versanddaten",
+      "url": "https://globaltruss.de/Swivel-Coupler-48-51-50-500kg-stage-black/8231-B"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "globaltruss_8231_b.glb",
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße laut Datenblatt mit um 90° gedrehter oberer Schelle, Abstand der Rohrmitten (80 mm) aus der Zeichnung."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "tube-50", "origin": [0,80,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

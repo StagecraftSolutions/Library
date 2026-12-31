@@ -572,7 +572,7 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
       if (!vec(p.pos, 3)) e(`parts[${i}].pos muss [x, y, z] in mm sein`);
       if (!vec(p.rot, 4) || Math.abs(Math.hypot(...p.rot) - 1) > .001) e(`parts[${i}].rot muss ein Quaternion [x, y, z, w] der Länge 1 sein`);
     });
-    (t.open || []).forEach((o, i) => { if (typeof o.name !== 'string' || !vec(o.from, 3) || !vec(o.to, 3)) e(`open[${i}] braucht name, from und to`); });
+    (t.open || []).forEach((o, i) => { if (typeof o.name !== 'string' || !vec(o.from, 3) || !vec(o.to, 3)) e(`open[${i}] braucht name, from und to`); if (o.article !== undefined && !ids.has(o.article)) e(`open[${i}].article "${o.article}" gibt es nicht`); });
   }
   return errs;
 }
