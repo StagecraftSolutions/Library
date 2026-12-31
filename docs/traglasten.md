@@ -16,6 +16,7 @@ Nachweis: Wind, Schrägzug, Schwingungen und Sicherungsseile sind nicht enthalte
 | `at` | ids aus `dock`, `clamps` oder `hang`. Die Last gilt für die **Summe** an allen genannten Punkten |
 | `use` | `top` Last steht oben drauf, `hang` Last hängt darunter (Haltekraft), `any` beides. Eine andere Richtung ist nicht belegt |
 | `kg` | größte Last. `null` heißt offen: Es ist kein Wert bekannt, nicht dass das Teil beliebig viel trägt |
+| `held` | gilt, sobald das Teil selbst an so vielen Punkten hängt (ab 2). Dann ersetzt der Eintrag den ohne `held` |
 | `overPeopleKg` | kleinere Last über Personen (BGV C1), wenn der Hersteller sie nennt |
 | `minKg` | Mindestlast |
 | `curve` | Last nach Höhe (`height`), Ausladung (`reach`) oder Stellung eines Gelenks (`joint`) |
@@ -40,7 +41,8 @@ Beispiel Manfrotto 126BSU: `kg` 40, Punkt `[3330, 3]`. Ein Lautsprecher mit 17 k
 
 `points` sind Paare `[bis, kg]`, aufsteigend. „bis“ ist die Stellung des Gelenks samt `zero`, also wie am Regler angezeigt. Es gilt der
 erste Punkt, dessen „bis“ nicht überschritten ist. Die Last darf dabei auch wieder steigen. Beispiel Flugrahmen DRK-208: Loch 1 bis 4
-430 kg, 5 bis 14 680 kg, 15 bis 21 450 kg, 22 bis 26 260 kg.
+430 kg, 5 bis 14 680 kg, 15 bis 21 450 kg, 22 bis 26 260 kg. Das gilt für einen Lastbügel. Mit zweien sind es 260 kg, als eigener
+Eintrag mit `held` 2.
 
 ## Kette der Lasten
 
@@ -61,7 +63,8 @@ schwächste Teil. Fehlt ein Gewicht oder eine Traglast, ist das Ergebnis offen u
 
 - **Traglast unbekannt:** VB-2X6, SA-VIOX205, Adapter M12 auf 35 mm, Global Truss 472, SLSTV28M10, Gravity-Adapter, K&M 19683, 26700 und 26736,
   Manfrotto 013, Mini-TV-Zapfen, Half Coupler mit TV-Zapfen, Ringöse M12. Alle stehen mit `kg` `null` in den Artikeln.
-- **Gewicht unbekannt:** `offen` in der Library zeigt es je Artikel, vor allem VB-2X6, Haken, Schellen, Zapfen und Steelflex 1 m.
+- **Gewicht unbekannt:** `offen` in der Library zeigt es je Artikel, vor allem VB-2X6, Haken, Schellen, Zapfen, Steelflex 1 m, O-Ring A16 und der
+  Lastbügel zum DRK-208.
 - **Schwerpunkt** der Lautsprecher VIO L208, X205 und X206: steht nicht in den Handbüchern, deshalb gibt es noch kein Feld.
 - **Fangseile:** eigene Artikel mit Länge, zulässigem Gerätegewicht und Fallweg. Das ist keine Dauerlast und gehört nicht in `loads`.
   Dazu eigene Sicherungspunkte an Geräten, damit ein Fangseil nicht am Tragpunkt landet.

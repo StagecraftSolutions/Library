@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit d195c70) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit a7bfc56) – nicht von Hand ändern.
 // case3d(THREE, body, optionen) baut ein ProCase-Gehäuse; body = rackmanufaktur.extra.body des Artikels.
 /* ---------- CASE3D: ProCase-Gehäuse in 3D (der Block wird von der Library übernommen, scripts/sync-renderer.mjs) ----------
    case3d(THREE, body, o) → THREE.Group. body = Maße aus der Library (Artikel: rackmanufaktur.extra.body).

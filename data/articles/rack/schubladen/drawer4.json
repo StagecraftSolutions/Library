@@ -6,8 +6,8 @@
   "kind": "drawer",
   "manufacturer": "Adam Hall",
   "partNumber": "Adam Hall 87404",
-  "description": "392 mm Außentiefe, Innentiefe 373 mm, 25 kg Traglast.",
-  "url": "https://www.adamhall.com/shop/en/19-rack-drawers",
+  "description": "392 mm Außentiefe, innen 401 × 163 × 373 mm, 25 kg, Vollauszug, abschließbar. Das Gehäuse ist ein umgedrehtes U, unten und hinten offen. Die Wanne hängt darin frei in Kugelauszügen. Innenhöhe geschätzt.",
+  "url": "https://www.adamhall.com/shop/en/19-rack-drawers/rack-drawer-04-87404",
   "rack": {
     "mount": "rack",
     "units": 4,
@@ -16,7 +16,7 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 9.3,
   "price": {
     "eur": 85,
     "source": "web",
@@ -24,10 +24,17 @@
   },
   "specs": {
     "innerHeight": null,
-    "innerDepth": null,
+    "innerDepth": 373,
     "lock": null,
-    "loadKg": null
+    "loadKg": 25
   },
+  "sources": [
+    {
+      "for": ["weightKg","specs.innerHeight","specs.innerDepth","specs.loadKg"],
+      "ref": "Adam Hall, Produktseite 87404",
+      "url": "https://www.adamhall.com/shop/en/19-rack-drawers/rack-drawer-04-87404"
+    }
+  ],
   "media": {
     "image": null,
     "front": null,
@@ -41,8 +48,8 @@
       "origin": [0,0,0],
       "axis": [0,0,1],
       "min": 0,
-      "max": 367,
-      "note": "Weg aus der Innentiefe abgeleitet"
+      "max": 377,
+      "note": "Vollauszug laut Hersteller. Der Weg entspricht der Kastentiefe, damit liegt die Wanne ganz vor dem Gehäuse; das genaue Maß nennt der Hersteller nicht."
     }
   ],
   "rackmanufaktur": {

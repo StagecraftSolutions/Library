@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dr_ah2a",
+  "name": "Rackschublade 2 HE Alu, Vollauszug, abschließbar, 392 mm",
+  "category": "rack/schubladen",
+  "kind": "drawer",
+  "manufacturer": "Adam Hall",
+  "partNumber": "Adam Hall 87402 A",
+  "description": "392 mm Außentiefe, innen 401 × 74 × 373 mm, 25 kg, Aluminium, Vollauszug, abschließbar. Das Gehäuse ist ein umgedrehtes U, unten und hinten offen. Die Wanne hängt darin frei in Kugelauszügen.",
+  "url": "https://www.adamhall.com/shop/en/rack-drawer-02-alu-87402a",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 392
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 3,
+  "specs": {
+    "innerHeight": 74,
+    "innerDepth": 373,
+    "lock": null,
+    "loadKg": 25
+  },
+  "sources": [
+    {
+      "for": ["weightKg","specs.innerHeight","specs.innerDepth","specs.loadKg"],
+      "ref": "Adam Hall, Produktseite 87402 A",
+      "url": "https://www.adamhall.com/shop/en/rack-drawer-02-alu-87402a"
+    }
+  ],
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "motion": [
+    {
+      "id": "kasten",
+      "name": "Auszug",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,0,1],
+      "min": 0,
+      "max": 377,
+      "note": "Vollauszug laut Hersteller. Der Weg entspricht der Kastentiefe, damit liegt die Wanne ganz vor dem Gehäuse; das genaue Maß nennt der Hersteller nicht."
+    }
+  ],
+  "rackmanufaktur": {
+    "key": "art:dr_ah2a",
+    "order": 43
+  }
+}

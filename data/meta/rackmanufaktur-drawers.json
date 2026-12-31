@@ -16,7 +16,7 @@
     },
     "lock": true,
     "foam": true,
-    "info": "392 mm Außentiefe, Innentiefe 373 mm, 25 kg Traglast.",
+    "info": "392 mm Außentiefe, 25 kg Traglast. 2 bis 4 HE mit Vollauszug und Schloss, 1 HE (Eco) fährt zu drei Vierteln aus.",
     "url": "https://www.adamhall.com/shop/en/19-rack-drawers",
     "keys": {
       "1": "drawer1",
@@ -27,17 +27,17 @@
     "inner": {
       "1": [
         401,
-        35,
-        373
+        37,
+        377
       ],
       "2": [
         401,
-        75,
+        74,
         373
       ],
       "3": [
         401,
-        119,
+        120,
         373
       ],
       "4": [
@@ -45,6 +45,49 @@
         163,
         373
       ]
+    },
+    "body": "u",
+    "front": {
+      "1": "lip",
+      "2": "latch",
+      "3": "latch",
+      "4": "latch"
+    },
+    "travel": {
+      "1": 283,
+      "2": 377,
+      "3": 377,
+      "4": 377
+    }
+  },
+  "ah_2a": {
+    "n": "Adam Hall 87402 A Alu",
+    "short": "Alu",
+    "hes": [
+      2
+    ],
+    "depth": {
+      "2": 392
+    },
+    "lock": true,
+    "info": "Aluminium, 3 kg. 392 mm Außentiefe, innen 401 × 74 × 373 mm, 25 kg, Vollauszug, abschließbar.",
+    "url": "https://www.adamhall.com/shop/en/rack-drawer-02-alu-87402a",
+    "keys": {
+      "2": "dr_ah2a"
+    },
+    "inner": {
+      "2": [
+        401,
+        74,
+        373
+      ]
+    },
+    "body": "u",
+    "front": {
+      "2": "latch"
+    },
+    "travel": {
+      "2": 377
     }
   },
   "ah_2s": {
@@ -68,6 +111,13 @@
         74,
         200
       ]
+    },
+    "body": "u",
+    "front": {
+      "2": "latch"
+    },
+    "travel": {
+      "2": 204
     }
   },
   "thon_2s": {

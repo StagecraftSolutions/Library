@@ -1,4 +1,4 @@
-// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit d195c70) – nicht von Hand ändern.
+// Erzeugt von scripts/sync-renderer.mjs aus Rackmanufaktur (Commit a7bfc56) – nicht von Hand ändern.
 // Zeichnet maßstäbliche Front- und Rückansichten (Koordinaten in mm) als SVG.
 window.RackView = (() => {
 const HE = 44.45, W19 = 482.6, EAR = 16, CW = 18;

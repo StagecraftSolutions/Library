@@ -799,6 +799,7 @@
           "gender": { "enum": ["m", "f"], "description": "m = Konen fest am Teil, f = Hülsen; m an m passt nicht" },
           "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
           "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+          "along": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Richtung des Bügels, Bolzens oder Rings an der Auflage, Länge 1. Zwei Glieder passen ineinander, wenn sie quer zueinander stehen" },
           "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "up": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "turns": { "type": "integer", "minimum": 1, "description": "Anzahl gleichmäßig verteilter Drehlagen" }
@@ -865,6 +866,7 @@
         "properties": {
           "at": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id aus dock, clamps oder hang, an der die Last angreift" },
           "use": { "enum": ["top", "hang", "any"], "description": "top = Last steht oben drauf, hang = Last hängt darunter, any = beides" },
+          "held": { "type": "integer", "minimum": 2, "description": "gilt, sobald das Teil selbst an so vielen Punkten hängt; dann ersetzt der Eintrag den ohne held" },
           "kg": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "größte Last laut Hersteller, null = noch offen" },
           "overPeopleKg": { "type": "number", "exclusiveMinimum": 0, "description": "Traglast über Personen (BGV C1), falls der Hersteller sie nennt" },
           "minKg": { "type": "number", "exclusiveMinimum": 0, "description": "Mindestlast laut Hersteller" },

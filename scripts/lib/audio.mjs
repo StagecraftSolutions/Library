@@ -1,7 +1,7 @@
 // Halterungen für Lautsprecher, die Lautsprecher selbst stehen in speakers.mjs. Eigene, vereinfachte Formen nach den Hauptmaßen, keine Herstellerdateien und keine Logos.
 // Maße in mm, x nach rechts, y nach oben, z nach vorn (Abstrahlrichtung). Ursprung siehe docs/lautsprecher.md.
 import { SPEAKERS } from './speakers.mjs';
-import { cHook } from './adapter.mjs';
+import { cHook, loadBow, LOADBOW } from './adapter.mjs';
 
 const swap = ([a, b, c], along) => along === 'y' ? [a, c, b] : along === 'x' ? [c, b, a] : [a, b, c];
 // Körper mit Grundriss poly, ausgezogen von t0 bis t1. along y: Punkte [x, z], along x: Punkte [z, y], along z: Punkte [x, y]
@@ -66,7 +66,8 @@ function drk(a, M) {
   M.box('black', -2.5, 1.5, F + 25 - 646, 2.5, 71.5, F - 415); M.box('black', -2.5, 1.5, F - 325, 2.5, 71.5, F - 10);
   M.cyl('steel', 'x', [17, F - 401], -14, 26, 6); M.cyl('steel', 'x', [17, F - 401], 20, 38, 10);
   M.part('winkel'); for (const s of [-1, 1]) for (const [p, q, r] of [[275.5, 294, 6], [290, 302, 11]]) M.cyl('steel', 'x', [15, F], ...(s < 0 ? [-q, -p] : [p, q]), r);   // Steckbolzen vorn, daran hängt das erste Element
-  M.part('flugpunkt'); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], -17, 22, 7); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], 14, 22, 12);   // Bolzen im gewählten Loch
+  M.part('flugpunkt'); M.cyl('steel', 'x', [h, a.motion[0].origin[2]], -12, 12, 7.5);   // Bolzen im gewählten Loch
+  M.part('lastbuegel'); loadBow(M, h + LOADBOW.h, a.motion[0].origin[2]);   // Lastbügel im gewählten Loch, pendelt um seinen Bolzen
   return M;
 }
 export const AUDIO = {

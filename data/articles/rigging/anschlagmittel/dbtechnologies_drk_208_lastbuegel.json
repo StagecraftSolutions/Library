@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_drk_208_lastbuegel",
+  "name": "dBTechnologies Lastbügel zum DRK-208",
+  "shortName": "Lastbügel DRK-208",
+  "category": "rigging/anschlagmittel",
+  "kind": "adapter",
+  "manufacturer": "dBTechnologies",
+  "description": "Langer gerader Schäkel, silbern. Zwei liegen dem Flugrahmen DRK-208 bei („Load Adaptor“ in der Anleitung). Der Bolzen geht durch eines der 26 Löcher, im Bogen hängt der Schäkel zum Motor oder Steelflex. Am Flugrahmen ist einer schon gezeichnet, dieser hier ist der zweite für zwei Flugpunkte.",
+  "url": "https://www.dbtechnologies.com/us/products/accessories/installation/drk-208",
+  "dimensions": {
+    "w": 57,
+    "h": 85,
+    "d": 27
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schäkel",
+    "sideA": "Bolzen im Loch des DRK-208",
+    "sideB": "Bügel",
+    "finish": "silbern",
+    "loadKg": 680,
+    "loadNote": "Höchstwert der Anleitung mit einem Lastbügel in Loch 5 bis 14. Es gilt die kleinere Last des Flugrahmens."
+  },
+  "sources": [
+    {
+      "for": ["specs.loadKg","specs.loadNote","loads"],
+      "ref": "dBTechnologies, Anleitung DRK-208 Rev. 1.1 (FOT000096), S. 2 und 3",
+      "url": "https://www.dbtechnologies.com/docs/299/5131/DRK-208-manual.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_drk_208_lastbuegel.glb",
+      "note": "Eigenes, vereinfachtes Modell. Maße aus der Zeichnung in der Anleitung abgemessen, bezogen auf den Lochabstand 22 mm. Die Vorzugsseite („Reference Side“) ist nicht gezeichnet."
+    }
+  },
+  "hang": [
+    {"id": "buegel", "role": "up", "origin": [0,0,0], "along": [1,0,0]},
+    {"id": "bolzen", "role": "down", "origin": [0,-59,0]}
+  ],
+  "loads": [
+    {"at": ["bolzen"], "use": "hang", "kg": 680}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

@@ -6,8 +6,8 @@
   "kind": "drawer",
   "manufacturer": "Adam Hall",
   "partNumber": "Adam Hall 87401 E",
-  "description": "392 mm Außentiefe, Innentiefe 373 mm, 25 kg Traglast.",
-  "url": "https://www.adamhall.com/shop/en/19-rack-drawers",
+  "description": "392 mm Außentiefe, innen 401 × 37 × 377 mm, 25 kg, 3/4-Auszug, ohne Schloss. Das Gehäuse ist ein umgedrehtes U, unten und hinten offen. Die Wanne hängt darin frei in Kugelauszügen.",
+  "url": "https://www.adamhall.com/shop/en/rack-drawer-01-eco-87401e",
   "rack": {
     "mount": "rack",
     "units": 1,
@@ -16,18 +16,25 @@
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 5.49,
   "price": {
     "eur": 68,
     "source": "web",
     "note": "Thomann über Geizhals"
   },
   "specs": {
-    "innerHeight": null,
-    "innerDepth": null,
+    "innerHeight": 37,
+    "innerDepth": 377,
     "lock": null,
-    "loadKg": null
+    "loadKg": 25
   },
+  "sources": [
+    {
+      "for": ["weightKg","specs.innerHeight","specs.innerDepth","specs.loadKg"],
+      "ref": "Adam Hall, Produktseite 87401 E",
+      "url": "https://www.adamhall.com/shop/en/rack-drawer-01-eco-87401e"
+    }
+  ],
   "media": {
     "image": null,
     "front": null,
@@ -41,8 +48,8 @@
       "origin": [0,0,0],
       "axis": [0,0,1],
       "min": 0,
-      "max": 367,
-      "note": "Weg aus der Innentiefe abgeleitet"
+      "max": 283,
+      "note": "3/4-Auszug laut Hersteller, Weg daraus gerechnet."
     }
   ],
   "rackmanufaktur": {

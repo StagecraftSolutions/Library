@@ -43,8 +43,9 @@ x nach rechts, y nach oben, z nach vorn in Abstrahlrichtung.
 | `thread-m10` | dasselbe Gewinde M10 am Topteil (`f`) mit Adapter oder TV-Zapfen (`m`) |
 | `thread-m20` | Subwoofer oder Bodenplatte (`f`) mit Distanzstange (`m`) |
 
-`hang` am Flugrahmen nennt Anschlagpunkte. `mitte` ist das gewählte Loch, voreingestellt nahe der Gehäusemitte, `hinten` das vorletzte. Welches
-Loch nötig ist, rechnet die Software des Herstellers aus.
+`hang` am Flugrahmen nennt Anschlagpunkte. `mitte` ist der Bogen des silbernen Lastbügels im gewählten Loch, voreingestellt nahe der Gehäusemitte.
+`loch_1` und `loch_26` sind die Löcher für zwei Motoren. Für den zweiten gibt es den Lastbügel als eigenen Artikel, der erste gehört zum Flugrahmen.
+Welches Loch nötig ist, rechnet die Software des Herstellers aus.
 
 ## Schwenkbügel VB-2X6
 
@@ -63,7 +64,8 @@ das steht als `turns` 24 am Andockpunkt `rohr` und braucht kein eigenes Gelenk.
 
 Aufnahme an drei Punkten wie im Handbuch (Rev. 1.1, S. 36 bis 38): vorn zwei Bolzen, um die das nächste Element kippt, hinten der Bügel mit den
 Winkeln 0 bis 10° in Schritten von 1°. In den Daten der L208 ist das die Bewegung `winkel` um die vordere Bolzenachse, der Verbindungspunkt `unten`
-hängt daran. Der Flugrahmen hat zwei Bewegungen: `flugpunkt` ist das Loch für den Schäkel im Raster von 22 mm (`label` Loch, 1 vorn, 26 hinten),
+hängt daran. Der Flugrahmen hat drei Bewegungen: `flugpunkt` ist das Loch im Raster von 22 mm (`label` Loch, 1 vorn, 26 hinten), daran `lastbuegel`, der um
+seinen Bolzen im Loch pendelt. Drehpunkt des Arrays ist also das Loch, nicht der Haken.
 `winkel` der Winkel zum ersten Element, 0 bis 4° (S. 46). Welche Neigung sich ergibt, rechnet Vision aus dem Schwerpunkt. Die Traglast hängt vom Loch
 ab ([traglasten.md](traglasten.md)), an zwei Motoren (`loch_1` und `loch_26`) sind es 260 kg. Was ein Aufbau wirklich tragen darf, prüft der
 dBTechnologies Composer.

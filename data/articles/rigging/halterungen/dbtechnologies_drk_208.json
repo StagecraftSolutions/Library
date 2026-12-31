@@ -7,11 +7,11 @@
   "kind": "speaker_mount",
   "manufacturer": "dBTechnologies",
   "partNumber": "DRK-208",
-  "description": "Flugrahmen für VIO L208: Querträger mit zwei Steckbolzen vorn, dahinter ein Ausleger mit 26 Löchern. Über das gewählte Loch stellt sich die Neigung des Arrays ein. Der Winkel zum ersten Element ist von 0 bis 4° steckbar.",
+  "description": "Flugrahmen für VIO L208: Querträger mit zwei Steckbolzen vorn, dahinter ein Ausleger mit 26 Löchern. Im gewählten Loch sitzt der Lastbügel, das Loch stellt die Neigung des Arrays ein. Der Winkel zum ersten Element ist von 0 bis 4° steckbar. Zwei Lastbügel liegen bei. Der Rahmen selbst ist 73 mm hoch, mit Lastbügel 119 mm.",
   "url": "https://www.dbtechnologies.com/us/products/vio-l/vio-l208",
   "dimensions": {
     "w": 604,
-    "h": 73,
+    "h": 119,
     "d": 646
   },
   "mount": {
@@ -44,13 +44,18 @@
       "for": ["weightKg"],
       "ref": "dBTechnologies, Produktseite DRK-208",
       "url": "https://www.dbtechnologies.com/us/products/accessories/installation/drk-208"
+    },
+    {
+      "for": ["hang","loads"],
+      "ref": "dBTechnologies, Anleitung DRK-208 Rev. 1.1 (FOT000096), S. 2 und 3",
+      "url": "https://www.dbtechnologies.com/docs/299/5131/DRK-208-manual.pdf"
     }
   ],
   "media": {
     "image": null,
     "model": {
       "file": "dbtechnologies_drk_208.glb",
-      "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung. Lochabstand und Lage der Bolzen abgemessen. Lage über dem Lautsprecher aus dem Bolzenabstand abgeleitet."
+      "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung. Lochabstand und Lage der Bolzen abgemessen. Lage über dem Lautsprecher aus dem Bolzenabstand abgeleitet. Lastbügel nach der Zeichnung in der Anleitung abgemessen, bezogen auf den Lochabstand 22 mm."
     }
   },
   "motion": [
@@ -66,6 +71,17 @@
       "zero": 167,
       "label": "Loch",
       "note": "26 Löcher im Abstand 22 mm, nach Maßzeichnung. Loch 1 ist vorn, Loch 26 hinten (Handbuch VIO L208 Rev. 1.1, S. 46). Das Loch bestimmt die Neigung des Arrays."
+    },
+    {
+      "id": "lastbuegel",
+      "name": "Lastbügel",
+      "type": "hinge",
+      "parent": "flugpunkt",
+      "origin": [0,48,-7],
+      "axis": [1,0,0],
+      "min": -60,
+      "max": 60,
+      "note": "Pendelt nach vorn und hinten um seinen Bolzen im Loch. Nach den Maßen der Zeichnung stößt er erst bei etwa 65° an."
     },
     {
       "id": "winkel",
@@ -91,10 +107,7 @@
     }
   ],
   "hang": [
-    {"id": "mitte", "role": "up", "part": "flugpunkt", "origin": [0,48,-7]},
-    {"id": "vorn_links", "role": "up", "origin": [-219,48,160]},
-    {"id": "vorn_rechts", "role": "up", "origin": [219,48,160]},
-    {"id": "hinten", "role": "up", "origin": [0,48,-403]},
+    {"id": "mitte", "role": "up", "part": "lastbuegel", "origin": [0,107,-7], "along": [1,0,0]},
     {"id": "loch_1", "role": "up", "origin": [0,48,125]},
     {"id": "loch_26", "role": "up", "origin": [0,48,-425]}
   ],
@@ -113,7 +126,14 @@
           [585,260]
         ]
       },
-      "note": "An einem Haken je nach Loch. An zwei Motoren (Loch 1 und 26) zusammen 260 kg"
+      "note": "Mit einem Lastbügel je nach Loch: 1 bis 4 430 kg, 5 bis 14 680 kg, 15 bis 21 450 kg, 22 bis 26 260 kg"
+    },
+    {
+      "at": ["unten"],
+      "use": "hang",
+      "held": 2,
+      "kg": 260,
+      "note": "Mit zwei Lastbügeln in Loch 1 und 26"
     }
   ],
   "status": {

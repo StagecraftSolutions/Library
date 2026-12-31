@@ -41,8 +41,8 @@
       "origin": [0,0,0],
       "axis": [0,0,1],
       "min": 0,
-      "max": 194,
-      "note": "Weg aus der Innentiefe abgeleitet"
+      "max": 204,
+      "note": "Vollauszug laut Hersteller. Der Weg entspricht der Kastentiefe, damit liegt die Wanne ganz vor dem Gehäuse; das genaue Maß nennt der Hersteller nicht."
     }
   ],
   "rackmanufaktur": {

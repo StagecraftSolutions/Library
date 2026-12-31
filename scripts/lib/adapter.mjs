@@ -54,7 +54,23 @@ const shackle = ([A, B, C, D, E, F, G, I]) => (a, M) => {
   const x0 = -E / 2 - D - 2; M.cyl('steel', 'x', [y1, 0], x0, x0 + I - B, B / 2, { n: 24 }); M.box('steel', x0 + I - B, y1 - B * .8, -B * .25, x0 + I, y1 + B * .8, B * .25); return M;
 };
 
+// Langer gerader Schäkel als Lastbügel des DRK-208: Ursprung = Auflage innen im Bogen, Lochmitte bei -59. Auch im Flugrahmen verwendet
+export const LOADBOW = { h: 59 };
+export const loadBow = (M, y0 = 0, z = 0) => {
+  const r = 6, X = 18.5, yc = y0 - (X - r), yb = y0 - LOADBOW.h, p = Array.from({ length: 13 }, (_, i) => [X * Math.cos(i * 15 * Math.PI / 180), yc + X * Math.sin(i * 15 * Math.PI / 180), z]);
+  for (let i = 0; i < 12; i++) M.rod('zinc', p[i], p[i + 1], r, 16); for (const q of p) M.ball('zinc', q, r, 12);
+  for (const s of [-1, 1]) { M.rod('zinc', [s * X, yc, z], [s * X, yb + 10, z], r, 16); M.cyl('zinc', 'x', [yb, z], s * X - r, s * X + r, 13.5, { n: 32 }); }
+  M.cyl('steel', 'x', [yb, z], -X - r - 2, X + r + 6, 7, { n: 24 }); M.cyl('steel', 'x', [yb, z], X + r, X + r + 6, 11, { n: 6 });
+};
+// Ovaler Ring in der x-y-Ebene: Ursprung = Auflage oben innen, die Last hängt unten innen
+const oval = (d, L, W, m) => (a, M) => {
+  const r = d / 2, R = W / 2 + r, s = L / 2 - W / 2, c = -L / 2, n = 12, p = [];
+  for (const [t, a0] of [[1, 0], [-1, 180]]) for (let i = 0; i <= n; i++) { const w = (a0 + i * 180 / n) * Math.PI / 180; p.push([R * Math.cos(w), c + t * s + R * Math.sin(w), 0]); }
+  p.forEach((q, i) => { M.rod(m, q, p[(i + 1) % p.length], r, 16); M.ball(m, q, r, 12); }); return M;
+};
+
 export const ADAPTER = {
+  dbtechnologies_drk_208_lastbuegel: (a, M) => { loadBow(M); return M; }, stairville_o_ring_a16: oval(16, 110, 60, 'black'),
   greenpin_g4161_1000: shackle([10, 11, 23, 10, 17, 37, 26, 54]), greenpin_g4161_2000: shackle([13.5, 16, 34, 13, 22, 51, 32, 73]), greenpin_g4161_3250: shackle([16, 19, 40, 16, 27, 64, 43, 89]),
   adamhall_sls36tv28: (a, M) => { spigot(M, 0, -80, 14, 'zinc'); M.cyl('zinc', 'y', [0, 0], 0, 10, 22.5, { n: 40 }); M.cyl('zinc', 'y', [0, 0], 10, 107, 17.5, { n: 36 }); M.cyl('zinc', 'y', [0, 0], 107, 110, 17.5, { r2: 15, n: 36 }); return M; },
   gravity_sf36m10m: (a, M) => { sleeve(M, -72, 10); screw(M, 0, 0, 10, 28, 5); return M; },
