@@ -29,7 +29,7 @@ ausschließlich von hier.
 | `schema/article.schema.json` | JSON-Schema – Editoren wie VS Code schlagen damit Felder vor und markieren Fehler |
 | `scripts/build.mjs` | prüft alle Artikel und erzeugt `public/api/v1/` |
 | `scripts/sync-renderer.mjs` | übernimmt den Zeichencode der Ansichten und Stecker aus Rackmanufaktur nach `public/assets/rackview.*` und den 3D-Code nach `public/assets/rack3d.js` |
-| `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile aus den Artikeldaten nach `data/media/` (`--check` prüft) |
+| `scripts/stage-models.mjs` | erzeugt die 3D-Modelle der Bühnenteile, Stative und Gelenkarme aus den Artikeldaten nach `data/media/` (`--check` prüft) |
 | `scripts/lib/cutout.mjs` | Einbauausschnitt der Steckverbinder (D-Norm oder eigener) und DXF-Erzeugung |
 | `scripts/look.mjs`, `look.json` | prüft das einheitliche Aussehen, siehe unten |
 | `public/index.html` | Katalogseite (ohne Build-Schritt, keine externen Quellen) |

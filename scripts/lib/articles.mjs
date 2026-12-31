@@ -18,17 +18,20 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
   media: ['image', 'front', 'rear', 'model'],
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
-  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'length', 'minRadius', 'note'],
+  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
   dock: ['id', 'system', 'gender', 'part', 'origin', 'axis', 'up', 'turns'],
   clamp: ['id', 'system', 'part', 'origin', 'along'],
   rail: ['id', 'system', 'from', 'to'],
+  hang: ['id', 'role', 'part', 'origin'],
+  strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
+  strandEnd: ['part', 'origin'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -75,6 +78,8 @@ export function canon(a) {
   if (Array.isArray(x.dock)) x.dock = x.dock.map(j => ordered(j, ORDER.dock));
   if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
+  if (Array.isArray(x.hang)) x.hang = x.hang.map(h => ordered(h, ORDER.hang));
+  if (Array.isArray(x.strands)) x.strands = x.strands.map(s => { const o = ordered(s, ORDER.strand); for (const k of ['from', 'to']) if (o[k]) o[k] = ordered(o[k], ORDER.strandEnd); return o; });
   if (x.price) x.price = ordered(x.price, ORDER.price);
   if (x.status) x.status = ordered(x.status, ORDER.status);
   if (x.inventory) x.inventory = ordered(x.inventory, ORDER.inventory);
@@ -333,6 +338,8 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (j.type === 'flex') { for (const k of ['length', 'minRadius']) if (!(j[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`); }
         else {
           if (!Number.isFinite(j.min) || !Number.isFinite(j.max) || j.min >= j.max || j.min > 0 || j.max < 0) e(`${p}: min und max nötig, min < max, und 0 (Lage im 3D-Modell) dazwischen`);
+          if (j.drive !== undefined && (typeof j.drive !== 'string' || j.type !== 'slide' || j.min !== 0)) e(`${p}.drive nur bei slide mit min 0`);
+          if (j.zero !== undefined && !Number.isFinite(j.zero)) e(`${p}.zero muss eine Zahl sein`);
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
         }
       });
@@ -354,6 +361,23 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         else if (Math.abs(j.axis.reduce((s, v, k) => s + v * j.up[k], 0)) > .001) e(`${p}: up muss senkrecht auf axis stehen`);
         if (!Number.isInteger(j.turns) || j.turns < 1) e(`${p}.turns muss eine ganze Zahl ab 1 sein`);
         if (j.gender !== undefined && !['m', 'f'].includes(j.gender)) e(`${p}.gender muss m oder f sein`);
+      });
+    }
+    for (const [f, order] of [['hang', ORDER.hang], ['strands', ORDER.strand]]) if (a[f] !== undefined) {   // Aufhängepunkte und Ketten (docs/hebezeuge.md)
+      if (!Array.isArray(a[f]) || !a[f].length) { e(`${f} muss eine Liste mit mindestens einem Eintrag sein`); continue; }
+      const point = (q, p) => {
+        if (!Array.isArray(q?.origin) || q.origin.length !== 3 || !q.origin.every(Number.isFinite)) e(`${p}.origin muss [x, y, z] in mm sein`);
+        if (q?.part !== undefined && !(Array.isArray(a.motion) && a.motion.some(j => j.id === q.part))) e(`${p}.part "${q.part}" gibt es nicht in motion`);
+      };
+      a[f].forEach((q, i) => {
+        const p = `${f}[${i}]`;
+        for (const k of Object.keys(q)) if (!order.includes(k)) e(`${p}.${k} ist unbekannt (${order.join(', ')})`);
+        str(q.id, `${p}.id`, true);
+        if (a[f].findIndex(z => z.id === q.id) !== i) e(`${p}.id "${q.id}" gibt es doppelt`);
+        if (f === 'hang') { if (!['up', 'down'].includes(q.role)) e(`${p}.role muss up oder down sein`); point(q, p); return; }
+        if (q.kind !== 'chain') e(`${p}.kind muss chain sein`);
+        for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
+        for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }
       });
     }
     if (a.media !== undefined) {

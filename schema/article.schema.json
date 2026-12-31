@@ -12,6 +12,15 @@
     "kind"
   ],
   "$defs": {
+    "strandEnd": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin"],
+      "properties": {
+        "part": { "type": "string", "description": "Bewegliches Teil (id aus motion)" },
+        "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+      }
+    },
     "price": {
       "type": "object",
       "additionalProperties": false,
@@ -717,6 +726,8 @@
           "min": { "type": "number", "maximum": 0 },
           "max": { "type": "number", "minimum": 0 },
           "step": { "type": "number", "exclusiveMinimum": 0 },
+          "drive": { "type": "string", "description": "Gelenke mit gleichem Antrieb fahren gemeinsam, jedes anteilig zu seinem max; der Regler zeigt die Summe" },
+          "zero": { "type": "number", "description": "angezeigter Wert in der gezeichneten Lage, z. B. Höhe 900" },
           "length": { "type": "number", "exclusiveMinimum": 0 },
           "minRadius": { "type": "number", "exclusiveMinimum": 0 },
           "note": { "type": "string" }
@@ -773,6 +784,41 @@
           "system": { "type": "string", "description": "Schlüssel aus data/meta/mount-systems.json, z. B. tube-50" },
           "from": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
           "to": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
+    "hang": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Aufhängepunkte in mm: hängende Teile übernehmen nur die Position, nicht die Drehung (docs/hebezeuge.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "origin"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "enum": ["up", "down"], "description": "up = daran wird das Teil aufgehängt, down = daran hängt die Last" },
+          "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem der Punkt mitfährt" },
+          "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } }
+        }
+      }
+    },
+    "strands": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ketten zwischen zwei Punkten. Sie stehen nicht im 3D-Modell, die Ansicht zeichnet sie in der aktuellen Länge (docs/hebezeuge.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "d", "pitch", "length", "from", "to"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["chain"] },
+          "d": { "type": "number", "exclusiveMinimum": 0, "description": "Drahtstärke der Kettenglieder" },
+          "pitch": { "type": "number", "exclusiveMinimum": 0, "description": "Teilung: Abstand der Kettenglieder" },
+          "length": { "type": "number", "exclusiveMinimum": 0, "description": "ganze Kettenlänge" },
+          "from": { "$ref": "#/$defs/strandEnd" },
+          "to": { "$ref": "#/$defs/strandEnd" }
         }
       }
     },

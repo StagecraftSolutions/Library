@@ -653,7 +653,7 @@ dd.open{color:var(--faint)!important;font-style:italic}
 <dialog id="dlg" aria-labelledby="dlg-title"><div id="dlg-body"></div></dialog>
 <script src="assets/rackview.js?v=2"></script>
 <script src="assets/light3d.js?v=1"></script>
-<script src="assets/model3d.js?v=6"></script>
+<script src="assets/model3d.js?v=8"></script>
 <script src="assets/device3d.js?v=4"></script>
 <script src="assets/caseview.js?v=2"></script>
 <script>
@@ -1021,7 +1021,7 @@ async function loadModel(a) {
   const box = document.getElementById('m3d'), m = a.media?.model, alive = () => S.id === a.id && document.getElementById('m3d') === box;
   try {
     let v;
-    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion });
+    if (a.model3d === 'file') v = await window.Model3D.mount(box, { url: mediaSrc(m), format: m.format, up: m.up, motion: a.motion, strands: a.strands });
     else {
       const key = a.model3d === 'connector' ? a.rackmanufaktur.key.slice(4) : null;
       const [view, parts, cons, rp] = await Promise.all([a.view && getView(a.id), ['box', 'part'].includes(a.model3d) ? null : partsData ??= rmJSON('wiring').then(w => w.models3d, e => { partsData = null; throw e; }), key && (conData ??= await rmJSON('connectors')), a.part3d && (rackParts ??= await rmJSON('parts'))]);
@@ -1029,11 +1029,19 @@ async function loadModel(a) {
     }
     if (!v || !alive()) return;
     m3d = v;
-    if (v.move) for (const j of a.motion.filter(j => ['slide', 'hinge'].includes(j.type))) {   // ein Regler je Gelenk
-      const l = document.createElement('label'), at = v.start?.[j.id] ?? 0, unit = j.type === 'hinge' ? '°' : ' mm';
-      l.className = 'light3d'; l.innerHTML = `${esc(j.name)} <input type="range" data-joint="${esc(j.id)}" min="${j.min}" max="${j.max}" step="${j.step || 1}" value="${at}"> <output>${nf(at)}${unit}</output>`;
-      l.querySelector('input').oninput = e => { v.move(j.id, +e.target.value); l.querySelector('output').textContent = nf(+e.target.value) + unit; };
-      document.querySelector('#m3d + .m3dbar .light3d').before(l);
+    if (v.move) for (const j of a.motion) {   // Regler je Gelenk; Kugelgelenk und Schwanenhals: Winkel und Richtung
+      const set = j.drive ? a.motion.filter(q => q.drive === j.drive) : [j]; if (set[0] !== j) continue;   // gemeinsamer Antrieb: ein Regler
+      const two = j.type === 'ball' || j.type === 'flex', at = v.start?.[j.id] ?? 0, val = [0, 0], unit = j.type === 'slide' ? ' mm' : '°', zero = j.zero || 0;
+      const max = set.reduce((n, q) => n + q.max, 0), bend = j.type === 'flex' ? Math.min(180, Math.round(j.length / j.minRadius * 180 / Math.PI)) : j.max;
+      for (const [i, [name, lo, hi]] of (two ? [[j.name, 0, bend], [j.name + ', Richtung', 0, 360]] : [[j.name, j.min + zero, max + zero]]).entries()) {
+        const l = document.createElement('label'), now = two ? 0 : at + zero;
+        l.className = 'light3d'; l.innerHTML = `${esc(name)} <input type="range" data-joint="${esc(j.id)}" min="${lo}" max="${hi}" step="${two ? 1 : j.step || 1}" value="${now}"> <output>${nf(now)}${unit}</output>`;
+        l.querySelector('input').oninput = e => {
+          const n = +e.target.value; l.querySelector('output').textContent = nf(n) + unit;
+          if (two) { val[i] = n; v.move(j.id, [...val]); } else for (const q of set) v.move(q.id, set.length > 1 ? (n - zero) * q.max / max : n - zero);
+        };
+        document.querySelector('#m3d + .m3dbar > .light3d:has([data-light3d])').before(l);
+      }
     }
     if (v.toggle) {
       const b = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: v.toggle.label });

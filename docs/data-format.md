@@ -53,6 +53,7 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `media.model.schematic` | `true`, wenn die Form ohne belegte Maße gebaut ist. Die Seite zeigt dann „schematisch“ und keine Maße |
 | `motion` | Bewegliche Teile mit Achse und Grenzen, siehe [bewegung.md](bewegung.md) |
 | `dock`, `rails`, `clamps` | Verbindungspunkte, Gurtrohre und Klammern von Traversen und Zubehör, siehe [verbindungspunkte.md](verbindungspunkte.md) |
+| `hang`, `strands` | Aufhängepunkte und Ketten von Kettenzügen, siehe [hebezeuge.md](hebezeuge.md) |
 | `sources` | Quellen der technischen Werte: `[{ "for": ["specs.loadKnM2"], "ref": "Dokument, Seite", "url": "https://…" }]`. **Pflicht** für Eigenschaften mit `"safety": true` in `kinds.json` (Traglasten, Grenzhöhe der Aussteifung) – ohne Quelle bricht die Prüfung ab |
 | `area` | Einsatzbereich (Geräte): Audio, Video, Licht, Netzwerk, Funk, Strom, Rigging |
 | `group` | Gruppe wie in Rackmanufaktur, z. B. `Audio · Endstufen · d&b` |
