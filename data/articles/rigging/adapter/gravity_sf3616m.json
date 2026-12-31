@@ -1,0 +1,58 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gravity_sf3616m",
+  "name": "Gravity SF 3616 M",
+  "shortName": "SF 3616 M",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Gravity",
+  "partNumber": "GSF3616M",
+  "description": "Adapter: unten Hülse für Rohr 35 mm, oben Zapfen 16 mm (5/8″).",
+  "url": "https://www.adamhall.com/shop/en/stands-tripods/sf-3616-m-gsf3616m",
+  "dimensions": {
+    "w": null,
+    "h": 140,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stand35","tv16"]
+  },
+  "weightKg": 0.53,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Hülse 35 mm",
+    "sideB": "Zapfen 16 mm",
+    "length": 140,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Gravity / Adam Hall, Produktseite SF 3616 M",
+      "url": "https://www.adamhall.com/shop/en/stands-tripods/sf-3616-m-gsf3616m"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gravity_sf3616m.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge nach Hersteller, Durchmesser und Aufteilung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {"id": "oben", "system": "tv16", "gender": "m", "origin": [0,14,0], "axis": [0,1,0], "up": [0,0,1], "turns": 24}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

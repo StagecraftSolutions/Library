@@ -13,8 +13,8 @@ Programme dieselben Punkte nutzen, stehen sie einmal im Artikel. Maße in mm, x 
 |---|---|
 | `system` | Schlüssel aus `data/meta/mount-systems.json`. Nur gleiche Systeme passen zusammen |
 | `dock.origin`, `axis`, `up` | Mitte der Stoßfläche, Richtung aus dem Teil heraus, Drehlage. Zwei Punkte sitzen, wenn sie aufeinanderliegen und `axis` gegeneinander zeigt |
-| `dock.turns` | Zahl gleichmäßig verteilter Drehlagen (Vierpunkt 4) |
-| `dock.gender` | nur wenn festgelegt: `m` Konen fest am Teil, `f` Hülsen. `m` passt nicht an `m`. Zwischen zwei Hülsen gehören Konusverbinder |
+| `dock.turns` | Zahl gleichmäßig verteilter Drehlagen (Vierpunkt 4). 24 heißt rund: Die Verbindung bleibt auch verschränkt stufenlos drehbar |
+| `dock.gender` | nur wenn festgelegt: `m` Konen, Zapfen, Rohr oder Schraube, `f` Hülse, Bohrung oder Innengewinde. `m` passt nicht an `m`. Zwischen zwei Traversenhülsen gehören Konusverbinder |
 | `rails.from`, `to` | Rohr, auf dem eine Klammer an beliebiger Stelle sitzen darf. Die letzten 50 mm am Verbinder sind ausgenommen |
 | `rails.id` | `gurt…` Gurt mit Streben, `frei…` Gurt einer Würfelecke ohne Strebe |
 | `clamps.origin`, `along` | Mitte und Richtung des Rohrs, das die Klammer greift |
@@ -24,11 +24,28 @@ Hat ein Teil zwei Klammern auf eigenen Gelenken, wie die Eckaussteifungen mit ei
 zwei Rohre gespannt werden: Das Gelenk liegt quer zu Rohr und Aussteifung, deshalb müssen beide Gurtrohre in einer Ebene
 liegen. Die Winkel der Gelenke ergeben sich aus der Lage. Schlingen: siehe [anschlagmittel.md](anschlagmittel.md).
 
+## Zapfen, Rohre und Gewinde
+
+| `system` | `m` | `f` | `origin` |
+|---|---|---|---|
+| `stand35` | Rohr 35 mm | Hülse, Lautsprecherflansch | Rohrende |
+| `tv28` | TV-Zapfen 28 mm | Hülse 28 mm | Anschlag des Zapfens = Mund der Hülse |
+| `tv16` | Mini-TV-Zapfen 16 mm (5/8″) | Aufnahme 16 mm | wie `tv28` |
+| `thread-m10`, `thread-m12`, `thread-m20` | Schraube | Bohrung oder Innengewinde | Auflagefläche |
+
+Alle sind rund (`turns` 24) und passen nur `m` an `f`. Ein **Adapter** (Art `adapter`) ist ein normales Teil mit zwei
+Andockpunkten: unten zum Stativ, oben zum Gerät, y 0 = unterer Anschluss. Haken und Schellen haben das Rohr in `clamps` und die Schraube in
+`dock`. Ein Teil darf mehrere Punkte an derselben Stelle haben, etwa Hülse 28 mm und Zapfen 16 mm am Manfrotto 126BSU.
+Dann ist nur einer davon belegt.
+
+Welche Seite wohin passt, ist bei Adaptern aus Namen und Datenblatt abgeleitet. Vermutetes steht in `notes`.
+
 ## Ursprung
 
 - Gerade: Mitte, Länge entlang x. Ecken, T- und X-Stücke, Würfelecken: Schnittpunkt der Traversenachsen.
 - Bodenplatte, Spindelfuß, Unterlage: Mitte der Standfläche, y 0 ist der Boden.
-- Teile mit Klammern: erste Klammer.
+- Teile mit Klammern: erste Klammer. Ausnahme Gabellift: Boden, die Klammern sitzen auf den Gabeln.
+- Distanzstange: y 0 = Auflage am Gewinde M20.
 - Lautsprecher und Halterungen: siehe [lautsprecher.md](lautsprecher.md).
 - Geländer: Mitte unten, y 0 ist die Oberkante des Podests. Nivtec: Die Pfosten stehen im Abstand `length`, 75 mm ab Podestkante.
   Geländerbolzen und Adapter: Achse des Fußes, y 0 ebenso. Verbinder: Mitte zwischen den Pfosten. Treppe und Handlauf: y 0 ist der Boden, z 0 die Bühnenkante.

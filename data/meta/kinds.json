@@ -78,7 +78,19 @@
       { "k": "holePitch", "n": "Lochabstand", "u": "mm", "t": "num" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
-  "stand": { "n": "Stativ", "d": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative.", "dims": true,
+  "adapter": { "n": "Adapter und Haken", "d": "Adapter, Zapfen, Haken und Schellen zwischen zwei Teilen. Anschlüsse stehen in dock, gegriffene Rohre in clamps, Lastpunkte in hang.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Adapter", "Zapfen", "Haken", "Schelle", "Klemme", "Ringöse"] },
+      { "k": "sideA", "n": "Anschluss unten", "t": "text" },
+      { "k": "sideB", "n": "Anschluss oben", "t": "text" },
+      { "k": "clampRange", "n": "Klemmbereich", "t": "text" },
+      { "k": "length", "n": "Länge", "u": "mm", "t": "num" },
+      { "k": "material", "n": "Material", "t": "text" },
+      { "k": "finish", "n": "Ausführung", "t": "text" },
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true },
+      { "k": "loadNote", "n": "Bedingungen zur Last", "t": "text" }
+    ] },
+  "stand": { "n": "Stativ", "d": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative, Distanzstangen und Bodenplatten.", "dims": true,
     "props": [
       { "k": "minHeight", "n": "Höhe min.", "u": "mm", "t": "num" },
       { "k": "maxHeight", "n": "Höhe max.", "u": "mm", "t": "num" },

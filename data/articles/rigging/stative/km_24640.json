@@ -9,6 +9,12 @@
   "partNumber": "24640-009-55",
   "description": "Lichtstativ aus Stahl, zweifach ausziehbar, Höhe 1.590 bis 4.025 mm, Rohr 30 mm mit M10, bis 20 kg bei mittiger Last.",
   "url": "https://www.k-m.de/leuchtenstative/24640-leuchtenstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "thread-m10"}
+    ]
+  },
   "weightKg": 12.68,
   "specs": {
     "minHeight": 1590,
@@ -53,6 +59,18 @@
       "min": 0,
       "max": 1217.5,
       "drive": "hoehe"
+    }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-m10",
+      "gender": "f",
+      "part": "auszug2",
+      "origin": [0,1590,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
     }
   ],
   "status": {

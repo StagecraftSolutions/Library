@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "adamhall_slstv28m10",
+  "name": "Adam Hall TV-Zapfen 28 mm, Innengewinde M10",
+  "shortName": "TV-Zapfen M10 innen",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "Adam Hall",
+  "partNumber": "SLSTV28M10",
+  "description": "TV-Zapfen 28 mm mit Innengewinde M10 am oberen Ende.",
+  "dimensions": {
+    "w": 28,
+    "h": 115,
+    "d": 28
+  },
+  "mount": {
+    "fits": ["tv28","thread-m10"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Zapfen",
+    "sideA": "Zapfen 28 mm",
+    "sideB": "Innengewinde M10 × 34 mm",
+    "length": 115,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","dimensions","specs.length","specs.sideB"],
+      "ref": "Adam Hall, Datenblatt SLSTV28M10",
+      "url": "https://www.prozic.com/www2/media/files/A/H/50346.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "adamhall_slstv28m10.glb",
+      "note": "Eigenes, vereinfachtes Modell. Länge und Durchmesser nach Datenblatt, Lage der Nut angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "tv28",
+      "gender": "m",
+      "origin": [0,15,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [0,15,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich)."
+}

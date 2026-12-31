@@ -76,7 +76,8 @@
       { "id": "motorsteuerung", "name": "Motorsteuerungen", "description": "Kettenzug-Steuerungen." },
       { "id": "stative", "name": "Stative", "description": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative." },
       { "id": "traversen", "name": "Traversen", "description": "Traversen, Ecken, Bodenplatten, Verbinder und Zubehör." },
-      { "id": "halterungen", "name": "Halterungen & Klammern", "description": "VESA-Halter, Klammern, Flansche." }
+      { "id": "halterungen", "name": "Halterungen & Klammern", "description": "VESA-Halter, Haken, Schellen, Klammern, Flansche." },
+      { "id": "adapter", "name": "Adapter & Zapfen", "description": "Adapter zwischen Stativrohr, TV-Zapfen und Gewinde." }
     ] },
   { "id": "kabel", "name": "Kabel & Stecker", "icon": "kabel", "description": "Einbau- und Kabelstecker, konfektionierte Kabel, Meterware und Adapter.",
     "children": [

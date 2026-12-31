@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_26700",
+  "name": "K&M 26700 Rundsockel",
+  "shortName": "K&M 26700",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "26700-000-56",
+  "description": "Runde Bodenplatte aus Grauguss, Ø 450 mm, mit Gewinde M20 für Distanzstangen.",
+  "url": "https://www.k-m.de/us/distance-and-extension-rods/26700-base-plate-structured-black",
+  "dimensions": {
+    "w": 450,
+    "h": 21,
+    "d": 450
+  },
+  "mount": {
+    "fits": ["thread-m20"]
+  },
+  "weightKg": 6.7,
+  "specs": {
+    "loadKg": null,
+    "flange": "Gewinde M20"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","dimensions","specs.flange"],
+      "ref": "K&M, Produktseite 26700-000-56, Technische Daten",
+      "url": "https://www.k-m.de/us/distance-and-extension-rods/26700-base-plate-structured-black"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_26700.glb",
+      "note": "Eigenes, vereinfachtes Modell. Durchmesser und Höhe nach Hersteller."
+    }
+  },
+  "dock": [
+    {
+      "id": "m20",
+      "system": "thread-m20",
+      "gender": "f",
+      "origin": [0,21,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

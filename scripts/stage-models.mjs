@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge und Lautsprecher aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge, Adapter und Lautsprecher aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { loadAll, DATA } from './lib/articles.mjs';
 import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
 import { AUDIO } from './lib/audio.mjs';
+import { ADAPTER } from './lib/adapter.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
 import { slingModel, slingHitch } from './lib/sling.mjs';
 
@@ -341,7 +342,7 @@ const ARTICLE = {
     M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
     return M;
   },
-  ...Object.fromEntries(Object.entries(AUDIO).map(([id, f]) => [id, a => f(a, new Mesh())])),
+  ...Object.fromEntries(Object.entries({ ...AUDIO, ...ADAPTER }).map(([id, f]) => [id, a => f(a, new Mesh())])),
   km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
 };
 

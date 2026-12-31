@@ -1,0 +1,52 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_m12_35",
+  "name": "dBTechnologies Adapter M12 auf Rohr 35 mm",
+  "shortName": "Adapter M12 auf 35 mm",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "manufacturer": "dBTechnologies",
+  "description": "Adapter: unten Hülse für Rohr 35 mm, oben Schraube M12 für Lautsprecher mit M12-Gewinde.",
+  "mount": {
+    "fits": ["stand35","thread-m12"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Adapter",
+    "sideA": "Hülse 35 mm",
+    "sideB": "Schraube M12",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_m12_35.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Alle Maße außer Rohr und Gewinde angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "oben",
+      "system": "thread-m12",
+      "gender": "m",
+      "origin": [0,8,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Welche Seite wohin passt, ist aus Artikelname und Datenblatt abgeleitet und nicht am Gerät geprüft (vermutlich). Kein Datenblatt gefunden, Maße und Traglast offen."
+}
