@@ -23,7 +23,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","specs.loadKg","specs.clampRange"],
+      "for": ["partNumber","specs.loadKg","specs.clampRange","loads"],
       "ref": "Global Truss, Datenblatt 5034",
       "url": "https://im.static-thomann.de/pics/atg/atgdata/document/specs/global_truss_5034_db.pdf"
     }
@@ -38,6 +38,9 @@
   },
   "clamps": [
     {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["rohr"], "use": "any", "kg": 500}
   ],
   "status": {
     "unchecked": true

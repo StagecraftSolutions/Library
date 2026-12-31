@@ -11,7 +11,7 @@
   "mount": {
     "fits": ["thread-m20","stand35"]
   },
-  "weightKg": 2.58,
+  "weightKg": 2.85,
   "specs": {
     "minHeight": 1085,
     "maxHeight": 1785,
@@ -20,9 +20,14 @@
   },
   "sources": [
     {
-      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "for": ["specs.minHeight","specs.maxHeight","specs.flange","motion"],
       "ref": "K&M 26736, Händlerseite Brack",
       "url": "https://www.brack.ch/k-m-distanzrohr-26736-m20-schwarz-468523"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "K&M 26736, Händlerseite Thomann",
+      "url": "https://www.thomann.de/ie/km_26736_distance_rod.htm"
     }
   ],
   "media": {
@@ -65,6 +70,9 @@
       "up": [0,0,1],
       "turns": 24
     }
+  ],
+  "loads": [
+    {"at": ["rohr"], "use": "top", "kg": null}
   ],
   "status": {
     "unchecked": true

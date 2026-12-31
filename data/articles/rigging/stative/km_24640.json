@@ -24,7 +24,16 @@
   },
   "sources": [
     {
-      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.minHeight",
+        "specs.maxHeight",
+        "specs.flange",
+        "motion",
+        "specs.loadKg",
+        "loads"
+      ],
       "ref": "K&M, Produktseite 24640-009-55, Technische Daten",
       "url": "https://www.k-m.de/leuchtenstative/24640-leuchtenstativ-schwarz"
     }
@@ -72,6 +81,9 @@
       "up": [0,0,1],
       "turns": 24
     }
+  ],
+  "loads": [
+    {"at": ["gewinde"], "use": "top", "kg": 20, "note": "Bei mittiger Last."}
   ],
   "status": {
     "unchecked": true

@@ -46,7 +46,16 @@ const mini = (thread, long) => (a, M) => { spigot(M, 0, -42, 8); M.cyl('steel', 
 const double = (a, M) => { spigot(M, 0, -30, 8, 'zinc'); M.cyl('zinc', 'y', [0, 0], 0, 8, 10.5, { n: 6 }); spigot(M, 8, 38, 8, 'zinc'); for (const [y, r] of [[-30, 3.2], [38, 4.7]]) M.cyl('hole', 'y', [0, 0], y - .05, y + .05, r); return M; };
 const base = (a, M) => { const R = a.dimensions.w / 2, h = a.dimensions.h; M.cyl('black', 'y', [0, 0], 0, 4, R - 4, { n: 64 }); M.cyl('black', 'y', [0, 0], 4, h * .6, R, { n: 64 }); M.cyl('black', 'y', [0, 0], h * .6, h, R, { r2: R - 12, n: 64 }); M.cyl('steel', 'y', [0, 0], h - .05, h, 17); M.cyl('hole', 'y', [0, 0], h - .1, h + .05, 10); return M; };
 
+// Geschweifter Schäkel: Ursprung = Auflage im Bügel, der Bolzen liegt unten, Last auf seiner Oberseite bei -F. Buchstaben wie im Maßblatt
+const shackle = ([A, B, C, D, E, F, G, I]) => (a, M) => {
+  const r = A / 2, R = G / 2 + r, x1 = (E + D) / 2, y1 = -F - B / 2, n = 14, p = Array.from({ length: n + 1 }, (_, i) => { const w = (-25 + i / n * 230) * Math.PI / 180; return [R * Math.cos(w), -G / 2 + R * Math.sin(w), 0]; });
+  for (let i = 0; i < n; i++) M.rod('zinc', p[i], p[i + 1], r, 16); for (const q of p) M.ball('zinc', q, r, 12); M.rod('zinc', p[0], [x1, y1 + C * .3, 0], r, 16); M.rod('zinc', p[n], [-x1, y1 + C * .3, 0], r, 16);
+  for (const s of [-1, 1]) M.cyl('zinc', 'x', [y1, 0], s * x1 - D / 2, s * x1 + D / 2, C / 2 + .1, { n: 32 });
+  const x0 = -E / 2 - D - 2; M.cyl('steel', 'x', [y1, 0], x0, x0 + I - B, B / 2, { n: 24 }); M.box('steel', x0 + I - B, y1 - B * .8, -B * .25, x0 + I, y1 + B * .8, B * .25); return M;
+};
+
 export const ADAPTER = {
+  greenpin_g4161_1000: shackle([10, 11, 23, 10, 17, 37, 26, 54]), greenpin_g4161_2000: shackle([13.5, 16, 34, 13, 22, 51, 32, 73]), greenpin_g4161_3250: shackle([16, 19, 40, 16, 27, 64, 43, 89]),
   adamhall_sls36tv28: (a, M) => { spigot(M, 0, -80, 14, 'zinc'); M.cyl('zinc', 'y', [0, 0], 0, 10, 22.5, { n: 40 }); M.cyl('zinc', 'y', [0, 0], 10, 107, 17.5, { n: 36 }); M.cyl('zinc', 'y', [0, 0], 107, 110, 17.5, { r2: 15, n: 36 }); return M; },
   gravity_sf36m10m: (a, M) => { sleeve(M, -72, 10); screw(M, 0, 0, 10, 28, 5); return M; },
   gravity_sf3616m: (a, M) => { sleeve(M, -84, 14); spigot(M, 14, 56, 8); return M; },

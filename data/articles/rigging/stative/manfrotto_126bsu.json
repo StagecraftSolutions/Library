@@ -20,12 +20,12 @@
   "specs": {
     "minHeight": 1310,
     "maxHeight": 3330,
-    "loadKg": null,
+    "loadKg": 3,
     "flange": "Hülse 28 mm, Zapfen 16 mm, 3/8″"
   },
   "sources": [
     {
-      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg","loads"],
       "ref": "Manfrotto, Produktseite 126BSU, Specifications",
       "url": "https://www.manfrotto.com/global-en/black-steel-stand-w-leveling-leg-126bsu/"
     }
@@ -84,8 +84,17 @@
       "turns": 24
     }
   ],
+  "loads": [
+    {
+      "at": ["huelse","zapfen"],
+      "use": "top",
+      "kg": 40,
+      "curve": {"by": "height", "origin": [0,0,0], "axis": [0,1,0], "points": [[3330,3]]},
+      "note": "3 kg gelten bei vollem Auszug, auch bei 5° Neigung. Für Höhen darunter nennt Manfrotto keinen Wert."
+    }
+  ],
   "status": {
     "unchecked": true
   },
-  "notes": "Traglast offen: Manfrotto nennt auf derselben Seite 40 kg als Payload und 3 kg bei vollem Auszug."
+  "notes": "Manfrotto nennt auf derselben Seite 40 kg als Payload, aber 3 kg bei vollem Auszug und im Text 3 kg als größte Last. Als Traglast steht deshalb der kleinere Wert."
 }

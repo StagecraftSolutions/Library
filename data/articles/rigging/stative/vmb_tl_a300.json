@@ -27,6 +27,11 @@
       "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.loadKg","specs.flange","motion"],
       "ref": "VMB, Bedienungsanleitung TL-A300 (V.08.19), Abschnitt 2, und Produktseite",
       "url": "https://prolifts.es/portfolio/tl-a300/"
+    },
+    {
+      "for": ["loads"],
+      "ref": "VMB, Bedienungsanleitung TL-A300 (V.08.19), Abschnitt 2.4 und Diagramm 4.6.1, S. 10",
+      "url": "https://prolifts.es/portfolio/tl-a300/"
     }
   ],
   "media": {
@@ -101,6 +106,27 @@
   ],
   "hang": [
     {"id": "flugpunkt", "role": "down", "part": "gabel", "origin": [0,940,557]}
+  ],
+  "loads": [
+    {
+      "at": ["gabel_links","gabel_rechts","flugpunkt"],
+      "use": "any",
+      "kg": 300,
+      "minKg": 25,
+      "curve": {
+        "by": "reach",
+        "origin": [0,0,100],
+        "axis": [0,0,1],
+        "points": [
+          [500,300],
+          [550,272],
+          [600,250],
+          [650,230],
+          [700,182]
+        ]
+      },
+      "note": "Ausladung vom Mast bis zum Schwerpunkt der Last, gemessen ab Vorderseite des Mastes. Über 700 mm nennt der Hersteller keinen Wert."
+    }
   ],
   "status": {
     "unchecked": true

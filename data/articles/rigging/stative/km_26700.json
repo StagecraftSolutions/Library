@@ -47,6 +47,9 @@
       "turns": 24
     }
   ],
+  "loads": [
+    {"at": ["m20"], "use": "top", "kg": null}
+  ],
   "status": {
     "unchecked": true
   }

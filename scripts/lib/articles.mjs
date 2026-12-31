@@ -18,7 +18,7 @@ export const writeJSON = (p, obj) => writeFileSync(p, JSON.stringify(obj, null, 
 const ORDER = {
   article: ['$schema', 'id', 'name', 'shortName', 'category', 'kind', 'area', 'group', 'manufacturer', 'partNumber',
     'connectorType', 'connector', 'cable', 'description', 'url', 'rack', 'dimensions', 'mount', 'cutout', 'body3d', 'weightKg', 'price', 'io', 'specs',
-    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
+    'sources', 'media', 'motion', 'dock', 'rails', 'clamps', 'hang', 'loads', 'strands', 'hitches', 'variants', 'status', 'notes', 'inventory', 'rackmanufaktur'],
   dimensions: ['w', 'h', 'd'],
   mount: ['fits', 'provides'],
   provide: ['system', 'side', 'fastener', 'optional'],
@@ -30,6 +30,8 @@ const ORDER = {
   clamp: ['id', 'system', 'part', 'origin', 'along'],
   rail: ['id', 'system', 'from', 'to'],
   hang: ['id', 'role', 'part', 'origin'],
+  load: ['at', 'use', 'kg', 'overPeopleKg', 'minKg', 'curve', 'note'],
+  loadCurve: ['by', 'origin', 'axis', 'points'],
   strand: ['id', 'kind', 'd', 'pitch', 'length', 'from', 'to'],
   strandEnd: ['part', 'origin'],
   hitch: ['id', 'name', 'loadKg', 'note', 'clamps', 'hang'],
@@ -80,6 +82,7 @@ export function canon(a) {
   if (Array.isArray(x.clamps)) x.clamps = x.clamps.map(j => ordered(j, ORDER.clamp));
   if (Array.isArray(x.rails)) x.rails = x.rails.map(j => ordered(j, ORDER.rail));
   if (Array.isArray(x.hang)) x.hang = x.hang.map(h => ordered(h, ORDER.hang));
+  if (Array.isArray(x.loads)) x.loads = x.loads.map(l => { const o = ordered(l, ORDER.load); if (o.curve) o.curve = ordered(o.curve, ORDER.loadCurve); return o; });
   if (Array.isArray(x.strands)) x.strands = x.strands.map(s => { const o = ordered(s, ORDER.strand); for (const k of ['from', 'to']) if (o[k]) o[k] = ordered(o[k], ORDER.strandEnd); return o; });
   if (Array.isArray(x.hitches)) x.hitches = x.hitches.map(h => { const o = ordered(h, ORDER.hitch); if (Array.isArray(o.clamps)) o.clamps = o.clamps.map(j => ordered(j, ORDER.clamp)); if (Array.isArray(o.hang)) o.hang = o.hang.map(j => ordered(j, ORDER.hang)); return o; });
   if (x.price) x.price = ordered(x.price, ORDER.price);
@@ -381,6 +384,33 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         for (const k of ['d', 'pitch', 'length']) if (!(q[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`);
         for (const k of ['from', 'to']) { for (const z of Object.keys(q[k] || {})) if (!ORDER.strandEnd.includes(z)) e(`${p}.${k}.${z} ist unbekannt (part, origin)`); point(q[k], `${p}.${k}`); }
       });
+    }
+    // Traglast je Anschluss (docs/traglasten.md)
+    const pts = [...(Array.isArray(a.dock) ? a.dock : []), ...(Array.isArray(a.clamps) ? a.clamps : []), ...(Array.isArray(a.hang) ? a.hang : [])].map(q => q.id);
+    if (a.loads === undefined) { if (['stand', 'adapter', 'speaker_mount', 'hoist'].includes(a.kind) && pts.length) e('loads fehlt: Traglast je Anschluss, unbekannt mit kg null'); }
+    else if (!Array.isArray(a.loads) || !a.loads.length) e('loads muss eine Liste mit mindestens einem Eintrag sein');
+    else {
+      const vec = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite), pos = v => Number.isFinite(v) && v > 0, all = [];
+      a.loads.forEach((l, i) => {
+        const p = `loads[${i}]`;
+        for (const k of Object.keys(l)) if (!ORDER.load.includes(k)) e(`${p}.${k} ist unbekannt (${ORDER.load.join(', ')})`);
+        if (!Array.isArray(l.at) || !l.at.length) e(`${p}.at braucht mindestens eine id aus dock, clamps oder hang`);
+        else for (const q of l.at) if (pts.filter(x => x === q).length !== 1) e(`${p}.at "${q}" muss genau einmal in dock, clamps oder hang vorkommen`);
+        if (!['top', 'hang', 'any'].includes(l.use)) e(`${p}.use muss top, hang oder any sein`);
+        if (l.kg !== null && !pos(l.kg)) e(`${p}.kg muss größer als 0 sein oder null (offen)`);
+        for (const k of ['overPeopleKg', 'minKg']) if (l[k] !== undefined && (!pos(l[k]) || !(l[k] <= l.kg))) e(`${p}.${k} muss größer als 0 und höchstens kg sein`);
+        if (l.curve !== undefined) {
+          const c = l.curve || {};
+          for (const k of Object.keys(c)) if (!ORDER.loadCurve.includes(k)) e(`${p}.curve.${k} ist unbekannt (${ORDER.loadCurve.join(', ')})`);
+          if (!['height', 'reach'].includes(c.by)) e(`${p}.curve.by muss height oder reach sein`);
+          if (!vec(c.origin) || !vec(c.axis) || Math.abs(Math.hypot(...c.axis) - 1) > .001) e(`${p}.curve braucht origin [x, y, z] und axis der Länge 1`);
+          if (!Array.isArray(c.points) || !c.points.length || c.points.some((q, k) => !Array.isArray(q) || q.length !== 2 || !pos(q[0]) || !pos(q[1]) || q[1] > l.kg || (k && (q[0] <= c.points[k - 1][0] || q[1] > c.points[k - 1][1])))) e(`${p}.curve.points: [mm, kg] mit wachsendem Abstand und nicht steigender Last, höchstens kg`);
+          else all.push(...c.points.map(q => q[1]));
+        }
+        if (l.kg !== null) all.push(l.kg);
+      });
+      if (a.loads.some(l => l.kg !== null) && !(a.sources || []).some(q => q.for?.includes('loads'))) e('loads (Traglast) braucht eine Quelle in sources');
+      if (a.specs && 'loadKg' in a.specs && (a.specs.loadKg === null ? all.length : !all.includes(a.specs.loadKg))) e(`specs.loadKg ${a.specs.loadKg} passt nicht zu loads`);
     }
     if (a.hitches !== undefined) {   // Anschlagarten einer Schlinge (docs/anschlagmittel.md)
       if (!Array.isArray(a.hitches) || a.hitches.length < 2) e('hitches muss eine Liste mit mindestens zwei Anschlagarten sein');

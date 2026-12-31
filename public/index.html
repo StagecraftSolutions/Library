@@ -1090,6 +1090,17 @@ function loadSection(a) {
     <p class="sub">${esc(t.note)} Quelle: <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.ref)} ↗</a></p></section>`;
 }
 
+// Traglast je Anschluss (docs/traglasten.md)
+function loadsSection(a) {
+  if (!a.loads) return '';
+  const USE = { top: 'Last von oben', hang: 'hängende Last', any: 'Last von oben oder hängend' }, name = id => esc(id.replace(/_/g, ' '));
+  const q = (a.sources || []).find(s => s.for.includes('loads'));
+  return `<section><h3>Traglast laut Hersteller</h3>${a.loads.map(l => `<dl class="kv"><div><dt>${USE[l.use]} (${l.at.map(name).join(', ')}${l.at.length > 1 ? ', zusammen' : ''})</dt><dd class="${l.kg === null ? 'open' : ''}">${l.kg === null ? OPENTXT : `bis ${nf(l.kg)} kg`}</dd></div>
+    ${l.overPeopleKg ? `<div><dt>Über Personen</dt><dd>bis ${nf(l.overPeopleKg)} kg</dd></div>` : ''}${l.minKg ? `<div><dt>Mindestlast</dt><dd>${nf(l.minKg)} kg</dd></div>` : ''}
+    ${(l.curve?.points || []).map(([d, kg]) => `<div><dt>${l.curve.by === 'height' ? 'Bei Höhe' : 'Bei Ausladung bis'} ${nf(d)} mm</dt><dd>${nf(kg)} kg</dd></div>`).join('')}</dl>${l.note ? `<p class="sub">${esc(l.note)}</p>` : ''}`).join('')}
+    ${q ? `<p class="sub">Quelle: ${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener noreferrer">${esc(q.ref)} ↗</a>` : esc(q.ref)}</p>` : ''}</section>`;
+}
+
 function detail(id, push = true) {
   const a = DB.articles.find(x => x.id === id); if (!a) return;
   const kv = [
@@ -1134,6 +1145,7 @@ function detail(id, push = true) {
       <section><h3>Daten</h3><dl class="kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd class="${v === null ? 'open' : ''}">${esc(v === null ? OPENTXT : v)}</dd></div>`).join('')}</dl></section>
       ${specsSection(a)}
       ${loadSection(a)}
+      ${loadsSection(a)}
       ${sourcesSection(a)}
       ${io}${variants}
       ${a.open?.length ? `<p class="sub">Offen (${a.open.length}): ${esc(a.open.map(openName).join(', '))} – in der Artikeldatei steht dafür <code>null</code>.</p>` : ''}

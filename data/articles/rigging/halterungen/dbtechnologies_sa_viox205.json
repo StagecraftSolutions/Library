@@ -20,7 +20,7 @@
       {"system": "m10-vio-x205"}
     ]
   },
-  "weightKg": null,
+  "weightKg": 0.5,
   "specs": {
     "form": "Stativadapter",
     "forModels": "VIO X205",
@@ -34,6 +34,16 @@
       "for": ["dimensions","specs.tilt"],
       "ref": "dBTechnologies, Maßzeichnung SA-VIOX205 (DWG aus dem Download-Bereich)",
       "url": "https://www.dbtechnologies.com"
+    },
+    {
+      "for": ["specs.tilt","motion"],
+      "ref": "dBTechnologies, Handbuch VIO X205 (Rev. 1.1), S. 28",
+      "url": "https://www.dbtechnologies.com/docs/299/5458/VIO-X-205_MAN_REV.1.1.pdf"
+    },
+    {
+      "for": ["weightKg"],
+      "ref": "dBTechnologies, Produktseite SA-VIOX205",
+      "url": "https://www.dbtechnologies.com/us/products/accessories/installation/sa-viox205"
     }
   ],
   "media": {
@@ -54,7 +64,7 @@
       "max": 0,
       "step": 10,
       "zero": 10,
-      "note": "Nur zwei Stellungen: gerade oder 10° schräg. 10° nach Maßzeichnung, die gerade Stellung nach Angabe aus der Praxis. Drehpunkt angenommen."
+      "note": "Nur zwei Stellungen, 0° und 10° laut Handbuch. Drehpunkt angenommen."
     }
   ],
   "dock": [
@@ -76,6 +86,9 @@
       "up": [0,-0.1736,0.9848],
       "turns": 2
     }
+  ],
+  "loads": [
+    {"at": ["box"], "use": "top", "kg": null}
   ],
   "status": {
     "unchecked": true

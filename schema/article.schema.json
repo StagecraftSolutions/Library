@@ -803,6 +803,36 @@
         }
       }
     },
+    "loads": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Traglast je Anschluss nach Hersteller (docs/traglasten.md); jeder Eintrag gilt für die Summe an allen genannten Punkten",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["at", "use", "kg"],
+        "properties": {
+          "at": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "id aus dock, clamps oder hang, an der die Last angreift" },
+          "use": { "enum": ["top", "hang", "any"], "description": "top = Last steht oben drauf, hang = Last hängt darunter, any = beides" },
+          "kg": { "type": ["number", "null"], "exclusiveMinimum": 0, "description": "größte Last laut Hersteller, null = noch offen" },
+          "overPeopleKg": { "type": "number", "exclusiveMinimum": 0, "description": "Traglast über Personen (BGV C1), falls der Hersteller sie nennt" },
+          "minKg": { "type": "number", "exclusiveMinimum": 0, "description": "Mindestlast laut Hersteller" },
+          "curve": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["by", "origin", "axis", "points"],
+            "description": "Traglast nach Höhe oder Ausladung",
+            "properties": {
+              "by": { "enum": ["height", "reach"] },
+              "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "points": { "type": "array", "minItems": 1, "items": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 } }, "description": "[Abstand in mm entlang axis ab origin, kg]" }
+            }
+          },
+          "note": { "type": "string" }
+        }
+      }
+    },
     "strands": {
       "type": "array",
       "minItems": 1,

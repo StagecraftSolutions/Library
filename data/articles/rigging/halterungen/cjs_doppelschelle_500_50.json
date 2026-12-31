@@ -26,7 +26,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","dimensions","weightKg","clampRange","material","finish","specs.loadKg"],
+      "for": ["partNumber","dimensions","weightKg","clampRange","material","finish","specs.loadKg","loads"],
       "ref": "CJS Datenblatt Swivelcoupler 500 kg / 50 mm",
       "url": "https://shop.h-of.de/media/pdf/68/d5/13/cjs_datasheet_15150500st_de-en.pdf"
     }
@@ -41,6 +41,9 @@
   "clamps": [
     {"id": "a", "system": "tube-50", "origin": [0,0,0], "along": [0,0,1]},
     {"id": "b", "system": "tube-50", "origin": [0,82,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["a", "b"], "use": "any", "kg": 500}
   ],
   "status": {
     "unchecked": true

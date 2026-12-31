@@ -25,7 +25,7 @@
     "form": "Schwenkbügel",
     "forModels": "VIO X206",
     "mounting": "M10 in der Unter- oder Oberseite",
-    "tilt": "stufenweise über Rosetten",
+    "tilt": "in Schritten von 5° über Rosetten",
     "flange": "Bohrung M10",
     "loadKg": null
   },
@@ -34,6 +34,11 @@
       "for": ["dimensions"],
       "ref": "dBTechnologies, Maßzeichnung VB-2X6 (DWG aus dem Download-Bereich)",
       "url": "https://www.dbtechnologies.com"
+    },
+    {
+      "for": ["specs.tilt"],
+      "ref": "dBTechnologies, Quick Guide VB-2X6 (Rev. 2.0)",
+      "url": "https://www.dbtechnologies.com/docs/299/7174/QUICK_VB-2x6_REV2.0.pdf"
     }
   ],
   "media": {
@@ -63,7 +68,8 @@
       "axis": [1,0,0],
       "min": -180,
       "max": 180,
-      "note": "Drehpunkt nach Maßzeichnung. Ganz drehbar um die seitlichen Bohrungen, nach Angabe aus der Praxis. Ob der Lautsprecher in jeder Stellung am Bügel vorbeikommt, ist nicht geprüft."
+      "step": 5,
+      "note": "Drehpunkt nach Maßzeichnung. Raster 5° laut Anleitung. Ganz drehbar um die seitlichen Bohrungen, nach Angabe aus der Praxis. Ob der Lautsprecher in jeder Stellung am Bügel vorbeikommt, ist nicht geprüft."
     }
   ],
   "dock": [
@@ -85,6 +91,9 @@
       "up": [0,0,1],
       "turns": 2
     }
+  ],
+  "loads": [
+    {"at": ["box"], "use": "any", "kg": null}
   ],
   "status": {
     "unchecked": true

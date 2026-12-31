@@ -43,7 +43,8 @@
         "specs.plug",
         "specs.ip",
         "weightKg",
-        "dimensions"
+        "dimensions",
+        "loads"
       ],
       "ref": "Moveket, Produktdatenblatt PROstage 1000-4-HE-C-XXb (10/2024), Technische Daten und Maßblatt",
       "url": "https://moveket.de/wp-content/uploads/2025/04/MK-DS_DE_PROstage-1000-4-HE_HH-C-XXb.pdf"
@@ -74,6 +75,9 @@
   "hang": [
     {"id": "haken", "role": "up", "origin": [0,0,0]},
     {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-500,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 1000}
   ],
   "strands": [
     {

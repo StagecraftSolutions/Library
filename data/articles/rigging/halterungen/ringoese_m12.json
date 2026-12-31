@@ -38,6 +38,9 @@
   "hang": [
     {"id": "oese", "role": "down", "origin": [0,-41,0]}
   ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": null}
+  ],
   "status": {
     "unchecked": true
   },

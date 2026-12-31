@@ -28,7 +28,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","dimensions","weightKg","specs.loadKg","specs.material","specs.length"],
+      "for": ["partNumber","dimensions","weightKg","specs.loadKg","specs.material","specs.length","loads"],
       "ref": "Adam Hall, Produktseite SLS 36 TV 28",
       "url": "https://www.adamhall.com/shop/ro-en/stands-tripods/accessories-for-stands-tripods/5506/sls-36-tv-28"
     }
@@ -51,6 +51,9 @@
       "up": [0,0,1],
       "turns": 24
     }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "top", "kg": 25}
   ],
   "status": {
     "unchecked": true

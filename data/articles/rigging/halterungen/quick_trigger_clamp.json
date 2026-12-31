@@ -23,7 +23,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","specs.loadKg","specs.clampRange"],
+      "for": ["partNumber","specs.loadKg","specs.clampRange","loads"],
       "ref": "Doughty Engineering, Produktseite Quick Trigger Clamp",
       "url": "https://doughty-engineering.co.uk/products/quick-trigger-clamp/"
     }
@@ -58,6 +58,9 @@
   ],
   "clamps": [
     {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube_m10", "schraube_m12"], "use": "hang", "kg": 250}
   ],
   "status": {
     "unchecked": true

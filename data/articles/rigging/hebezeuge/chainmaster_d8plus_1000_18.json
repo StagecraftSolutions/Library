@@ -45,7 +45,8 @@
         "weightKg",
         "dimensions",
         "partNumber",
-        "specs.plug"
+        "specs.plug",
+        "loads"
       ],
       "ref": "ChainMaster, Produktdatenblatt SK070/76 1000 kg D8Plus, Abschnitte 2.1 und 3.1",
       "url": "https://chainmaster.de/wp-content/uploads/2024/10/DS_CH_D8PLUS_SK_070-76_1000kg_4m_1f_400V-50Hz_CCAC-24.pdf"
@@ -76,6 +77,9 @@
   "hang": [
     {"id": "haken", "role": "up", "origin": [0,0,0]},
     {"id": "oese", "role": "down", "part": "koerper", "origin": [0,-500,0]}
+  ],
+  "loads": [
+    {"at": ["oese"], "use": "hang", "kg": 1000}
   ],
   "strands": [
     {

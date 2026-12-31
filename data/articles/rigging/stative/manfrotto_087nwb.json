@@ -25,7 +25,7 @@
   },
   "sources": [
     {
-      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg","loads"],
       "ref": "Manfrotto, Produktseite 087NWB, Specifications",
       "url": "https://www.manfrotto.com/global-en/black-zinc-three-section-wind-up-stand-087nwb/"
     }
@@ -82,6 +82,15 @@
       "axis": [0,1,0],
       "up": [0,0,1],
       "turns": 24
+    }
+  ],
+  "loads": [
+    {
+      "at": ["huelse","zapfen"],
+      "use": "top",
+      "kg": 30,
+      "curve": {"by": "height", "origin": [0,0,0], "axis": [0,1,0], "points": [[3700,30]]},
+      "note": "Gilt laut Hersteller auch bei vollem Auszug."
     }
   ],
   "status": {

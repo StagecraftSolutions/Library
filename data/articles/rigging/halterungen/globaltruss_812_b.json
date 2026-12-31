@@ -23,7 +23,7 @@
   },
   "sources": [
     {
-      "for": ["partNumber","specs.loadKg","specs.clampRange"],
+      "for": ["partNumber","specs.loadKg","specs.clampRange","loads"],
       "ref": "Global Truss 812, Händlerseite Thomann",
       "url": "https://www.thomann.gr/global_truss_selflock_812hookeasy_mini.htm"
     }
@@ -49,6 +49,9 @@
   ],
   "clamps": [
     {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube"], "use": "hang", "kg": 100}
   ],
   "status": {
     "unchecked": true

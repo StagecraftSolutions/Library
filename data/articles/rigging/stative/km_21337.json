@@ -21,7 +21,16 @@
   },
   "sources": [
     {
-      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.loadKg","specs.flange","motion"],
+      "for": [
+        "partNumber",
+        "weightKg",
+        "specs.minHeight",
+        "specs.maxHeight",
+        "specs.loadKg",
+        "specs.flange",
+        "motion",
+        "loads"
+      ],
       "ref": "K&M, Produktseite 21337-000-55, Technische Daten",
       "url": "https://www.k-m.de/us/distance-and-extension-rods/21337-distance-rod-black"
     }
@@ -66,6 +75,9 @@
       "up": [0,0,1],
       "turns": 24
     }
+  ],
+  "loads": [
+    {"at": ["rohr"], "use": "top", "kg": 50}
   ],
   "status": {
     "unchecked": true
