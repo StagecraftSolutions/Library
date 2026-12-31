@@ -184,18 +184,74 @@ const gooseneck = a => {
   M.cyl('black', 'y', [0, 0], y1, L, R, { ri: 4.8, n: 24 });
   return M;
 };
+// Mikrofonstativ: Standrohr mit Spannmuffe, darin das Auszugrohr
+const micTube = (M, H, y0) => { M.cyl('black', 'y', [0, 0], y0, H - 80, 10.5, { ri: 9 }); M.cyl('black', 'y', [0, 0], H - 170, H - 78, 14.5); M.part('hoehe'); M.cyl('black', 'y', [0, 0], y0 + 5, H - 28, 8); };
+const boom = (M, a, H) => {   // Schwenkarm, Drehpunkt auf Höhe H
+  const L = a.motion.find(j => j.id === 'ausleger').zero, R = (m, p, q, r) => M.rod(m, [p[0], H + p[1], p[2]], [q[0], H + q[1], q[2]], r);
+  M.part('drehung'); M.cyl('black', 'y', [0, 0], H - 38, H - 16, 12); M.box('black', -9, H - 20, -17, 9, H + 12, -11); M.box('black', -9, H - 20, 11, 9, H + 12, 17); M.box('black', -9, H - 22, -17, 9, H - 16, 17);
+  M.part('neigung'); M.cyl('black', 'z', [0, H], -11, 11, 15); R('steel', [0, 0, 17], [0, 0, 30], 5); R('black', [0, 5, 34], [0, -38, 40], 5);
+  R('black', [-230, 0, 0], [240, 0, 0], 7.5); R('black', [-235, 0, 0], [-160, 0, 0], 12); R('black', [215, 0, 0], [245, 0, 0], 11); R('black', [230, 0, 8], [230, 0, 26], 5);
+  M.part('ausleger'); R('black', [-120, 0, 0], [L - 15, 0, 0], 5.5); R('black', [L - 27, 0, 0], [L - 11, 0, 0], 9); R('steel', [L - 11, 0, 0], [L, 0, 0], 4.7);
+  return M;
+};
+// Tellerstativ. d Sockeldurchmesser, h Sockelhöhe, tube = Lautsprecherrohr statt Mikrofongewinde
+const plate = ({ d, h, tube }) => a => {
+  const M = new Mesh(), H = a.specs.minHeight, R = d / 2;
+  M.cyl('black', 'y', [0, 0], 0, 5, R - 4, { n: 64 }); M.cyl('black', 'y', [0, 0], 5, h * .6, R, { n: 64 }); M.cyl('black', 'y', [0, 0], h * .6, h, R, { r2: R * .82, n: 64 }); M.cyl('black', 'y', [0, 0], h, h + 26, 19, { r2: 13 });
+  if (tube) {
+    M.cyl('black', 'y', [0, 0], h, H - 260, 20, { ri: 18 }); M.cyl('black', 'y', [0, 0], H - 330, H - 255, 26); M.rod('black', [0, H - 295, 20], [0, H - 295, 62], 6); M.rod('black', [-24, H - 295, 62], [24, H - 295, 62], 7);
+    M.part('hoehe'); M.cyl('black', 'y', [0, 0], h + 30, H, tube / 2); return M;
+  }
+  micTube(M, H, h); if (a.motion.length > 1) return boom(M, a, H);
+  M.cyl('black', 'y', [0, 0], H - 28, H - 11, 10); M.cyl('steel', 'y', [0, 0], H - 11, H, 4.7);
+  return M;
+};
+// Dreibein mit Streben. d Standfläche, tubes Rohrdurchmesser von außen nach innen, leg Fußrohr, stud = Zapfen 16 mm, crank = Kurbel
+const tripod = ({ d, tubes, leg = 22, stud, crank }) => a => {
+  const M = new Mesh(), H = a.specs.minHeight, n = tubes.length, y0 = 90, end = stud ? H - 42 : H, top = k => k === n - 1 ? end : end - (stud ? 0 : 170) - (n - 1 - k) * 45;
+  const hub = H * .5, low = H * .2, R = d / 2, r0 = tubes[0] / 2;
+  const tube = k => { M.cyl('black', 'y', [0, 0], y0 + k * 4, top(k), tubes[k] / 2); if (k < n - 1) { M.cyl('black', 'y', [0, 0], top(k) - 62, top(k) + 4, tubes[k] / 2 + 6); M.rod('steel', [0, top(k) - 30, tubes[k] / 2 + 4], [0, top(k) - 30, tubes[k] / 2 + 24], 5); M.rod('black', [-22, top(k) - 30, tubes[k] / 2 + 28], [22, top(k) - 30, tubes[k] / 2 + 28], 6); } };
+  tube(0); for (const y of [hub, low]) M.cyl('black', 'y', [0, 0], y - 28, y + 28, r0 + 9);
+  for (let k = 0; k < 3; k++) {
+    const w = k * 2 * Math.PI / 3 + Math.PI / 2, P = (r, y, s = 0) => [r * Math.cos(w) - s * Math.sin(w), y, r * Math.sin(w) + s * Math.cos(w)], at = f => [r0 + 14 + (R - 20 - r0 - 14) * f, hub + (18 - hub) * f];
+    M.rod('black', P(r0 + 4, hub), P(r0 + 16, hub), 12); M.rod('black', P(...at(0)), P(...at(1)), leg / 2); M.rod('black', P(...at(.96)), P(R, 14), leg / 2 + 5); M.ball('black', P(R - 12, 16), 16, 12);
+    for (const s of [-1, 1]) M.rod('black', P(r0 + 4, low, s * 9), P(...at(.55), s * 13), 6);
+  }
+  if (crank) { const y = top(0) - 130; M.box('black', -34, y - 45, -r0 - 58, 34, y + 45, -r0 + 4); M.rod('steel', [34, y, -r0 - 28], [70, y, -r0 - 28], 7); M.rod('steel', [66, y, -r0 - 28], [66, y - 120, -r0 - 28], 7); M.rod('black', [66, y - 120, -r0 - 28], [150, y - 120, -r0 - 28], 13); }
+  for (let k = 1; k < n; k++) { M.part(n > 2 ? `auszug${k}` : 'hoehe'); tube(k); }
+  if (stud) { M.cyl('black', 'y', [0, 0], end - 70, end, tubes[n - 1] / 2 + 4); M.cyl('steel', 'y', [0, 0], end, H, 8); M.cyl('steel', 'y', [0, 0], end + 16, end + 22, 6.5); M.rod('black', [0, end - 34, tubes[n - 1] / 2], [0, end - 34, tubes[n - 1] / 2 + 34], 8); }
+  return M;
+};
+// Gabellift: fünf Profile hintereinander, vorn der Schlitten mit den Gabeln (z nach vorn)
+const forklift = a => {
+  const M = new Mesh(), H = a.specs.minHeight, D = 48, W = 75, z0 = -140, Z = k => z0 + k * D, F = a.motion[0].zero, X = 900, top = H - 10;
+  const bar = (m, A, B, s) => M.rod(m, A, B, s, 4);
+  const profile = k => { M.box('black', -W, 150 + k * 6, Z(k), W, top - k * 4, Z(k) + D - 3); M.cyl('zinc', 'x', [top - 45, Z(k) + D / 2], -W - 6, W + 6, 11); M.box('blue', W, top - 260, Z(k) + 14, W + 12, top - 205, Z(k) + 32); };
+  for (const x of [-1, 1]) M.box('black', x * 215 - 35, 125, -330, x * 215 + 35, 195, 230);
+  M.box('black', -215, 125, -300, 215, 195, -230); M.box('black', -215, 125, z0, 215, 150, z0 + 5 * D);
+  for (const x of [-1, 1]) for (const z of [-1, 1]) {
+    const c = [x * 215, z < 0 ? -290 : 190], f = [x * X, z * 1000]; const at = (t, y) => [c[0] + (f[0] - c[0]) * t, y, c[1] + (f[1] - c[1]) * t];
+    M.rod('black', at(0, 160), at(1, 160), 40, 4); M.rod('zinc', at(.965, 20), at(.965, 330), 11); M.cyl('zinc', 'y', [at(.965, 0)[0], at(.965, 0)[2]], 0, 16, 50); M.rod('zinc', at(.965, 325), [at(.965, 0)[0] - x * 90, 325, at(.965, 0)[2]], 8); M.ball('black', [at(.965, 0)[0] - x * 90, 350, at(.965, 0)[2]], 20, 12);
+    M.rod('black', at(.86, 200), [x * (W + 12), top - 110, z0 + 20], z > 0 ? 22 : 12);
+    M.cyl('zinc', 'x', [62, z < 0 ? -300 : 200], x * 215 - 18, x * 215 + 18, 60); M.box('zinc', x * 215 - 26, 60, (z < 0 ? -300 : 200) - 22, x * 215 + 26, 128, (z < 0 ? -300 : 200) + 22);
+  }
+  M.cyl('zinc', 'x', [H * .72, z0 - 95], -45, 45, 85); M.box('black', 45, H * .72 - 100, z0 - 160, 125, H * .72 + 70, z0 - 4); M.rod('steel', [125, H * .72 - 40, z0 - 80], [160, H * .72 - 40, z0 - 80], 9); M.rod('steel', [156, H * .72 - 40, z0 - 80], [156, H * .72 - 300, z0 - 80], 9); M.rod('black', [156, H * .72 - 300, z0 - 80], [280, H * .72 - 300, z0 - 80], 16);
+  M.rod('steel', [0, H * .72 + 80, z0 - 90], [0, top - 40, z0 - 12], 3); profile(0);
+  for (let k = 1; k < 5; k++) { M.part(`profil${k + 1}`); profile(k); }
+  M.part('gabel'); const zf = Z(5); M.box('black', -W - 6, F - 760, zf, W + 6, F - 20, zf + 55); M.box('black', -185, F - 75, zf + 20, 185, F, zf + 85);
+  for (const x of [-1, 1]) M.box('black', x * 155 - 30, F - 60, zf + 85, x * 155 + 30, F, zf + 85 + 745);
+  return M;
+};
 const ARTICLE = {
-  km_210_9: () => {
-    const M = new Mesh();
+  km_260: plate({ d: 250, h: 34 }), km_260_1: plate({ d: 250, h: 18 }), km_26085: plate({ d: 250, h: 18 }), km_26020: plate({ d: 250, h: 34 }), km_26050: plate({ d: 275, h: 20 }), km_26125: plate({ d: 275, h: 20 }), km_26735: plate({ d: 450, h: 24, tube: 35 }),
+  km_21436: tripod({ d: 1150, tubes: [40, 35], leg: 25 }), km_213: tripod({ d: 1320, tubes: [40, 35], leg: 25, crank: true }), km_24640: tripod({ d: 1300, tubes: [40, 35, 30], leg: 25 }), km_24740: tripod({ d: 2000, tubes: [45, 40, 35], leg: 30, crank: true }),
+  manfrotto_126bsu: tripod({ d: 1200, tubes: [40, 35, 30], leg: 22, stud: true }), manfrotto_087nwb: tripod({ d: 1500, tubes: [55, 45, 38], leg: 30, stud: true, crank: true }),
+  vmb_tl_a300: forklift,
+  km_210_9: a => {
+    const M = new Mesh(), H = a.specs.minHeight;
     M.cyl('black', 'y', [0, 0], 48, 118, 27, { r2: 17 });
     for (let k = 0; k < 3; k++) { const w = k * 2 * Math.PI / 3 + Math.PI / 6, P = (r, y) => [r * Math.cos(w), y, r * Math.sin(w)]; M.rod('black', P(20, 72), P(300, 17), 8); M.rod('black', P(272, 22.5), P(318, 13.5), 13); }
-    M.cyl('black', 'y', [0, 0], 100, 820, 10.5, { ri: 9 }); M.cyl('black', 'y', [0, 0], 730, 822, 14.5);
-    M.part('hoehe'); M.cyl('black', 'y', [0, 0], 105, 872, 8);
-    M.part('drehung'); M.cyl('black', 'y', [0, 0], 862, 884, 12); M.box('black', -9, 880, -17, 9, 912, -11); M.box('black', -9, 880, 11, 9, 912, 17); M.box('black', -9, 878, -17, 9, 884, 17);
-    M.part('neigung'); M.cyl('black', 'z', [0, 900], -11, 11, 15); M.rod('steel', [0, 900, 17], [0, 900, 30], 5); M.rod('black', [0, 905, 34], [0, 862, 40], 5);
-    M.rod('black', [-230, 900, 0], [240, 900, 0], 7.5); M.rod('black', [-235, 900, 0], [-160, 900, 0], 12); M.rod('black', [215, 900, 0], [245, 900, 0], 11); M.rod('black', [230, 900, 8], [230, 900, 26], 5);
-    M.part('ausleger'); M.rod('black', [-120, 900, 0], [420, 900, 0], 5.5); M.rod('black', [408, 900, 0], [424, 900, 0], 9); M.rod('steel', [424, 900, 0], [435, 900, 0], 4.7);
-    return M;
+    micTube(M, H, 100); return boom(M, a, H);
   },
   manfrotto_244n: () => {
     const M = new Mesh(), stud = (y0, y1) => { M.cyl('steel', 'y', [0, 0], y0, y1, 7.9, { n: 24 }); };

@@ -25,7 +25,7 @@ const ORDER = {
   media: ['image', 'front', 'rear', 'model'],
   mediaRef: ['url', 'file', 'format', 'up', 'schematic', 'note'],
   source: ['for', 'ref', 'url'],
-  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'length', 'minRadius', 'note'],
+  joint: ['id', 'name', 'type', 'parent', 'origin', 'axis', 'min', 'max', 'step', 'drive', 'zero', 'length', 'minRadius', 'note'],
   rack: ['mount', 'units', 'fraction', 'width', 'height', 'depth'],
   price: ['eur', 'source', 'note'],
   status: ['unchecked', 'placeholder'],
@@ -322,6 +322,8 @@ export function validate({ models3d, categories, kinds = {}, mountSystems = {}, 
         if (j.type === 'flex') { for (const k of ['length', 'minRadius']) if (!(j[k] > 0)) e(`${p}.${k} (mm) fehlt oder ist nicht größer als 0`); }
         else {
           if (!Number.isFinite(j.min) || !Number.isFinite(j.max) || j.min >= j.max || j.min > 0 || j.max < 0) e(`${p}: min und max nötig, min < max, und 0 (Lage im 3D-Modell) dazwischen`);
+          if (j.drive !== undefined && (typeof j.drive !== 'string' || j.type !== 'slide' || j.min !== 0)) e(`${p}.drive nur bei slide mit min 0`);
+          if (j.zero !== undefined && !Number.isFinite(j.zero)) e(`${p}.zero muss eine Zahl sein`);
           if (j.step !== undefined && !(j.step > 0)) e(`${p}.step muss größer als 0 sein`);
         }
       });

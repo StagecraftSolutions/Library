@@ -717,6 +717,8 @@
           "min": { "type": "number", "maximum": 0 },
           "max": { "type": "number", "minimum": 0 },
           "step": { "type": "number", "exclusiveMinimum": 0 },
+          "drive": { "type": "string", "description": "Gelenke mit gleichem Antrieb fahren gemeinsam, jedes anteilig zu seinem max; der Regler zeigt die Summe" },
+          "zero": { "type": "number", "description": "angezeigter Wert in der gezeichneten Lage, z. B. Höhe 900" },
           "length": { "type": "number", "exclusiveMinimum": 0 },
           "minRadius": { "type": "number", "exclusiveMinimum": 0 },
           "note": { "type": "string" }

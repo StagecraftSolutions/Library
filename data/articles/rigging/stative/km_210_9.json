@@ -37,7 +37,16 @@
     }
   },
   "motion": [
-    {"id": "hoehe", "name": "Höhe", "type": "slide", "origin": [0,0,0], "axis": [0,1,0], "min": 0, "max": 705},
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 705,
+      "zero": 900
+    },
     {
       "id": "drehung",
       "name": "Drehung",
@@ -67,7 +76,8 @@
       "origin": [0,900,0],
       "axis": [1,0,0],
       "min": 0,
-      "max": 310
+      "max": 310,
+      "zero": 435
     }
   ],
   "status": {

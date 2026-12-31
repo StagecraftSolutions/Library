@@ -1,0 +1,86 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_26020",
+  "name": "K&M 26020 Mikrofonstativ mit Rundsockel und Schwenkarm",
+  "shortName": "K&M 26020",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "26020-300-55",
+  "description": "Tellerstativ mit schwerem Gusssockel, Höhe 860 bis 1.550 mm, ausziehbarer Schwenkarm 425 bis 725 mm, Anschluss 3/8″.",
+  "url": "https://www.k-m.de/stative-mit-schwenkarm/26020-mikrofonstativ-schwarz",
+  "weightKg": 5.87,
+  "price": {
+    "eur": 103.9,
+    "source": "web",
+    "note": "UVP k-m.de 12/2026"
+  },
+  "specs": {
+    "minHeight": 860,
+    "maxHeight": 1550,
+    "loadKg": null,
+    "flange": "3/8″"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "ref": "K&M, Produktseite 26020-300-55, Technische Daten",
+      "url": "https://www.k-m.de/stative-mit-schwenkarm/26020-mikrofonstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_26020.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe und Schwenkarmlänge nach Datenblatt, Sockel Ø 250 mm, Rohre und Neigungswinkel angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 690,
+      "zero": 860
+    },
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "parent": "hoehe",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,860,0],
+      "axis": [0,0,1],
+      "min": -60,
+      "max": 80,
+      "note": "Winkel angenommen"
+    },
+    {
+      "id": "ausleger",
+      "name": "Schwenkarm",
+      "type": "slide",
+      "parent": "neigung",
+      "origin": [0,860,0],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 300,
+      "zero": 425
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

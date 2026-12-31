@@ -1,0 +1,60 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_21436",
+  "name": "K&M 21436 Boxenstativ",
+  "shortName": "K&M 21436",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "21436-009-55",
+  "description": "Lautsprecherstativ aus Aluminium mit drei Füßen, Höhe 1.440 bis 2.230 mm, Rohr 35 mm, bis 40 kg bei mittiger Last.",
+  "url": "https://www.k-m.de/boxenstative/21436-boxenstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "stand35"}
+    ]
+  },
+  "weightKg": 3.41,
+  "price": {
+    "eur": 90.9,
+    "source": "web",
+    "note": "UVP k-m.de 12/2026"
+  },
+  "specs": {
+    "minHeight": 1440,
+    "maxHeight": 2230,
+    "loadKg": 40,
+    "flange": "Rohr 35 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "ref": "K&M, Produktseite 21436-009-55, Technische Daten",
+      "url": "https://www.k-m.de/boxenstative/21436-boxenstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_21436.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe, Standfläche und Rohrende nach Datenblatt, übrige Rohre und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 790,
+      "zero": 1440
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "km_213",
+  "name": "K&M 213 Boxenstativ mit Kurbel",
+  "shortName": "K&M 213",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "König & Meyer",
+  "partNumber": "21300-009-55",
+  "description": "Lautsprecherstativ aus Stahl mit Handkurbel, Höhe 1.385 bis 2.180 mm, Rohr 35 mm, bis 50 kg bei mittiger Last.",
+  "url": "https://www.k-m.de/boxenstative/213-boxenstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "stand35"}
+    ]
+  },
+  "weightKg": 8.57,
+  "specs": {
+    "minHeight": 1385,
+    "maxHeight": 2180,
+    "loadKg": 50,
+    "flange": "Rohr 35 mm"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion","specs.loadKg"],
+      "ref": "K&M, Produktseite 21300-009-55, Technische Daten",
+      "url": "https://www.k-m.de/boxenstative/213-boxenstativ-schwarz"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "km_213.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe, Standfläche und Rohrende nach Datenblatt, übrige Rohre und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "hoehe",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 795,
+      "zero": 1385
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

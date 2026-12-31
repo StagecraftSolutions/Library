@@ -1,0 +1,62 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "manfrotto_126bsu",
+  "name": "Manfrotto 126BSU Heavy Duty Stand",
+  "shortName": "126BSU",
+  "category": "rigging/stative",
+  "kind": "stand",
+  "manufacturer": "Manfrotto",
+  "partNumber": "126BSU",
+  "description": "Schweres Stahlstativ, zweifach ausziehbar, Höhe 1.310 bis 3.330 mm, ein Nivellierfuß, Hülse 28 mm und Zapfen 16 mm.",
+  "url": "https://www.manfrotto.com/global-en/black-steel-stand-w-leveling-leg-126bsu/",
+  "weightKg": 8.3,
+  "specs": {
+    "minHeight": 1310,
+    "maxHeight": 3330,
+    "loadKg": null,
+    "flange": "Hülse 28 mm, Zapfen 16 mm, 3/8″"
+  },
+  "sources": [
+    {
+      "for": ["weightKg","specs.minHeight","specs.maxHeight","specs.flange","motion"],
+      "ref": "Manfrotto, Produktseite 126BSU, Specifications",
+      "url": "https://www.manfrotto.com/global-en/black-steel-stand-w-leveling-leg-126bsu/"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "manfrotto_126bsu.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Höhe und Rohrdurchmesser nach Hersteller, Standfläche und Streben angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "auszug1",
+      "name": "Höhe",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1010,
+      "drive": "hoehe",
+      "zero": 1310
+    },
+    {
+      "id": "auszug2",
+      "name": "Auszug 2",
+      "type": "slide",
+      "parent": "auszug1",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": 0,
+      "max": 1010,
+      "drive": "hoehe"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Traglast offen: Manfrotto nennt auf derselben Seite 40 kg als Payload und 3 kg bei vollem Auszug."
+}

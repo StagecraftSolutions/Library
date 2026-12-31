@@ -1030,12 +1030,16 @@ async function loadModel(a) {
     if (!v || !alive()) return;
     m3d = v;
     if (v.move) for (const j of a.motion) {   // Regler je Gelenk; Kugelgelenk und Schwanenhals: Winkel und Richtung
-      const two = j.type === 'ball' || j.type === 'flex', at = v.start?.[j.id] ?? 0, val = two ? [0, 0] : at, unit = j.type === 'slide' ? ' mm' : '°';
-      const bend = j.type === 'flex' ? Math.min(180, Math.round(j.length / j.minRadius * 180 / Math.PI)) : j.max;
-      for (const [i, [name, min, max]] of (two ? [[j.name, 0, bend], [j.name + ', Richtung', 0, 360]] : [[j.name, j.min, j.max]]).entries()) {
-        const l = document.createElement('label');
-        l.className = 'light3d'; l.innerHTML = `${esc(name)} <input type="range" data-joint="${esc(j.id)}" min="${min}" max="${max}" step="${two ? 1 : j.step || 1}" value="${two ? 0 : at}"> <output>${nf(two ? 0 : at)}${unit}</output>`;
-        l.querySelector('input').oninput = e => { const n = +e.target.value; if (two) val[i] = n; v.move(j.id, two ? [...val] : n); l.querySelector('output').textContent = nf(n) + unit; };
+      const set = j.drive ? a.motion.filter(q => q.drive === j.drive) : [j]; if (set[0] !== j) continue;   // gemeinsamer Antrieb: ein Regler
+      const two = j.type === 'ball' || j.type === 'flex', at = v.start?.[j.id] ?? 0, val = [0, 0], unit = j.type === 'slide' ? ' mm' : '°', zero = j.zero || 0;
+      const max = set.reduce((n, q) => n + q.max, 0), bend = j.type === 'flex' ? Math.min(180, Math.round(j.length / j.minRadius * 180 / Math.PI)) : j.max;
+      for (const [i, [name, lo, hi]] of (two ? [[j.name, 0, bend], [j.name + ', Richtung', 0, 360]] : [[j.name, j.min + zero, max + zero]]).entries()) {
+        const l = document.createElement('label'), now = two ? 0 : at + zero;
+        l.className = 'light3d'; l.innerHTML = `${esc(name)} <input type="range" data-joint="${esc(j.id)}" min="${lo}" max="${hi}" step="${two ? 1 : j.step || 1}" value="${now}"> <output>${nf(now)}${unit}</output>`;
+        l.querySelector('input').oninput = e => {
+          const n = +e.target.value; l.querySelector('output').textContent = nf(n) + unit;
+          if (two) { val[i] = n; v.move(j.id, [...val]); } else for (const q of set) v.move(q.id, set.length > 1 ? (n - zero) * q.max / max : n - zero);
+        };
         document.querySelector('#m3d + .m3dbar > .light3d:has([data-light3d])').before(l);
       }
     }
