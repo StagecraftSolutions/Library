@@ -1,0 +1,47 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vio_s118r",
+  "name": "dBTechnologies VIO S118R",
+  "shortName": "VIO S118R",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "1030102780",
+  "description": "Aktiver Bassreflex-Subwoofer mit einem 18″-Tieftöner, RDNet-Karte eingebaut. Gewinde M20 für die Distanzstange.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-s/vio-s118r",
+  "dimensions": {
+    "w": 720,
+    "h": 520,
+    "d": 695
+  },
+  "mount": {
+    "fits": ["desk"]
+  },
+  "weightKg": 47,
+  "specs": {
+    "active": true,
+    "powerW": 1600,
+    "splMax": 139,
+    "freqRange": "35 Hz – Trennfrequenz (−6 dB)",
+    "drivers": "1 × 18″ (4″ Schwingspule)",
+    "flange": "M20"
+  },
+  "sources": [
+    {
+      "for": ["dimensions","weightKg","specs"],
+      "ref": "dBTechnologies, Produktseite VIO S118R, Technical Data",
+      "url": "https://www.dbtechnologies.com/us/products/vio-s/vio-s118r"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vio_s118r.glb",
+      "note": "Eigenes, vereinfachtes Modell nach Hauptmaßen und Lage der Befestigungspunkte, keine Herstellerdatei. Die Lage des M20-Gewindes ist nicht gezeichnet."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

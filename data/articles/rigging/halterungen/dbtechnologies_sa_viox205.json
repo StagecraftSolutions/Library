@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_sa_viox205",
+  "name": "dBTechnologies SA-VIOX205",
+  "shortName": "SA-VIOX205",
+  "category": "rigging/halterungen",
+  "kind": "speaker_mount",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "SA-VIOX205",
+  "description": "Stativadapter für die VIO X205: Hülse für Stativrohr 35 mm, darauf ein um 10° geneigter Arm mit M10-Schraube. Je nach Drehung neigt sich der Lautsprecher nach vorn oder hinten.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x205",
+  "dimensions": {
+    "w": 54,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["stand35"],
+    "provides": [
+      {"system": "m10-vio-x205"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Stativadapter",
+    "forModels": "VIO X205",
+    "mounting": "M10 in der Unterseite",
+    "tilt": "10° nach vorn oder hinten",
+    "flange": "Rohr 35 mm",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["dimensions","specs.tilt"],
+      "ref": "dBTechnologies, Maßzeichnung SA-VIOX205 (DWG aus dem Download-Bereich)",
+      "url": "https://www.dbtechnologies.com"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_sa_viox205.glb",
+      "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung: Arm 141,65 mm lang, Hülse Ø 40 × 100 mm, Schrauben abgemessen."
+    }
+  },
+  "dock": [
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "box",
+      "system": "m10-vio-x205",
+      "origin": [0,1.04,86.85],
+      "axis": [0,0.9848,0.1736],
+      "up": [0,-0.1736,0.9848],
+      "turns": 2
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

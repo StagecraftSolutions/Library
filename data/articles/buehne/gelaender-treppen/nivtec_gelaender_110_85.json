@@ -9,7 +9,7 @@
   "description": "Geländer aus verzinktem Stahlrohr für eine 100 cm lange Podestseite, senkrechte Stäbe mit weniger als 12 cm Abstand.",
   "url": "https://nivtec.com",
   "dimensions": {
-    "w": 850,
+    "w": 883.7,
     "h": 1100,
     "d": 33.7
   },
@@ -38,7 +38,7 @@
     "image": null,
     "model": {
       "file": "nivtec_gelaender_110_85.glb",
-      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen. Lage der Stäbe nach Abbildung."
+      "note": "Eigenes, vereinfachtes Modell nach den Hauptmaßen. Das Katalogmaß der Länge ist hier der Abstand der Pfosten: So passen sie auf die Öffnungen 75 mm ab Podestkante. Lage der Stäbe nach Abbildung."
     }
   },
   "status": {

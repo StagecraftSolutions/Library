@@ -25,7 +25,9 @@ Programme dieselben Punkte nutzen, stehen sie einmal im Artikel. Maße in mm, x 
 - Gerade: Mitte, Länge entlang x. Ecken, T- und X-Stücke, Würfelecken: Schnittpunkt der Traversenachsen.
 - Bodenplatte, Spindelfuß, Unterlage: Mitte der Standfläche, y 0 ist der Boden.
 - Teile mit Klammern: erste Klammer.
-- Geländer: Mitte unten, y 0 ist die Oberkante des Podests. Treppe und Handlauf: y 0 ist der Boden, z 0 die Bühnenkante.
+- Lautsprecher und Halterungen: siehe [lautsprecher.md](lautsprecher.md).
+- Geländer: Mitte unten, y 0 ist die Oberkante des Podests. Nivtec: Die Pfosten stehen im Abstand `length`, 75 mm ab Podestkante.
+  Geländerbolzen und Adapter: Achse des Fußes, y 0 ebenso. Verbinder: Mitte zwischen den Pfosten. Treppe und Handlauf: y 0 ist der Boden, z 0 die Bühnenkante.
 
 ## Würfelecken
 

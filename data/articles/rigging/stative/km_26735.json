@@ -49,6 +49,18 @@
       "zero": 1100
     }
   ],
+  "dock": [
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "m",
+      "part": "hoehe",
+      "origin": [0,1100,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
   "status": {
     "unchecked": true
   }

@@ -68,6 +68,16 @@
       { "k": "drivers", "n": "Bestückung", "t": "text" },
       { "k": "flange", "n": "Stativflansch", "t": "text" }
     ] },
+  "speaker_mount": { "n": "Lautsprecherhalterung", "d": "Flugrahmen, Bügel und Stativadapter für Lautsprecher. Verbindungspunkte stehen in dock, Klammern in clamps, Anschlagpunkte in hang.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Flugrahmen", "Schwenkbügel", "Stativadapter"] },
+      { "k": "forModels", "n": "Für", "t": "text" },
+      { "k": "mounting", "n": "Befestigung am Lautsprecher", "t": "text" },
+      { "k": "tilt", "n": "Neigung", "t": "text" },
+      { "k": "flange", "n": "Aufnahme", "t": "text" },
+      { "k": "holePitch", "n": "Lochabstand", "u": "mm", "t": "num" },
+      { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
+    ] },
   "stand": { "n": "Stativ", "d": "Lautsprecher-, Mikrofon-, Licht- und Monitorstative.", "dims": true,
     "props": [
       { "k": "minHeight", "n": "Höhe min.", "u": "mm", "t": "num" },
@@ -157,7 +167,7 @@
   "stage_connector": { "n": "Podestverbinder", "d": "Klammern, Kupplungen, Adapter und Aussteifungsteile für Bühnenplatten.", "dims": true,
     "props": [
       { "k": "system", "n": "Podestsystem", "t": "enum", "o": ["Nivtec", "Bütec"] },
-      { "k": "function", "n": "Aufgabe", "t": "enum", "o": ["Platte an Platte", "Bein an Bein", "Platte an Fremdsystem", "Rohrkupplung", "Aussteifung", "Fußspindel", "Bodenschutz", "Stufe", "Zubehörträger"] },
+      { "k": "function", "n": "Aufgabe", "t": "enum", "o": ["Platte an Platte", "Bein an Bein", "Platte an Fremdsystem", "Rohrkupplung", "Aussteifung", "Fußspindel", "Bodenschutz", "Stufe", "Zubehörträger", "Geländer"] },
       { "k": "connects", "n": "Verbindet", "t": "text" },
       { "k": "legs", "n": "Verbundene Beine", "u": "Stk.", "t": "num" },
       { "k": "length", "n": "Länge", "u": "mm", "t": "num" },

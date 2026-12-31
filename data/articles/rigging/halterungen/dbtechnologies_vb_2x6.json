@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbtechnologies_vb_2x6",
+  "name": "dBTechnologies VB-2X6",
+  "shortName": "VB-2X6",
+  "category": "rigging/halterungen",
+  "kind": "speaker_mount",
+  "manufacturer": "dBTechnologies",
+  "partNumber": "VB-2X6",
+  "description": "Schwenkbügel für die VIO X206 auf dem Stativ: Der innere Bügel wird an die Unterseite geschraubt und neigt sich um die Rosetten in halber Höhe des Lautsprechers. Mit C-Klammer statt Hülse auch hängend, siehe eigener Eintrag.",
+  "url": "https://www.dbtechnologies.com/us/products/vio-x/vio-x206",
+  "dimensions": {
+    "w": 305.6,
+    "h": 486,
+    "d": 79.5
+  },
+  "mount": {
+    "fits": ["stand35"],
+    "provides": [
+      {"system": "m10-vio-x206"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schwenkbügel",
+    "forModels": "VIO X206",
+    "mounting": "M10 in der Unterseite",
+    "tilt": "stufenweise über Rosetten",
+    "flange": "Rohr 35 mm",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["dimensions"],
+      "ref": "dBTechnologies, Maßzeichnung VB-2X6 (DWG aus dem Download-Bereich)",
+      "url": "https://www.dbtechnologies.com"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbtechnologies_vb_2x6.glb",
+      "note": "Eigenes, vereinfachtes Modell nach Maßzeichnung (Bügel 251 mm breit, 60 mm tief), Breite und Tiefe hier mit Griffen."
+    }
+  },
+  "motion": [
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "origin": [0,376,0],
+      "axis": [1,0,0],
+      "min": -30,
+      "max": 30,
+      "note": "Drehpunkt nach Maßzeichnung. Grenzen angenommen, der Hersteller nennt keine."
+    }
+  ],
+  "dock": [
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "box",
+      "system": "m10-vio-x206",
+      "part": "neigung",
+      "origin": [0,52,11],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 2
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

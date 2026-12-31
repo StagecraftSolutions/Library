@@ -8,10 +8,11 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadAll, DATA } from './lib/articles.mjs';
 import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
+import { AUDIO } from './lib/audio.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
-  brown: [.27, .19, .14], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
+  brown: [.085, .075, .07], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
 };
 // ---------- Grundkörper: Dreiecke je Farbe ----------
 class Mesh {
@@ -149,6 +150,10 @@ const plateClamp = (m, t) => M => {
 };
 const stone = m => M => { M.box(m, -30, -22, -22, 30, -8, 22); M.box(m, -30, 8, -22, 30, 22, 22); M.box(m, -30, -8, -8, 30, 8, 8); M.cyl('steel', 'y', [0, 0], 22, 30, 9, { n: 6 }); };
 const linkBar = w => M => { for (const x of [-w / 2, w / 2]) { M.cyl('zinc', 'y', [x, 0], -18, 18, 31, { ri: 24.15 }); } M.box('zinc', -w / 2 + 28, -14, -5, w / 2 - 28, 14, 5); for (const x of [-w / 2, w / 2]) M.cyl('steel', 'z', [x, 0], 28, 46, 6, { n: 12 }); };
+const railLink = (w, strong) => M => {   // Geländerpfosten Ø 33,7 mm im Abstand w
+  for (const x of [-w / 2, w / 2]) { M.cyl('zinc', 'y', [x, 0], -20, 20, 22, { ri: 17.2, n: 24 }); M.cyl('steel', 'z', [x, 0], 20, 36, 5, { n: 12 }); M.cyl('steel', 'z', [x, 0], 30, 38, 8, { n: 6 }); }
+  for (const y of strong ? [-13, 13] : [0]) M.box('zinc', -w / 2 + 20, y - 6, -5, w / 2 - 20, y + 6, 5);
+};
 const spindle = L => M => { M.box('zinc', -75, 0, -75, 75, 6, 75); M.cyl('steel', 'y', [0, 0], 6, L, 19, { ri: 15 }); for (let y = 30; y < L - 90; y += 12) M.cyl('zinc', 'y', [0, 0], y, y + 5, 20.5, { n: 20 }); M.cyl('zinc', 'y', [0, 0], L * .45, L * .45 + 32, 29); M.box('zinc', -95, L * .45 + 10, -9, 95, L * .45 + 22, 9); };
 const rosette = M => { for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4; M.cyl('zinc', 'y', [Math.sin(w) * 50, Math.cos(w) * 50], -4.5, 4.5, 15, { ri: 8, n: 14 }); } M.cyl('zinc', 'y', [0, 0], -4.5, 4.5, 42, { ri: 25 }); };
 const pad = (w, h) => M => { M.cyl('blue', 'y', [0, 0], 0, h, w, { n: 36 }); M.cyl('blue', 'y', [0, 0], h, h + 9, w, { ri: w - 6, n: 36 }); };
@@ -156,7 +161,12 @@ const SHAPE = {
   nivtec_plattenverbinder: M => { M.box('alu', -60, -5, -16, 60, 5, 16); for (const x of [-38, 38]) M.cyl('steel', 'y', [x, 0], -34, 12, 9, { n: 18 }); },
   nivtec_beinverbinder_110: linkBar(110), nivtec_beinverbinder_150: linkBar(150),
   nivtec_nf_verbinder: M => { M.cyl('zinc', 'y', [-55, 0], -18, 18, 31, { ri: 24.15 }); M.box('zinc', -27, -14, -5, 42, 14, 5); M.box('zinc', 42, -26, -28, 50, 26, 28); M.box('zinc', 50, 18, -28, 66, 26, 28); M.cyl('steel', 'z', [-55, 0], 28, 46, 6, { n: 12 }); },
-  nivtec_adapter_48: M => { M.cyl('alu', 'y', [0, 0], -90, 50, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], 50, 58, 34); M.cyl('steel', 'y', [0, 0], 58, 90, 12, { n: 18 }); },
+  // Geländer: y 0 ist die Oberkante des Podests, Verbinder haben ihre Mitte zwischen den Pfosten
+  nivtec_adapter_48: M => { M.cyl('alu', 'y', [0, 0], -120, -14, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], -16, -2, 24.4, { ri: 8 }); },
+  nivtec_gelaenderbolzen: M => { M.cyl('zinc', 'y', [0, 0], -34, 0, 8); M.cyl('zinc', 'y', [0, 0], 0, 8, 40, { n: 40 }); M.cyl('zinc', 'y', [0, 0], 8, 18, 15, { n: 6 }); M.cyl('zinc', 'y', [0, 0], 18, 160, 13, { n: 24 }); M.cyl('zinc', 'y', [0, 0], 160, 168, 13, { r2: 9, n: 24 }); },
+  nivtec_gelaenderverbinder_150: railLink(150, true), nivtec_gelaenderverbinder_110: railLink(110), nivtec_eck_gelaenderverbinder: M => {
+    for (const x of [-22.5, 22.5]) M.cyl('zinc', 'y', [x, 0], -15, 15, 21.5, { ri: 17.2, n: 24 });
+    M.box('zinc', -5, -15, -20, 5, 15, 20); M.cyl('steel', 'z', [0, 0], 18, 40, 5, { n: 12 }); M.cyl('steel', 'z', [0, 0], 34, 42, 9, { n: 6 }); },
   nivtec_auflagebolzen_39: M => { M.cyl('zinc', 'y', [0, 0], -90, 0, 19.5); M.cyl('zinc', 'y', [0, 0], 0, 8, 32); M.cyl('zinc', 'y', [0, 0], 8, 60, 13); },
   nivtec_stufenfuss_20: M => { M.cyl('alu', 'y', [0, 0], 0, 200, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], 186, 200.5, 24.5, { ri: 13 }); },
   nivtec_bodenschoner_fuss: pad(40, 4), nivtec_bodenschoner_grundplatte: pad(55, 4), nivtec_bodenschoner_spindel: M => { M.box('blue', -85, 0, -85, 85, 5, 85); for (const s of [-1, 1]) { M.box('blue', -85, 5, s * 82 - 3, 85, 14, s * 82 + 3); M.box('blue', s * 82 - 3, 5, -79, s * 82 + 3, 14, 79); } },
@@ -287,6 +297,7 @@ const ARTICLE = {
     M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
     return M;
   },
+  ...Object.fromEntries(Object.entries(AUDIO).map(([id, f]) => [id, a => f(a, new Mesh())])),
   km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
 };
 

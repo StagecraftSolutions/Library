@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "nivtec_gelaenderverbinder_110",
+  "name": "Nivtec Geländerverbinder 110 mm",
+  "category": "buehne/verbinder",
+  "kind": "stage_connector",
+  "manufacturer": "Nivtec",
+  "partNumber": "310 11 0",
+  "description": "Verbindet Bühnengeländer und Treppengeländer mit Endstück 240 mm.",
+  "url": "https://nivtec.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["frame-nivtec"]
+  },
+  "weightKg": 0.9,
+  "specs": {
+    "system": "Nivtec",
+    "function": "Geländer",
+    "connects": "zwei Geländerpfosten Ø 33,7 mm",
+    "length": 110,
+    "profileSize": 33.7,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Nivtec Catalogue 2019, S. 25 und 41",
+      "url": "https://nivtec.com/wp-content/uploads/2019/07/nivtec-EN-Catalogue-2019.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "nivtec_gelaenderverbinder_110.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Form nach Abbildung, Maße nicht veröffentlicht."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -61,6 +61,18 @@
       "drive": "hoehe"
     }
   ],
+  "dock": [
+    {
+      "id": "rohr",
+      "system": "stand35",
+      "gender": "m",
+      "part": "auszug2",
+      "origin": [0,1715,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
   "status": {
     "unchecked": true
   }

@@ -113,7 +113,8 @@ const PARTS = {
 export function stageExtra(a, M) {
   const s = a.specs, gt = s.system === 'GT Stage Deck', m = gt ? 'black' : 'steel', bar = (p, q, r, n = 14) => tube(M, m, p, q, r, { n });
   if (s.form === 'Geländer') {
-    const w = s.length / 2, h = s.height ?? 1100, r = gt ? 20 : 33.7 / 2, x = w - r, top = h - r, foot = gt ? 60 : 110;
+    const w = s.length / 2, h = s.height ?? 1100, r = gt ? 20 : 33.7 / 2, x = gt ? w - r : w,   // Nivtec: Länge = Abstand der Pfosten, passend zu den Öffnungen im Podest
+       top = h - r, foot = gt ? 60 : 110;
     for (const k of [-x, x]) bar([k, 0, 0], [k, top, 0], r);
     bar([-x, top, 0], [x, top, 0], r); for (const k of [-x, x]) ball(M, m, [k, top, 0], r);
     bar([-x, foot, 0], [x, foot, 0], r);
