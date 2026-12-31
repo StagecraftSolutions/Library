@@ -52,6 +52,7 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `media.model` | 3D-Modell, Maße in mm: `{ "file": "<id>.stl" }` oder `{ "url": "https://…" }`, optional `format` (`stl`, `obj`, `glb`, `gltf`, `step`, `3mf` – sonst aus der Dateiendung), `up` (Hochachse `y` oder `z`; Standard `z` bei STL, sonst `y`; glTF in Metern) und `note`. Für STL, OBJ und glTF/GLB zeigt die Katalogseite eine drehbare Vorschau, STEP und 3MF nur als Download. Weglassen, wenn keines vorliegt. Nur eigene oder frei lizenzierte Modelle |
 | `media.model.schematic` | `true`, wenn die Form ohne belegte Maße gebaut ist. Die Seite zeigt dann „schematisch“ und keine Maße |
 | `motion` | Bewegliche Teile mit Achse und Grenzen, siehe [bewegung.md](bewegung.md) |
+| `beam` | Lichtaustritt eines Scheinwerfers mit Zoom und Torblenden, siehe [scheinwerfer.md](scheinwerfer.md) |
 | `dock`, `rails`, `clamps` | Verbindungspunkte, Gurtrohre und Klammern von Traversen und Zubehör, siehe [verbindungspunkte.md](verbindungspunkte.md) |
 | `hang`, `strands` | Aufhängepunkte und Ketten von Kettenzügen, siehe [hebezeuge.md](hebezeuge.md) |
 | `sources` | Quellen der technischen Werte: `[{ "for": ["specs.loadKnM2"], "ref": "Dokument, Seite", "url": "https://…" }]`. **Pflicht** für Eigenschaften mit `"safety": true` in `kinds.json` (Traglasten, Grenzhöhe der Aussteifung) – ohne Quelle bricht die Prüfung ab |

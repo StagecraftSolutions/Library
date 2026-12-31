@@ -1,0 +1,146 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "arri_650_plus",
+  "name": "ARRI 650 Plus, schwarz, mit Torblenden",
+  "shortName": "650 Plus",
+  "category": "licht/scheinwerfer",
+  "kind": "light",
+  "area": "Licht",
+  "group": "Licht · ARRI",
+  "manufacturer": "ARRI",
+  "description": "Stufenlinsen-Scheinwerfer mit 650-W-Halogenlampe, zoombar von Spot bis Flood, mit vier drehbaren Torblenden. Hier in Schwarz und hängend mit C-Klammer.",
+  "url": "https://www.arri.com/en/lighting/daylight-tungsten/tungsten/arri-junior",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": null,
+  "io": {
+    "front": null,
+    "rear": null
+  },
+  "specs": {
+    "powerW": 650,
+    "dmxChannels": null,
+    "lamp": "Halogen",
+    "lens": "Stufenlinse (Fresnel)",
+    "ip": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "arri_650_plus.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Maße, Klammer und Torblenden sind angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "drehung",
+      "name": "Drehung",
+      "type": "hinge",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "neigung",
+      "name": "Neigung nach unten",
+      "type": "hinge",
+      "parent": "drehung",
+      "origin": [0,-252,0],
+      "axis": [1,0,0],
+      "min": -90,
+      "max": 90,
+      "note": "Grenzen angenommen"
+    },
+    {
+      "id": "torblenden",
+      "name": "Torblenden drehen",
+      "type": "hinge",
+      "parent": "neigung",
+      "origin": [0,-252,96],
+      "axis": [0,0,1],
+      "min": -180,
+      "max": 180
+    },
+    {
+      "id": "blende_oben",
+      "name": "Torblende oben",
+      "type": "hinge",
+      "parent": "torblenden",
+      "origin": [0,-160,118],
+      "axis": [-1,0,0],
+      "min": -135,
+      "max": 45,
+      "zero": 135,
+      "note": "0° geschlossen, 90° parallel zum Strahl"
+    },
+    {
+      "id": "blende_unten",
+      "name": "Torblende unten",
+      "type": "hinge",
+      "parent": "torblenden",
+      "origin": [0,-344,121],
+      "axis": [1,0,0],
+      "min": -135,
+      "max": 45,
+      "zero": 135
+    },
+    {
+      "id": "blende_links",
+      "name": "Torblende links",
+      "type": "hinge",
+      "parent": "torblenden",
+      "origin": [92,-252,124],
+      "axis": [0,1,0],
+      "min": -135,
+      "max": 45,
+      "zero": 135,
+      "note": "links und rechts in Strahlrichtung gesehen"
+    },
+    {
+      "id": "blende_rechts",
+      "name": "Torblende rechts",
+      "type": "hinge",
+      "parent": "torblenden",
+      "origin": [-92,-252,124],
+      "axis": [0,-1,0],
+      "min": -135,
+      "max": 45,
+      "zero": 135
+    }
+  ],
+  "beam": {
+    "part": "neigung",
+    "lens": {"origin": [0,-252,96], "axis": [0,0,1], "d": 112},
+    "edge": "soft",
+    "angle": [14,53],
+    "lumens": 3500,
+    "kelvin": 3200,
+    "source": "halogen",
+    "doors": {
+      "part": "torblenden",
+      "offset": 92,
+      "leaves": [
+        {"side": "oben", "part": "blende_oben", "length": 103},
+        {"side": "unten", "part": "blende_unten", "length": 103},
+        {"side": "links", "part": "blende_links", "length": 103},
+        {"side": "rechts", "part": "blende_rechts", "length": 103}
+      ]
+    },
+    "assumed": ["lens.d","angle","lumens","doors"]
+  },
+  "clamps": [
+    {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Datenblatt noch nicht gelesen. Öffnungswinkel, Linsendurchmesser und Lichtstrom sind angenommen, Maße und Gewicht offen."
+}

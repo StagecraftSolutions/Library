@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge und Lautsprecher aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge, Lautsprecher und Scheinwerfer aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { loadAll, DATA } from './lib/articles.mjs';
 import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
 import { AUDIO } from './lib/audio.mjs';
+import { LAMPS } from './lib/lamps.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
 import { slingModel, slingHitch } from './lib/sling.mjs';
 
@@ -62,7 +63,7 @@ class Mesh {
   size() { const a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const v of Object.values(this.parts).flatMap(Object.values)) for (let i = 0; i < v.length; i++) { a[i % 3] = Math.min(a[i % 3], v[i]); b[i % 3] = Math.max(b[i % 3], v[i]); } return b.map((x, i) => x - a[i]); }
   // Dreiecke mit Normalen und Texturlage (lib/solid.mjs): gleiche Ecken nur einmal, dazu Indizes
   indexed(m, id, view, acc) {
-    const p = this.parts[id][m], { n, t } = this.x[m], seen = new Map(), idx = [], P = [], N = [], T = [], r = (v, k) => Math.round(v * k) / k + 0;
+    const p = this.parts[id][m], { n, t } = this.x[m].get(this.parts[id]), seen = new Map(), idx = [], P = [], N = [], T = [], r = (v, k) => Math.round(v * k) / k + 0;
     for (let i = 0; i < p.length / 3; i++) {
       const v = [0, 1, 2].map(k => r(p[i * 3 + k], 100) / 1000), q = [0, 1, 2].map(k => r(n[i * 3 + k], 1000)), u = [r(t[i * 2], 1e4), r(t[i * 2 + 1], 1e4)], key = [v, q, u].join();
       if (!seen.has(key)) { seen.set(key, P.length / 3); P.push(...v); N.push(...q); T.push(...u); } idx.push(seen.get(key));
@@ -341,7 +342,7 @@ const ARTICLE = {
     M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
     return M;
   },
-  ...Object.fromEntries(Object.entries(AUDIO).map(([id, f]) => [id, a => f(a, new Mesh())])),
+  ...Object.fromEntries(Object.entries({ ...AUDIO, ...LAMPS }).map(([id, f]) => [id, a => f(a, new Mesh())])),
   km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
 };
 

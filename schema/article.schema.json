@@ -734,6 +734,55 @@
         }
       }
     },
+    "beam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lens", "edge", "angle"],
+      "description": "Lichtaustritt eines Scheinwerfers in der gezeichneten Lage, Maße in mm (docs/scheinwerfer.md)",
+      "properties": {
+        "part": { "type": "string", "description": "Bewegliches Teil (id aus motion), mit dem die Linse mitfährt" },
+        "lens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["origin", "axis", "d"],
+          "properties": {
+            "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+            "axis": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+            "d": { "type": "number", "exclusiveMinimum": 0, "description": "Durchmesser" }
+          }
+        },
+        "edge": { "enum": ["soft", "hard"], "description": "weicher Rand (Stufenlinse, Wash) oder scharf abbildend (Spot)" },
+        "angle": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "kleinster und größter Öffnungswinkel in Grad" },
+        "lumens": { "type": "number", "exclusiveMinimum": 0 },
+        "kelvin": { "type": "number", "exclusiveMinimum": 0 },
+        "source": { "enum": ["halogen", "led", "discharge"] },
+        "doors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["offset", "leaves"],
+          "properties": {
+            "part": { "type": "string", "description": "Drehbarer Rahmen (id aus motion)" },
+            "offset": { "type": "number", "exclusiveMinimum": 0, "description": "Abstand der Scharniere von der Strahlmitte" },
+            "leaves": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["side", "part", "length"],
+                "properties": {
+                  "side": { "enum": ["oben", "unten", "links", "rechts"] },
+                  "part": { "type": "string", "description": "Scharnier (id aus motion). Angezeigter Winkel: 0 zu, 90 parallel zum Strahl" },
+                  "length": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          }
+        },
+        "assumed": { "type": "array", "items": { "type": "string" }, "description": "Felder ohne Beleg" }
+      }
+    },
     "dock": {
       "type": "array",
       "minItems": 1,
