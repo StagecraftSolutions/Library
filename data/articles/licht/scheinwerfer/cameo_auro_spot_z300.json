@@ -17,7 +17,7 @@
     "d": 186
   },
   "mount": {
-    "fits": ["tube-50"]
+    "fits": ["thread-m10","thread-m12","tube-50"]
   },
   "weightKg": 11.2,
   "io": {
@@ -96,6 +96,44 @@
     "source": "led",
     "assumed": ["lens"]
   },
+  "dock": [
+    {
+      "id": "a_m10",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [-58,-46,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "a_m12",
+      "system": "thread-m12",
+      "gender": "f",
+      "origin": [-58,-46,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "b_m10",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [58,-46,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "b_m12",
+      "system": "thread-m12",
+      "gender": "f",
+      "origin": [58,-46,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
   "clamps": [
     {"id": "klammer", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
   ],

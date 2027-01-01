@@ -37,6 +37,7 @@ Alle sind rund (`turns` 24) und passen nur `m` an `f`. Ein **Adapter** (Art `ada
 Andockpunkten: unten zum Stativ, oben zum Gerät, y 0 = unterer Anschluss. Haken und Schellen haben das Rohr in `clamps` und die Schraube in
 `dock`. Ein Teil darf mehrere Punkte an derselben Stelle haben, etwa Hülse 28 mm und Zapfen 16 mm am Manfrotto 126BSU.
 Dann ist nur einer davon belegt.
+Klemmen und Drehachsen von Lampen: [klemmen.md](klemmen.md).
 
 Welche Seite wohin passt, ist bei Adaptern aus Namen und Datenblatt abgeleitet. Vermutetes steht in `notes`.
 

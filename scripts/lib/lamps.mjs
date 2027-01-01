@@ -2,6 +2,7 @@
 // Maße in mm, x nach rechts, y nach oben. Ursprung = Mitte des Rohrs, an dem die Klammer sitzt. Gezeichnet leuchtet die Lampe waagerecht nach vorn (z).
 import { Solid } from './solid.mjs';
 import { MATERIALS } from './speakers.mjs';
+import { cHook, Clamped, halfCoupler, stud } from './clamps.mjs';
 
 const circle = (r, n = 48, cx = 0, cy = 0) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
 const rect = (x0, y0, x1, y1, r = 0) => [[x0, y0, r], [x1, y0, r], [x1, y1, r], [x0, y1, r]];
@@ -12,9 +13,8 @@ function fresnel(a, M) {
   const joint = id => a.motion.find(j => j.id === id), P = joint('neigung').origin[1], { lens, doors } = a.beam, R = lens.d / 2, zl = lens.origin[2];
   const at = p => p.map(([x, y, ...r]) => [x, y + P, ...r]), knob = (x0, x1, y, z, r) => { S.disc('kunststoff', 'x', [z, y], r, x0, x1, 20, 2); for (let i = 0; i < 6; i++) { const w = i / 6 * 2 * Math.PI; S.disc('kunststoff', 'x', [z + r * .86 * Math.cos(w), y + r * .86 * Math.sin(w)], r * .28, x0, x1, 10, 1.5); } };
 
-  // C-Klammer am Rohr, Zapfen zum Bügel
-  S.extrude('lampe_blech', 'x', [[28, -28, 3], [36, -28, 3], [36, 12, 12], [16, 34.5, 14], [-16, 34.5, 14], [-36, 12, 12], [-36, -46, 6], [28, -46, 6], [28, -36, 2], [-27.5, -36, 2], [-27.5, 10, 14], [-12, 26, 12], [12, 26, 12], [28, 10, 12]], -17, 17, { e: 1.5 });
-  S.lathe('chrom', 'y', [0, 0], [[5, -36], [5, -27], [9, -27], [9, -25.2], [0, -25.2]], 18); S.lathe('chrom', 'y', [0, 0], [[0, -62], [7, -62], [7, -46]], 18);
+  // C-Haken am Rohr mit Zapfen 16 mm. Eigener Knoten: Programme blenden ihn aus, wenn die Lampe an einer anderen Klemme sitzt
+  M.part('klammer'); { const C = new Clamped(M); cHook(C, { m: 'geraet' }); C.disc('stahl', 'y', [0, 0], 7.9, -58, -100, 20, 1.5); }
 
   // Hülse für den 16-mm-Zapfen, Bügel
   M.part('drehung'); const X = 88, t = 4, top = -112;
@@ -87,11 +87,10 @@ class Hung extends Solid {
   }
 }
 const both = f => { f(1); f(-1); }, span = (s, a, b) => s > 0 ? [a, b] : [-b, -a];
-/** C-Klammer am Rohr bei x, darunter ein Omega-Bügel bis zur Montagefläche des Geräts. dir = Richtung des Bügels */
-function clamp(S, x, dir) {
-  S.hung = false;
-  S.extrude('geraet', 'x', [[28, -28, 3], [36, -28, 3], [36, 12, 12], [16, 34.5, 14], [-16, 34.5, 14], [-36, 12, 12], [-36, -46, 6], [28, -46, 6], [28, -36, 2], [-27.5, -36, 2], [-27.5, 10, 14], [-12, 26, 12], [12, 26, 12], [28, 10, 12]], x - 17, x + 17, { e: 1.5 });
-  S.lathe('chrom', 'y', [x, 0], [[5, -36], [5, -27], [9, -27], [9, -25.2], [0, -25.2]], 14); S.disc('schraube', 'y', [x, 0], 8, -46, -40, 6);
+/** Half Coupler am Rohr bei x (Knoten `klammer`), darunter im Teil `part` ein Omega-Bügel bis zur Montagefläche des Geräts. dir = Richtung des Bügels */
+const SEAT = -46;
+function clamp(S, x, dir, part = 'basis') {
+  S.hung = false; S.M.part('klammer'); const C = new Clamped(S.M, { at: [x, 0, 0] }); halfCoupler(C, { seat: SEAT, m: 'geraet', w: 44 }); stud(C, SEAT, 10, 16, 3.5); S.M.part(part);
   const o = [[-66, BASE], [-38, BASE], [-26, -49.5], [26, -49.5], [38, BASE], [66, BASE], [66, BASE + 3.5], [40, BASE + 3.5], [28, -46], [-28, -46], [-40, BASE + 3.5], [-66, BASE + 3.5]];
   if (dir === 'x') S.extrude('geraet', 'z', o.map(([u, v]) => [x + u, v]), -17, 17); else S.extrude('geraet', 'x', o, x - 17, x + 17);
   for (const u of [-53.5, 53.5]) { const c = dir === 'x' ? [x + u, 0] : [x, u]; S.lathe('messing', 'y', c, [[11, BASE + 3.5], [11, BASE + 6], [8, BASE + 9], [0, BASE + 9]], 16); const b = dir === 'x' ? [x + u - 13, -2, x + u + 13, 2] : [x - 2, u - 13, x + 2, u + 13]; S.box('messing', b[0], BASE + 9, b[1], b[2], BASE + 17, b[3], 1); }
@@ -178,7 +177,7 @@ function aura(a, M) {
 
 /** Cameo ZENIT W300 und W600 SMD: Sockel mit Seitenteilen, dazwischen der neigbare Kopf */
 const zenit = o => (a, M) => {
-  const S = new Hung(M); M.part('drehung'); clamp(S, 0, 'x'); S.hung = true;
+  const S = new Hung(M); clamp(S, 0, 'x', 'drehung'); S.hung = true;
   const P = BASE - a.motion[1].origin[1], { W, H, zf, zr, base, foot, X, K, D, fans } = o, w = W / 2, h = H / 2;
   // Sockel: vorn und hinten schräg, darüber die Seitenteile
   S.extrude('geraet', 'x', [[-D + 16, foot, 3], [D - 16, foot, 3], [D, foot + 22, 4], [D - 14, base, 6], [-D + 14, base, 6], [-D, foot + 22, 4]], -X + 7, X - 7, { e: 1 });
@@ -208,8 +207,8 @@ const w600 = zenit({ W: 400, H: 190, r: 26, zf: 46.5, zr: -61.5, base: 88, foot:
   face: (S, P, z) => { for (let i = 0; i < 36; i++) for (let k = 0; k < 14; k++) { const x = -175 + i * 10, y = P - 70.5 + k * 10.85, r = 2.6, c = z - 15.6; S.quad('led', [[x - r, y - r, c], [x + r, y - r, c], [x + r, y + r, c], [x - r, y + r, c]], [0, 0, 1]); } } });
 
 function strobe(a, M) {
-  const S = new Hung(M), P = a.motion[1].origin[1], top = P + 130; M.part('drehung');
-  S.extrude('geraet', 'x', [[28, -28, 3], [36, -28, 3], [36, 12, 12], [16, 34.5, 14], [-16, 34.5, 14], [-36, 12, 12], [-36, -46, 6], [28, -46, 6], [28, -36, 2], [-27.5, -36, 2], [-27.5, 10, 14], [-12, 26, 12], [12, 26, 12], [28, 10, 12]], -17, 17, { e: 1.5 }); S.disc('schraube', 'y', [0, 0], 8, -46, -40, 6); S.disc('chrom', 'y', [0, 0], 6, top, -46, 14); S.disc('schraube', 'y', [0, 0], 9, top - 3, top - 10, 6);
+  const S = new Hung(M), P = a.motion[1].origin[1], top = P + 130;
+  M.part('klammer'); { const C = new Clamped(M); halfCoupler(C, { m: 'geraet', w: 44 }); C.disc('geraet', 'y', [0, 0], 11, -40.5, top, 24); stud(C, top, 10, 15, 3); } M.part('drehung');
   // Bügel aus Flachstahl, unten breiter für den Drehpunkt
   const X = 170.5, t = 3, r = 14; S.extrude('geraet', 'z', [[-X, P - 22], [-X, top, r], [X, top, r], [X, P - 22], [X - t, P - 22], [X - t, top - t, r - t], [-X + t, top - t, r - t], [-X + t, P - 22]], -20, 20);
   for (const x of [-52, 52]) { S.lathe('messing', 'y', [x, 0], [[0, top - 14], [9, top - 14], [9, top - 5], [13, top - 3], [13, top - t]], 16); S.box('messing', x - 20, top - t - 2, -9, x + 20, top - t, 9, .6); }
@@ -226,7 +225,7 @@ function strobe(a, M) {
 }
 
 function uno(a, M) {
-  const S = new Hung(M); M.part('drehung'); clamp(S, 0, 'x'); S.hung = true;
+  const S = new Hung(M); clamp(S, 0, 'x', 'drehung'); S.hung = true;
   const P = BASE - a.motion[1].origin[1], R = a.beam.lens.d / 2;
   S.extrude('geraet', 'x', [[-56, 2, 5], [56, 2, 5], [56, 105, 7], [-56, 105, 7]], -90, 90, { e: 1 });
   both(s => { // Seitenbleche, oben nach innen gekröpft

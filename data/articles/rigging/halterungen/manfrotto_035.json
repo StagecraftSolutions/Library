@@ -32,7 +32,7 @@
     "model": {
       "file": "manfrotto_035.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Form und Lage der Aufnahme angenommen."
+      "note": "Eigenes Modell. Aufbau mit fester Backe, Gegenbacke, Spindel und Sechskantaufnahme, Maße angenommen. Gezeichnet auf 50 mm gespannt."
     }
   },
   "dock": [

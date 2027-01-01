@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "halbschelle_m12",
+  "name": "Half Coupler mit Schraube M12",
+  "shortName": "Half Coupler M12",
+  "category": "rigging/halterungen",
+  "kind": "adapter",
+  "description": "Halbschelle für Rohr Ø 48–51 mm, unten Schraube M12. Die Lampe dreht um die Schraube.",
+  "mount": {
+    "fits": ["thread-m12","tube-50"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schelle",
+    "sideA": "Schraube M12",
+    "sideB": "Rohr 48–51 mm",
+    "clampRange": "48–51 mm",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "halbschelle_m12.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Aufbau wie bei gängigen Klemmen, Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "schraube",
+      "system": "thread-m12",
+      "gender": "m",
+      "origin": [0,-40.5,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "clamps": [
+    {"id": "rohr", "system": "tube-50", "origin": [0,0,0], "along": [1,0,0]}
+  ],
+  "loads": [
+    {"at": ["schraube"], "use": "hang", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Allgemeines Teil ohne Hersteller, Gewicht und Traglast offen."
+}

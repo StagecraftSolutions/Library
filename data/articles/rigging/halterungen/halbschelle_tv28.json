@@ -22,7 +22,7 @@
     "model": {
       "file": "halbschelle_tv28.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Maße angenommen."
+      "note": "Eigenes Modell. Aufbau wie bei gängigen Klemmen, Maße angenommen."
     }
   },
   "dock": [

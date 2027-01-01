@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "spigot_16_m10_innen",
+  "name": "Mini-TV-Zapfen 16 mm mit Innengewinde M10",
+  "shortName": "Mini-TV-Zapfen M10 innen",
+  "category": "rigging/adapter",
+  "kind": "adapter",
+  "description": "Zapfen 16 mm (5/8″) mit Innengewinde M10. Zum Beispiel unter einen Haken mit Schraube M10, für Lampen mit Zapfenhülse.",
+  "mount": {
+    "fits": ["tv16","thread-m10"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Zapfen",
+    "sideA": "Zapfen 16 mm",
+    "sideB": "Innengewinde M10",
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "spigot_16_m10_innen.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Alle Maße außer Zapfen und Gewinde angenommen."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "tv16", "gender": "m", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 24},
+    {
+      "id": "oben",
+      "system": "thread-m10",
+      "gender": "f",
+      "origin": [0,36,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["oben"], "use": "any", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Allgemeines Teil ohne Hersteller. Maße, Gewicht und Traglast offen."
+}

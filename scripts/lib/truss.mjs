@@ -1,6 +1,7 @@
 // Traversen: Geometrie aus den Verbindungspunkten (dock) des Artikels. Gerade, Ecken, T- und X-Stücke entstehen aus
 // derselben Regel, deshalb können Modell, dock und rails nicht auseinanderlaufen. Maße in mm, y nach oben.
 // Ursprung: Gerade = Mitte, Ecken = Schnittpunkt der Traversenachsen, Bodenplatte = Mitte der Standfläche (y 0).
+import { swivel } from './clamps.mjs';
 const add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const len = a => Math.hypot(...a), unit = a => a.map(v => v / len(a)), neg = a => a.map(v => -v || 0);
@@ -118,15 +119,7 @@ const PARTS = {
     for (let i = 0; i < n; i++) { M.quad('film', at(R, i, h), edge(i), edge(i + 1), at(R, i + 1, h)); M.quad('birch', at(R, i, h - t), at(R, i, h), at(R, i + 1, h), at(R, i + 1, h - t)); M.quad('birch', low(edge(i)), edge(i), edge(i + 1), low(edge(i + 1))); M.tri('birch', [0, h - t + .05, 0], at(R, i + 1, h - t + .05), at(R, i, h - t + .05)); }
     return M;
   },
-  Schelle(a, M) {   // zwei Schellen übereinander, die obere um 90° gedreht; Breite 50, Öffnung für Rohr 48–51
-    const D = a.clamps[1].origin[1], E = (a.dimensions.h - D) / 2, X = a.dimensions.w - 61, dark = a.specs.finish === 'schwarz', body = dark ? 'black' : 'aluDark', bolt = dark ? 'black' : 'steel', one = (y, s, w) => {
-      const P = (u, v, k) => w ? [k, y + v * s, u] : [u, y + v * s, k], bar = (u0, v0, u1, v1, r, m = body, k0 = 0, k1 = 0) => tube(M, m, P(u0, v0, k0), P(u1, v1, k1), r, { n: 14 });
-      tube(M, body, P(0, 0, -25), P(0, 0, 25), 37, { ri: 25.5 }); tube(M, body, P(-37.5, -15, -25), P(-37.5, -15, 25), 11.5, { n: 14 }); tube(M, body, P(37.5, -15, -25), P(37.5, -15, 25), 11.5, { n: 14 });
-      tube(M, body, P(X, 25, -25), P(X, 25, 25), 12, { n: 14 }); bar(39, -10, 39, E - 11, 6, bolt); bar(39, E - 23, 39, E - 16, 11, bolt); bar(26, E - 6, 52, E - 6, 6, bolt);
-    };
-    one(0, -1, 0); one(D, 1, 1); tube(M, body, [0, 30, 0], [0, D - 30, 0], 25);
-    return M;
-  },
+  Schelle: (a, M) => swivel(M, a.clamps[1].origin[1], a.specs.finish === 'schwarz' ? 'klemme' : 'alu_klemme', [a.dimensions.w, a.dimensions.h]),   // zwei Half Coupler übereinander, der obere um 90° gedreht
 };
 // Fußplatte für vier Konushülsen mit Rohr für eine Gerüstspindel; Maße aus der Zeichnung des Herstellers
 function trusspole(a, M) {

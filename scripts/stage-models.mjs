@@ -361,7 +361,7 @@ for (const { data: a } of articles) {
   const [w, h, d] = M.size(), D = a.dimensions || {};   // belegte Maße müssen im Modell stimmen
   if (!a.media.model.schematic) for (const [k, v] of [['w', w], ['h', h], ['d', d]]) if (D[k] != null && Math.abs(D[k] - v) > (a.kind === 'truss' ? 1.2 : .5)) errs.push(`${a.id}: Modell ${k} = ${v.toFixed(1)} mm, Artikel ${D[k]} mm`);
   if (a.kind === 'sling') { const bad = a.hitches.find(({ clamps, hang, id }) => JSON.stringify({ ...(clamps && { clamps }), hang }) !== JSON.stringify(slingHitch(a, id))); if (bad) { errs.push(`${a.id}: hitches „${bad.id}“ passt nicht zur Nutzlänge (soll: ${JSON.stringify(slingHitch(a, bad.id))})`); continue; } }
-  const moved = Object.keys(M.parts).slice(1).filter(id => !a.hitches?.some(j => j.id === id));
+  const moved = Object.keys(M.parts).slice(1).filter(id => !a.hitches?.some(j => j.id === id) && !(a.beam && id === 'klammer'));   // Klemme der Lampe: eigener Knoten ohne Bewegung
   if (moved.length !== (a.motion?.length || 0) || a.motion?.some(j => !moved.includes(j.id))) { errs.push(`${a.id}: motion im Artikel (${a.motion?.map(j => j.id) || '–'}) passt nicht zu den beweglichen Teilen im Modell (${moved.join() || '–'})`); continue; }
   const buf = M.glb(a.id, a.motion, a.hitches), file = join(DATA, 'media', `${a.id}.glb`);
   n++; bytes += buf.length;

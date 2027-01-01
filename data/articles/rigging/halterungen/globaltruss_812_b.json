@@ -33,7 +33,7 @@
     "model": {
       "file": "globaltruss_812_b.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Höhe und Lage der Schraube angenommen."
+      "note": "Eigenes Modell. Breite nach Händlerangabe, Höhe und Lage der Schraube angenommen."
     }
   },
   "dock": [

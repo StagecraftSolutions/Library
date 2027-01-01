@@ -35,7 +35,7 @@
     "model": {
       "file": "globaltruss_5030_b.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Breite nach Datenblatt, Lage der Schraube aus der Zeichnung abgelesen."
+      "note": "Eigenes Modell. Breite nach Datenblatt, Lage der Schraube aus der Zeichnung abgelesen, übrige Form angenommen."
     }
   },
   "dock": [

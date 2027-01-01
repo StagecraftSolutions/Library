@@ -28,6 +28,7 @@ Eine eckige oder aus vielen Linsen bestehende Leuchtfläche steht als runde Flä
 einzelne Pixel und die DMX-Belegung stehen in `optics` und `dmx`, siehe [licht.md](licht.md).
 
 - **Gelenke:** `drehung` um die Hochachse, daran `neigung` (0° waagerecht, 90° nach unten). Vision erwartet diese beiden Namen.
+- **Klemme:** eigener Knoten `klammer` im Modell, er dreht sich nicht mit. `dock` ist die Stelle, an der stattdessen eine andere Klemme sitzt, siehe [klemmen.md](klemmen.md).
 - **Torblenden:** Der angezeigte Winkel ist 0° geschlossen, 90° parallel zum Strahl. Links und rechts gelten in Lichtrichtung gesehen.
 - **Wie weit ein Flügel das Licht begrenzt**, folgt aus Linse, `offset`, `length` und Winkel. Es wird nicht eingetragen.
 

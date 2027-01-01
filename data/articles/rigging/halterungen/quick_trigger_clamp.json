@@ -33,7 +33,7 @@
     "model": {
       "file": "quick_trigger_clamp.glb",
       "schematic": true,
-      "note": "Eigenes, vereinfachtes Modell. Breite nach Hersteller, übrige Form angenommen. Gezeichnet mit M10."
+      "note": "Eigenes Modell. Breite nach Hersteller, Spannhebel und übrige Form angenommen. Gezeichnet mit M10."
     }
   },
   "dock": [
