@@ -1,0 +1,62 @@
+# Version live schalten, ohne selbst ein Tag setzen zu müssen:
+#   git push origin <commit>:refs/heads/freigabe/v1.2.3
+# Der Lauf prüft den Stand, legt Tag und GitHub-Release an und löscht den Zweig freigabe/… wieder.
+# Der Server baut danach die höchste Version. Nur mit ausdrücklichem Ja für genau diese Version benutzen.
+name: Freigabe
+
+on:
+  push:
+    branches: ["freigabe/**"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: freigabe
+  cancel-in-progress: false
+
+jobs:
+  freigabe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prüfen und Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$*"; exit 1; }
+          V="${GITHUB_REF_NAME#freigabe/}"
+          [[ "$V" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Keine Version der Form vX.Y.Z: $V"
+          git fetch --quiet --tags origin
+          ! git rev-parse -q --verify "refs/tags/$V" >/dev/null || fail "$V gibt es schon, nimm die nächste Nummer."
+
+          # auf main: höher als alle Versionen; auf stable/X.Y: höher als alle dieser Linie
+          branches="$(git branch -r --contains "$GITHUB_SHA")"
+          if grep -Eq '^ *origin/main$' <<<"$branches"; then pattern='v*'
+          elif grep -Eq '^ *origin/stable/' <<<"$branches"; then pattern="${V%.*}.*"
+          else fail "Der Commit liegt weder auf main noch auf einem stable/-Zweig."
+          fi
+          top="$(git tag -l "$pattern" | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)"
+          [ -z "$top" ] || [ "$(printf '%s\n%s\n' "$top" "$V" | sort -V | tail -1)" = "$V" ] || fail "$V ist niedriger als $top."
+
+          # die Prüfung dieses Commits muss grün sein (läuft sie noch, wird gewartet)
+          if [ -f .github/workflows/check.yml ]; then
+            for i in $(seq 1 90); do
+              runs="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?head_sha=$GITHUB_SHA&per_page=20" \
+                --jq '.workflow_runs[] | .conclusion // "laeuft"')"
+              if grep -qx success <<<"$runs"; then break; fi
+              if [ -n "$runs" ] && ! grep -qx laeuft <<<"$runs"; then fail "Die Prüfung dieses Commits ist nicht grün."; fi
+              if [ -z "$runs" ] && [ "$i" -ge 6 ]; then fail "Für diesen Commit gibt es keine Prüfung."; fi
+              [ "$i" -lt 90 ] || fail "Die Prüfung läuft noch, bitte später noch einmal."
+              sleep 20
+            done
+          fi
+
+          gh release create "$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$V" --generate-notes
+      - name: Zweig freigabe/… wieder löschen
+        if: always()
+        run: git push --quiet origin --delete "$GITHUB_REF_NAME"
