@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "atem_tvshd",
+  "name": "Blackmagic ATEM Television Studio HD",
+  "category": "video/bildmischer",
+  "kind": "device",
+  "area": "Video",
+  "group": "Video · Bildmischer",
+  "manufacturer": "Blackmagic Design",
+  "url": "https://www.blackmagicdesign.com/developer/products/atem/resources",
+  "rack": {
+    "mount": "free",
+    "width": 280,
+    "height": 44,
+    "depth": 175
+  },
+  "mount": {
+    "fits": ["tray19","desk"]
+  },
+  "weightKg": 1.4,
+  "io": {
+    "front": [
+      {"type": "btn", "count": 40, "label": "Programm/Vorschau 1–8, Audio, Übergänge"},
+      {"type": "knob", "count": 1, "label": "Drehknopf"},
+      {"type": "lcd", "count": 1, "label": "LCD"},
+      {"type": "jack", "count": 2, "label": "Kopfhörer, Mikrofon"}
+    ],
+    "rear": [
+      {"type": "hdmi", "count": 5, "label": "4× HDMI In, Multi-View Out"},
+      {"type": "bnc", "count": 12, "label": "4× SDI In, 4× SDI Out, AUX, Multi-View, Ref In, PGM"},
+      {"type": "xlrf", "count": 2, "label": "Analog Audio In CH 1/2"},
+      {"type": "rj45", "count": 1, "label": "Control (Ethernet)"},
+      {"type": "usba", "count": 1, "label": "USB 2.0"},
+      {"type": "db9", "count": 1, "label": "Remote RS422"},
+      {"type": "iec", "count": 1, "label": "Power"}
+    ]
+  },
+  "specs": {
+    "powerW": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "rackmanufaktur": {
+    "key": "dev:atem_tvshd",
+    "order": 261
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (1.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
+}

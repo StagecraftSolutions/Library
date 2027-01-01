@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "senn_ewdx4",
+  "name": "Sennheiser EW-DX EM 4 Dante Funkempfänger (4 Kanäle)",
+  "category": "funk/empfaenger",
+  "kind": "device19",
+  "area": "Funk",
+  "group": "Funk · Sennheiser",
+  "manufacturer": "Sennheiser",
+  "url": "https://www.sennheiser.com/en-gb/catalog/products/wireless-systems/ew-dx-em-4-dante",
+  "rack": {
+    "mount": "rack",
+    "units": 1,
+    "depth": 373
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 4.56,
+  "io": {
+    "front": [
+      {"type": "btn", "count": 9, "label": "Kanalwahl, ESC, SYNC, Ein/Aus"},
+      {"type": "knob", "count": 3, "label": "Drehgeber, Lautstärke"},
+      {"type": "lcd", "count": 2, "label": "OLED-Displays"},
+      {"type": "jack", "count": 1, "label": "Kopfhörer"}
+    ],
+    "rear": [
+      {"type": "bnc", "count": 4, "label": "Antenne A/B In, Out"},
+      {"type": "xlr", "count": 4, "label": "AF Out 1–4"},
+      {"type": "jack", "count": 4, "label": "AF Out 1–4"},
+      {"type": "rj45", "count": 4, "label": "Ethernet / Dante"},
+      {"type": "iec", "count": 1, "label": "Power"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "rackmanufaktur": {
+    "key": "dev:senn_ewdx4",
+    "order": 263
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (1.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
+}

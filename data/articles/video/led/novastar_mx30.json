@@ -1,0 +1,55 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "novastar_mx30",
+  "name": "NovaStar MX30 LED-Controller",
+  "category": "video/led",
+  "kind": "device19",
+  "area": "Video",
+  "group": "Video · LED",
+  "manufacturer": "NovaStar",
+  "url": "https://www.novastar.tech",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 467
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 7.2,
+  "io": {
+    "front": [
+      {"type": "btn", "count": 2, "label": "Standby, BACK"},
+      {"type": "lcd", "count": 1, "label": "TFT-Display"},
+      {"type": "knob", "count": 1, "label": "Drehknopf"},
+      {"type": "usba", "count": 1, "label": "USB 2.0"}
+    ],
+    "rear": [
+      {"type": "ethercon", "count": 10, "label": "LED-Ausgänge 1–10"},
+      {"type": "sfp", "count": 2, "label": "OPT 1/2 (10G)"},
+      {"type": "rj45", "count": 3, "label": "2× Ethernet (Control), AUX"},
+      {"type": "bnc", "count": 6, "label": "Genlock In/Loop, 2× 3G-SDI In/Loop"},
+      {"type": "hdmi", "count": 5, "label": "DP 1.1, HDMI 2.0 In/Loop, HDMI 1.4 In/Loop"},
+      {"type": "opt", "count": 1, "label": "S/PDIF Out"},
+      {"type": "iec", "count": 1, "label": "Power"}
+    ]
+  },
+  "specs": {
+    "powerW": 55,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "rackmanufaktur": {
+    "key": "dev:novastar_mx30",
+    "order": 260
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (1.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
+}
