@@ -20,14 +20,16 @@
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"},
-      {"type": "knob", "count": 1, "label": "Encoder"}
+      {"type": "btn", "count": 16, "label": "Tasten"},
+      {"type": "knob", "count": 3, "label": "Data Wheels"}
     ],
     "rear": [
-      {"type": "xlrf", "count": 3, "label": "2× In, AES/EBU In"},
+      {"type": "xlrf", "count": 4, "label": "2× In, AES/EBU In, RTA/Mic In"},
       {"type": "xlr", "count": 3, "label": "2× Out, AES/EBU Out"},
-      {"type": "opt", "count": 2, "label": "Optisch In/Out"},
-      {"type": "din", "count": 3, "label": "MIDI"},
+      {"type": "jack", "count": 2, "label": "Aux Out"},
+      {"type": "opt", "count": 2, "label": "S/PDIF In/Out optisch"},
+      {"type": "din", "count": 3, "label": "MIDI In/Out/Thru"},
+      {"type": "bnc", "count": 1, "label": "Wordclock In"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
   },
@@ -42,10 +44,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (1.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:beh_deq2496",
     "order": 129

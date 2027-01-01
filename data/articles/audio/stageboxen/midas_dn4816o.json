@@ -22,9 +22,11 @@
       {"type": "xlr", "count": 16, "label": "16× Line Out"}
     ],
     "rear": [
-      {"type": "xlr", "count": 2, "label": "StageConnect In/Thru"},
-      {"type": "rj45", "count": 1, "label": "ULTRANET"},
-      {"type": "dc", "count": 1, "label": "power supply"}
+      {"type": "xlrf", "count": 1, "label": "StageConnect Slave (In)"},
+      {"type": "xlr", "count": 1, "label": "StageConnect Master (Out)"},
+      {"type": "rj45", "count": 2, "label": "ULTRANET In, Out"},
+      {"type": "usba", "count": 1, "label": "USB (Update)"},
+      {"type": "dc", "count": 1, "label": "DC In 12 V"}
     ]
   },
   "specs": {
@@ -43,5 +45,6 @@
   "rackmanufaktur": {
     "key": "dev:midas_dn4816o",
     "order": 59
-  }
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (1.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
 }
