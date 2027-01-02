@@ -1,0 +1,81 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dmt_premiere_flybar_1000",
+  "name": "DMT Premiere Series Flybar 1 m",
+  "shortName": "Flybar 1 m",
+  "category": "video/led",
+  "kind": "other",
+  "area": "Video",
+  "group": "Video · LED",
+  "manufacturer": "DMT",
+  "description": "Flugrahmen für zwei Spalten LED-Module der Premiere Series.",
+  "dimensions": {
+    "w": 1000,
+    "h": 160,
+    "d": 65
+  },
+  "mount": {
+    "fits": ["thread-m12"],
+    "provides": [
+      {"system": "led-dmt-premiere"}
+    ]
+  },
+  "weightKg": 8.3,
+  "sources": [
+    {
+      "for": ["weightKg","dimensions"],
+      "ref": "Eigene Angaben (Materialstamm), Januar 2027. Noch nicht mit dem Datenblatt des Herstellers verglichen"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dmt_premiere_flybar_1000.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Außenmaße nach Artikel, Aufbau angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "modul1",
+      "system": "led-dmt-premiere",
+      "origin": [-250,-80,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    },
+    {
+      "id": "modul2",
+      "system": "led-dmt-premiere",
+      "origin": [250,-80,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    },
+    {
+      "id": "schraube1",
+      "system": "thread-m12",
+      "gender": "f",
+      "origin": [-250,80,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "schraube2",
+      "system": "thread-m12",
+      "gender": "f",
+      "origin": [250,80,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["modul1", "modul2"], "use": "hang", "kg": null}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Lage und Gewinde der Aufhängepunkte sind angenommen (M12 für Half Coupler). Traglast und zulässige Zahl der Module untereinander sind offen."
+}

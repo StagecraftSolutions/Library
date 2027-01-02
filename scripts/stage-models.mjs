@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge, Adapter, Lautsprecher und Scheinwerfer aus den Artikeldaten nach data/media/<id>.glb.
+// Erzeugt die 3D-Modelle der Bühnenteile (Platten, Füße, Verbinder, Geländer, Treppen), Traversen, Stative, Gelenkarme, Kettenzüge, Adapter, Lautsprecher, Scheinwerfer und LED-Module aus den Artikeldaten nach data/media/<id>.glb.
 //   node scripts/stage-models.mjs           schreibt alle Modelle
 //   node scripts/stage-models.mjs --check   prüft nur, ob die Dateien zu den Daten passen
 // Eigene, vereinfachte Formen – keine Herstellerdateien. Maße in mm, geschrieben wird glTF in Metern, y nach oben.
@@ -11,12 +11,13 @@ import { trussModel, trussRails, stageExtra } from './lib/truss.mjs';
 import { AUDIO } from './lib/audio.mjs';
 import { LAMPS } from './lib/lamps.mjs';
 import { ADAPTER } from './lib/adapter.mjs';
+import { LEDWALL } from './lib/ledwall.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
 import { slingModel, slingHitch } from './lib/sling.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
-  brown: [.022, .019, .017], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08],
+  brown: [.022, .019, .017], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08], bild: [.016, .017, .02],
 };
 // ---------- Grundkörper: Dreiecke je Farbe ----------
 class Mesh {
@@ -344,7 +345,7 @@ const ARTICLE = {
     M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
     return M;
   },
-  ...Object.fromEntries(Object.entries({ ...AUDIO, ...LAMPS, ...ADAPTER }).map(([id, f]) => [id, a => f(a, new Mesh())])),
+  ...Object.fromEntries(Object.entries({ ...AUDIO, ...LAMPS, ...ADAPTER, ...LEDWALL }).map(([id, f]) => [id, a => f(a, new Mesh())])),
   km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
 };
 

@@ -735,6 +735,17 @@
         }
       }
     },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin", "size", "px"],
+      "description": "Leuchtfläche eines LED-Moduls, zeigt nach vorn (z), Maße in mm (docs/led-wand.md)",
+      "properties": {
+        "origin": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" }, "description": "Mitte der Bildfläche" },
+        "size": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "exclusiveMinimum": 0 }, "description": "Breite und Höhe" },
+        "px": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 1 }, "description": "Bildpunkte in Breite und Höhe" }
+      }
+    },
     "beam": {
       "type": "object",
       "additionalProperties": false,

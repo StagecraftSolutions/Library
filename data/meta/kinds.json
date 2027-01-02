@@ -130,6 +130,13 @@
       { "k": "vesa", "n": "VESA", "t": "text" },
       { "k": "powerW", "n": "Leistungsaufnahme", "u": "W", "t": "num" }
     ] },
+  "led_panel": { "n": "LED-Modul", "d": "Module für LED-Wände. Leuchtfläche steht in screen, Verbindungspunkte in dock.", "io": true, "dims": true,
+    "props": [
+      { "k": "pitch", "n": "Pixelabstand", "u": "mm", "t": "num" },
+      { "k": "resolution", "n": "Auflösung", "t": "text" },
+      { "k": "powerW", "n": "Leistungsaufnahme", "u": "W", "t": "num" },
+      { "k": "nits", "n": "Helligkeit", "u": "cd/m²", "t": "num" }
+    ] },
   "computer": { "n": "Computer", "d": "Laptops und Rechner.", "sides": true, "io": true, "dims": true,
     "props": [
       { "k": "cpu", "n": "Prozessor", "t": "text" },

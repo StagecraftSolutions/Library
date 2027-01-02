@@ -24,6 +24,7 @@
   "rig-vio-l208": { "n": "Rigging VIO L208", "d": "Dreipunkt-Rigging der dBTechnologies VIO L208: zwei Bolzen vorn, hinten der Strang für den Winkel.", "parent": [], "host": "VIO L208 oder Flugrahmen DRK-208" },
   "m10-vio-x205": { "n": "M10-Punkt VIO X205", "d": "Gewinde M10 mit Rastplatte oben und unten an der dBTechnologies VIO X205.", "parent": [], "host": "VIO X205" },
   "m10-vio-x206": { "n": "M10-Punkt VIO X206", "d": "Gewinde M10 mit Rastplatte oben und unten an der dBTechnologies VIO X206.", "parent": [], "host": "VIO X206" },
+  "led-dmt-premiere": { "n": "LED-Module DMT Premiere Series", "d": "Schnellverschlüsse zwischen Modulen und Flybar der DMT Premiere Series, oben, unten und seitlich im Raster 500 mm.", "parent": [], "host": "LED-Modul oder Flybar DMT Premiere Series" },
   "vesa": { "n": "VESA-Halterung", "d": "Bildschirme an Wand-, Tisch- oder Stativhalter.", "parent": [] },
   "truss": { "n": "Traverse / Klammer", "d": "Scheinwerfer und Lautsprecher mit Haken oder Klammer an der Traverse.", "parent": [] },
   "truss-hofkon-290-4": { "n": "Traverse HOFKON 290-4", "d": "Konusverbindung für 4-Punkt-Traversen HOFKON 290-4 (H.O.F. Alutec): vier Gurte im Achsmaß 240 mm, Kantenmaß 290 mm.", "parent": [], "host": "Traverse, Ecke oder Bodenplatte HOFKON 290-4",

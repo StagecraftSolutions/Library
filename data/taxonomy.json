@@ -32,7 +32,7 @@
       { "id": "kapseln", "name": "Mikrofonkapseln", "description": "Wechselkapseln für Funkmikrofon-Handsender." },
       { "id": "antennen", "name": "Antennen & RF-Zubehör", "description": "Antennenverteiler, Combiner, Spectrum Manager." }
     ] },
-  { "id": "video", "name": "Video", "icon": "video", "description": "Bildmischer, Kreuzschienen, Konverter, Recorder, Streaming, Monitoring, LED-Steuerung und Bildschirme.",
+  { "id": "video", "name": "Video", "icon": "video", "description": "Bildmischer, Kreuzschienen, Konverter, Recorder, Streaming, Monitoring, LED-Wände und Bildschirme.",
     "children": [
       { "id": "bildmischer", "name": "Bildmischer", "description": "Live-Produktionsmischer." },
       { "id": "kreuzschienen", "name": "Kreuzschienen", "description": "Videohubs und Router." },
@@ -40,7 +40,7 @@
       { "id": "recorder", "name": "Aufnahme & Wiedergabe", "description": "Recorder, Player, Capture." },
       { "id": "streaming", "name": "Streaming", "description": "Encoder, Decoder, Web Presenter." },
       { "id": "monitoring", "name": "Monitoring & Messtechnik", "description": "Rack-Monitore, Audio-Monitore, Multiviewer-Panels." },
-      { "id": "led", "name": "LED-Steuerung", "description": "LED-Controller und Videoprozessoren für LED-Wände." },
+      { "id": "led", "name": "LED-Wände & Steuerung", "description": "LED-Module, Flugrahmen, LED-Controller und Videoprozessoren." },
       { "id": "bildschirme", "name": "Bildschirme & Monitore", "description": "Vorschaumonitore, TVs, Produktionsmonitore." },
       { "id": "kameras", "name": "Kameras", "description": "Studio-, PTZ- und Broadcastkameras." }
     ] },

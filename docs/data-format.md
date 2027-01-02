@@ -43,7 +43,7 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `id` | eindeutig, `a–z 0–9 _ -`, gleich dem Dateinamen. **Nicht umbenennen**, sobald andere Systeme darauf verweisen. |
 | `name`, `shortName` | Anzeigename (Deutsch), Kurzname für Beschriftungen |
 | `category` | Unterkategorie aus `data/taxonomy.json` als Pfad, z. B. `audio/endstufen`; die Datei liegt in `data/articles/audio/endstufen/` |
-| `kind` | Elementtyp aus `data/meta/kinds.json`: `device19` 19″-Gerät · `device` Gerät ohne Rackohren (Teilbreite, Kleingerät, Tischgerät) · `case` Rack-Case · `cabinet` Schrank/Rack · `carrier` Rackwanne/Systemrahmen · `panel` Blende/Anschlussfeld/Frontblech · `drawer` · `rail` · `hardware` · `connector` · `cable` · `speaker` · `stand` · `display` · `computer` · `light` · `accessory` · `stage_deck` Bühnenplatte · `stage_leg` Podestfuß · `stage_connector` Podestverbinder · `stage_extra` Geländer, Treppe, Stoffblende · `truss` Traverse und Zubehör · `other`. Bestimmt die sinnvollen Felder und `specs` |
+| `kind` | Elementtyp aus `data/meta/kinds.json`: `device19` 19″-Gerät · `device` Gerät ohne Rackohren (Teilbreite, Kleingerät, Tischgerät) · `case` Rack-Case · `cabinet` Schrank/Rack · `carrier` Rackwanne/Systemrahmen · `panel` Blende/Anschlussfeld/Frontblech · `drawer` · `rail` · `hardware` · `connector` · `cable` · `speaker` · `stand` · `display` · `led_panel` LED-Modul · `computer` · `light` · `accessory` · `stage_deck` Bühnenplatte · `stage_leg` Podestfuß · `stage_connector` Podestverbinder · `stage_extra` Geländer, Treppe, Stoffblende · `truss` Traverse und Zubehör · `other`. Bestimmt die sinnvollen Felder und `specs` |
 | `mount.fits` | Einbausysteme (`data/meta/mount-systems.json`), in die der Artikel passt – **mehrere möglich**, z. B. Teranex Mini: `["bmd-urs", "tray19", "desk"]` |
 | `mount.provides` | Einbausysteme, die der Artikel selbst bietet: `{ system, side?, fastener?, optional? }`, z. B. Case: `rail19` vorn/hinten mit `cage` (Käfigmuttern) oder `slide` (Gleitmuttern); Rackwanne: `tray19`; SYSBOXX-Gehäuse: `sysboxx` |
 | `dimensions` | Außenmaße `w`/`h`/`d` in mm für Artikel ohne `rack` (Lautsprecher, Bildschirm, Stativ …) |
@@ -55,6 +55,7 @@ Beispiel (Preis und Bestand nur zur Veranschaulichung):
 | `optics`, `dmx` | Licht, Fähigkeiten und DMX-Belegung eines Scheinwerfers, siehe [licht.md](licht.md) |
 | `loads` | Traglast je Anschluss, nach Höhe oder Ausladung, siehe [traglasten.md](traglasten.md) |
 | `beam` | Lichtaustritt eines Scheinwerfers mit Zoom und Torblenden, siehe [scheinwerfer.md](scheinwerfer.md) |
+| `screen` | Leuchtfläche eines LED-Moduls, siehe [led-wand.md](led-wand.md) |
 | `sound` | Abstrahlung eines Lautsprechers, siehe [lautsprecher.md](lautsprecher.md) |
 | `dock`, `rails`, `clamps` | Verbindungspunkte, Gurtrohre und Klammern von Traversen und Zubehör, siehe [verbindungspunkte.md](verbindungspunkte.md) |
 | `hang`, `strands` | Aufhängepunkte und Ketten von Kettenzügen, siehe [hebezeuge.md](hebezeuge.md) |
