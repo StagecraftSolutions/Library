@@ -74,13 +74,14 @@
     ] },
   "speaker_mount": { "n": "Lautsprecherhalterung", "d": "Flugrahmen, Bügel und Stativadapter für Lautsprecher. Verbindungspunkte stehen in dock, Klammern in clamps, Anschlagpunkte in hang.", "dims": true,
     "props": [
-      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Flugrahmen", "Schwenkbügel", "Stativadapter"] },
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Flugrahmen", "Kompressionsrahmen", "Schwenkbügel", "Stativadapter"] },
       { "k": "forModels", "n": "Für", "t": "text" },
       { "k": "mounting", "n": "Befestigung am Lautsprecher", "t": "text" },
       { "k": "tilt", "n": "Neigung", "t": "text" },
       { "k": "flange", "n": "Aufnahme", "t": "text" },
       { "k": "holePitch", "n": "Lochabstand", "u": "mm", "t": "num" },
       { "k": "planner", "n": "Prüfprogramm", "t": "text" },
+      { "k": "pressKg", "n": "Kompressionskraft höchstens", "u": "kg", "t": "num", "safety": true },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
   "adapter": { "n": "Adapter und Haken", "d": "Adapter, Zapfen, Haken und Schellen zwischen zwei Teilen. Anschlüsse stehen in dock, gegriffene Rohre in clamps, Lastpunkte in hang.", "dims": true,

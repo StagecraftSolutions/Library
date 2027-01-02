@@ -81,6 +81,8 @@ Modelle in `scripts/lib/dbaudio.mjs`: eigene, vereinfachte Formen nach den Maßz
 - **Traglast:** 1500 kg samt Rigging, nach Abzug des Sets (60 kg) also 1440 kg in `loads`. Höchstens 24 Tops. Alle Winkel sind nur bis 10 Tops (685 kg Gesamtgewicht)
   frei, alles andere muss d&b ArrayCalc prüfen. `specs.planner` nennt dieses Programm, Vision zeigt es im Editor.
 - **Angenommen:** Höhe der Gelenkachse an der Gehäusekante, Schwerpunkt in der Gehäusemitte, `sound.height` 330 mm und 10° senkrecht je Element.
+- **Kompression:** Das Set Z5724 (41 kg) ist ein eigener Artikel, `form` Kompressionsrahmen. Der Rahmen Z5725 dockt unter dem untersten Top an. `specs.pressKg` nennt die höchste Kompressionskraft
+  (1000 kg), daran erkennt Vision ihn. Kette, Hebelzug und Kettensack sind nicht im Modell. Kraft und Lage des Kettenglieds rechnet nur ArrayCalc.
 - **SL-SUB, SL-GSUB:** stehen auf dem Boden. Geflogen hängt der SL-SUB am GSL-Rahmen, der fehlt noch in der Library. Abstand nebeneinander mindestens 60 cm (`specs.spacing`).
 - **V-GSUB:** nur stehend, Gewinde M20 für eine Distanzstange.
 

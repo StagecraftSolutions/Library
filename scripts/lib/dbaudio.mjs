@@ -141,4 +141,22 @@ function frame(a, M) {
   const A = Array.from({ length: 13 }, (_, i) => [35 * Math.cos(i * 15 * Math.PI / 180), h + 48 + 37.5 * Math.sin(i * 15 * Math.PI / 180), z]); for (let i = 0; i < 12; i++) M.rod('steel', A[i], A[i + 1], 9.5); for (const p of A) M.ball('steel', p, 9.5, 12);
   return M;
 }
-export const DBAUDIO = { dbaudio_ksl8: ksl('blau'), dbaudio_ksl12: ksl('silber'), dbaudio_sl_sub: slSub(true), dbaudio_sl_gsub: slSub(false), dbaudio_v_gsub: vGsub, dbaudio_z5721: frame };
+// ---------- Z5724: Kompressionsrahmen Z5725 mit Schäkel. y 0 = Unterkante des untersten Tops, z 0 = seine Mitte ----------
+function press(a, M) {
+  const F = 298, y0 = -61, y1 = -15, Y = (y0 + y1) / 2;
+  M.box('black', -480, y0, F - 46, 480, y0 + 5, F - 2); M.box('black', -480, y1 - 5, F - 46, 480, y1, F - 2); M.box('black', -480, y0, F - 7, 480, y1, F - 2);
+  for (const s of [-1, 1]) {
+    const box = (p, q, ya, za, yb, zb) => { const [u, v] = pair(s)(p, q); M.box('black', u, ya, za, v, yb, zb); };
+    box(480, 500, y0, F - 50, y1, F); box(484, 496, y1, F - 30, 24, F - 4); M.cyl('steel', 'x', [17, 281.8], ...pair(s)(462, 500), 5);
+    // Schräge Streben zur Mitte, oben und unten je ein Gurt, dazwischen das Fachwerk
+    const P = (t, y) => [s * (480 - 415 * t), y, F - 40 - 375 * t]; for (const y of [y0 + 8, y1 - 8]) M.rod('black', P(0, y), P(1, y), 8); for (let i = 0; i < 10; i++) M.rod('black', P(i / 10, i % 2 ? y1 - 8 : y0 + 8), P((i + 1) / 10, i % 2 ? y0 + 8 : y1 - 8), 4, 8);
+    const Q = (t, y) => [s * (28 + 232 * t), y, 75 + 185 * t]; for (const y of [y0 + 8, y1 - 8]) M.rod('black', Q(0, y), Q(1, y), 7);
+    box(13, 23, y0, -262, y1, F - 7); box(13, 23, -70, -364, y1, -262); box(13, 23, y1, -364, 48, -310);   // Mittelträger und Aufnahme des Schäkels
+    { const [u, v] = pair(s)(13, 23); M.cyl('black', 'x', [-80, -243], u, v, 35, { n: 28 }); M.box('black', u, -80, -278, v, y0 + 2, -208); }   // Aufnahme des Splay Links
+  }
+  M.box('black', -65, y0, -130, 65, y0 + 5, -90); M.box('black', -65, y1 - 5, -130, 65, y1, -90); for (const y of [-72, -98]) M.cyl('steel', 'x', [y, -243], -40, 40, 6);
+  const z = -336, h = 25; M.cyl('steel', 'x', [h, z], -48, 48, 11); for (const s of [-1, 1]) { M.cyl('steel', 'x', [h, z], ...pair(s)(25, 42), 21); M.rod('steel', [s * 33, h + 10, z], [s * 36, h + 56, z], 9.5); }
+  const A = Array.from({ length: 13 }, (_, i) => [36 * Math.cos(i * 15 * Math.PI / 180), h + 56 + 36.5 * Math.sin(i * 15 * Math.PI / 180), z]); for (let i = 0; i < 12; i++) M.rod('steel', A[i], A[i + 1], 9.5); for (const p of A) M.ball('steel', p, 9.5, 12);
+  return M;
+}
+export const DBAUDIO = { dbaudio_ksl8: ksl('blau'), dbaudio_ksl12: ksl('silber'), dbaudio_sl_sub: slSub(true), dbaudio_sl_gsub: slSub(false), dbaudio_v_gsub: vGsub, dbaudio_z5721: frame, dbaudio_z5724: press };
