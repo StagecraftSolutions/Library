@@ -1,0 +1,80 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_u_riegel_073",
+  "name": "Layher Allround U-Riegel LW 0,73 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2618.073",
+  "description": "U-Profil mit Keilköpfen, trägt die Krallen der Beläge. Feldbreite 0,73 m.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-rosette"],
+    "provides": [
+      {"system": "allround-auflage"}
+    ]
+  },
+  "weightKg": 3.1,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "U-Riegel",
+    "length": 730,
+    "reinforced": false,
+    "material": "Stahl, feuerverzinkt",
+    "loadKg": 621,
+    "pointKn": 6.1,
+    "udlKnM": 19,
+    "loadNote": "6,1 kN als Einzellast in Feldmitte laut Hersteller. Gilt für den Riegel, nicht für das ganze Gerüst"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 19",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    },
+    {
+      "for": ["specs.loadKg","specs.pointKn","specs.udlKnM","specs.loadNote"],
+      "ref": "Layher, Technische Broschüre AllroundGerüst (englisch), S. 24",
+      "url": "https://www.layher.com.au/wp-content/uploads/2025/09/EN_Allround_Technical.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_u_riegel_073.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-340.85,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [340.85,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "rails": [
+    {"id": "auflage", "system": "allround-auflage", "from": [-325,20,0], "to": [325,20,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

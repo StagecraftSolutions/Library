@@ -1,0 +1,53 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_u_durchstieg_157",
+  "name": "Layher U-Alu-Durchstiegsbelag 1,57 × 0,61 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "3851.157",
+  "description": "Belag mit Klappe für den Aufstieg, 0,61 m breit, Leiter getrennt. Lastklasse 3.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-auflage"]
+  },
+  "weightKg": 15.1,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Durchstieg",
+    "length": 1570,
+    "deckWidth": 610,
+    "hatch": 600,
+    "ladder": false,
+    "material": "Aluminium",
+    "loadClass": 3,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.deckWidth","specs.loadClass"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 27",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_u_durchstieg_157.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "allround-auflage", "origin": [-785,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "allround-auflage", "origin": [785,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

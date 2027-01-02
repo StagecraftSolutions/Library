@@ -88,12 +88,13 @@
       { "id": "meterware", "name": "Meterware", "description": "Kabel von der Rolle." },
       { "id": "adapter", "name": "Adapter", "description": "Adapter, Peitschen, Splitter." }
     ] },
-  { "id": "buehne", "name": "Bühne & Podeste", "icon": "buehne", "description": "Bühnenplatten, Füße, Klammern und Aussteifung für Podeste (Nivtec, Bütec) mit 3D-Modellen.",
+  { "id": "buehne", "name": "Bühne & Podeste", "icon": "buehne", "description": "Bühnenplatten, Füße, Klammern und Aussteifung für Podeste (Nivtec, Bütec) und Gerüstteile (Layher Allround) mit 3D-Modellen.",
     "children": [
       { "id": "podeste", "name": "Bühnenplatten", "description": "Podestplatten mit Alurahmen, Traglast und Beinaufnahme." },
       { "id": "fuesse", "name": "Füße & Beine", "description": "Steckfüße fest, mit Nivellierung und teleskopierbar, je Bühnenhöhe." },
       { "id": "verbinder", "name": "Klammern & Verbinder", "description": "Podestklammern, Beinklammern, Klemmsteine, Adapter und Kupplungen." },
       { "id": "aussteifung", "name": "Aussteifung & Unterbau", "description": "Diagonalrohre, Spindeln, Rosetten und Bodenschoner." },
-      { "id": "gelaender-treppen", "name": "Geländer, Treppen & Stoff", "description": "Geländer, Treppen, Handläufe und Stoffblenden für Podeste." }
+      { "id": "gelaender-treppen", "name": "Geländer, Treppen & Stoff", "description": "Geländer, Treppen, Handläufe und Stoffblenden für Podeste." },
+      { "id": "geruest", "name": "Gerüst", "description": "Modulgerüst Layher Allround: Spindeln, Stiele, Riegel, Diagonalen, Beläge, Gitterträger und Ballast." }
     ] }
 ]

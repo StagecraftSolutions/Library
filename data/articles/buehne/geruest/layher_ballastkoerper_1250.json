@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_ballastkoerper_1250",
+  "name": "Layher System-Ballastkörper 1.250 kg",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "5411.100",
+  "description": "Platte aus Stahlbeton, liegt mit ihrem Auflagerprofil auf zwei Riegeln oder Gitterträgern im Abstand 2,07 m. Mehrere lassen sich stapeln.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": 2130,
+    "h": 200,
+    "d": 1200
+  },
+  "mount": {
+    "fits": ["allround-auflage"],
+    "provides": [
+      {"system": "allround-auflage"}
+    ]
+  },
+  "weightKg": 1250,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Ballastkörper",
+    "length": 2070,
+    "material": "Stahlbeton"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","dimensions"],
+      "ref": "Layher, Catalogue Event Systems 2026, S. 29",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Event.pdf"
+    },
+    {
+      "for": ["description"],
+      "ref": "Layher, Systemlösungen Veranstaltungstechnik, S. 33",
+      "url": "https://www.layher.com/-/media/project/layher/layherkg/downloads/de_broschuere_systemloesungen_veranstaltungstechnik__8111125.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_ballastkoerper_1250.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell aus den Außenmaßen. Auflagerprofil und Aussparungen angenommen."
+    }
+  },
+  "rails": [
+    {"id": "a", "system": "allround-auflage", "from": [-1035,200,-500], "to": [-1035,200,500]},
+    {"id": "b", "system": "allround-auflage", "from": [1035,200,-500], "to": [1035,200,500]}
+  ],
+  "clamps": [
+    {"id": "a", "system": "allround-auflage", "origin": [-1035,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "allround-auflage", "origin": [1035,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Wie viel Ballast nötig ist, folgt aus dem Standsicherheitsnachweis mit Wind."
+}

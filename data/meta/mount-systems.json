@@ -92,6 +92,11 @@
   "frame-buetec-eco": { "n": "Rahmen Bütec Eco", "d": "Rahmenprofil mit Nutenkanal innen und außen (Eco 1).", "parent": ["stage"], "host": "Bütec-Platte" },
   "frame-buetec-flex": { "n": "Rahmen Bütec Flexibel", "d": "Rahmenprofil 80 mm mit Nutenkanal innen und außen (Flexibel).", "parent": ["stage"], "host": "Bütec-Platte" },
   "tube-48": { "n": "Rundrohr Ø 48,3 mm", "d": "Fuß oder Gerüstrohr Ø 48,3 mm für Kupplungen und Beinverbinder.", "parent": ["stage"], "host": "Nivtec-Fuß oder Rohr" },
+  "allround-spindel": { "n": "Fußspindel Allround", "d": "Spindelmutter (m) mit aufgesetztem Anfangsstück (f).", "parent": [], "host": "Fußspindel" },
+  "allround-stiel": { "n": "Stielstoß Allround", "d": "Rohrverbinder (m) in Stielrohr Ø 48,3 mm (f).", "parent": [], "host": "Anfangsstück oder Stiel" },
+  "allround-rosette": { "n": "Rosette Allround", "d": "Kleines Loch der Rosette (f) für Keilköpfe (m) im rechten Winkel: Riegel und Gitterträger.", "parent": [], "host": "Stiel mit Rosette" },
+  "allround-diagonale": { "n": "Rosette Allround, großes Loch", "d": "Großes Loch der Rosette (f) für Diagonalen (m) unter 45° zu den Riegeln.", "parent": [], "host": "Stiel mit Rosette" },
+  "allround-auflage": { "n": "U-Auflage Allround", "d": "U-Profil für die Krallen der Beläge und für Ballastkörper.", "parent": [], "host": "U-Riegel oder U-Gitterträger" },
   "tube-sq50": { "n": "Steckbein 50 × 50 mm", "d": "Quadratisches Steckbein für Beinklammern.", "parent": ["stage"], "host": "Bütec-Steckbein" },
   "tube-sq55": { "n": "Teleskopbein 55/50 mm", "d": "Quadratisches Teleskopbein für Beinklammern.", "parent": ["stage"], "host": "Bütec-Teleskopbein" }
 }

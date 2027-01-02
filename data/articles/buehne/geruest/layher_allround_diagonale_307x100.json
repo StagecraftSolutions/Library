@@ -1,0 +1,68 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_diagonale_307x100",
+  "name": "Layher Allround Diagonale LW 3,07 × 1,00 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2681.307",
+  "description": "Senkrechte Aussteifung für ein Feld 3,07 m breit und 1,00 m hoch, sitzt außen an den Rosetten.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-diagonale"]
+  },
+  "weightKg": 9.9,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Diagonale",
+    "length": 3070,
+    "height": 1000,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "compressionKn": null,
+    "tensionKn": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.height"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 23",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_diagonale_307x100.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [-1492.57,-500,42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [1492.57,500,42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

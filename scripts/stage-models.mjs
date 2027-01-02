@@ -14,10 +14,11 @@ import { ADAPTER } from './lib/adapter.mjs';
 import { LEDWALL } from './lib/ledwall.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
 import { slingModel, slingHitch } from './lib/sling.mjs';
+import { scaffoldModel, scaffoldJoints } from './lib/scaffold.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
-  brown: [.022, .019, .017], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08], bild: [.016, .017, .02],
+  brown: [.022, .019, .017], birch: [.79, .63, .43], beech: [.84, .69, .49], film: [.32, .22, .17], hole: [.07, .07, .08], bild: [.016, .017, .02], concrete: [.56, .55, .53],
 };
 // ---------- Grundkörper: Dreiecke je Farbe ----------
 class Mesh {
@@ -175,7 +176,6 @@ const railLink = (w, strong) => M => {   // Geländerpfosten Ø 33,7 mm im Absta
   for (const x of [-w / 2, w / 2]) { M.cyl('zinc', 'y', [x, 0], -20, 20, 22, { ri: 17.2, n: 24 }); M.cyl('steel', 'z', [x, 0], 20, 36, 5, { n: 12 }); M.cyl('steel', 'z', [x, 0], 30, 38, 8, { n: 6 }); }
   for (const y of strong ? [-13, 13] : [0]) M.box('zinc', -w / 2 + 20, y - 6, -5, w / 2 - 20, y + 6, 5);
 };
-const spindle = L => M => { M.box('zinc', -75, 0, -75, 75, 6, 75); M.cyl('steel', 'y', [0, 0], 6, L, 19, { ri: 15 }); for (let y = 30; y < L - 90; y += 12) M.cyl('zinc', 'y', [0, 0], y, y + 5, 20.5, { n: 20 }); M.cyl('zinc', 'y', [0, 0], L * .45, L * .45 + 32, 29); M.box('zinc', -95, L * .45 + 10, -9, 95, L * .45 + 22, 9); };
 const rosette = M => { for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4; M.cyl('zinc', 'y', [Math.sin(w) * 50, Math.cos(w) * 50], -4.5, 4.5, 15, { ri: 8, n: 14 }); } M.cyl('zinc', 'y', [0, 0], -4.5, 4.5, 42, { ri: 25 }); };
 const pad = (w, h) => M => { M.cyl('blue', 'y', [0, 0], 0, h, w, { n: 36 }); M.cyl('blue', 'y', [0, 0], h, h + 9, w, { ri: w - 6, n: 36 }); };
 const SHAPE = {
@@ -191,8 +191,7 @@ const SHAPE = {
   nivtec_auflagebolzen_39: M => { M.cyl('zinc', 'y', [0, 0], -90, 0, 19.5); M.cyl('zinc', 'y', [0, 0], 0, 8, 32); M.cyl('zinc', 'y', [0, 0], 8, 60, 13); },
   nivtec_stufenfuss_20: M => { M.cyl('alu', 'y', [0, 0], 0, 200, 24.15, { ri: 20.15 }); M.cyl('zinc', 'y', [0, 0], 186, 200.5, 24.5, { ri: 13 }); },
   nivtec_bodenschoner_fuss: pad(40, 4), nivtec_bodenschoner_grundplatte: pad(55, 4), nivtec_bodenschoner_spindel: M => { M.box('blue', -85, 0, -85, 85, 5, 85); for (const s of [-1, 1]) { M.box('blue', -85, 5, s * 82 - 3, 85, 14, s * 82 + 3); M.box('blue', s * 82 - 3, 5, -79, s * 82 + 3, 14, 79); } },
-  layher_spindel_60: spindle(600), layher_spindel_80: spindle(800),
-  layher_anfangsstueck: M => { M.cyl('zinc', 'y', [0, 0], -90, 90, 28, { ri: 24.5 }); rosette(M); }, layher_rosette: M => { rosette(M); M.cyl('zinc', 'y', [0, 0], -26, 26, 31, { ri: 24.5 }); M.cyl('steel', 'x', [0, 38], -26, 26, 6, { n: 12 }); },
+  layher_rosette: M => { rosette(M); M.cyl('zinc', 'y', [0, 0], -26, 26, 31, { ri: 24.5 }); M.cyl('steel', 'x', [0, 38], -26, 26, 6, { n: 12 }); },
   layher_drehkupplung: M => coupler(M, 24.15, 1), layher_normalkupplung: M => coupler(M, 24.15, 0), altrad_drehkupplung_48_38: M => coupler(M, 19, 1),
   buetec_klammer_kunststoff: plateClamp('black', 9), buetec_klammer_zink: plateClamp('zinc', 7), buetec_klemmstein_eco: stone('black'), buetec_klemmstein_flexibel: M => { stone('black')(M); M.cyl('steel', 'z', [0, 0], 8, 34, 7, { n: 6 }); },
 };
@@ -350,12 +349,13 @@ const ARTICLE = {
 };
 
 const { articles, mountSystems } = loadAll(), trussSys = a => mountSystems[a.specs.system]?.truss;
-const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector, truss: a => trussModel(a, trussSys(a), new Mesh()), stage_extra: a => stageExtra(a, new Mesh()), sling: a => slingModel(a, new Mesh()) };
+const BUILD = { stage_deck: deck, stage_leg: leg, stage_connector: connector, truss: a => trussModel(a, trussSys(a), new Mesh()), stage_extra: a => stageExtra(a, new Mesh()), sling: a => slingModel(a, new Mesh()), scaffold: a => scaffoldModel(a, new Mesh()) };
 const check = process.argv.includes('--check'), errs = [];
 let n = 0, bytes = 0;
 for (const { data: a } of articles) {
   if (!BUILD[a.kind] && !ARTICLE[a.id]) continue;
   if (a.kind === 'truss' && JSON.stringify(a.rails || []) !== JSON.stringify(trussRails(a, trussSys(a)))) { errs.push(`${a.id}: rails passt nicht zu dock (soll: ${JSON.stringify(trussRails(a, trussSys(a)))})`); continue; }
+  if (a.kind === 'scaffold') { const soll = scaffoldJoints(a), falsch = ['dock', 'rails', 'clamps'].filter(k => JSON.stringify(a[k]) !== JSON.stringify(soll[k])); if (falsch.length) { errs.push(`${a.id}: ${falsch.join(', ')} passt nicht zu specs (soll: ${JSON.stringify(soll)})`); continue; } }
   const M = ARTICLE[a.id] ? ARTICLE[a.id](a) : a.kind === 'stage_leg' && a.specs.profileSize ? leg(a) : a.kind === 'stage_leg' ? null : BUILD[a.kind](a);
   if (!M) { errs.push(`${a.id}: keine Form in scripts/stage-models.mjs`); continue; }
   if (a.media?.model?.file !== `${a.id}.glb`) { errs.push(`${a.id}: media.model.file sollte ${a.id}.glb sein`); continue; }

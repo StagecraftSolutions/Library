@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_etagenleiter_215",
+  "name": "Layher Etagenleiter T19 2,15 × 0,35 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "4009.007",
+  "description": "Leiter für den Aufstieg durch einen Durchstiegsbelag, für 2 m Etagenhöhe.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": 350,
+    "h": 2150,
+    "d": null
+  },
+  "mount": {
+    "fits": ["desk"]
+  },
+  "weightKg": 7.6,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Leiter",
+    "length": 2150,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","dimensions"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 27",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_etagenleiter_215.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Länge und Breite nach Hersteller, Tiefe und Sprossen angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

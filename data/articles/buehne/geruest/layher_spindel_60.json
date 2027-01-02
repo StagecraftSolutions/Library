@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_spindel_60",
+  "name": "Layher Fußspindel 60",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "4001.060",
+  "description": "Gewindespindel mit Fußplatte 150 × 150 mm und Flügelmutter, gleicht Höhen unter Gerüststielen und Podestfüßen aus. Spindelweg höchstens 41 cm.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-48"],
+    "provides": [
+      {"system": "allround-spindel"}
+    ]
+  },
+  "weightKg": 3.6,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Fußspindel",
+    "length": 560,
+    "spindleTravel": 410,
+    "tube": 38,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.spindleTravel"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 11",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_spindel_60.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "motion": [
+    {
+      "id": "mutter",
+      "name": "Spindelmutter",
+      "type": "slide",
+      "origin": [0,0,0],
+      "axis": [0,1,0],
+      "min": -90,
+      "max": 260,
+      "zero": 150,
+      "note": "Höchste Stellung nach Hersteller, unterste 60 mm angenommen"
+    }
+  ],
+  "dock": [
+    {
+      "id": "mutter",
+      "system": "allround-spindel",
+      "gender": "m",
+      "part": "mutter",
+      "origin": [0,150,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Die Traglast hängt vom Auszug ab und steht in den Tabellen der Zulassung. Im Nivtec-Aufbau höchstens 20 cm Spindelweg (Nivtec Aufbauanleitung 2023, S. 3)."
+}

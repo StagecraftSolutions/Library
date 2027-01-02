@@ -1,0 +1,73 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_diagonale_109x200",
+  "name": "Layher Allround Diagonale LW 1,09 × 2,00 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2683.109",
+  "description": "Senkrechte Aussteifung für ein Feld 1,09 m breit und 2,00 m hoch, sitzt außen an den Rosetten.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-diagonale"]
+  },
+  "weightKg": 7.6,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Diagonale",
+    "length": 1090,
+    "height": 2000,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "compressionKn": 13.4,
+    "tensionKn": 16.5
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.height"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 23",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    },
+    {
+      "for": ["specs.compressionKn","specs.tensionKn"],
+      "ref": "Layher, Technische Broschüre AllroundGerüst (englisch), S. 24",
+      "url": "https://www.layher.com.au/wp-content/uploads/2025/09/EN_Allround_Technical.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_diagonale_109x200.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [-502.57,-1000,42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [502.57,1000,42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

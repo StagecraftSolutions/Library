@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_o_gittertraeger_414",
+  "name": "Layher Allround O-Gitterträger LW 4,14 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2674.414",
+  "description": "Gitterträger 0,50 m hoch mit vier Keilköpfen für höhere Lasten und weite Felder, 4,14 m. Obergurt als Rundrohr.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-rosette"],
+    "provides": [
+      {"system": "tube-50"}
+    ]
+  },
+  "weightKg": 40.2,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "O-Gitterträger",
+    "length": 4140,
+    "height": 500,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.height"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 49",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_o_gittertraeger_414.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-2045.85,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [2045.85,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "c",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-2045.85,-500,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "d",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [2045.85,-500,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "rails": [
+    {"id": "obergurt", "system": "tube-50", "from": [-1980,0,0], "to": [1980,0,0]},
+    {"id": "untergurt", "system": "tube-50", "from": [-1980,-500,0], "to": [1980,-500,0]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Werte des Herstellers gelten nur mit ausgesteiftem Obergurt, deshalb hier offen."
+}

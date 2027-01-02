@@ -1,0 +1,65 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_horizontaldiagonale_157",
+  "name": "Layher Allround O-Riegel LW horizontal-diagonal 1,57 × 1,57 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2678.157",
+  "description": "Waagerechte Aussteifung über Eck für ein quadratisches Feld 1,57 × 1,57 m ohne Systembelag.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-diagonale"]
+  },
+  "weightKg": 7.7,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Horizontaldiagonale",
+    "length": 1570,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 22",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_horizontaldiagonale_157.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [-1050.157646,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-diagonale",
+      "gender": "m",
+      "origin": [1050.157646,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

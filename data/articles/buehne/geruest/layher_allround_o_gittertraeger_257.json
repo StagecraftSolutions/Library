@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_o_gittertraeger_257",
+  "name": "Layher Allround O-Gitterträger LW 2,57 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2674.257",
+  "description": "Gitterträger 0,50 m hoch mit vier Keilköpfen für höhere Lasten und weite Felder, 2,57 m. Obergurt als Rundrohr.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-rosette"],
+    "provides": [
+      {"system": "tube-50"}
+    ]
+  },
+  "weightKg": 25.5,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "O-Gitterträger",
+    "length": 2570,
+    "height": 500,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "loadKg": 1447,
+    "pointKn": 14.2,
+    "udlKnM": 11.3,
+    "loadNote": "14,2 kN als Einzellast in Feldmitte laut Hersteller, Obergurt nicht ausgesteift. Gilt für den Träger, nicht für das ganze Gerüst"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.height"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 49",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    },
+    {
+      "for": ["specs.loadKg","specs.pointKn","specs.udlKnM","specs.loadNote"],
+      "ref": "Layher, Technische Broschüre AllroundGerüst (englisch), S. 25",
+      "url": "https://www.layher.com.au/wp-content/uploads/2025/09/EN_Allround_Technical.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_o_gittertraeger_257.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-1260.85,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [1260.85,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "c",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-1260.85,-500,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "d",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [1260.85,-500,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "rails": [
+    {"id": "obergurt", "system": "tube-50", "from": [-1195,0,0], "to": [1195,0,0]},
+    {"id": "untergurt", "system": "tube-50", "from": [-1195,-500,0], "to": [1195,-500,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

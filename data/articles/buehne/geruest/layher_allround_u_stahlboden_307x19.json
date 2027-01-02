@@ -1,0 +1,51 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_u_stahlboden_307x19",
+  "name": "Layher U-Stahlboden 3,07 × 0,19 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "3801.307",
+  "description": "Gelochter Gerüstbelag aus verzinktem Stahl, 0,19 m breit, hängt mit Krallen in den U-Riegeln. Lastklasse 4. Gleicht die Breite aus.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-auflage"]
+  },
+  "weightKg": 14.5,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Belag",
+    "length": 3070,
+    "deckWidth": 190,
+    "material": "Stahl, feuerverzinkt",
+    "loadClass": 4,
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.deckWidth","specs.loadClass"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 25",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_u_stahlboden_307x19.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "allround-auflage", "origin": [-1535,0,0], "along": [0,0,1]},
+    {"id": "b", "system": "allround-auflage", "origin": [1535,0,0], "along": [0,0,1]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

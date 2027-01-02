@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_anfangsstueck",
+  "name": "Layher Anfangsstück",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2602.000",
+  "description": "Rohrstück mit Rosette auf der Fußspindel. Darauf steckt der erste Stiel, an der Rosette sitzen die untersten Riegel und Diagonalen.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-spindel","tube-48"],
+    "provides": [
+      {"system": "allround-stiel"},
+      {"system": "allround-rosette"},
+      {"system": "allround-diagonale"}
+    ]
+  },
+  "weightKg": 1.4,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Anfangsstück",
+    "length": 240,
+    "tube": 48.3
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 13",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_anfangsstueck.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "fuss",
+      "system": "allround-spindel",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    },
+    {
+      "id": "kopf",
+      "system": "allround-stiel",
+      "gender": "m",
+      "origin": [0,160,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    },
+    {
+      "id": "r1o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,60,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,60,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,60,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,60,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,60,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,60,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,60,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,60,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Rosette 60 mm über der Spindelmutter: abgeleitet aus den Längen der Anfangsstiele. Auch unter Podesten für Diagonalen nutzbar."
+}

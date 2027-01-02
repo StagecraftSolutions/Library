@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_o_riegel_414",
+  "name": "Layher Allround O-Riegel LW 4,14 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2601.414",
+  "description": "Rundrohr Ø 48,3 mm mit Keilköpfen, verbindet zwei Stiele im Achsabstand 4,14 m. Auch als Geländerholm und zum Anklemmen von Lampen.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-rosette"],
+    "provides": [
+      {"system": "tube-50"}
+    ]
+  },
+  "weightKg": 13.4,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "O-Riegel",
+    "length": 4140,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 19",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_o_riegel_414.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "a",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [-2045.85,0,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "b",
+      "system": "allround-rosette",
+      "gender": "m",
+      "origin": [2045.85,0,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "rails": [
+    {"id": "rohr", "system": "tube-50", "from": [-1980,0,0], "to": [1980,0,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

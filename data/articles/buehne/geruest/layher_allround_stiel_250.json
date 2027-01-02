@@ -1,0 +1,442 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_stiel_250",
+  "name": "Layher Allround Stiel LW 2,50 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2617.250",
+  "description": "Senkrechtes Stahlrohr Ø 48,3 mm mit Rohrverbinder und Rosetten alle 50 cm, 2,50 m lang. Jede Rosette nimmt bis zu acht Anschlüsse auf.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["allround-stiel"],
+    "provides": [
+      {"system": "allround-stiel"},
+      {"system": "allround-rosette"},
+      {"system": "allround-diagonale"},
+      {"system": "tube-50"}
+    ]
+  },
+  "weightKg": 11.5,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Stiel",
+    "length": 2500,
+    "rosettes": 5,
+    "tube": 48.3,
+    "material": "Stahl, feuerverzinkt",
+    "loadKg": null
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 13",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_stiel_250.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "fuss",
+      "system": "allround-stiel",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 4
+    },
+    {
+      "id": "kopf",
+      "system": "allround-stiel",
+      "gender": "m",
+      "origin": [0,2500,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 4
+    },
+    {
+      "id": "r1o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,400,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,400,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,400,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,400,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,400,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,400,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,400,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r1oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,400,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,900,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,900,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,900,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,900,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,900,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,900,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,900,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r2oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,900,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,1400,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,1400,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,1400,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,1400,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,1400,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,1400,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,1400,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r3oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,1400,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,1900,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,1900,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,1900,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,1900,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,1900,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,1900,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,1900,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r4oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,1900,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5o",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [24.15,2400,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5v",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,2400,24.15],
+      "axis": [0,0,1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5w",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [-24.15,2400,0],
+      "axis": [-1,0,0],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5h",
+      "system": "allround-rosette",
+      "gender": "f",
+      "origin": [0,2400,-24.15],
+      "axis": [0,0,-1],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5ov",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,2400,42.43],
+      "axis": [0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5wv",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,2400,42.43],
+      "axis": [-0.707107,0,0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5wh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [-42.43,2400,-42.43],
+      "axis": [-0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    },
+    {
+      "id": "r5oh",
+      "system": "allround-diagonale",
+      "gender": "f",
+      "origin": [42.43,2400,-42.43],
+      "axis": [0.707107,0,-0.707107],
+      "up": [0,1,0],
+      "turns": 1
+    }
+  ],
+  "rails": [
+    {"id": "rohr1", "system": "tube-50", "from": [0,5,0], "to": [0,390,0]},
+    {"id": "rohr2", "system": "tube-50", "from": [0,410,0], "to": [0,890,0]},
+    {"id": "rohr3", "system": "tube-50", "from": [0,910,0], "to": [0,1390,0]},
+    {"id": "rohr4", "system": "tube-50", "from": [0,1410,0], "to": [0,1890,0]},
+    {"id": "rohr5", "system": "tube-50", "from": [0,1910,0], "to": [0,2390,0]},
+    {"id": "rohr6", "system": "tube-50", "from": [0,2410,0], "to": [0,2495,0]}
+  ],
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Die Traglast hängt von Knicklänge, Aussteifung und Wind ab und ist je Aufbau nachzuweisen."
+}

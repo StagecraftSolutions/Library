@@ -242,6 +242,28 @@
       { "k": "finish", "n": "Ausführungen", "t": "text" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
+  "scaffold": { "n": "Gerüstteil", "d": "Teile eines Modulgerüsts: Spindeln, Stiele, Riegel, Diagonalen, Beläge, Gitterträger und Ballast. Verbindungspunkte stehen in dock, Rohre und Auflagen in rails, Krallen in clamps (docs/geruest.md).", "dims": true,
+    "props": [
+      { "k": "system", "n": "Gerüstsystem", "t": "enum", "o": ["Layher Allround"] },
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Fußspindel", "Anfangsstück", "Stiel", "O-Riegel", "U-Riegel", "Diagonale", "Horizontaldiagonale", "O-Gitterträger", "U-Gitterträger", "Belag", "Durchstieg", "Leiter", "Bordbrett", "Ballastkörper"] },
+      { "k": "length", "n": "Länge, bei Riegeln und Belägen Feldlänge", "u": "mm", "t": "num" },
+      { "k": "height", "n": "Höhe, bei Diagonalen Feldhöhe", "u": "mm", "t": "num" },
+      { "k": "spindleTravel", "n": "Spindelweg höchstens", "u": "mm", "t": "num" },
+      { "k": "rosettes", "n": "Rosetten", "u": "Stk.", "t": "num" },
+      { "k": "deckWidth", "n": "Belagbreite", "u": "mm", "t": "num" },
+      { "k": "hatch", "n": "Klappe, Länge angenommen", "u": "mm", "t": "num" },
+      { "k": "ladder", "n": "Leiter am Belag", "t": "bool" },
+      { "k": "reinforced", "n": "Verstärkt", "t": "bool" },
+      { "k": "tube", "n": "Rohr Ø", "u": "mm", "t": "num" },
+      { "k": "material", "n": "Material", "t": "text" },
+      { "k": "loadClass", "n": "Lastklasse nach EN 12811", "t": "num", "safety": true },
+      { "k": "loadKg", "n": "Einzellast in Feldmitte", "u": "kg", "t": "num", "safety": true },
+      { "k": "pointKn", "n": "Einzellast in Feldmitte", "u": "kN", "t": "num", "safety": true },
+      { "k": "udlKnM", "n": "Gleichlast", "u": "kN/m", "t": "num", "safety": true },
+      { "k": "compressionKn", "n": "Druckkraft", "u": "kN", "t": "num", "safety": true },
+      { "k": "tensionKn", "n": "Zugkraft", "u": "kN", "t": "num", "safety": true },
+      { "k": "loadNote", "n": "Bedingungen zur Last", "t": "text" }
+    ] },
   "stage_extra": { "n": "Podestzubehör", "d": "Geländer, Treppen, Handläufe und Stoffblenden für Bühnenplatten.", "dims": true,
     "props": [
       { "k": "system", "n": "Podestsystem", "t": "enum", "o": ["Nivtec", "Bütec", "GT Stage Deck"] },

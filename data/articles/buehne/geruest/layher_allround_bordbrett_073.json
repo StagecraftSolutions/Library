@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "layher_allround_bordbrett_073",
+  "name": "Layher U-Bordbrett Holz 0,73 × 0,15 m",
+  "category": "buehne/geruest",
+  "kind": "scaffold",
+  "manufacturer": "Layher",
+  "partNumber": "2640.073",
+  "description": "Brett am Rand des Belags, 15 cm hoch, für ein Feld 0,73 m. Gehört zum dreiteiligen Seitenschutz.",
+  "url": "https://www.layher.com",
+  "dimensions": {
+    "w": null,
+    "h": null,
+    "d": null
+  },
+  "mount": {
+    "fits": ["tube-50"]
+  },
+  "weightKg": 1.9,
+  "specs": {
+    "system": "Layher Allround",
+    "form": "Bordbrett",
+    "length": 730,
+    "height": 150,
+    "material": "Holz"
+  },
+  "sources": [
+    {
+      "for": ["partNumber","weightKg","specs.length","specs.height"],
+      "ref": "Layher, Catalogue Allround Scaffolding 04.2026, S. 33",
+      "url": "https://layher.se/app/uploads/2026/03/EN_Catalogue_Allround.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "layher_allround_bordbrett_073.glb",
+      "schematic": true,
+      "note": "Eigenes, vereinfachtes Modell. Systemmaße und Rosettenabstand nach Hersteller, Profile und Köpfe nach Abbildung angenommen."
+    }
+  },
+  "clamps": [
+    {"id": "a", "system": "tube-50", "origin": [-365,90,0], "along": [0,1,0]},
+    {"id": "b", "system": "tube-50", "origin": [365,90,0], "along": [0,1,0]}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}
