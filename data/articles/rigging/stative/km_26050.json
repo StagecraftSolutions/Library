@@ -9,6 +9,12 @@
   "partNumber": "26050-300-55",
   "description": "Tellerstativ mit leichtem Stahlsockel Ø 275 mm, Höhe 1.050 bis 1.750 mm, Anschluss 3/8″.",
   "url": "https://www.k-m.de/solostative/26050-mikrofonstativ-large-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "thread-38"}
+    ]
+  },
   "weightKg": 3.13,
   "price": {
     "eur": 56.9,
@@ -47,6 +53,21 @@
       "max": 700,
       "zero": 1050
     }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-38",
+      "gender": "m",
+      "part": "hoehe",
+      "origin": [0,1050,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["gewinde"], "use": "top", "kg": null}
   ],
   "status": {
     "unchecked": true

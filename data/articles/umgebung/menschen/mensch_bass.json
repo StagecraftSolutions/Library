@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_bass",
+  "name": "Mensch mit E-Bass",
+  "shortName": "Bass spielend",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Person mit umgehängtem E-Bass.",
+  "dimensions": {
+    "w": 1008,
+    "h": 1712,
+    "d": 408
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_bass.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

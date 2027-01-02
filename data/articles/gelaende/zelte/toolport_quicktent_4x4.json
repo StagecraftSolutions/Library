@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "toolport_quicktent_4x4",
+  "name": "TOOLPORT Quicktent 4 × 4 m",
+  "shortName": "Quicktent 4×4 m",
+  "category": "gelaende/zelte",
+  "kind": "site",
+  "manufacturer": "TOOLPORT",
+  "description": "Faltpavillon, Grundfläche 4 × 4 m. Beschwerung und Windgrenze nach Anleitung des Herstellers.",
+  "dimensions": {
+    "w": 4062,
+    "h": 3512,
+    "d": 4062
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Faltpavillon",
+    "length": 4000,
+    "eave": null,
+    "ballastKg": null,
+    "windMax": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "toolport_quicktent_4x4.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Grundfläche nach Produktname, Traufhöhe, Firsthöhe, Beine und Gestänge angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

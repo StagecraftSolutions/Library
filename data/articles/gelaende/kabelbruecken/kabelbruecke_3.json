@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "kabelbruecke_3",
+  "name": "Kabelbrücke, 3 große Kanäle",
+  "shortName": "Kabelbrücke 3-fach",
+  "category": "gelaende/kabelbruecken",
+  "kind": "site",
+  "description": "Kabelbrücke mit Klappdeckel und drei großen Kanälen, 900 mm lang.",
+  "dimensions": {
+    "w": 924,
+    "h": 77,
+    "d": 600
+  },
+  "mount": {
+    "fits": ["kabelbruecke-3"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Kabelbrücke",
+    "length": 900,
+    "channels": 3,
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "kabelbruecke_3.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {"id": "links", "system": "kabelbruecke-3", "origin": [-450,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 1},
+    {"id": "rechts", "system": "kabelbruecke-3", "origin": [450,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 1}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

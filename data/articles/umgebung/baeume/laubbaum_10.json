@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "laubbaum_10",
+  "name": "Laubbaum, 10 m",
+  "shortName": "Laubbaum 10 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Laubbaum, etwa 10 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 8429,
+    "h": 10008,
+    "d": 8235
+  },
+  "specs": {
+    "foliage": "Laubbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "laubbaum_10.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

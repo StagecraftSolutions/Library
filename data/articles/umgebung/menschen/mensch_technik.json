@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_technik",
+  "name": "Mensch aus der Technik mit Tablet",
+  "shortName": "Technik",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Person mit Kopfhörer, Kappe und Tablet.",
+  "dimensions": {
+    "w": 630,
+    "h": 1812,
+    "d": 594
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_technik.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

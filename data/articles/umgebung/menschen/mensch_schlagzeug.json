@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_schlagzeug",
+  "name": "Mensch am Schlagzeug",
+  "shortName": "Schlagzeug spielend",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Sitzende Person mit Stöcken, passend zum fünfteiligen Schlagzeug: 400 mm hinter dessen Mitte stellen.",
+  "dimensions": {
+    "w": 834,
+    "h": 1460,
+    "d": 886
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_schlagzeug.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

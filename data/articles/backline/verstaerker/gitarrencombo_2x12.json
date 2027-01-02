@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gitarrencombo_2x12",
+  "name": "Gitarrencombo 2 × 12″",
+  "shortName": "Gitarrencombo",
+  "category": "backline/verstaerker",
+  "kind": "instrument",
+  "description": "Verstärker und zwei 12″-Lautsprecher in einem Gehäuse.",
+  "dimensions": {
+    "w": 689,
+    "h": 539,
+    "d": 284
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Combo"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gitarrencombo_2x12.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gruppe_gespraech_5",
+  "name": "Gruppe im Gespräch, 5 Personen",
+  "shortName": "Gruppe 5",
+  "category": "umgebung/gruppen",
+  "kind": "scenery",
+  "description": "Fünf Personen im Kreis.",
+  "dimensions": {
+    "w": 1442,
+    "h": 1747,
+    "d": 1423
+  },
+  "specs": {
+    "persons": 5
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gruppe_gespraech_5.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

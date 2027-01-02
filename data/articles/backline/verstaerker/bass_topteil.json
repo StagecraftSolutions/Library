@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "bass_topteil",
+  "name": "Bassverstärker, Topteil",
+  "shortName": "Bass-Top",
+  "category": "backline/verstaerker",
+  "kind": "instrument",
+  "description": "Topteil für eine Bassbox.",
+  "dimensions": {
+    "w": 629,
+    "h": 264,
+    "d": 354
+  },
+  "mount": {
+    "fits": ["amp-top"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Topteil"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "bass_topteil.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "amp-top",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 2
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

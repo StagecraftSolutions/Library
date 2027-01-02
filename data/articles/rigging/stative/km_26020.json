@@ -9,6 +9,12 @@
   "partNumber": "26020-300-55",
   "description": "Tellerstativ mit schwerem Gusssockel, Höhe 860 bis 1.550 mm, ausziehbarer Schwenkarm 425 bis 725 mm, Anschluss 3/8″.",
   "url": "https://www.k-m.de/stative-mit-schwenkarm/26020-mikrofonstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "thread-38"}
+    ]
+  },
   "weightKg": 5.87,
   "price": {
     "eur": 103.9,
@@ -79,6 +85,21 @@
       "max": 300,
       "zero": 425
     }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-38",
+      "gender": "m",
+      "part": "ausleger",
+      "origin": [425,860,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["gewinde"], "use": "any", "kg": null}
   ],
   "status": {
     "unchecked": true

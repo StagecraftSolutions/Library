@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "fichte_8",
+  "name": "Fichte, 8 m",
+  "shortName": "Fichte 8 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Nadelbaum, etwa 8 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 3952,
+    "h": 8020,
+    "d": 3908
+  },
+  "specs": {
+    "foliage": "Nadelbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "fichte_8.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

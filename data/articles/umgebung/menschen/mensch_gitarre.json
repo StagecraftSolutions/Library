@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_gitarre",
+  "name": "Mensch mit E-Gitarre",
+  "shortName": "Gitarre spielend",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Person mit umgehängter E-Gitarre.",
+  "dimensions": {
+    "w": 999,
+    "h": 1792,
+    "d": 439
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_gitarre.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

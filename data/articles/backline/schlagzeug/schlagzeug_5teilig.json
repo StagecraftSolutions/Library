@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "schlagzeug_5teilig",
+  "name": "Schlagzeug, fünfteilig mit Becken und Hocker",
+  "shortName": "Schlagzeug",
+  "category": "backline/schlagzeug",
+  "kind": "instrument",
+  "description": "Große Trommel 22″, Toms 10″ und 12″, Standtom 16″, kleine Trommel 14″, Hi-Hat, zwei Crashbecken, Ride, Hocker. Aufbau für Rechtshänder.",
+  "dimensions": {
+    "w": 1981,
+    "h": 1273,
+    "d": 1480
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Schlagzeug",
+    "drums": "22″ · 10″ · 12″ · 16″ · 14″"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "schlagzeug_5teilig.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

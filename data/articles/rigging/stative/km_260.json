@@ -9,6 +9,12 @@
   "partNumber": "26000-300-55",
   "description": "Tellerstativ mit schwerem Gusssockel Ø 250 mm, Höhe 870 bis 1.565 mm, Anschluss 3/8″.",
   "url": "https://www.k-m.de/solostative/260-mikrofonstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "thread-38"}
+    ]
+  },
   "weightKg": 6.03,
   "price": {
     "eur": 72.9,
@@ -47,6 +53,21 @@
       "max": 695,
       "zero": 870
     }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-38",
+      "gender": "m",
+      "part": "hoehe",
+      "origin": [0,870,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["gewinde"], "use": "top", "kg": null}
   ],
   "status": {
     "unchecked": true

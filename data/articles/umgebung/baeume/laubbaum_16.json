@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "laubbaum_16",
+  "name": "Laubbaum, 16 m",
+  "shortName": "Laubbaum 16 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Laubbaum, etwa 16 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 12462,
+    "h": 17032,
+    "d": 12220
+  },
+  "specs": {
+    "foliage": "Laubbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "laubbaum_16.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "laubbaum_6",
+  "name": "Laubbaum, 6 m",
+  "shortName": "Laubbaum 6 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Laubbaum, etwa 6 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 4617,
+    "h": 6320,
+    "d": 4574
+  },
+  "specs": {
+    "foliage": "Laubbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "laubbaum_6.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

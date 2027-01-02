@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gitarrenstaender",
+  "name": "Gitarrenständer",
+  "shortName": "Gitarrenständer",
+  "category": "backline/gitarren",
+  "kind": "instrument",
+  "description": "Dreibein mit Auflage und Halsgabel für eine Gitarre oder einen Bass.",
+  "dimensions": {
+    "w": 410,
+    "h": 821,
+    "d": 437
+  },
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "guitar-stand"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Ständer"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gitarrenstaender.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "auflage",
+      "system": "guitar-stand",
+      "gender": "f",
+      "origin": [0,250,95],
+      "axis": [0,0.9703,-0.2419],
+      "up": [0,0.2419,0.9703],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

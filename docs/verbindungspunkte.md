@@ -32,6 +32,7 @@ liegen. Die Winkel der Gelenke ergeben sich aus der Lage. Schlingen: siehe [ansc
 | `tv28` | TV-Zapfen 28 mm | Hülse 28 mm | Anschlag des Zapfens = Mund der Hülse |
 | `tv16` | Mini-TV-Zapfen 16 mm (5/8″) | Aufnahme 16 mm | wie `tv28` |
 | `thread-m10`, `thread-m12`, `thread-m20` | Schraube | Bohrung oder Innengewinde | Auflagefläche |
+| `thread-38` | Gewinde 3/8″ am Mikrofonstativ | Mikrofonklemme | Ende des Gewindes |
 
 Alle sind rund (`turns` 24) und passen nur `m` an `f`. Ein **Adapter** (Art `adapter`) ist ein normales Teil mit zwei
 Andockpunkten: unten zum Stativ, oben zum Gerät, y 0 = unterer Anschluss. Haken und Schellen haben das Rohr in `clamps` und die Schraube in

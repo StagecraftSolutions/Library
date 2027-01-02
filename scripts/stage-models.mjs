@@ -15,6 +15,10 @@ import { LEDWALL } from './lib/ledwall.mjs';
 import { MATERIALS } from './lib/speakers.mjs';
 import { slingModel, slingHitch } from './lib/sling.mjs';
 import { scaffoldModel, scaffoldJoints } from './lib/scaffold.mjs';
+import { PEOPLE } from './lib/people.mjs';
+import { TREES } from './lib/trees.mjs';
+import { BACKLINE } from './lib/instruments.mjs';
+import { SITE } from './lib/site.mjs';
 
 const COLOR = {
   alu: [.72, .74, .77], aluDark: [.5, .53, .57], steel: [.6, .63, .66], zinc: [.8, .82, .84], blue: [.09, .32, .68], black: [.13, .14, .16],
@@ -344,7 +348,7 @@ const ARTICLE = {
     M.part('kugel_oben'); M.ball('steel', [0, 492, 0], 12); stud(502, 530);
     return M;
   },
-  ...Object.fromEntries(Object.entries({ ...AUDIO, ...LAMPS, ...ADAPTER, ...LEDWALL }).map(([id, f]) => [id, a => f(a, new Mesh())])),
+  ...Object.fromEntries(Object.entries({ ...AUDIO, ...LAMPS, ...ADAPTER, ...LEDWALL, ...PEOPLE, ...TREES, ...BACKLINE, ...SITE }).map(([id, f]) => [id, a => f(a, new Mesh())])),
   km_22270: gooseneck, km_22280: gooseneck, km_22290: gooseneck,
 };
 

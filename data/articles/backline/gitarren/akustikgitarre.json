@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "akustikgitarre",
+  "name": "Akustikgitarre",
+  "shortName": "Akustikgitarre",
+  "category": "backline/gitarren",
+  "kind": "instrument",
+  "description": "Akustikgitarre mit Stahlsaiten.",
+  "dimensions": {
+    "w": 394,
+    "h": 1024,
+    "d": 117
+  },
+  "mount": {
+    "fits": ["guitar-stand"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Akustikgitarre"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "akustikgitarre.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "guitar-stand",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

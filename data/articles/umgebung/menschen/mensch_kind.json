@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_kind",
+  "name": "Kind, stehend, 1,25 m",
+  "shortName": "Kind 1,25 m",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Stehendes Kind als Maßstab, 1,25 m groß.",
+  "dimensions": {
+    "w": 410,
+    "h": 1245,
+    "d": 224
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_kind.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

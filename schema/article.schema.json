@@ -194,7 +194,7 @@
     },
     "kind": {
       "type": "string",
-      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, speaker_mount, sling, stand, display, computer, light, accessory, other"
+      "description": "Elementtyp aus data/meta/kinds.json: device19, device, case, cabinet, carrier, panel, drawer, rail, hardware, connector, cable, speaker, speaker_mount, sling, stand, display, computer, light, microphone, instrument, site, scenery, accessory, other"
     },
     "area": {
       "type": "string",

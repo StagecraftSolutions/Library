@@ -96,5 +96,23 @@
       { "id": "aussteifung", "name": "Aussteifung & Unterbau", "description": "Diagonalrohre, Spindeln, Rosetten und Bodenschoner." },
       { "id": "gelaender-treppen", "name": "Geländer, Treppen & Stoff", "description": "Geländer, Treppen, Handläufe und Stoffblenden für Podeste." },
       { "id": "geruest", "name": "Gerüst", "description": "Modulgerüst Layher Allround: Spindeln, Stiele, Riegel, Diagonalen, Beläge, Gitterträger und Ballast." }
+    ] },
+  { "id": "backline", "name": "Backline", "icon": "backline", "description": "Instrumente, Verstärker und Boxen der Band.",
+    "children": [
+      { "id": "gitarren", "name": "Gitarren & Bässe", "description": "E-Gitarren, Akustikgitarren, Bässe und Ständer." },
+      { "id": "verstaerker", "name": "Verstärker & Boxen", "description": "Gitarren- und Bassverstärker, Boxen, Combos." },
+      { "id": "schlagzeug", "name": "Schlagzeug", "description": "Schlagzeuge, Teppiche und Zubehör." }
+    ] },
+  { "id": "gelaende", "name": "Gelände", "icon": "gelaende", "description": "Absperrungen, Kabelbrücken und Zelte rund um die Bühne.",
+    "children": [
+      { "id": "absperrung", "name": "Absperrungen", "description": "Bühnenabsperrungen und Gitter." },
+      { "id": "kabelbruecken", "name": "Kabelbrücken", "description": "Überfahrschutz für Kabel." },
+      { "id": "zelte", "name": "Zelte & Pavillons", "description": "Faltpavillons für FOH, Technik und Catering." }
+    ] },
+  { "id": "umgebung", "name": "Menschen & Bäume", "icon": "umgebung", "description": "Maßstab und Umgebung fürs Bild, keine Mietartikel.",
+    "children": [
+      { "id": "menschen", "name": "Menschen", "description": "Einzelne Personen, auch mit Instrument." },
+      { "id": "gruppen", "name": "Gruppen & Publikum", "description": "Gruppen und Publikumsblöcke." },
+      { "id": "baeume", "name": "Bäume", "description": "Laub- und Nadelbäume in verschiedenen Höhen." }
     ] }
 ]
