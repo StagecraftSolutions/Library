@@ -20,7 +20,8 @@
   "io": {
     "front": [
       {"type": "lcd", "count": 2, "label": "Displays"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "knob", "count": 2, "label": "Drehgeber"},
+      {"type": "btn", "count": 5, "label": "exit, sync, Ein/Aus"}
     ],
     "rear": [
       {"type": "bnc", "count": 2, "label": "Antenna A/B"},
@@ -41,10 +42,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft; Rückansicht vom SLXD4 abgeleitet",
   "rackmanufaktur": {
     "key": "dev:slxd4d",
     "order": 117

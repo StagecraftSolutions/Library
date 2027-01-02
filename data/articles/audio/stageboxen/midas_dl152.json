@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "midas_dl152",
+  "name": "Midas DL152 Stagebox 24 Out",
+  "category": "audio/stageboxen",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Stagebox",
+  "manufacturer": "Midas",
+  "url": "https://www.midasconsoles.com",
+  "rack": {
+    "mount": "rack",
+    "units": 2,
+    "depth": 380
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 6.5,
+  "io": {
+    "front": [
+      {"type": "lcd", "count": 1, "label": "LCD"},
+      {"type": "btn", "count": 4, "label": "MENU, SELECT, Pfeile"}
+    ],
+    "rear": [
+      {"type": "xlr", "count": 24, "label": "Line Out"},
+      {"type": "ethercon", "count": 3, "label": "Ethernet Control, AES50 1/2"},
+      {"type": "db9", "count": 1, "label": "Diagnostics"},
+      {"type": "iec", "count": 1, "label": "Power"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
+  "rackmanufaktur": {
+    "key": "dev:midas_dl152",
+    "order": 267
+  }
+}

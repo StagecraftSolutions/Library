@@ -11,22 +11,25 @@
   "rack": {
     "mount": "rack",
     "units": 1,
-    "depth": 250
+    "depth": 217
   },
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": 2,
+  "weightKg": 1.9,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "knob", "count": 2, "label": "knobs"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "knob", "count": 6, "label": "Edit A–D, Mix, Datenrad"},
+      {"type": "btn", "count": 7, "label": "Tasten"},
+      {"type": "btn", "count": 1, "label": "Netzschalter"}
     ],
     "rear": [
-      {"type": "jack", "count": 6, "label": "In/Out, Footswitch"},
-      {"type": "din", "count": 3, "label": "MIDI"},
-      {"type": "dc", "count": 1, "label": "Power"}
+      {"type": "iec", "count": 1, "label": "Power"},
+      {"type": "din", "count": 3, "label": "MIDI Out/Thru/In"},
+      {"type": "xlrf", "count": 2, "label": "In 1/2"},
+      {"type": "xlr", "count": 2, "label": "Out 1/2"},
+      {"type": "jack", "count": 4, "label": "In/Out 1/2 (6,3 mm)"}
     ]
   },
   "specs": {
@@ -40,10 +43,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:beh_fx2000",
     "order": 131

@@ -10,8 +10,8 @@
   "url": "https://www.powersoft.com/en/products/touring-amps/x-series/x4l",
   "rack": {
     "mount": "rack",
-    "units": 1,
-    "depth": 450
+    "units": 2,
+    "depth": 495
   },
   "mount": {
     "fits": ["rail19"]
@@ -19,14 +19,16 @@
   "weightKg": 24,
   "io": {
     "front": [
-      {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "btn", "count": 5, "label": "Beleuchtete Tasten"},
+      {"type": "usba", "count": 1, "label": "USB"}
     ],
     "rear": [
-      {"type": "xlr", "count": 6, "label": "4× Analog In, 2× AES3"},
-      {"type": "rj45", "count": 2, "label": "Ethernet/Dante"},
-      {"type": "nl4", "count": 2, "label": "Outputs"},
-      {"type": "powercon", "count": 1, "label": "Power"}
+      {"type": "euroblock", "count": 5, "label": "Netzklemmen (1- oder 3-phasig)"},
+      {"type": "nl4", "count": 4, "label": "Speaker OUT 1–4"},
+      {"type": "nl8", "count": 1, "label": "Speaker OUT 5"},
+      {"type": "xlrf", "count": 6, "label": "4× Analog In, 2× AES3 In"},
+      {"type": "ethercon", "count": 2, "label": "Dante ETH1/ETH2"},
+      {"type": "euroblock", "count": 1, "label": "24 V / Remote"}
     ]
   },
   "specs": {
@@ -40,10 +42,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:ps_x4l",
     "order": 196

@@ -1,0 +1,49 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "klark_dn360",
+  "name": "Klark Teknik DN360 Grafik-Equalizer 2×30 Band",
+  "category": "audio/prozessoren",
+  "kind": "device19",
+  "area": "Audio",
+  "group": "Audio · Prozessoren",
+  "manufacturer": "Klark Teknik",
+  "url": "https://www.klarkteknik.com",
+  "rack": {
+    "mount": "rack",
+    "units": 3,
+    "depth": 205
+  },
+  "mount": {
+    "fits": ["rail19"]
+  },
+  "weightKg": 5,
+  "io": {
+    "front": [
+      {"type": "knob", "count": 2, "label": "Level"},
+      {"type": "btn", "count": 5, "label": "Scale, Lowcut, Power"}
+    ],
+    "rear": [
+      {"type": "iec", "count": 1, "label": "Power"},
+      {"type": "xlrf", "count": 2, "label": "In A/B"},
+      {"type": "xlr", "count": 2, "label": "Out A/B"}
+    ]
+  },
+  "specs": {
+    "powerW": 15,
+    "airflow": null,
+    "rearSupport": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "rackmanufaktur": {
+    "key": "dev:klark_dn360",
+    "order": 265
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
+}

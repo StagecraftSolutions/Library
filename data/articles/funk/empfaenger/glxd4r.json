@@ -3,37 +3,38 @@
   "id": "glxd4r",
   "name": "Shure GLXD4R+ (Rack-Empfänger)",
   "category": "funk/empfaenger",
-  "kind": "device19",
+  "kind": "device",
   "area": "Funk",
   "group": "Funk · Shure",
   "manufacturer": "Shure",
   "url": "https://www.shure.com/de-DE/search?q=GLXD4R",
   "rack": {
-    "mount": "rack",
-    "units": 1,
-    "depth": 200
+    "mount": "half",
+    "fraction": 0.5,
+    "width": 214,
+    "height": 43,
+    "depth": 163
   },
   "mount": {
-    "fits": ["rail19"]
+    "fits": ["kit-shure","tray19","desk"]
   },
   "weightKg": 0.87,
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "btn", "count": 6, "label": "Group, Link, Channel, Gain, Ein/Aus"}
     ],
     "rear": [
-      {"type": "sma", "count": 2, "label": "Antenna"},
+      {"type": "sma", "count": 2, "label": "Antenne A/B"},
+      {"type": "dc", "count": 1, "label": "Netzteil"},
+      {"type": "usbc", "count": 1, "label": "USB-C (Update)"},
       {"type": "xlr", "count": 1, "label": "Audio Out"},
-      {"type": "jack", "count": 1, "label": "Audio Out"},
-      {"type": "rj45", "count": 1, "label": "Ethernet"},
-      {"type": "dc", "count": 1, "label": "power supply"}
+      {"type": "jack", "count": 1, "label": "Inst/Aux Out"}
     ]
   },
   "specs": {
     "powerW": null,
-    "airflow": null,
-    "rearSupport": null
+    "psu": null
   },
   "media": {
     "image": null,
@@ -41,10 +42,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:glxd4r",
     "order": 118

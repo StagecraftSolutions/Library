@@ -10,19 +10,22 @@
   "url": "https://www.midasconsoles.com/en/products/0606-ABO",
   "rack": {
     "mount": "rack",
-    "units": 3,
-    "depth": 250
+    "units": 2,
+    "depth": 380
   },
   "mount": {
     "fits": ["rail19"]
   },
-  "weightKg": null,
+  "weightKg": 6.5,
   "io": {
     "front": [
-      {"type": "xlrf", "count": 24, "label": "Mic In (Midas PRO)"}
+      {"type": "lcd", "count": 1, "label": "LCD"},
+      {"type": "btn", "count": 4, "label": "MENU, SELECT, Pfeile"}
     ],
     "rear": [
-      {"type": "ethercon", "count": 2, "label": "AES50"},
+      {"type": "xlrf", "count": 24, "label": "Mic In"},
+      {"type": "ethercon", "count": 3, "label": "Ethernet Control, AES50 1/2"},
+      {"type": "db9", "count": 1, "label": "Diagnostics"},
       {"type": "iec", "count": 1, "label": "Power"}
     ]
   },
@@ -37,10 +40,9 @@
     "rear": null
   },
   "status": {
-    "unchecked": true,
-    "placeholder": true
+    "unchecked": true
   },
-  "notes": "Platzhalter: Daten aus Herstellerliste, Maße/Anschlüsse noch nicht geprüft; HE prüfen",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:midas_dl151",
     "order": 136

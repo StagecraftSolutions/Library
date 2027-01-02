@@ -20,13 +20,15 @@
   "io": {
     "front": [
       {"type": "lcd", "count": 1, "label": "Display"},
-      {"type": "btn", "count": 1, "label": "Buttons"}
+      {"type": "btn", "count": 8, "label": "Tasten"},
+      {"type": "usba", "count": 1, "label": "USB"}
     ],
     "rear": [
-      {"type": "xlr", "count": 6, "label": "4× Analog In, AES3 In/Link"},
-      {"type": "nl4", "count": 4, "label": "Outputs"},
-      {"type": "rj45", "count": 2, "label": "Ethernet/Dante"},
-      {"type": "iec", "count": 1, "label": "Power (IEC C20)"}
+      {"type": "iec", "count": 1, "label": "Power (IEC C19/C20)"},
+      {"type": "nl4", "count": 2, "label": "Speaker CH1/2, CH3/4"},
+      {"type": "xlrf", "count": 5, "label": "4× Analog In, AES3 In"},
+      {"type": "xlr", "count": 1, "label": "AES3 Link"},
+      {"type": "rj45", "count": 2, "label": "Ethernet/Dante"}
     ]
   },
   "specs": {
@@ -42,7 +44,7 @@
   "status": {
     "unchecked": true
   },
-  "notes": "Gewicht laut Datenblatt-Tabelle, Zuordnung prüfen",
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft",
   "rackmanufaktur": {
     "key": "dev:ps_t604",
     "order": 201

@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "senn_asa214",
+  "name": "Sennheiser ASA 214 Antennensplitter",
+  "category": "funk/antennen",
+  "kind": "device",
+  "area": "Funk",
+  "group": "Funk · Sennheiser",
+  "manufacturer": "Sennheiser",
+  "url": "https://www.sennheiser.com",
+  "rack": {
+    "mount": "half",
+    "fraction": 0.5,
+    "width": 212,
+    "height": 43,
+    "depth": 168
+  },
+  "mount": {
+    "fits": ["tray19","desk"]
+  },
+  "weightKg": 1.09,
+  "io": {
+    "front": [
+      {"type": "btn", "count": 1, "label": "Standby"}
+    ],
+    "rear": [
+      {"type": "bnc", "count": 11, "label": "2× Antenne In, 8× Out, RF Out A"},
+      {"type": "dc", "count": 1, "label": "DC In 13,8 V"}
+    ]
+  },
+  "specs": {
+    "powerW": null,
+    "psu": null
+  },
+  "media": {
+    "image": null,
+    "front": null,
+    "rear": null
+  },
+  "status": {
+    "unchecked": true
+  },
+  "rackmanufaktur": {
+    "key": "dev:senn_asa214",
+    "order": 264
+  },
+  "notes": "Ansicht nach Herstellerunterlagen gezeichnet (2.1.2027); Maße und Anschlüsse nicht am Gerät geprüft"
+}
