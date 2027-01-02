@@ -100,6 +100,27 @@ const crowd = (seed, rows, w, d) => (_, M) => {
   rows.forEach((n, i) => { for (let k = 0; k < n; k++) { const o = someone(r, pick(r, CROWD)(r())), x = -w / 2 + (k + .5 + (i % 2 ? .18 : -.18) + (r() - .5) * .22) * w / n, z = d / 2 - (i + .5 + (r() - .5) * .25) * deep, deg = (r() - .5) * 24; P.put([x, 0, z], turn('y', deg), () => { scaled(P, o); phone(P, o); }); } });
   return M;
 };
+/** Farben im dichten Publikum, ein Feld je Farbe in data/textures/publikum.png */
+export const SWATCH = [...SKIN, ...HAIR, ...TOPS, ...LEGS.filter(m => !TOPS.includes(m)), 'bildschirm'];
+/** Zeichnet alles mit dem einen Material `publikum`, die Farbe kommt aus der Farbtafel */
+class Dye extends Pen { tri(m, P, N) { const u = (SWATCH.indexOf(m) + .5) / SWATCH.length; super.tri('publikum', P, N, [[u, .5], [u, .5], [u, .5]]); } }
+/** Mensch aus rund 100 Dreiecken für die Menge: gleiche Haltungen wie im Publikum, aber ohne Gesicht, Hände und Schuhe */
+function far(P, o) {
+  const b = o.woman ? WOMAN : MAN, arm = (S, goal, e) => bend(S, goal, 288 * b.k, 320 * b.k, e), oval = (y, a, d, z = 0) => Array.from({ length: 5 }, (_, j) => { const w = (j + .25) / 5 * 2 * Math.PI; return [a * Math.cos(w), y, z + d * Math.sin(w)]; });
+  P.put([0, 0, 0], null, () => {
+    for (const s of [-1, 1]) P.tube(o.legs, [[s * 78, 880, 0], [s * 104, 0, 20]], [88, 58], { n: 3, caps: [0, 0] });
+    P.skin(o.top, [oval(850, b.hip[0] * 1.06, b.hip[1] * 1.08), oval(1120, b.waist[0] * 1.16, b.waist[1] * 1.15), oval(1340, b.chest[0] * 1.06, b.chest[1], 8), oval(1425, b.neck, b.neck)]);
+    P.skin(o.skin, [oval(1420, b.neck, b.neck), oval(1590, 74, 90, 16), oval(1738, 10, 12, 2)]);
+    if (o.hair !== 'keins') { const low = o.hair === 'lang' ? 1400 : 1560; P.skin(o.hair === 'kappe' ? o.cap : o.tone, [oval(low, 74, 62, -32), oval(1665, 84, 96, -6), oval(1752, 12, 15, -4)]); }
+    for (const i of [0, 1]) { const s = i ? 1 : -1, S = [s * (b.shoulder - 6), 1375, -6], { knee, end } = arm(S, o.hands[i], o.elbows?.[i] ?? [s * .5, -.35, -1]); P.tube(o.sleeve === 'lang' ? o.top : o.skin, [S, knee, end], [56 * b.k, 42 * b.k, 32 * b.k], { n: 3, caps: [0, 0] }); }
+  }, 1.01);
+}
+/** Dichte Menge, `n` Personen je Reihe: für viele Blöcke hintereinander, ein Material und wenige Dreiecke */
+const mass = (seed, n, rows, w, d) => (_, M) => {
+  const P = new Dye(M), r = random(seed), deep = d / rows;
+  for (let i = 0; i < rows; i++) for (let k = 0; k < n; k++) { const o = someone(r, pick(r, CROWD)(r())), x = -w / 2 + (k + .5 + (i % 2 ? .2 : -.2) + (r() - .5) * .2) * w / n, z = d / 2 - (i + .5 + (r() - .5) * .3) * deep; P.put([x, 0, z], turn('y', (r() - .5) * 26), () => far(P, o), o.tall / 1750); if (o.phone) P.put([x, 0, z], null, () => P.quad('bildschirm', [[-70, 1660, 400], [70, 1660, 400], [70, 1740, 400], [-70, 1740, 400]], [0, 0, -1]), o.tall / 1750); }
+  return M;
+};
 /** Leute im Gespräch, im Kreis */
 const circle = (seed, n, rad) => (_, M) => {
   const P = new Pen(M), r = random(seed), talk = [CROWD[4], CROWD[5], t => ({ hands: [[-240, 880, 50], [170, 1230, 300]], palm: [[0, -1, .2], [-.2, .3, 1]], elbows: [[-.5, -.3, -1], [.6, -1, -.2]] })];
@@ -122,5 +143,5 @@ export const PEOPLE = {
   mensch_schlagzeug: one({ ...A.mann, skin: 'haut_braun', tone: 'haar_schwarz', hair: 'kurz', top: 'stoff_weiss', hip: 585, back: -40, lean: 5, feet: [[-110, 0, 400], [390, 0, 400]], toes: [-4, 12], knees: [[-.5, .5, 1], [.6, .5, 1]], hands: [[-130, 900, 330], [290, 800, 330]], palm: [[.1, .1, 1], [-.35, -.1, 1]], fist: [1, 1], elbows: [[-1, -.5, -.4], [1, -.5, -.4]], look: [0, 6] }, P => { for (const [a, b] of [[[-122, 905, 310], [-150, 985, 700]], [[310, 812, 300], [170, 715, 640]]]) { P.tube('ahorn', [a, mix(a, b, .8), b], [7.5, 6.5, 3.5], { n: 6 }); P.ball('ahorn', b, [5, 5, 7], 6, 4); } }),
   mensch_technik: one({ ...A.mann, ...crew, hair: 'kappe', cap: 'stoff_schwarz', skin: 'haut_mittel', ears: true, sleeve: '', legs: 'stoff_sand', hands: [[-150, 1120, 290], [150, 1120, 290]], palm: [[.3, .25, .9], [-.3, .25, .9]], elbows: [[-.6, -1, -.3], [.6, -1, -.3]], look: [0, 14] }, P => P.put([0, 1205, 372], turn('x', -52), () => { P.box('technik', -125, -6, -88, 125, 6, 88, 4); P.box('bildschirm', -113, 5.5, -77, 113, 6.6, 77, 0); })),
   gruppe_gespraech_5: circle(5, 5, 620),
-  publikum_10: crowd(21, [4, 3, 3], 2400, 2000), publikum_25: crowd(7, [5, 5, 5, 5, 5], 3400, 3400), publikum_50: crowd(99, [10, 10, 10, 10, 10], 6800, 3400),
+  publikum_10: crowd(21, [4, 3, 3], 2400, 2000), publikum_25: crowd(7, [5, 5, 5, 5, 5], 3400, 3400), publikum_50: crowd(99, [10, 10, 10, 10, 10], 6800, 3400), publikum_100: mass(404, 10, 10, 6800, 4900),
 };

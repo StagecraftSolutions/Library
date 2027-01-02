@@ -1,0 +1,41 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "seecontainer_10",
+  "name": "Seecontainer 10 Fuß",
+  "shortName": "Container 10 ft",
+  "category": "gelaende/container",
+  "kind": "site",
+  "description": "Lagercontainer mit Außenmaßen nach ISO 668, Türen an einer Stirnseite. Gleiche Längen lassen sich stapeln.",
+  "dimensions": {
+    "w": 2991,
+    "h": 2591,
+    "d": 2438
+  },
+  "mount": {
+    "fits": ["container-10"],
+    "provides": [
+      {"system": "container-10"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Seecontainer",
+    "length": 2991,
+    "maxGrossKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "seecontainer_10.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Außenmaße nach ISO 668, Bleche, Türen und Verschlüsse angenommen."
+    }
+  },
+  "dock": [
+    {"id": "unten", "system": "container-10", "gender": "m", "origin": [0,0,0], "axis": [0,-1,0], "up": [0,0,1], "turns": 2},
+    {"id": "oben", "system": "container-10", "gender": "f", "origin": [0,2591,0], "axis": [0,1,0], "up": [0,0,1], "turns": 2}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

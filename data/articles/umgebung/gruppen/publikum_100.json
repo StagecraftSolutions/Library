@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "publikum_100",
+  "name": "Publikum dicht, 100 Personen",
+  "shortName": "Publikum 100",
+  "category": "umgebung/gruppen",
+  "kind": "scenery",
+  "description": "100 Personen auf etwa 6,8 × 4,9 m, Blick nach vorn. Stark vereinfacht für große Mengen, viele Blöcke bleiben flüssig.",
+  "dimensions": {
+    "w": 7140,
+    "h": 2124,
+    "d": 5105
+  },
+  "specs": {
+    "persons": 100
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "publikum_100.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

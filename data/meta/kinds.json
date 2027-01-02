@@ -291,12 +291,13 @@
       { "k": "form", "n": "Bauform", "t": "enum", "o": ["E-Gitarre", "E-Bass", "Akustikgitarre", "Ständer", "Gitarrenbox", "Bassbox", "Topteil", "Combo", "Schlagzeug", "Teppich"] },
       { "k": "drums", "n": "Trommeln", "t": "text" }
     ] },
-  "site": { "n": "Gelände", "d": "Absperrungen, Kabelbrücken und Zelte.", "dims": true,
+  "site": { "n": "Gelände", "d": "Absperrungen, Kabelbrücken, Zelte und Container.", "dims": true,
     "props": [
-      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Absperrung", "Kabelbrücke", "Faltpavillon"] },
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Absperrung", "Kabelbrücke", "Faltpavillon", "Seecontainer"] },
       { "k": "length", "n": "Länge", "u": "mm", "t": "num" },
       { "k": "channels", "n": "Kanäle", "u": "Stk.", "t": "num" },
       { "k": "eave", "n": "Traufhöhe", "u": "mm", "t": "num" },
+      { "k": "maxGrossKg", "n": "Gesamtgewicht höchstens", "u": "kg", "t": "num", "safety": true },
       { "k": "ballastKg", "n": "Beschwerung", "u": "kg", "t": "num", "safety": true },
       { "k": "windMax", "n": "Windgrenze", "u": "km/h", "t": "num", "safety": true },
       { "k": "loadKnM", "n": "Druck je Meter", "u": "kN/m", "t": "num", "safety": true },

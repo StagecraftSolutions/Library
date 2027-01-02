@@ -103,11 +103,12 @@
       { "id": "verstaerker", "name": "Verstärker & Boxen", "description": "Gitarren- und Bassverstärker, Boxen, Combos." },
       { "id": "schlagzeug", "name": "Schlagzeug", "description": "Schlagzeuge, Teppiche und Zubehör." }
     ] },
-  { "id": "gelaende", "name": "Gelände", "icon": "gelaende", "description": "Absperrungen, Kabelbrücken und Zelte rund um die Bühne.",
+  { "id": "gelaende", "name": "Gelände", "icon": "gelaende", "description": "Absperrungen, Kabelbrücken, Zelte und Container rund um die Bühne.",
     "children": [
       { "id": "absperrung", "name": "Absperrungen", "description": "Bühnenabsperrungen und Gitter." },
       { "id": "kabelbruecken", "name": "Kabelbrücken", "description": "Überfahrschutz für Kabel." },
-      { "id": "zelte", "name": "Zelte & Pavillons", "description": "Faltpavillons für FOH, Technik und Catering." }
+      { "id": "zelte", "name": "Zelte & Pavillons", "description": "Faltpavillons für FOH, Technik und Catering." },
+      { "id": "container", "name": "Container", "description": "Seecontainer für Lager, Technik und Crew." }
     ] },
   { "id": "umgebung", "name": "Menschen & Bäume", "icon": "umgebung", "description": "Maßstab und Umgebung fürs Bild, keine Mietartikel.",
     "children": [
