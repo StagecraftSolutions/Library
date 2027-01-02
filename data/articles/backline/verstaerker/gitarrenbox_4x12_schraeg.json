@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gitarrenbox_4x12_schraeg",
+  "name": "Gitarrenbox 4 × 12″, schräg",
+  "shortName": "Gitarrenbox 4×12″ schräg",
+  "category": "backline/verstaerker",
+  "kind": "instrument",
+  "description": "Gitarrenbox mit vier 12″-Lautsprechern, obere Hälfte der Front geneigt.",
+  "dimensions": {
+    "w": 788,
+    "h": 765,
+    "d": 384
+  },
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "amp-top"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Gitarrenbox"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gitarrenbox_4x12_schraeg.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "oben",
+      "system": "amp-top",
+      "gender": "f",
+      "origin": [0,755,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 2
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

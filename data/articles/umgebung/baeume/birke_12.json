@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "birke_12",
+  "name": "Birke, 12 m",
+  "shortName": "Birke 12 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Laubbaum, etwa 12 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 5909,
+    "h": 12803,
+    "d": 5974
+  },
+  "specs": {
+    "foliage": "Laubbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "birke_12.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

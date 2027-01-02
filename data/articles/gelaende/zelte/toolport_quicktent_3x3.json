@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "toolport_quicktent_3x3",
+  "name": "TOOLPORT Quicktent 3 × 3 m",
+  "shortName": "Quicktent 3×3 m",
+  "category": "gelaende/zelte",
+  "kind": "site",
+  "manufacturer": "TOOLPORT",
+  "description": "Faltpavillon, Grundfläche 3 × 3 m. Beschwerung und Windgrenze nach Anleitung des Herstellers.",
+  "dimensions": {
+    "w": 3062,
+    "h": 3262,
+    "d": 3062
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Faltpavillon",
+    "length": 3000,
+    "eave": null,
+    "ballastKg": null,
+    "windMax": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "toolport_quicktent_3x3.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Grundfläche nach Produktname, Traufhöhe, Firsthöhe, Beine und Gestänge angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

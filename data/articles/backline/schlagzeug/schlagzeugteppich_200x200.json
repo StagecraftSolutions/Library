@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "schlagzeugteppich_200x200",
+  "name": "Schlagzeugteppich 2 × 2 m",
+  "shortName": "Schlagzeugteppich",
+  "category": "backline/schlagzeug",
+  "kind": "instrument",
+  "description": "Rutschfeste Unterlage für das Schlagzeug.",
+  "dimensions": {
+    "w": 2000,
+    "h": 7,
+    "d": 2000
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Teppich"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "schlagzeugteppich_200x200.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

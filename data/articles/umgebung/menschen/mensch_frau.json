@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_frau",
+  "name": "Mensch, stehend, 1,68 m",
+  "shortName": "Mensch 1,68 m",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Stehende Person als Maßstab, 1,68 m groß.",
+  "dimensions": {
+    "w": 484,
+    "h": 1673,
+    "d": 301
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_frau.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

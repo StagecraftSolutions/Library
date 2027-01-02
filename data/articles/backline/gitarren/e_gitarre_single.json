@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "e_gitarre_single",
+  "name": "E-Gitarre, ein Horn",
+  "shortName": "E-Gitarre",
+  "category": "backline/gitarren",
+  "kind": "instrument",
+  "description": "E-Gitarre mit einem Horn und zwei Tonabnehmern.",
+  "dimensions": {
+    "w": 324,
+    "h": 954,
+    "d": 71
+  },
+  "mount": {
+    "fits": ["guitar-stand"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "E-Gitarre"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "e_gitarre_single.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "guitar-stand",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

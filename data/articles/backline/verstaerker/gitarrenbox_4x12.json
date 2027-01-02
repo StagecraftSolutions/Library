@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "gitarrenbox_4x12",
+  "name": "Gitarrenbox 4 × 12″, gerade",
+  "shortName": "Gitarrenbox 4×12″",
+  "category": "backline/verstaerker",
+  "kind": "instrument",
+  "description": "Gitarrenbox mit vier 12″-Lautsprechern, gerade Front, auf Rollen.",
+  "dimensions": {
+    "w": 788,
+    "h": 839,
+    "d": 384
+  },
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "amp-top"}
+    ]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Gitarrenbox"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "gitarrenbox_4x12.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "oben",
+      "system": "amp-top",
+      "gender": "f",
+      "origin": [0,830,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 2
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

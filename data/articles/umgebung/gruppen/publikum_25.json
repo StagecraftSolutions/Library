@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "publikum_25",
+  "name": "Publikum, 25 Personen",
+  "shortName": "Publikum 25",
+  "category": "umgebung/gruppen",
+  "kind": "scenery",
+  "description": "25 Personen auf etwa 3,4 × 3,4 m, Blick nach vorn. Lässt sich aneinanderreihen.",
+  "dimensions": {
+    "w": 3633,
+    "h": 2157,
+    "d": 3115
+  },
+  "specs": {
+    "persons": 25
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "publikum_25.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

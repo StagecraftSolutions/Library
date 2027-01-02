@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "kabelbruecke_5",
+  "name": "Kabelbrücke, 5 Kanäle",
+  "shortName": "Kabelbrücke 5-fach",
+  "category": "gelaende/kabelbruecken",
+  "kind": "site",
+  "description": "Kabelbrücke mit Klappdeckel und fünf Kanälen, 900 mm lang.",
+  "dimensions": {
+    "w": 924,
+    "h": 54,
+    "d": 500
+  },
+  "mount": {
+    "fits": ["kabelbruecke-5"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Kabelbrücke",
+    "length": 900,
+    "channels": 5,
+    "loadKg": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "kabelbruecke_5.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {"id": "links", "system": "kabelbruecke-5", "origin": [-450,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 1},
+    {"id": "rechts", "system": "kabelbruecke-5", "origin": [450,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 1}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "buehnenabsperrung_100",
+  "name": "Bühnenabsperrung (Crash Barrier), 1 m",
+  "shortName": "Crash Barrier 1 m",
+  "category": "gelaende/absperrung",
+  "kind": "site",
+  "description": "Wellenbrecher-Absperrung vor der Bühne. Das Publikum steht auf der Bodenplatte vorn, hinten ist die Trittstufe für die Sicherheit.",
+  "dimensions": {
+    "w": 1000,
+    "h": 1200,
+    "d": 1250
+  },
+  "mount": {
+    "fits": ["absperrung"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Absperrung",
+    "length": 1000,
+    "loadKnM": null
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "buehnenabsperrung_100.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {"id": "links", "system": "absperrung", "origin": [-500,0,0], "axis": [-1,0,0], "up": [0,1,0], "turns": 1},
+    {"id": "rechts", "system": "absperrung", "origin": [500,0,0], "axis": [1,0,0], "up": [0,1,0], "turns": 1}
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

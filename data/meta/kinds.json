@@ -259,5 +259,31 @@
       { "k": "fireClass", "n": "Brandschutz", "t": "text" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
+  "microphone": { "n": "Mikrofon", "d": "Mikrofone mit Klemme. Das Gewinde steht in dock.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Gesang", "Instrument", "Kleinmembran", "Großmembran", "Bassdrum"] },
+      { "k": "flange", "n": "Gewinde", "t": "text" }
+    ] },
+  "instrument": { "n": "Instrument / Backline", "d": "Instrumente, Verstärker, Boxen und Zubehör der Band.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["E-Gitarre", "E-Bass", "Akustikgitarre", "Ständer", "Gitarrenbox", "Bassbox", "Topteil", "Combo", "Schlagzeug", "Teppich"] },
+      { "k": "drums", "n": "Trommeln", "t": "text" }
+    ] },
+  "site": { "n": "Gelände", "d": "Absperrungen, Kabelbrücken und Zelte.", "dims": true,
+    "props": [
+      { "k": "form", "n": "Bauform", "t": "enum", "o": ["Absperrung", "Kabelbrücke", "Faltpavillon"] },
+      { "k": "length", "n": "Länge", "u": "mm", "t": "num" },
+      { "k": "channels", "n": "Kanäle", "u": "Stk.", "t": "num" },
+      { "k": "eave", "n": "Traufhöhe", "u": "mm", "t": "num" },
+      { "k": "ballastKg", "n": "Beschwerung", "u": "kg", "t": "num", "safety": true },
+      { "k": "windMax", "n": "Windgrenze", "u": "km/h", "t": "num", "safety": true },
+      { "k": "loadKnM", "n": "Druck je Meter", "u": "kN/m", "t": "num", "safety": true },
+      { "k": "loadKg", "n": "Radlast", "u": "kg", "t": "num", "safety": true }
+    ] },
+  "scenery": { "n": "Mensch / Baum", "d": "Maßstab und Umgebung fürs Bild, kein Mietartikel. Zählt in Vision nicht als Material.", "dims": true,
+    "props": [
+      { "k": "persons", "n": "Personen", "u": "Stk.", "t": "num" },
+      { "k": "foliage", "n": "Art", "t": "enum", "o": ["Laubbaum", "Nadelbaum"] }
+    ] },
   "other": { "n": "Sonstiges", "d": "Alles andere.", "dims": true, "props": [] }
 }

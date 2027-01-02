@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_sitzend",
+  "name": "Mensch, sitzend",
+  "shortName": "Mensch sitzend",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Sitzende Person, Sitzhöhe etwa 450 mm. Der Stuhl gehört nicht dazu.",
+  "dimensions": {
+    "w": 422,
+    "h": 1342,
+    "d": 779
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_sitzend.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

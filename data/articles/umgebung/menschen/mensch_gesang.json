@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_gesang",
+  "name": "Mensch mit Gesangsmikrofon",
+  "shortName": "Gesang",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Singende Person mit Handmikrofon.",
+  "dimensions": {
+    "w": 629,
+    "h": 1672,
+    "d": 523
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_gesang.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

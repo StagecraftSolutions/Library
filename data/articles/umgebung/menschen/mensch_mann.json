@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mensch_mann",
+  "name": "Mensch, stehend, 1,80 m",
+  "shortName": "Mensch 1,80 m",
+  "category": "umgebung/menschen",
+  "kind": "scenery",
+  "description": "Stehende Person als Maßstab, 1,80 m groß.",
+  "dimensions": {
+    "w": 590,
+    "h": 1792,
+    "d": 322
+  },
+  "specs": {
+    "persons": 1
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mensch_mann.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

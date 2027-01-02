@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "e_bass",
+  "name": "E-Bass, 4 Saiten",
+  "shortName": "E-Bass",
+  "category": "backline/gitarren",
+  "kind": "instrument",
+  "description": "E-Bass mit vier Saiten, lange Mensur.",
+  "dimensions": {
+    "w": 332,
+    "h": 1088,
+    "d": 63
+  },
+  "mount": {
+    "fits": ["guitar-stand"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "E-Bass"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "e_bass.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen."
+    }
+  },
+  "dock": [
+    {
+      "id": "unten",
+      "system": "guitar-stand",
+      "gender": "m",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

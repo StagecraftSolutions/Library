@@ -1,0 +1,56 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "mikrofon_instrument",
+  "name": "Instrumentenmikrofon mit Klemme",
+  "shortName": "Instrumentenmikrofon",
+  "category": "audio/mikrofone",
+  "kind": "microphone",
+  "description": "Dynamisches Instrumentenmikrofon für Verstärker und Trommeln, in Mikrofonklemme 3/8″.",
+  "dimensions": {
+    "w": 272,
+    "h": 68,
+    "d": 34
+  },
+  "mount": {
+    "fits": ["thread-38"]
+  },
+  "weightKg": null,
+  "specs": {
+    "form": "Instrument",
+    "flange": "3/8″"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "mikrofon_instrument.glb",
+      "schematic": true,
+      "note": "Eigenes Modell nach üblichen Maßen, keinem Produkt nachgebaut. Alle Maße angenommen. Modell mit Klemme und Stecker."
+    }
+  },
+  "motion": [
+    {
+      "id": "neigung",
+      "name": "Neigung",
+      "type": "hinge",
+      "origin": [0,34,0],
+      "axis": [0,0,1],
+      "min": -90,
+      "max": 90,
+      "note": "Winkel angenommen"
+    }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-38",
+      "gender": "f",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

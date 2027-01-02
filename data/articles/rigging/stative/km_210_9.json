@@ -9,6 +9,12 @@
   "partNumber": "21090-300-55",
   "description": "Mikrofonstativ mit Klappfüßen, Höhe 900 bis 1.605 mm, ausziehbarer Schwenkarm 435 bis 745 mm, Anschluss 3/8″.",
   "url": "https://www.k-m.de/stative-mit-schwenkarm/210-9-mikrofonstativ-schwarz",
+  "mount": {
+    "fits": [],
+    "provides": [
+      {"system": "thread-38"}
+    ]
+  },
   "weightKg": 3.1,
   "price": {
     "eur": 77.9,
@@ -79,6 +85,21 @@
       "max": 310,
       "zero": 435
     }
+  ],
+  "dock": [
+    {
+      "id": "gewinde",
+      "system": "thread-38",
+      "gender": "m",
+      "part": "ausleger",
+      "origin": [435,900,0],
+      "axis": [1,0,0],
+      "up": [0,1,0],
+      "turns": 24
+    }
+  ],
+  "loads": [
+    {"at": ["gewinde"], "use": "any", "kg": null}
   ],
   "status": {
     "unchecked": true

@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "publikum_10",
+  "name": "Publikum, 10 Personen",
+  "shortName": "Publikum 10",
+  "category": "umgebung/gruppen",
+  "kind": "scenery",
+  "description": "Zehn Personen auf etwa 2,4 × 2 m, Blick nach vorn.",
+  "dimensions": {
+    "w": 2715,
+    "h": 2077,
+    "d": 1960
+  },
+  "specs": {
+    "persons": 10
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "publikum_10.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

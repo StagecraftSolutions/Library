@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "publikum_50",
+  "name": "Publikum, 50 Personen",
+  "shortName": "Publikum 50",
+  "category": "umgebung/gruppen",
+  "kind": "scenery",
+  "description": "50 Personen auf etwa 6,8 × 3,4 m, Blick nach vorn. Lässt sich aneinanderreihen.",
+  "dimensions": {
+    "w": 6917,
+    "h": 2207,
+    "d": 3359
+  },
+  "specs": {
+    "persons": 50
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "publikum_50.glb",
+      "schematic": true,
+      "note": "Frei gezeichnete Figur, keiner echten Person nachgebildet. Maße angenommen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

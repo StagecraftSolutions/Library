@@ -1,0 +1,28 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "fichte_16",
+  "name": "Fichte, 16 m",
+  "shortName": "Fichte 16 m",
+  "category": "umgebung/baeume",
+  "kind": "scenery",
+  "description": "Nadelbaum, etwa 16 m hoch. Die Krone begrenzt Sicht, Licht und Hubwege.",
+  "dimensions": {
+    "w": 6846,
+    "h": 16020,
+    "d": 6915
+  },
+  "specs": {
+    "foliage": "Nadelbaum"
+  },
+  "media": {
+    "image": null,
+    "model": {
+      "file": "fichte_16.glb",
+      "schematic": true,
+      "note": "Eigenes Modell. Wuchsform und Kronenmaß angenommen, Bäume vor Ort messen."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}
