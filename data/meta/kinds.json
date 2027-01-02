@@ -66,6 +66,10 @@
       { "k": "impedance", "n": "Impedanz", "u": "Ω", "t": "num" },
       { "k": "freqRange", "n": "Frequenzbereich", "t": "text" },
       { "k": "drivers", "n": "Bestückung", "t": "text" },
+      { "k": "powerHandling", "n": "Belastbarkeit je Weg", "t": "text" },
+      { "k": "connectors", "n": "Anschlüsse", "t": "text" },
+      { "k": "amplifier", "n": "Endstufe", "t": "text" },
+      { "k": "spacing", "n": "Mindestabstand seitlich", "u": "mm", "t": "num" },
       { "k": "flange", "n": "Stativflansch", "t": "text" }
     ] },
   "speaker_mount": { "n": "Lautsprecherhalterung", "d": "Flugrahmen, Bügel und Stativadapter für Lautsprecher. Verbindungspunkte stehen in dock, Klammern in clamps, Anschlagpunkte in hang.", "dims": true,
@@ -76,6 +80,7 @@
       { "k": "tilt", "n": "Neigung", "t": "text" },
       { "k": "flange", "n": "Aufnahme", "t": "text" },
       { "k": "holePitch", "n": "Lochabstand", "u": "mm", "t": "num" },
+      { "k": "planner", "n": "Prüfprogramm", "t": "text" },
       { "k": "loadKg", "n": "Traglast", "u": "kg", "t": "num", "safety": true }
     ] },
   "adapter": { "n": "Adapter und Haken", "d": "Adapter, Zapfen, Haken und Schellen zwischen zwei Teilen. Anschlüsse stehen in dock, gegriffene Rohre in clamps, Lastpunkte in hang.", "dims": true,

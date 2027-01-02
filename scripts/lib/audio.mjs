@@ -1,6 +1,7 @@
 // Halterungen für Lautsprecher, die Lautsprecher selbst stehen in speakers.mjs. Eigene, vereinfachte Formen nach den Hauptmaßen, keine Herstellerdateien und keine Logos.
 // Maße in mm, x nach rechts, y nach oben, z nach vorn (Abstrahlrichtung). Ursprung siehe docs/lautsprecher.md.
 import { SPEAKERS } from './speakers.mjs';
+import { DBAUDIO } from './dbaudio.mjs';
 import { cHook, loadBow, LOADBOW } from './adapter.mjs';
 
 const swap = ([a, b, c], along) => along === 'y' ? [a, c, b] : along === 'x' ? [c, b, a] : [a, b, c];
@@ -71,6 +72,6 @@ function drk(a, M) {
   return M;
 }
 export const AUDIO = {
-  ...SPEAKERS,
+  ...SPEAKERS, ...DBAUDIO,
   dbtechnologies_sa_viox205: sa205, dbtechnologies_vb_2x6: vb, dbtechnologies_vb_2x6_haengend: vbHung, dbtechnologies_vb_2x6_buegel: vbBare, dbtechnologies_drk_208: drk,
 };

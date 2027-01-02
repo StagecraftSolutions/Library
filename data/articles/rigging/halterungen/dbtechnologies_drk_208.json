@@ -27,6 +27,7 @@
     "mounting": "zwei Bolzen vorn, ein Bolzen hinten",
     "tilt": "über die Lochreihe",
     "holePitch": 22,
+    "planner": "dBTechnologies Composer",
     "loadKg": 260
   },
   "sources": [

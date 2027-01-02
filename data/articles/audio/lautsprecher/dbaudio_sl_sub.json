@@ -1,0 +1,71 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbaudio_sl_sub",
+  "name": "d&b audiotechnik SL-SUB",
+  "shortName": "SL-SUB",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "d&b audiotechnik",
+  "partNumber": "Z0760",
+  "description": "Großer Subwoofer mit Nierencharakteristik: zwei 21″-Tieftöner vorn, einer hinten, getrennt angetrieben. Fliegbar mit dem GSL-Flugrahmen (bis 14 Stück), nicht mit dem KSL-Flugrahmen. Zwischen zwei Stapeln und zu Seitenwänden mindestens 60 cm Abstand, gestapelt höchstens drei übereinander auf dem Rollwagen E7492.",
+  "url": "https://www.dbaudio.com/global/en/products/all/series/sl-series/sl-sub/",
+  "dimensions": {
+    "w": 1300,
+    "h": 585,
+    "d": 1100
+  },
+  "mount": {
+    "fits": [
+      "desk"
+    ],
+    "provides": []
+  },
+  "weightKg": 138,
+  "specs": {
+    "active": false,
+    "splMax": 144,
+    "freqRange": "33 – 84 Hz (−5 dB), INFRA 30 – 65 Hz",
+    "powerHandling": "vorn 1000/4000 W an 3 Ω, hinten 500/2000 W an 6 Ω (RMS/10 ms)",
+    "drivers": "3 × 21″ (2 vorn, 1 hinten)",
+    "connectors": "1 × NLT4 F",
+    "amplifier": "D80, D90",
+    "spacing": 600
+  },
+  "sources": [
+    {
+      "for": [
+        "dimensions",
+        "weightKg",
+        "specs",
+        "partNumber"
+      ],
+      "ref": "d&b audiotechnik, Produktseite SL-SUB. Tiefe mit Rollen 1100 mm, ohne 975 mm",
+      "url": "https://www.dbaudio.com/global/en/products/all/series/sl-series/sl-sub/"
+    },
+    {
+      "for": [
+        "specs.spacing"
+      ],
+      "ref": "d&b audiotechnik, SL-SUB/SL-GSUB Manual 1.5, Abschnitt Cardioid dispersion",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/sl-series/dbaudio-manual-sl-sub-sl-gsub-1.5-en.pdf"
+    },
+    {
+      "for": [
+        "description"
+      ],
+      "ref": "d&b audiotechnik, GSL/KSL Rigging manual 1.16 (04/2026), S. 65 und 76",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/accessories/dbaudio-rigging-manual-gsl-ksl-1.16-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbaudio_sl_sub.glb",
+      "note": "Eigenes Modell: Hauptmaße nach Hersteller, Lage von Griffen, Anschlüssen, Rollen und Rigging aus den Zeichnungen im Handbuch abgemessen. Keine Herstellerdatei, kein Logo."
+    }
+  },
+  "status": {
+    "unchecked": true
+  }
+}

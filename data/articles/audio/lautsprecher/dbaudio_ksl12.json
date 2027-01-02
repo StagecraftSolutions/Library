@@ -1,0 +1,118 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbaudio_ksl12",
+  "name": "d&b audiotechnik KSL12",
+  "shortName": "KSL12",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "d&b audiotechnik",
+  "partNumber": "Z0781",
+  "description": "Passives Dreiwege-Line-Array-Element mit 120° Abstrahlung: zwei 10″-Tieftöner vorn, zwei 8″-Tieftöner seitlich, dadurch nach hinten leiser. Der Winkel zum nächsten Element wird hinten gesteckt, 0 bis 10°. Braucht zwei Endstufenkanäle (D80, D40, D90 oder 40D).",
+  "url": "https://www.dbaudio.com/global/en/products/series/sl-series/ksl12/",
+  "dimensions": {
+    "w": 1000,
+    "h": 330,
+    "d": 597
+  },
+  "mount": {
+    "fits": [
+      "rig-dbaudio-ksl"
+    ],
+    "provides": [
+      {
+        "system": "rig-dbaudio-ksl"
+      }
+    ]
+  },
+  "weightKg": 58,
+  "specs": {
+    "active": false,
+    "splMax": 144,
+    "freqRange": "54 Hz – 18 kHz (−5 dB)",
+    "impedance": 8,
+    "powerHandling": "vorn 450/1800 W, seitlich mit MT/HT 250/1000 W (RMS/10 ms)",
+    "drivers": "2 × 10″ vorn, 2 × 8″ seitlich, 1 × 8″, 2 × 1,4″",
+    "connectors": "2 × NLT4 F/M",
+    "amplifier": "D80, D40, D90, 40D",
+    "flange": "KSL-Flugrahmen Z5721"
+  },
+  "sources": [
+    {
+      "for": [
+        "dimensions",
+        "weightKg",
+        "specs",
+        "partNumber"
+      ],
+      "ref": "d&b audiotechnik, Produktseite KSL12, System data und Loudspeaker data",
+      "url": "https://www.dbaudio.com/global/en/products/series/sl-series/ksl12/"
+    },
+    {
+      "for": [
+        "motion",
+        "dock"
+      ],
+      "ref": "d&b audiotechnik, GSL/KSL Rigging manual 1.16 (04/2026), S. 9 bis 13 (Splay Link, 0 bis 10° in 1°-Schritten)",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/accessories/dbaudio-rigging-manual-gsl-ksl-1.16-en.pdf"
+    },
+    {
+      "for": [
+        "sound"
+      ],
+      "ref": "d&b audiotechnik, KSL8/KSL12 Manual 1.4 (waagerecht 120°, zylindrische Wellensegmente koppeln ohne Lücke). Senkrechter Winkel und Höhe der Linie sind angenommen",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/sl-series/dbaudio-manual-ksl8-ksl12-1.4-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbaudio_ksl12.glb",
+      "note": "Eigenes Modell: Hauptmaße nach Hersteller, Lage von Griffen, Anschlüssen, Rollen und Rigging aus den Zeichnungen im Handbuch abgemessen. Keine Herstellerdatei, kein Logo. Schild am hinteren Strang grau wie beim KSL12."
+    }
+  },
+  "motion": [
+    {
+      "id": "winkel",
+      "name": "Winkel zum nächsten Element",
+      "type": "hinge",
+      "origin": [0,-165,281.8],
+      "axis": [1,0,0],
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "note": "0 bis 10° in 1°-Schritten nach Rigging manual. Drehachse angenommen: Lage nach hinten wie die vorderen Steckbolzen in der Zeichnung, Höhe an der Stoßkante der Gehäuse."
+    }
+  ],
+  "sound": {
+    "coverage": [120,10],
+    "range": [54,18000],
+    "height": 330,
+    "assumed": [
+      "height",
+      "coverage"
+    ]
+  },
+  "dock": [
+    {
+      "id": "oben",
+      "system": "rig-dbaudio-ksl",
+      "origin": [0,165,0],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 1
+    },
+    {
+      "id": "unten",
+      "system": "rig-dbaudio-ksl",
+      "part": "winkel",
+      "origin": [0,-165,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

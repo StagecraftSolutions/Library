@@ -1,0 +1,82 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbaudio_v_gsub",
+  "name": "d&b audiotechnik V-GSUB",
+  "shortName": "V-GSUB",
+  "category": "audio/lautsprecher",
+  "kind": "speaker",
+  "area": "Audio",
+  "manufacturer": "d&b audiotechnik",
+  "partNumber": "Z0519",
+  "description": "Kompakter Subwoofer mit Nierencharakteristik zum Stellen: 18″-Tieftöner vorn, 12″ nach hinten, ein Endstufenkanal. Gewinde M20 für die Distanzstange. Zwischen zwei Stapeln und zu Seitenwänden mindestens 60 cm Abstand.",
+  "url": "https://www.dbaudio.com/global/en/products/series/v-series/v-gsub/",
+  "dimensions": {
+    "w": 700,
+    "h": 606,
+    "d": 830
+  },
+  "mount": {
+    "fits": [
+      "desk"
+    ],
+    "provides": [
+      {
+        "system": "thread-m20"
+      }
+    ]
+  },
+  "weightKg": 61,
+  "specs": {
+    "active": false,
+    "splMax": 137,
+    "freqRange": "37 – 115 Hz (−5 dB), 100-Hz-Modus 37 – 95 Hz",
+    "impedance": 8,
+    "powerHandling": "800/3200 W (RMS/10 ms)",
+    "drivers": "1 × 18″, 1 × 12″",
+    "connectors": "2 × NLT4 F/M",
+    "amplifier": "D80, D40, D90, 40D",
+    "flange": "M20",
+    "spacing": 600
+  },
+  "sources": [
+    {
+      "for": [
+        "dimensions",
+        "weightKg",
+        "specs",
+        "partNumber"
+      ],
+      "ref": "d&b audiotechnik, Produktseite V-GSUB. Tiefe mit Rollen 830 mm, ohne 728 mm",
+      "url": "https://www.dbaudio.com/global/en/products/series/v-series/v-gsub/"
+    },
+    {
+      "for": [
+        "dock",
+        "specs.spacing"
+      ],
+      "ref": "d&b audiotechnik, V-GSUB Manual 1.3, S. 8 (Maßzeichnung) und Abschnitt Cardioid dispersion",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/v-series/dbaudio-manual-v-gsub-1.3-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbaudio_v_gsub.glb",
+      "note": "Eigenes Modell: Hauptmaße nach Hersteller, Lage von Griffen, Anschlüssen, Rollen und Rigging aus den Zeichnungen im Handbuch abgemessen. Keine Herstellerdatei, kein Logo. Lage des Gewindes M20 aus der Zeichnung."
+    }
+  },
+  "dock": [
+    {
+      "id": "m20",
+      "system": "thread-m20",
+      "gender": "f",
+      "origin": [0,605.7,177],
+      "axis": [0,1,0],
+      "up": [0,0,1],
+      "turns": 24
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}

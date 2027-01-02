@@ -18,12 +18,12 @@ export const MATERIALS = {
   schild_dunkel: { map: 'schild_dunkel.png', rough: .45 }, schild_schiefer: { map: 'schild_schiefer.png', rough: .4 }, schild_silber: { map: 'schild_silber.png', rough: .35 },
   feld_x205: { map: 'feld_x205.png', rough: .55 }, feld_x206: { map: 'feld_x206.png', rough: .55 }, feld_s118r: { map: 'feld_s118r.png', rough: .55 }, feld_s118r_io: { map: 'feld_s118r_io.png', rough: .55 }, feld_l208_io: { map: 'feld_l208_io.png', rough: .55 }, feld_l208_netz: { map: 'feld_l208_netz.png', rough: .55 },
 };
-const start = M => new Solid(M, Object.fromEntries(Object.entries(MATERIALS).map(([k, m]) => [k, m.tile])));
-const mirror = p => [...p, ...p.toReversed().map(([u, v, ...r]) => [-u, v, ...r])];   // rechte Hälfte → ganzer Umriss
+export const start = M => new Solid(M, Object.fromEntries(Object.entries(MATERIALS).map(([k, m]) => [k, m.tile])));
+export const mirror = p => [...p, ...p.toReversed().map(([u, v, ...r]) => [-u, v, ...r])];   // rechte Hälfte → ganzer Umriss
 const STRIP = i => [0, i / 4 + .004, 1, (i + 1) / 4 - .004];
 
 // Lochblech vor schwarzem Schaumstoff. pitch = Lochteilung, free = Felder ohne Löcher (Schilder). Jede Lochspalte ist ein Streifen
-function grille(S, { x0, x1, y0, y1, z, depth, pitch: p, edge = 4, free = [], r = 2 }) {
+export function grille(S, { x0, x1, y0, y1, z, depth, pitch: p, edge = 4, free = [], r = 2 }) {
   const c = p * .866, n = Math.floor((x1 - x0 - 2 * edge) / c), rows = Math.floor((y1 - y0 - 2 * edge) / p), sx = (x0 + x1 - n * c) / 2, sy = (y0 + y1 - rows * p) / 2, F = [0, 0, 1];
   const flat = (a, b, u, v) => u - a > .01 && v - b > .01 && S.quad('blech', [[a, b, z], [u, b, z], [u, v, z], [a, v, z]], F);
   S.extrude('blech', 'z', [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], z - depth, z, { e: [0, r], caps: [0, 0] });
@@ -40,10 +40,10 @@ function plate(S, mat, strip, x0, y0, x1, y1, z, front) {   // Schild mit Rahmen
   S.extrude('kunststoff', 'z', [[x0 - 3, y0 - 3, 3], [x1 + 3, y0 - 3, 3], [x1 + 3, y1 + 3, 3], [x0 - 3, y1 + 3, 3]], z - 1, front - .4, { e: [0, .8], steps: 2 }); S.decal(mat, 1, x0, y0, x1, y1, front, STRIP(strip));
 }
 // Senkschraube mit Innensechskant oder Kreuz; dir = Blickrichtung entlang der Achse
-function screw(S, axis, c, t, dir, r, m = 'schraube') { S.disc(m, axis, c, r, t - dir * .5, t + dir * .8, 16, .5); S.disc('dunkel', axis, c, r * .42, t + dir * .8, t + dir * .85, 6); }
+export function screw(S, axis, c, t, dir, r, m = 'schraube') { S.disc(m, axis, c, r, t - dir * .5, t + dir * .8, 16, .5); S.disc('dunkel', axis, c, r * .42, t + dir * .8, t + dir * .85, 6); }
 
 // ---------- Teile der Anschlussfelder, Rückseite bei z, rx von hinten gesehen ----------
-const back = (S, z) => {
+export const back = (S, z) => {
   const P = (rx, y) => [-rx, y], D = (m, rx, y, r, h, n = 20, e = 0, from = 0) => S.disc(m, 'z', P(rx, y), r, z - from, z - h, n, e), B = (m, rx0, y0, rx1, y1, h, e = 0, from = 0) => S.box(m, -rx1, y0, z - h, -rx0, y1, z - from, e);
   const ring = (m, rx, y, ro, ri, h) => { S.lathe(m, 'z', P(rx, y), [[ri, z - h], [ro - .6, z - h], [ro, z - h + .6], [ro, z]].map(([r, t]) => [r, t]), 24); S.lathe(m, 'z', P(rx, y), [[ri, z], [ri, z - h]], 24); };
   // Teile im Maß eines D-Steckers, gezeichnet mit der Entriegelung oben; side dreht alles um 90°, die Entriegelung zeigt dann nach rechts
@@ -72,9 +72,9 @@ const back = (S, z) => {
     usb: (rx, y, m) => { B('silber', rx - 6, y - 6, rx + 6, y + 6, .8); B(m, rx - 4.6, y - 4.6, rx + 4.6, y + 4.6, 1.2); B('dunkel', rx - 2.4, y - 2.6, rx + 2.4, y + 2, 1.3); },
   };
 };
-const countersunk = (S, axis, c, t, dir, r) => { S.disc('schraube', axis, c, r, t - dir * .5, t + dir * .5, 24, .3); S.disc('kunststoff', axis, c, r * .72, t + dir * .5, t + dir * .7, 20, .1); S.disc('dunkel', axis, c, r * .3, t + dir * .7, t + dir * .75, 6); };
+export const countersunk = (S, axis, c, t, dir, r) => { S.disc('schraube', axis, c, r, t - dir * .5, t + dir * .5, 24, .3); S.disc('kunststoff', axis, c, r * .72, t + dir * .5, t + dir * .7, 20, .1); S.disc('dunkel', axis, c, r * .3, t + dir * .7, t + dir * .75, 6); };
 // Gewinde in der Mitte einer Platte
-const thread = (S, c, y, dir, r) => { const p = [[r + 2, y - dir * .2], [r + 2, y], [r, y]]; S.lathe('silber', 'y', c, dir > 0 ? p : p.reverse(), 24); const q = [[r, y], [r, y - dir * 6], [0, y - dir * 6]]; S.lathe('dunkel', 'y', c, dir > 0 ? q : q.reverse(), 24); };
+export const thread = (S, c, y, dir, r) => { const p = [[r + 2, y - dir * .2], [r + 2, y], [r, y]]; S.lathe('silber', 'y', c, dir > 0 ? p : p.reverse(), 24); const q = [[r, y], [r, y - dir * 6], [0, y - dir * 6]]; S.lathe('dunkel', 'y', c, dir > 0 ? q : q.reverse(), 24); };
 
 // powerCON TRUE1 Ein- und Ausgang im Gummirahmen, Gummikappen durchsichtig. up: Rahmen steht hochkant, Kappen hängen links; sonst liegend, Kappen unten
 function mains(S, B, z, cx, cy, up, h) {

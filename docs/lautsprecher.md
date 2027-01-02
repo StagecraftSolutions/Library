@@ -39,6 +39,7 @@ x nach rechts, y nach oben, z nach vorn in Abstrahlrichtung.
 |---|---|
 | `m10-vio-x205`, `m10-vio-x206` | Gewinde M10 oben und unten am Topteil mit Bügel oder Stativadapter |
 | `rig-vio-l208` | Elemente der VIO L208 untereinander und mit dem Flugrahmen DRK-208 |
+| `rig-dbaudio-ksl` | KSL8 und KSL12 untereinander und mit dem Flugrahmen Z5721 |
 | `stand35` | Stativrohr 35 mm (`m`) mit Hülse (`f`) |
 | `thread-m10` | dasselbe Gewinde M10 am Topteil (`f`) mit Adapter oder TV-Zapfen (`m`) |
 | `thread-m20` | Subwoofer oder Bodenplatte (`f`) mit Distanzstange (`m`) |
@@ -69,6 +70,21 @@ seinen Bolzen im Loch pendelt. Drehpunkt des Arrays ist also das Loch, nicht der
 `winkel` der Winkel zum ersten Element, 0 bis 4° (S. 46). Welche Neigung sich ergibt, rechnet Vision aus dem Schwerpunkt. Die Traglast hängt vom Loch
 ab ([traglasten.md](traglasten.md)), an zwei Motoren (`loch_1` und `loch_26`) sind es 260 kg. Was ein Aufbau wirklich tragen darf, prüft der
 dBTechnologies Composer.
+
+## d&b KSL am Flugrahmen Z5721, SL-SUB und V-GSUB
+
+Modelle in `scripts/lib/dbaudio.mjs`: eigene, vereinfachte Formen nach den Maßzeichnungen, ohne Logo. CAD- und GLL-Dateien von d&b wurden nicht benutzt.
+
+- **Aufnahme** nach Rigging manual GSL/KSL 1.16: vorn zwei Gelenke, hinten der Winkel 0 bis 10° in Schritten von 1° (`winkel` an KSL8 und KSL12). Zwischen Rahmen
+  und erstem Element gilt immer 0°, deshalb hat der Rahmen keinen eigenen Winkel.
+- **Loch:** Lochschiene Z5723 mit 26 Löchern im Abstand 40 mm, aus der Maßzeichnung abgemessen. Die beiden Schäkel gehören zum Set.
+- **Traglast:** 1500 kg samt Rigging, nach Abzug des Sets (60 kg) also 1440 kg in `loads`. Höchstens 24 Tops. Alle Winkel sind nur bis 10 Tops (685 kg Gesamtgewicht)
+  frei, alles andere muss d&b ArrayCalc prüfen. `specs.planner` nennt dieses Programm, Vision zeigt es im Editor.
+- **Angenommen:** Höhe der Gelenkachse an der Gehäusekante, Schwerpunkt in der Gehäusemitte, `sound.height` 330 mm und 10° senkrecht je Element.
+- **SL-SUB, SL-GSUB:** stehen auf dem Boden. Geflogen hängt der SL-SUB am GSL-Rahmen, der fehlt noch in der Library. Abstand nebeneinander mindestens 60 cm (`specs.spacing`).
+- **V-GSUB:** nur stehend, Gewinde M20 für eine Distanzstange.
+
+Quellen: Datenblätter und Handbücher auf dbaudio.com, je Wert unter `sources` am Artikel.
 
 ## Abstrahlung: `sound`
 

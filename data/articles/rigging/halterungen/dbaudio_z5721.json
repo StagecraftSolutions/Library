@@ -1,0 +1,135 @@
+{
+  "$schema": "../../../../schema/article.schema.json",
+  "id": "dbaudio_z5721",
+  "name": "d&b audiotechnik Z5721 KSL-Flugrahmen mit Lochschiene",
+  "shortName": "KSL-Flugrahmen Z5721",
+  "category": "rigging/halterungen",
+  "kind": "speaker_mount",
+  "manufacturer": "d&b audiotechnik",
+  "partNumber": "Z5721",
+  "description": "Flugrahmen-Set für KSL8 und KSL12: Rahmen Z5722, Lochschiene Z5723 mit 26 Löchern und zwei Schäkeln 4,75 t, Sicherungskette Z5705 und Kabelhalter Z5713. Das Loch stellt die Neigung des Arrays ein. Trägt 1500 kg samt Rigging, also 1440 kg an Tops, höchstens 24 Stück. Bis 10 Tops (685 kg Gesamtgewicht) sind alle Winkel erlaubt, alles andere muss mit d&b ArrayCalc geprüft werden.",
+  "url": "https://www.dbaudio.com/global/en/products/accessories/z5721/",
+  "dimensions": {
+    "w": 950,
+    "h": 252,
+    "d": 1060
+  },
+  "mount": {
+    "fits": [
+      "rig-dbaudio-ksl"
+    ],
+    "provides": [
+      {
+        "system": "rig-dbaudio-ksl"
+      }
+    ]
+  },
+  "weightKg": 60,
+  "specs": {
+    "form": "Flugrahmen",
+    "forModels": "KSL8, KSL12",
+    "mounting": "zwei Bolzen vorn, Rear Link hinten",
+    "tilt": "über die Lochreihe",
+    "holePitch": 40,
+    "loadKg": 1440,
+    "planner": "d&b ArrayCalc"
+  },
+  "sources": [
+    {
+      "for": [
+        "weightKg",
+        "specs.loadKg",
+        "loads",
+        "description"
+      ],
+      "ref": "d&b audiotechnik, GSL/KSL Rigging manual 1.16 (04/2026), S. 6 (Gewichte und Traglast) und S. 14 (Set Z5721, 60 kg)",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/accessories/dbaudio-rigging-manual-gsl-ksl-1.16-en.pdf"
+    },
+    {
+      "for": [
+        "dimensions",
+        "specs.holePitch",
+        "motion",
+        "hang",
+        "dock"
+      ],
+      "ref": "d&b audiotechnik, GSL/KSL Rigging manual 1.16 (04/2026), S. 18 und 20 (Maßzeichnungen Z5722 und Z5723). Lochabstand und Lage der Löcher abgemessen: 25 Abstände auf 1000 mm",
+      "url": "https://www.dbaudio.com/assets/products/downloads/manuals-documentation/accessories/dbaudio-rigging-manual-gsl-ksl-1.16-en.pdf"
+    }
+  ],
+  "media": {
+    "image": null,
+    "model": {
+      "file": "dbaudio_z5721.glb",
+      "note": "Eigenes, vereinfachtes Modell nach den Maßzeichnungen. Breite 950 und Tiefe der Schiene 1060 mm nach Hersteller, Höhe samt stehendem Schäkel aus dem Modell. Schäkel in der üblichen Größe für 4,75 t gezeichnet. Kette und Kabelhalter fehlen."
+    }
+  },
+  "motion": [
+    {
+      "id": "flugpunkt",
+      "name": "Flugpunkt hinter den vorderen Bolzen",
+      "type": "slide",
+      "origin": [0,153.6,-16],
+      "axis": [0,0,-1],
+      "min": -320,
+      "max": 680,
+      "step": 40,
+      "zero": 298,
+      "label": "Loch",
+      "note": "26 Löcher im Abstand 40 mm, gezählt von vorn. Schiene in der Standardstellung nach hinten, die Stellung FRONT EXTENSION ist nicht enthalten."
+    },
+    {
+      "id": "schaekel",
+      "name": "Schäkel",
+      "type": "hinge",
+      "parent": "flugpunkt",
+      "origin": [0,153.6,-16],
+      "axis": [1,0,0],
+      "min": -60,
+      "max": 60,
+      "note": "Pendelt um seinen Bolzen im Loch. Grenze angenommen."
+    }
+  ],
+  "dock": [
+    {
+      "id": "unten",
+      "system": "rig-dbaudio-ksl",
+      "origin": [0,0,0],
+      "axis": [0,-1,0],
+      "up": [0,0,1],
+      "turns": 1
+    }
+  ],
+  "hang": [
+    {
+      "id": "mitte",
+      "role": "up",
+      "part": "schaekel",
+      "origin": [0,229.6,-16],
+      "along": [1,0,0]
+    },
+    {
+      "id": "loch_1",
+      "role": "up",
+      "origin": [0,153.6,304]
+    },
+    {
+      "id": "loch_26",
+      "role": "up",
+      "origin": [0,153.6,-696]
+    }
+  ],
+  "loads": [
+    {
+      "at": [
+        "unten"
+      ],
+      "use": "hang",
+      "kg": 1440,
+      "note": "1500 kg Gesamtgewicht laut Hersteller, abzüglich 60 kg für das Set. Über 10 Tops oder 685 kg Gesamtgewicht nur nach Prüfung mit d&b ArrayCalc"
+    }
+  ],
+  "status": {
+    "unchecked": true
+  }
+}
